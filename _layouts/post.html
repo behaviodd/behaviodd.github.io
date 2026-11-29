@@ -4,10 +4,10 @@ layout: default
 {% assign is_work = false %}{% if page.collection == 'work' %}{% assign is_work = true %}{% endif %}
 <article class="post">
   <header class="story-header">
-    {% if is_work %}<a class="back" href="{{ '/works/' | relative_url }}" lang="en"><span aria-hidden="true">←</span> works</a>{% else %}<a class="back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> 홈</a>{% endif %}
+    {% if is_work %}<a target="_self" class="back" href="{{ '/works/' | relative_url }}" lang="en"><span aria-hidden="true">←</span> works</a>{% else %}<a target="_self" class="back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> 홈</a>{% endif %}
     <h1>{{ page.title }}</h1>
-    <time class="story-meta" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+    <div class="story-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.series_tag %}<span class="series-tag" lang="en">{{ page.series_tag | escape }}</span>{% endif %}</div>
   </header>
   <div class="prose">{{ content }}</div>
-  {% if is_work %}<div class="story-end"><a class="inline-link" href="{{ '/works/' | relative_url }}"><span aria-hidden="true">←</span> works 목록</a></div>{% endif %}
+  {% if is_work %}<div class="story-end"><a target="_self" class="inline-link" href="{{ '/works/' | relative_url }}"><span aria-hidden="true">←</span> works 목록</a></div>{% endif %}
 </article>

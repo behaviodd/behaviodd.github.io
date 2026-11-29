@@ -2,6 +2,7 @@
 title: 사내 리뷰 시스템 작업기
 date: 2026-08-07
 layout: post
+series_tag: with LLM
 permalink: /blog/review-mvp/
 card_title: "사내 리뷰 시스템"
 cover: /assets/ai-covers/review-mvp.png

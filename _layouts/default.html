@@ -16,21 +16,21 @@
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 </head>
 <body id="top">
-  <a class="skip" href="#content">{% case locale %}{% when 'en' %}Skip to content{% when 'ja' %}本文へ移動{% else %}본문으로 이동{% endcase %}</a>
+  <a class="skip" href="#content" target="_self">{% case locale %}{% when 'en' %}Skip to content{% when 'ja' %}本文へ移動{% else %}본문으로 이동{% endcase %}</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="signature" href="{{ '/' | relative_url }}" lang="en">{{ site.title }}</a>
+      <a target="_self" class="signature" href="{{ '/' | relative_url }}" lang="en">{{ site.title }}</a>
       <div class="header-actions">
         <nav class="primary-nav" aria-label="{% case locale %}{% when 'en' %}Main navigation{% when 'ja' %}メインナビゲーション{% else %}주 메뉴{% endcase %}">
           {% assign resume_url = '/resume/' %}
           {% if locale == 'en' %}{% assign resume_url = '/en/resume/' %}{% elsif locale == 'ja' %}{% assign resume_url = '/ja/resume/' %}{% endif %}
-          <a href="{{ resume_url | relative_url }}"{% if page.layout == 'resume' %} aria-current="page"{% endif %} lang="en">resume</a>
-          <a href="{{ '/works/' | relative_url }}"{% if page.url == '/works/' %} aria-current="page"{% elsif page.collection == 'work' %} aria-current="location"{% endif %} lang="en">works</a>
+          <a target="_self" href="{{ resume_url | relative_url }}"{% if page.layout == 'resume' %} aria-current="page"{% endif %} lang="en">resume</a>
+          <a target="_self" href="{{ '/works/' | relative_url }}"{% if page.url == '/works/' %} aria-current="page"{% elsif page.collection == 'work' %} aria-current="location"{% endif %} lang="en">works</a>
         </nav>
         <nav class="language-switch" aria-label="{% case locale %}{% when 'en' %}Resume language{% when 'ja' %}履歴書の言語{% else %}이력서 언어{% endcase %}">
-          <a href="{{ '/resume/' | relative_url }}" lang="ko" hreflang="ko"{% if page.layout == 'resume' and locale == 'ko' %} aria-current="page"{% endif %}>한국어</a>
-          <a href="{{ '/en/resume/' | relative_url }}" lang="en" hreflang="en"{% if page.layout == 'resume' and locale == 'en' %} aria-current="page"{% endif %}>English</a>
-          <a href="{{ '/ja/resume/' | relative_url }}" lang="ja" hreflang="ja"{% if page.layout == 'resume' and locale == 'ja' %} aria-current="page"{% endif %}>日本語</a>
+          <a target="_self" href="{{ '/resume/' | relative_url }}" lang="ko" hreflang="ko"{% if page.layout == 'resume' and locale == 'ko' %} aria-current="page"{% endif %}>한국어</a>
+          <a target="_self" href="{{ '/en/resume/' | relative_url }}" lang="en" hreflang="en"{% if page.layout == 'resume' and locale == 'en' %} aria-current="page"{% endif %}>English</a>
+          <a target="_self" href="{{ '/ja/resume/' | relative_url }}" lang="ja" hreflang="ja"{% if page.layout == 'resume' and locale == 'ja' %} aria-current="page"{% endif %}>日本語</a>
         </nav>
       </div>
     </div>

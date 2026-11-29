@@ -2,13 +2,14 @@
 title: Emoji Studio 작업기
 date: 2026-07-31
 layout: post
+series_tag: with LLM
 permalink: /blog/gen-emoji/
 card_title: "Emoji Studio"
 show_card_description: true
 description: 키워드나 이미지를 넣으면 Fluent 3D 스타일의 이모지를 생성하는 도구입니다. 생성 자체보다 같은 스타일로 계속 뽑아내는 것이 목표였습니다.
 cover: /assets/ai-covers/gen-emoji.png
 cover_alt: 같은 조명과 재질로 생성한 분홍색 하트 풍선, 꽃다발, 선물 상자
-order: 2
+order: 5
 ---
 
 키워드나 이미지를 넣으면 Fluent 3D 스타일의 이모지를 생성하는 도구입니다. 생성 자체보다 **같은 스타일로 계속 뽑아내는 것**이 목표였습니다.

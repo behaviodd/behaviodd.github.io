@@ -2,6 +2,7 @@
 title: 호메큐우(Homekyu) 작업기
 date: 2026-08-01
 layout: post
+series_tag: with LLM
 permalink: /blog/praise-mvp/
 card_title: "호메큐우"
 cover: /assets/ai-covers/praise-mvp.png

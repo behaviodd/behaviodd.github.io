@@ -2,6 +2,7 @@
 title: K-POP Digging Club 작업기
 date: 2026-02-19
 layout: post
+series_tag: with LLM
 permalink: /blog/digging/
 card_title: "K-POP Digging Club"
 cover: /assets/ai-covers/digging.png
@@ -11,7 +12,7 @@ order: 9
 
 > 바이브 코딩 시리즈 · 6편 중 1편
 
-좋아하는 K-POP 트랙 하나를 넣으면, **K-POP을 뺀** 전 세계 곡을 최대 30곡 찾아주는 음악 디스커버리 도구입니다. [behaviodd.github.io/digging](https://behaviodd.github.io/digging/)
+좋아하는 K-POP 트랙 하나를 넣으면, **K-POP을 뺀** 전 세계 곡을 최대 30곡 찾아주는 음악 디스커버리 도구입니다. [behaviodd.github.io/digging]({{ '/digging/' | relative_url }})
 
 ![NewJeans 'Ditto'를 시드로 넣은 결과 — 30곡, 7개 소스 중 6개 가동, K-POP은 한 곡도 없다](/assets/images/digging/hero.jpg)
 
