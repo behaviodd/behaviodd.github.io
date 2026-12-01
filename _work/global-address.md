@@ -43,9 +43,38 @@ addEventListener('message', e => {
 
 그래서 개편의 목표를 두 가지로 정리했습니다. 입력할 때는 **현지에서 쓰는 정보로 주소를 찾고, 이미 채워진 부분은 다시 적지 않게 하는 것**. 저장한 뒤에는 **송장용 영문 주소를 원문과 대조해 주문 전에 고칠 수 있게 하는 것**입니다. 이 두 목표를 기준으로 배송 국가 선택부터 저장 후 확인까지의 흐름을 다시 설계했습니다.
 
-<figure class="design-detail">
-  <a href="{{ '/assets/work/address-flow-comparison.png' | relative_url }}" aria-label="배송지 입력 개편 전후 흐름 크게 보기"><img src="{{ '/assets/work/address-flow-comparison.png' | relative_url }}" alt="배송지 입력, 국가 선택, 주소 입력, 저장·확인 네 단계별 기존 문제와 개편 화면" loading="lazy"></a>
-  <figcaption>기존 흐름에서 문제가 생긴 지점과 개편 화면을 네 단계로 대응시켰습니다.</figcaption>
+<figure class="wide-figure flow-compare">
+  <ol>
+    <li class="fc-step">
+      <p class="fc-name"><span>1</span>배송지 입력</p>
+      <div class="fc-card fc-asis"><span class="fc-tag">AS-IS</span><strong>입력 방법과 필수 정보 안내가 부족했습니다.</strong><p>결제 화면 안에 입력란이 모두 펼쳐져, 어디서부터 채워야 하는지 보이지 않았습니다.</p>
+        <a href="{{ '/assets/work/address-flow/asis-1.png' | relative_url }}"><img src="{{ '/assets/work/address-flow/asis-1.png' | relative_url }}" alt="개편 전 배송지 입력 단계 화면" loading="lazy"></a></div>
+      <div class="fc-card fc-tobe"><span class="fc-tag">TO-BE</span><strong>명확한 입력 진입점</strong><p>배송 정보에서 ‘배송지 입력’ 버튼 하나로 시작합니다.</p>
+        <a href="{{ '/assets/work/address-flow/tobe-1.png' | relative_url }}"><img src="{{ '/assets/work/address-flow/tobe-1.png' | relative_url }}" alt="개편 후 배송지 입력 단계 화면" loading="lazy"></a></div>
+    </li>
+    <li class="fc-step">
+      <p class="fc-name"><span>2</span>국가 선택</p>
+      <div class="fc-card fc-asis"><span class="fc-tag">AS-IS</span><strong>일부 국가는 주소를 검색·입력하기 어려웠습니다.</strong><p>국가는 세 번째 칸에서야 고르고, 바꿔도 아래 주소 칸은 그대로였습니다.</p>
+        <a href="{{ '/assets/work/address-flow/asis-2.png' | relative_url }}"><img src="{{ '/assets/work/address-flow/asis-2.png' | relative_url }}" alt="개편 전 국가 선택 단계 화면" loading="lazy"></a></div>
+      <div class="fc-card fc-tobe"><span class="fc-tag">TO-BE</span><strong>국가에 맞는 입력 구조</strong><p>국가를 먼저 고르면 그 국가의 입력 항목과 안내가 나타납니다.</p>
+        <a href="{{ '/assets/work/address-flow/tobe-2.png' | relative_url }}"><img src="{{ '/assets/work/address-flow/tobe-2.png' | relative_url }}" alt="개편 후 국가 선택 단계 화면" loading="lazy"></a></div>
+    </li>
+    <li class="fc-step">
+      <p class="fc-name"><span>3</span>주소 입력</p>
+      <div class="fc-card fc-asis"><span class="fc-tag">AS-IS</span><strong>검색 결과 매칭과 칸별 오류 안내가 부족했습니다.</strong><p>검색 결과가 어느 칸까지 채워졌는지 보이지 않고, 상세주소에 어디부터 쓸지 안내가 없었습니다.</p>
+        <a href="{{ '/assets/work/address-flow/asis-3.png' | relative_url }}"><img src="{{ '/assets/work/address-flow/asis-3.png' | relative_url }}" alt="개편 전 주소 입력 단계 화면" loading="lazy"></a></div>
+      <div class="fc-card fc-tobe"><span class="fc-tag">TO-BE</span><strong>입력 상태와 오류 안내</strong><p>자동으로 채워지는 칸과 직접 적는 칸을 나누고, 고칠 항목을 표시합니다.</p>
+        <a href="{{ '/assets/work/address-flow/tobe-3.png' | relative_url }}"><img src="{{ '/assets/work/address-flow/tobe-3.png' | relative_url }}" alt="개편 후 주소 입력 단계 화면" loading="lazy"></a></div>
+    </li>
+    <li class="fc-step">
+      <p class="fc-name"><span>4</span>저장·확인</p>
+      <div class="fc-card fc-asis"><span class="fc-tag">AS-IS</span><strong>입력한 주소와 송장용 영문 주소가 맞는지 확인할 수 없었습니다.</strong><p>‘수정하기’를 누르면 저장만 되고, 송장에 쓰일 영문 주소는 보이지 않았습니다.</p>
+        <a href="{{ '/assets/work/address-flow/asis-4.png' | relative_url }}"><img src="{{ '/assets/work/address-flow/asis-4.png' | relative_url }}" alt="개편 전 저장·확인 단계 화면" loading="lazy"></a></div>
+      <div class="fc-card fc-tobe"><span class="fc-tag">TO-BE</span><strong>저장 결과 확인과 수정</strong><p>현지어 주소와 영문 표기를 함께 보여주고 ‘변경’으로 바로 고칩니다.</p>
+        <a href="{{ '/assets/work/address-flow/tobe-4.png' | relative_url }}"><img src="{{ '/assets/work/address-flow/tobe-4.png' | relative_url }}" alt="개편 후 저장·확인 단계 화면" loading="lazy"></a></div>
+    </li>
+  </ol>
+  <figcaption>배송지 입력의 네 단계마다 개편 전(AS-IS)과 개편 후(TO-BE) 화면을 맞대어 놓았습니다. 화면을 누르면 크게 볼 수 있습니다.</figcaption>
 </figure>
 
 ## 배송 국가를 먼저 받아, 고객이 익숙한 정보로 주소를 찾게 했습니다
