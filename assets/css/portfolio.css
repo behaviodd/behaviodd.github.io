@@ -207,3 +207,8 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
 }
 
 .address-prototype { display: block; width: 100%; height: 760px; border: 0; border-radius: 12px; margin: 1.5rem 0; }
+
+/* 본문보다 넓게 펼치는 다이어그램 (docs/diagrams/build.py로 생성) */
+.wide-figure { width: min(1000px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); margin: 2rem 0 2.25rem; }
+.wide-figure .diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.wide-figure figcaption { max-width: 600px; margin: .75rem auto 0; color: var(--muted); font-size: .88em; }

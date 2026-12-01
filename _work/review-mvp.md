@@ -36,6 +36,11 @@ order: 9
 
 **관리자가 직접 정리할 수 있습니다.** 조직 개편, 평가자 재지정, 잘못된 배정 정리를 관리 화면에서 처리하고 모든 변경은 감사 로그로 남습니다.
 
+<figure class="wide-figure">
+<div class="diagram-scroll">{% include diagrams/review-structure.svg %}</div>
+<figcaption>사내 리뷰 시스템의 개념 구조. 권한 판정은 화면이 아니라 서버에서 일어나고, 관리자의 변경은 모두 기록으로 남습니다. 보안을 위해 실제 구성 요소와 세부 구조는 생략했습니다.</figcaption>
+</figure>
+
 ---
 
 ## 판단이 필요했던 순간들

@@ -13,6 +13,7 @@ kramdown:
 exclude:
   - README.md
   - docs/HANDOFF.md
+  - docs/diagrams
   - work-hours-calculator/
   - worker/
   - Gemfile

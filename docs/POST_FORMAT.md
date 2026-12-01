@@ -98,3 +98,6 @@ AI와 함께 만드는 방식 → AI가 사용자를 만나는 경험 → 복잡
 
 - **목록에서 잠시 빼기**: front matter에 `hidden: true`. `_includes/article-grid.html`이 걸러내고, 글 주소는 그대로 열린다.
 - **사내 도구 글**: 내부 구조·테이블·환경변수·로그 형식·배포 방식·보안상 약점은 쓰지 않는다. 기술 상세는 사용 기술 수준까지만.
+- **다이어그램**: `docs/diagrams/build.py`에서 그리고 `python3 docs/diagrams/build.py`로 `_includes/diagrams/*.svg`를 만든다.
+  글에서는 `<figure class="wide-figure"><div class="diagram-scroll">{% include diagrams/이름.svg %}</div><figcaption>…</figcaption></figure>`.
+  흰 배경, 포인트 컬러는 주황(#ff5a00) 하나, 상자와 꺾이는 연결선은 둥근 모서리. 사내 시스템은 실제 구성 요소 이름 없이 개념 수준으로만 그린다.
