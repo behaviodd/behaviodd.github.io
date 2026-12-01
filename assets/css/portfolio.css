@@ -212,3 +212,23 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
 .wide-figure { width: min(1000px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); margin: 2rem 0 2.25rem; }
 .wide-figure .diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .wide-figure figcaption { max-width: 600px; margin: .75rem auto 0; color: var(--muted); font-size: .88em; }
+
+/* 배송지 입력 AS-IS / TO-BE 단계 비교 */
+.flow-compare ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.flow-compare .fc-name { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+.flow-compare .fc-name span { width: 22px; height: 22px; border-radius: 50%; background: #18181b; color: #fff; font-size: 12px; display: grid; place-items: center; }
+.flow-compare .fc-card { border-radius: 14px; padding: 14px 14px 0; overflow: hidden; display: flex; flex-direction: column; }
+.flow-compare .fc-asis { background: #f4f4f5; }
+.flow-compare .fc-tobe { background: #f1ecff; margin-top: 22px; position: relative; }
+.flow-compare .fc-tobe::before { content: ""; position: absolute; top: -18px; left: 50%; width: 10px; height: 10px; border-right: 2px solid #a1a1aa; border-bottom: 2px solid #a1a1aa; transform: translateX(-50%) rotate(45deg); }
+.flow-compare .fc-tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: #e4e4e7; color: #52525b; }
+.flow-compare .fc-tobe .fc-tag { background: var(--accent); color: #fff; }
+.flow-compare strong { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.45; word-break: keep-all; }
+.flow-compare .fc-tobe strong { color: var(--accent); }
+.flow-compare .fc-card p { margin: 4px 0 12px; font-size: 13px; line-height: 1.55; color: var(--muted); word-break: keep-all; min-height: 4.65em; }
+.flow-compare .fc-card a { display: block; margin-top: auto; }
+.flow-compare img { display: block; width: 100%; aspect-ratio: 1.07; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; border: 1px solid rgba(0,0,0,.06); border-bottom: 0; background: #fff; }
+@media (max-width: 760px) {
+  .flow-compare ol { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+  .flow-compare .fc-step { flex: 0 0 78%; scroll-snap-align: start; }
+}
