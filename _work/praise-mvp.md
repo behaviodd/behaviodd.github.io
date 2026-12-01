@@ -14,7 +14,7 @@ order: 6
 
 > 바이브 코딩 시리즈 · 6편 중 6편
 
-**호메큐우(Homekyu)**는 친구의 한 문장 칭찬을 모으는 ‘한 문장 칭찬’과, 친구와 같은 글을 읽고 기록을 나누는 ‘교환독서’를 하나의 계정으로 쓰는 모바일 웹입니다. 칭찬과 질문을 쓴 사람은 끝까지 알 수 없습니다. [한 문장 칭찬](https://homekyu.com/) · [교환독서](https://read.homekyu.com/) · [업데이트 노트](https://homekyu.com/updates)
+**호메큐우(Homekyu)**는 친구의 한 문장 칭찬을 모으는 ‘한 문장 칭찬’과, 친구와 같은 글을 읽고 기록을 나누는 ‘교환독서’를 하나의 계정으로 쓰는 모바일 웹입니다. 칭찬과 질문을 쓴 사람은 끝까지 알 수 없습니다. [한 문장 칭찬](https://homekyu.com/) · [데모 프로필](https://homekyu.com/u/u_me) · [교환독서](https://read.homekyu.com/) · [업데이트 노트](https://homekyu.com/updates)
 
 ![아홉 개가 모여 열린 프로필 — 칭찬은 색과 도형이 제각각인 스티커로 붙는다 (데모 프로필)](/assets/images/praise-mvp/hero.jpg)
 
