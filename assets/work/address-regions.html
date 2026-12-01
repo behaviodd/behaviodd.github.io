@@ -46,8 +46,11 @@ select.in{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csvg
 .ezway strong{display:block;color:#e93c78;font-size:14.5px;margin-bottom:4px}
 .chk{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:15px}
 .chk i{width:20px;height:20px;border-radius:4px;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3.5 3.5L15 7' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E") center/18px no-repeat}
-.local{border-radius:12px;margin:0 -8px;padding:2px 8px 8px;transition:box-shadow .25s,background .25s}
-.local.on{box-shadow:0 0 0 2px var(--or);background:var(--or-soft)}
+.dim{transition:opacity .3s}
+.focus .dim{opacity:.32}
+.cs-label{display:flex;align-items:center;gap:8px;margin:22px 0 -4px;font-size:12px;font-weight:700;color:var(--or);letter-spacing:0}
+.cs-label::after{content:'';flex:1;height:1px;background:#ffd2b8}
+.focus .cs-label{opacity:1}
 /* 저장 후 화면 */
 .checkout{flex:1;background:#eef2f3;padding:12px 8px;overflow-y:auto}
 .card{background:#fff;border:1px solid #dfe7e9;border-radius:16px;overflow:hidden}
@@ -151,14 +154,15 @@ const D={
 let C='CN', V='form', moved=false;
 function render(){
   const d=D[C];
-  $('#form').innerHTML=sel('배송지','직접입력')+inp('배송지 이름','우리집')
-   +'<div class="f"><label class="req">배송 국가/지역</label><select class="in"><option>'+d.name+'</option></select></div>'
+  const dim=h=>h.replace('<div class="f">','<div class="f dim">');
+  $('#form').innerHTML=dim(sel('배송지','직접입력'))+dim(inp('배송지 이름','우리집'))
+   +'<div class="f dim"><label class="req">배송 국가/지역</label><select class="in"><option>'+d.name+'</option></select></div>'
    +(d.ezway?'<div class="ezway"><strong>ⓘ EZ WAY 실명 인증을 완료해 주세요.</strong>EZ WAY 인증이 완료되지 않으면 통관이 지연되거나 상품이 반송될 수 있습니다. EZ WAY 인증 요청을 확인한 뒤 인증을 완료해 주세요.</div>':'')
-   +inp('받는 사람',d.who)+(d.ezway?'<span class="hint">통관을 위해 EZ WAY에 등록된 영문 이름을 입력해 주세요.</span>':'')
-   +inp('이메일','young@email.com')
-   +`<div class="f"><label class="req">전화번호</label><div class="stack"><select class="in"><option>${d.dial}</option></select><input class="in" value="${d.phone}"></div>${d.ezway?'<span class="hint">통관을 위해 EZ WAY에 등록한 전화번호를 입력해 주세요.</span>':''}</div>`
-   +'<div class="local" id="local">'+d.local()+'</div>'
-   +'<div class="chk"><i></i>새로운 배송지로 추가하기</div>';
+   +dim(inp('받는 사람',d.who))+(d.ezway?'<span class="hint">통관을 위해 EZ WAY에 등록된 영문 이름을 입력해 주세요.</span>':'')
+   +dim(inp('이메일','young@email.com'))
+   +`<div class="f dim"><label class="req">전화번호</label><div class="stack"><select class="in"><option>${d.dial}</option></select><input class="in" value="${d.phone}"></div></div>${d.ezway?'<span class="hint">통관을 위해 EZ WAY에 등록한 전화번호를 입력해 주세요.</span>':''}`
+   +'<p class="cs-label" id="local-label">'+d.note.kicker+' 배송지에만 있는 항목</p><div class="local" id="local">'+d.local()+'</div>'
+   +'<div class="chk dim"><i></i>새로운 배송지로 추가하기</div>';
   const [ph,loc,en]=d.saved;
   $('#checkout').innerHTML=`<div class="card"><div class="head"><span class="pin">${ICON.loc}</span><b>배송 정보</b><span class="tri">${ICON.up}</span></div>
    <div class="saved"><div class="top"><strong>${esc(d.who)}(우리집)</strong><button class="edit" type="button" id="edit"><img src="address-ui/edit.svg" alt="" width="16">변경</button></div>
@@ -166,11 +170,11 @@ function render(){
    <div class="req-box"><div class="t">배송 요청사항</div><input class="in" placeholder="배송 요청사항을 입력해주세요." aria-label="배송 요청사항"><small>배송사 정책에 따라 한글 또는 영문만 입력할 수 있어요.</small></div></div>`;
   const n=d.note;
   $('#notes').innerHTML=`<span class="kicker">${n.kicker}</span><h2>${n.h}</h2><p>${n.p}</p><ul>${n.li.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`
-   +`<p class="tip">${V==='form'?'주황색으로 표시된 부분이 국가마다 달라지는 입력 영역입니다. ‘저장 후’를 누르면 결제 화면에 남는 현지어·영문 주소를 볼 수 있습니다.':'저장한 뒤에는 현지어 주소와 송장에 쓰일 영문 주소를 나란히 보여주고, ‘변경’으로 바로 고칠 수 있습니다.'}</p>`;
+   +`<p class="tip">${V==='form'?'흐리게 표시된 칸은 모든 국가에 공통이고, 주황색 구분선 아래가 이 국가에서만 달라지는 칸입니다. ‘저장 후’를 누르면 결제 화면에 남는 현지어·영문 주소를 볼 수 있습니다.':'저장한 뒤에는 현지어 주소와 송장에 쓰일 영문 주소를 나란히 보여주고, ‘변경’으로 바로 고칠 수 있습니다.'}</p>`;
   $('#form').hidden=$('#foot').hidden=$('#form-view').hidden=V!=='form';
   $('#checkout').hidden=V!=='saved';
   $('#edit')?.addEventListener('click',()=>setView('form'));
-  if(V==='form'){ const l=$('#local'), sc=$('#form'); l.classList.add('on'); sc.scrollTop=0; if(moved) sc.scrollTo({top:l.getBoundingClientRect().top-sc.getBoundingClientRect().top-24,behavior:'smooth'}); }
+  if(V==='form'){ const l=$('#local-label'), sc=$('#form'); $('#phone').classList.add('focus'); sc.scrollTop=0; sc.scrollTo({top:l.getBoundingClientRect().top-sc.getBoundingClientRect().top-16,behavior:moved?'smooth':'auto'}); }
   post();
 }
 function setView(v){V=v; $$('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)); render();}
