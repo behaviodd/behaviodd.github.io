@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배송지 입력 개편 전후 비교 · 메이크스타 디자인 프로토타입</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#111417;--sub:#657b96;--line:#dfe7e9;--field:#f0f3f4;--pink:#ff4d89;--or:#ff5a00;--or-soft:#fff1e8;font:16px/24px Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);letter-spacing:-.3px}
+body{margin:0;background:#fff}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+p,h2,h3{margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#f4f4f5;margin-bottom:16px}
+.tabs button{border:0;background:transparent;padding:8px 18px;border-radius:999px;font-weight:600;color:#71717a}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs button[aria-selected=true][data-tab=after]{color:var(--or)}
+.stage{display:grid;grid-template-columns:402px minmax(0,1fr);gap:28px;align-items:start}
+.phone{width:402px;height:760px;border:1px solid #e4e4e7;border-radius:28px;overflow:hidden;background:#f5f6f8;position:relative}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.scroll{height:100%;overflow-y:auto;scroll-behavior:smooth;padding-bottom:180px}
+.notes{display:grid;gap:10px}
+.notes h2{font-size:18px;line-height:26px}
+.notes .lead{color:#71717a;font-size:14px;line-height:22px;margin-bottom:4px}
+.note{display:grid;grid-template-columns:28px 1fr;gap:12px;text-align:left;width:100%;border:1px solid #e4e4e7;background:#fff;border-radius:12px;padding:14px 16px;transition:border-color .2s,background .2s}
+.note .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f4f4f5;color:#71717a;font-weight:700;font-size:14px}
+.note strong{display:block;font-size:15px;line-height:22px}
+.note span.d{display:block;color:#52525b;font-size:14px;line-height:21px;margin-top:2px}
+.note.on{border-color:var(--or);background:var(--or-soft)}
+.note.on .n{background:var(--or);color:#fff}
+.hint{font-size:13px;color:#a1a1aa;margin-top:4px}
+@media (max-width:760px){.stage{grid-template-columns:1fr}.phone{width:100%;max-width:402px;margin:0 auto;height:680px}}
+
+/* ── AS-IS 화면 (Figma 5100_checkout 재현) ── */
+.status{height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 36px 0 56px;font-weight:600;font-size:17px;background:#f5f6f8}
+.gnb{height:52px;display:flex;align-items:center;padding:0 20px;background:#f5f6f8;position:sticky;top:0;z-index:3}
+.gnb b{font-size:22px;font-weight:900;letter-spacing:-.6px}
+.gnb .ic{margin-left:auto;display:flex;gap:22px}
+.gnb .ic i{width:22px;height:22px;border:2px solid #111;border-radius:50%;display:block}
+.gnb .ic i:nth-child(2){border-radius:8px 8px 3px 3px}.gnb .ic i:nth-child(3){border-radius:3px}
+.gnb .ic i:nth-child(4){border:0;border-top:2px solid;border-bottom:2px solid;height:14px;position:relative;margin-top:4px}
+.gnb .ic i:nth-child(4)::after{content:'';position:absolute;left:0;right:0;top:4px;border-top:2px solid}
+.card{margin:12px 20px 0;background:#fff;border:1px solid #dfe7e9;border-radius:16px;overflow:hidden}
+.head{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 18px}
+.head .pin{width:32px;height:32px;border-radius:50%;background:var(--pink);display:grid;place-items:center;flex:none}
+.head .pin::after{content:'';width:10px;height:10px;border:2.5px solid #fff;border-radius:50%}
+.head b{font-weight:600;font-size:15px;display:block;line-height:20px}
+.head small{color:#899eb3;font-size:13px;line-height:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.head .chev{margin-left:auto;width:12px;height:12px;border-right:2.5px solid #111;border-bottom:2.5px solid #111;transform:rotate(45deg);margin-right:4px;margin-top:-6px}
+.head.open{border-bottom:1px solid #dfe7e9}.head.open .chev{transform:rotate(-135deg);margin-top:6px}
+.body{padding:4px 20px 20px}
+.f{margin-top:16px;border-radius:10px;transition:box-shadow .25s,background .25s}
+.f>label,.f>.t{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.req::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pink);vertical-align:top;margin:3px 0 0 4px}
+.in{display:block;width:100%;height:48px;border:1px solid #dfe7e9;border-radius:8px;background:var(--field);padding:0 15px;font-size:15px}
+select.in{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9h12l-6 7z'/%3E%3C/svg%3E") right 14px center/22px no-repeat;padding-right:40px}
+.in::placeholder{color:#899eb3}
+.in:disabled{background:#e4e8eb;color:#8c9aa4}
+.stack{display:grid;gap:8px}
+.f small{display:block;color:#899eb3;font-size:13px;margin-top:6px}
+.search{position:relative}
+.search .in{padding-right:44px}
+.search svg{position:absolute;right:14px;top:13px;width:22px;height:22px}
+.sug{position:absolute;left:0;right:0;top:52px;background:#fff;border:1px solid #dfe7e9;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.08);z-index:4;overflow:hidden}
+.sug button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 14px;font-size:14px;line-height:20px;border-bottom:1px solid #f0f3f4}
+.sug button:hover{background:#f7f9fa}
+.sug .src{font-size:11px;color:#a1a1aa;padding:6px 14px;text-align:right}
+.sug .empty{padding:12px 14px;font-size:14px;color:#899eb3}
+.chk{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px}
+.chk input{appearance:none;width:20px;height:20px;margin:0;border-radius:4px;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3.5 3.5L15 7' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E") center/18px no-repeat}
+.save{margin-top:16px;width:100%;height:48px;border:0;border-radius:8px;background:#2d343b;color:#fff;font-weight:700;font-size:15px}
+.req-box{border-top:8px solid #f0f3f4;padding:18px 20px 20px}
+.req-box .t{font-weight:600;font-size:15px;margin-bottom:8px}
+.toast{margin-top:12px;border-radius:8px;background:#2d343b;color:#fff;font-size:14px;line-height:20px;padding:10px 14px}
+.bar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e4e4e7;padding:12px 20px 14px;z-index:5}
+.bar .sum{display:flex;justify-content:space-between;align-items:end}
+.bar .sum small{color:#899eb3;font-size:12px;display:block}
+.bar .sum b{font-size:16px}.bar .sum strong{font-size:24px}
+.bar .agree{margin-top:8px;background:#f5f6f8;border-radius:6px;padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center}
+.bar .agree i{width:16px;height:16px;border:1px solid #c5cfd6;border-radius:3px;background:#fff}
+.bar .pay{margin-top:8px;height:48px;border-radius:10px;background:#ffc9db;color:#fff;font-weight:700;display:grid;place-items:center}
+.flag{box-shadow:0 0 0 3px var(--or);background:var(--or-soft)}
+.flag .in{border-color:#ffd2b8}
+.mark{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--or);color:#fff;font-size:12px;font-weight:700;margin-left:6px;vertical-align:1px;cursor:pointer;border:0;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="before" aria-selected="true">개편 전</button>
+    <button role="tab" data-tab="after" aria-selected="false">개편 후</button>
+  </div>
+
+  <div class="stage" id="before">
+    <div class="phone"><div class="scroll" id="asis">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="gnb"><b>MAKESTAR</b><span class="ic"><i></i><i></i><i></i><i></i></span></div>
+      <div class="card"><div class="head"><span class="pin"></span><span><b>주문내역</b><small>7th Mini Album [I Sway] - Lucky dar…</small></span><span class="chev"></span></div></div>
+      <div class="card" data-area="1">
+        <div class="head open"><span class="pin"></span><b>배송 정보</b><button class="mark" data-go="1" aria-label="문제 1 보기">1</button><span class="chev"></span></div>
+        <form class="body" id="f" autocomplete="off">
+          <div class="f"><label class="req" for="src">배송지</label><select class="in" id="src"><option>회사</option><option>직접입력</option></select></div>
+          <div class="f"><label class="req" for="nick">배송지 이름</label><input class="in" id="nick" value="회사"></div>
+          <div class="f" data-area="2"><label class="req" for="country">배송 국가/지역<button type="button" class="mark" data-go="2" aria-label="문제 2 보기">2</button></label>
+            <select class="in" id="country"><option value="KR">대한민국 (South Korea)</option><option value="CN">중국 (China Mainland)</option><option value="TW">대만 (Taiwan)</option><option value="HK">홍콩 (Hong Kong)</option><option value="JP">일본 (Japan)</option></select></div>
+          <div class="f"><label class="req" for="who">받는 사람</label><input class="in" id="who" value="김하늘"><small>한글 또는 영어로만 입력할 수 있습니다.</small></div>
+          <div class="f"><label class="req" for="mail">이메일</label><input class="in" id="mail" value="haneul@example.com"></div>
+          <div class="f"><label class="req" for="dial">전화번호</label><div class="stack"><select class="in" id="dial"><option>🇰🇷 대한민국 (+82)</option><option>🇨🇳 中国 (+86)</option><option>🇹🇼 臺灣 (+886)</option><option>🇭🇰 Hong Kong (+852)</option><option>🇯🇵 日本 (+81)</option></select><input class="in" value="010-1234-5678" aria-label="전화번호"></div></div>
+          <div class="f" data-area="3"><span class="t">주소<button type="button" class="mark" data-go="3" aria-label="문제 3 보기">3</button></span>
+            <div class="stack">
+              <div class="search"><input class="in" id="q" value="서울특별시 강남구 학동로23길 29" placeholder="주소 검색" aria-label="주소 검색"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><div class="sug" id="sug" hidden></div></div>
+              <input class="in" id="detail" value="메이크스타 3층" placeholder="상세주소" aria-label="상세주소">
+              <input class="in" id="zip" value="06042" disabled aria-label="우편번호">
+            </div></div>
+          <label class="chk"><input type="checkbox" checked disabled>새로운 배송지로 추가하기</label>
+          <div data-area="4" class="f" style="margin-top:0"><button class="save" type="submit">수정하기</button><div class="toast" id="toast" hidden></div></div>
+        </form>
+        <div class="req-box"><div class="t">배송요청사항</div><input class="in" placeholder="배송 요청사항을 입력해주세요" aria-label="배송요청사항"></div>
+      </div>
+      <div class="card"><div class="head"><span class="pin"></span><span><b>배송 옵션</b><small>FedEx</small></span><span class="chev"></span></div></div>
+      <div class="card"><div class="head"><span class="pin"></span><span><b>이벤트 응모</b><small>응모할게요</small></span><span class="chev"></span></div></div>
+      <div class="card"><div class="head"><span class="pin"></span><span><b>결제</b><small>KRW 한국 원(₩) - 신용카드</small></span><span class="chev"></span></div></div>
+    </div>
+    <div class="bar"><div class="sum"><span><small>총 상품 금액 + 배송비</small><b>₩3,000 + ₩77,200</b></span><strong>₩80,200</strong></div><div class="agree"><i></i>주문 내용을 확인하였으며, 아래 내용에 모두 동의합니다.</div><div class="pay">₩80,200원 결제하기</div></div>
+    </div>
+    <div class="notes" id="notes-before">
+      <h2>개편 전 주문서에서 생긴 일</h2>
+      <p class="lead">왼쪽 화면은 실제로 입력해 볼 수 있습니다. 국가를 바꾸거나 주소를 검색하면, 해당하는 문제가 함께 표시됩니다.</p>
+      <button class="note" data-n="1"><span class="n">1</span><span><strong>결제 화면 안에 입력란이 모두 펼쳐짐</strong><span class="d">배송지, 연락처, 주소 입력이 결제 금액·약관 동의와 한 화면에 섞여 있어, 주소를 따로 확인하는 단계가 보이지 않았습니다.</span></span></button>
+      <button class="note" data-n="2"><span class="n">2</span><span><strong>국가를 바꿔도 주소 칸은 그대로</strong><span class="d">국가는 세 번째 칸에서야 고르고, 어느 국가를 골라도 같은 Google 주소 검색창 하나뿐이었습니다. 중국 본토에서는 이 검색창이 열리지 않아 지명을 영어로 직접 옮겨 적어야 했습니다.</span></span></button>
+      <button class="note" data-n="3"><span class="n">3</span><span><strong>상세주소에 어디부터 써야 할지 모름</strong><span class="d">검색 결과가 어디까지 채워졌는지 보이지 않아, 상세주소에 지역명을 다시 적는 일이 생겼습니다. 길어진 주소는 물류 시스템(WMS)의 글자 수 제한에 걸려 뒤쪽의 건물·호실이 잘렸습니다.</span></span></button>
+      <button class="note" data-n="4"><span class="n">4</span><span><strong>저장하면 끝, 영문 주소는 확인할 수 없음</strong><span class="d">‘수정하기’를 누르면 입력이 끝났습니다. 송장에 쓰일 영문 주소는 고객이 볼 수 없어, 빠진 정보는 출고 직전에야 발견됐습니다.</span></span></button>
+    </div>
+  </div>
+
+  <div class="stage" id="after" hidden>
+    <div class="phone"><iframe src="address-demo.html" title="개편 후 배송지 입력 프로토타입" loading="lazy"></iframe></div>
+    <div class="notes">
+      <h2>개편 후 바뀐 것</h2>
+      <p class="lead">왼쪽 화면은 개편 후 배송지 입력 프로토타입입니다. 국가를 바꾸면 입력 항목이 달라지고, 저장하면 영문 주소가 함께 표시됩니다.</p>
+      <div class="note"><span class="n">1</span><span><strong>명확한 입력 진입점</strong><span class="d">결제 화면에는 ‘배송지 입력’ 버튼만 두고, 입력은 별도 화면에서 합니다.</span></span></div>
+      <div class="note"><span class="n">2</span><span><strong>국가부터 고르고, 국가에 맞는 입력 구조</strong><span class="d">중국 본토는 성·시·구 선택, 홍콩은 건물명 검색, 대만은 시·현·구 선택, 일본은 우편번호 검색으로 시작합니다.</span></span></div>
+      <div class="note"><span class="n">3</span><span><strong>자동 입력과 직접 입력을 나눔</strong><span class="d">선택한 지역은 다시 적지 않고, 상세주소 1·2에는 도로·번지와 건물·호실만 적습니다. 지명은 입력란 아래에 영문으로 바로 보입니다.</span></span></div>
+      <div class="note"><span class="n">4</span><span><strong>저장 후 현지어·영문 주소를 함께 확인</strong><span class="d">송장에 쓰일 영문 주소를 원문과 나란히 보여주고, 빠진 곳이 있으면 ‘변경’으로 바로 고칩니다.</span></span></div>
+    </div>
+  </div>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// 탭
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $('#before').hidden=b.dataset.tab!=='before'; $('#after').hidden=b.dataset.tab!=='after';
+}));
+// 문제 표시: 노트 강조 + 화면의 해당 영역 표시
+const scroller=$('#asis');
+function show(n,scroll=true){
+  $$('#notes-before .note').forEach(x=>x.classList.toggle('on',x.dataset.n==n));
+  $$('#asis [data-area]').forEach(x=>x.classList.remove('flag'));
+  const area=$(`#asis [data-area="${n}"]`); if(!area) return;
+  if(n!=1) area.classList.add('flag');
+  if(scroll){ const top=area.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-90; scroller.scrollTo({top}); }
+}
+$$('#notes-before .note').forEach(b=>b.addEventListener('click',()=>show(b.dataset.n)));
+$$('.mark').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();show(b.dataset.go,false)}));
+// 국가를 바꿔도 아래 입력 구조는 바뀌지 않음
+$('#country').addEventListener('change',()=>{ $('#q').value=''; $('#detail').value=''; $('#zip').value=''; $('#q').placeholder='주소 검색'; show(2,false); });
+// Google 주소 검색(모의 결과)
+const results={
+  KR:[['서울특별시 강남구 학동로23길 29','06042'],['서울특별시 중구 세종대로 110','04524']],
+  CN:[['Nanshan District, Shenzhen, Guangdong, China','518000'],['Nanhai Avenue, Nanshan District, Shenzhen, Guangdong, China','518000']],
+  TW:[['Da’an District, Taipei City, Taiwan','106'],['Xinyi District, Taipei City, Taiwan','110']],
+  HK:[['Tsim Sha Tsui, Kowloon, Hong Kong','']],
+  JP:[['Jingumae, Shibuya City, Tokyo, Japan','150-0001']]
+};
+const sug=$('#sug');
+$('#q').addEventListener('input',()=>{
+  const c=$('#country').value, v=$('#q').value.trim();
+  if(!v){sug.hidden=true;return}
+  sug.innerHTML='';
+  if(c==='CN'){ sug.innerHTML='<div class="empty">중국 본토에서는 이 검색창이 열리지 않았습니다. 고객은 지명을 영어로 직접 옮겨 적어야 했습니다.</div>'; show(2,false); }
+  else for(const [addr,zip] of results[c]){
+    const b=document.createElement('button'); b.type='button'; b.textContent=addr;
+    b.onclick=()=>{ $('#q').value=addr; $('#zip').value=zip; sug.hidden=true; $('#detail').value=''; $('#detail').placeholder='상세주소'; $('#detail').focus(); show(3,false); };
+    sug.append(b);
+  }
+  const s=document.createElement('div'); s.className='src'; s.textContent='Google 주소 검색 결과 (예시)'; sug.append(s);
+  sug.hidden=false;
+});
+$('#q').addEventListener('blur',()=>setTimeout(()=>sug.hidden=true,150));
+$('#detail').addEventListener('focus',()=>show(3,false));
+// 수정하기: 저장만 되고 영문 표기는 보이지 않음
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#toast'); t.hidden=false;
+  t.textContent='배송지가 저장되었습니다. 송장에 어떤 영문 주소가 쓰일지는 여기서 확인할 수 없었습니다.';
+  show(4);
+});
+// 블로그에 iframe으로 넣었을 때 높이 맞추기
+const post=()=>parent!==window&&parent.postMessage({addressCompareHeight:document.documentElement.scrollHeight},'*');
+new ResizeObserver(post).observe(document.body); addEventListener('load',post);
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(post,50)));
+</script>
+</body>
+</html>
