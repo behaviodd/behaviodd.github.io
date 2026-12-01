@@ -59,7 +59,7 @@ order: 11                         # 작은 숫자부터 목록에 표시
 - **제목**: front matter `title`만 사용. 본문 H1 금지 (`post.html`이 이미 출력 → 중복)
 - **시리즈 표기**: `> 바이브 코딩 시리즈 · 6편 중 N편`
   1. K-POP Digging Club / 2. Luckydraw Maker / 3. 사내 리뷰 시스템 /
-  4. WHAT'S IN MY JO?(photobooth) / 5. Emoji Studio(gen-emoji) / 6. 호메큐우(praise-mvp)
+  4. WHAT'S IN MY JO?(photobooth) / 5. Emoji Studio(gen-emoji) / 6. 한 문장 칭찬(praise-mvp)
   ※ Matome Keyword는 서비스 종료(배포 내려감)로 2026-08-07 글 삭제 — 시리즈에서 제외
   ※ 번호는 **최초 발행 순서로 고정**한다. 글 내용이 발행일 이후까지 확장돼 `date`를 갱신해도
     번호는 바꾸지 않는다(목록 정렬 순서와 시리즈 번호는 어긋날 수 있다).
@@ -92,7 +92,7 @@ AI와 함께 만드는 방식 → AI가 사용자를 만나는 경험 → 복잡
 | 3 | 주소 개편 |
 | 4 | 당첨자 운영 |
 | 5 | 슬립큐브 |
-| 6–9 | 호메큐우 · Digging · Luckydraw · 사내 리뷰 |
+| 6–9 | 한 문장 칭찬 · Digging · Luckydraw · 사내 리뷰 |
 | 10 | WHAT'S IN MY JO? — `hidden: true`로 목록에서 제외 중 (주소 유지) |
 | 11–12 | 삼분의일 디자인 시스템 · 온라인 체험관 |
 

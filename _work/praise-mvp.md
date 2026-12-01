@@ -1,29 +1,23 @@
 ---
-title: 호메큐우(Homekyu) 작업기
+title: 한 문장 칭찬 작업기
 date: 2026-11-05
 layout: post
 series_tag: with LLM
 permalink: /blog/praise-mvp/
-card_title: "호메큐우"
+card_title: "한 문장 칭찬"
 show_card_description: true
 description: 친구의 한 문장 칭찬을 모으는 ‘한 문장 칭찬’에서 시작해 익명 질문, 친구와 같은 글을 읽는 ‘교환독서’까지 하나의 계정으로 이어지는 모바일 웹입니다.
 cover: /assets/ai-covers/praise-mvp.png
-cover_alt: 친구들에게 칭찬을 받는 방법을 안내하는 호메큐우 첫 화면
+cover_alt: 친구들에게 칭찬을 받는 방법을 안내하는 한 문장 칭찬 첫 화면
 order: 6
 ---
 
 > 바이브 코딩 시리즈 · 6편 중 6편
 
-**호메큐우(Homekyu)**는 친구의 한 문장 칭찬을 모으는 ‘한 문장 칭찬’과, 친구와 같은 글을 읽고 기록을 나누는 ‘교환독서’를 하나의 계정으로 쓰는 모바일 웹입니다. 칭찬과 질문을 쓴 사람은 끝까지 알 수 없습니다. [한 문장 칭찬](https://homekyu.com/) · [데모 프로필](https://homekyu.com/u/u_me) · [교환독서](https://read.homekyu.com/) · [업데이트 노트](https://homekyu.com/updates)
+**한 문장 칭찬**은 친구 아홉 명의 한 문장이 모이면 내가 몰랐던 내 장점이 열리는 모바일 웹입니다. 같은 계정으로 친구와 한 글을 함께 읽는 **교환독서**도 이어서 만들었습니다. 두 서비스는 호메큐우(homekyu.com)라는 이름 아래 계정과 프로필을 함께 씁니다. 칭찬과 질문을 쓴 사람은 끝까지 알 수 없습니다. [한 문장 칭찬](https://homekyu.com/) · [데모 프로필](https://homekyu.com/u/u_me) · [교환독서](https://read.homekyu.com/) · [업데이트 노트](https://homekyu.com/updates)
 
 ![아홉 개가 모여 열린 프로필 — 칭찬은 색과 도형이 제각각인 스티커로 붙는다 (데모 프로필)](/assets/images/praise-mvp/hero.jpg)
 
-<div style="display:flex;gap:8px;overflow-x:auto;padding:8px 0;">
-  <img src="/assets/images/praise-mvp/reading-room.jpg" alt="교환독서 독서방. 다섯 명이 각자의 색으로 칠한 형광펜이 겹쳐 있고, 모두가 칠한 마지막 문장에는 분홍 밑줄과 반짝임이 나타납니다." style="width:min(420px,80vw);border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
-  <img src="/assets/images/praise-mvp/reading-room-comments.jpg" alt="같은 독서방에서 코멘트를 모두 펼친 화면. 형광펜 끝에 참여자 색의 말풍선 코멘트가 붙어 있습니다." style="width:min(420px,80vw);border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
-</div>
-
-*교환독서 독서방. 왼쪽은 처음 들어왔을 때, 오른쪽은 코멘트를 모두 펼쳤을 때입니다. 다섯 명이 모두 칠한 문장에만 분홍 밑줄이 생깁니다. (본문과 참여자는 예시 데이터)*
 
 ---
 
@@ -43,9 +37,29 @@ order: 6
 
 **익명으로 묻고 답하는 질문.** 로그인하지 않은 친구도 질문을 보낼 수 있고, 받은 질문은 나만 봅니다. 답변은 이미지로 만들어 X 등에 공유합니다. 질문과 칭찬을 로그인한 사용자에게만 받을지, 모두에게 받을지는 직접 정합니다.
 
-**친구와 같은 글을 읽는 교환독서.** PDF나 포스타입 링크, 마크다운 파일을 올리면 최대 9명이 함께 읽는 독서방이 생깁니다. 각자의 색으로 형광펜을 칠하고 코멘트와 필기를 남기며, 5명 이상이 표시한 구간에는 분홍 밑줄이 나타납니다. 코멘트는 처음에 숨겨져 있어 본문을 먼저 읽게 됩니다.
+**친구와 같은 글을 읽는 교환독서.** PDF나 웹 글 링크로 독서방을 만들고, 친구들과 같은 문장에 형광펜과 코멘트를 남깁니다. 아래에서 따로 소개합니다.
 
 **계정 하나로 이어지는 두 서비스.** 한 문장 칭찬에서 쓰던 닉네임으로 교환독서에 참여하고, 프로필을 바꾸면 이미 참여한 독서방의 이름과 코멘트 작성자 표시까지 함께 바뀝니다.
+
+
+### 교환독서 — 같은 문장 앞에 함께 멈추는 방
+
+혼자 읽으면 내가 밑줄 친 문장만 남습니다. 친구가 어디서 멈췄는지는 책을 돌려받아도 알 수 없습니다. 교환독서는 한 권을 돌려 읽던 교환일기처럼, 같은 글 위에 여러 사람의 흔적이 쌓이게 만든 독서방입니다.
+
+<div style="display:flex;gap:8px;overflow-x:auto;padding:8px 0;">
+  <img src="/assets/images/praise-mvp/reading-room.jpg" alt="교환독서 독서방. 다섯 명이 각자의 색으로 칠한 형광펜이 겹쳐 있고, 모두가 칠한 마지막 문장에는 분홍 밑줄과 반짝임이 나타납니다." style="width:min(420px,80vw);border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
+  <img src="/assets/images/praise-mvp/reading-room-comments.jpg" alt="같은 독서방에서 코멘트를 모두 펼친 화면. 형광펜 끝에 참여자 색의 말풍선 코멘트가 붙어 있습니다." style="width:min(420px,80vw);border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
+</div>
+
+*왼쪽은 독서방에 처음 들어왔을 때, 오른쪽은 코멘트를 모두 펼쳤을 때입니다. 본문과 참여자는 예시 데이터입니다.*
+
+**글을 가져오면 방이 생깁니다.** PDF 파일, 포스타입 같은 웹 글 링크, 마크다운 파일을 올리면 독서방이 만들어집니다. 포스타입 글은 문단과 강조, 인용문 같은 서식을 살려 가져오고, 여러 편은 시리즈로 묶어 다음 편으로 이어 읽습니다.
+
+**링크를 받은 사람만 들어옵니다.** 독서방은 목록에 공개되지 않습니다. 방장이 공유한 링크로 Google 로그인 후 참여하고, 한 방에는 나를 포함해 최대 9명까지 들어옵니다. 기록 없이 읽기만 하는 보기 전용 링크도 따로 만들 수 있습니다.
+
+**각자의 색으로 칠하고, 겹치면 드러납니다.** 참여자마다 정해진 색으로 형광펜을 칠하고 문장 끝에 코멘트를 남깁니다. 같은 구간을 여러 사람이 칠하면 색이 겹치고, 참여자 대부분이 함께 멈춘 문장에는 분홍 밑줄과 반짝임이 나타납니다. 손가락이나 애플펜슬로 본문 위에 직접 필기할 수도 있습니다.
+
+**코멘트는 처음에 숨겨 둡니다.** 문장 끝의 작은 점만 보이고, 눌러야 말풍선이 열립니다. 상단 도구로 모두 펼치거나 가릴 수 있습니다. 다른 사람의 생각보다 본문을 먼저 읽게 하려는 순서입니다.
 
 ---
 
