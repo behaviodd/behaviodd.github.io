@@ -18,8 +18,12 @@ order: 6
 
 ![아홉 개가 모여 열린 프로필 — 칭찬은 색과 도형이 제각각인 스티커로 붙는다 (데모 프로필)](/assets/images/praise-mvp/hero.jpg)
 
-<!-- 이미지 자리: 교환독서 독서방 화면 한 장 (형광펜·코멘트가 보이는 본문, 실제 사용자 기록이 없는 데모 방)
-     권장 경로: /assets/images/praise-mvp/reading-room.jpg -->
+<div style="display:flex;gap:8px;overflow-x:auto;padding:8px 0;">
+  <img src="/assets/images/praise-mvp/reading-room.jpg" alt="교환독서 독서방. 다섯 명이 각자의 색으로 칠한 형광펜이 겹쳐 있고, 모두가 칠한 마지막 문장에는 분홍 밑줄과 반짝임이 나타납니다." style="width:min(420px,80vw);border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
+  <img src="/assets/images/praise-mvp/reading-room-comments.jpg" alt="같은 독서방에서 코멘트를 모두 펼친 화면. 형광펜 끝에 참여자 색의 말풍선 코멘트가 붙어 있습니다." style="width:min(420px,80vw);border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
+</div>
+
+*교환독서 독서방. 왼쪽은 처음 들어왔을 때, 오른쪽은 코멘트를 모두 펼쳤을 때입니다. 다섯 명이 모두 칠한 문장에만 분홍 밑줄이 생깁니다. (본문과 참여자는 예시 데이터)*
 
 ---
 
