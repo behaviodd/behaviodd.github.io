@@ -26,7 +26,7 @@ description: 고객이 호실까지 적어도 출고 단계에서 주소를 다�
 
 <figure class="wide-figure address-compare">
   <iframe src="{{ '/assets/work/address-compare.html' | relative_url }}" title="배송지 입력 개편 전후 비교 프로토타입" loading="lazy" style="width:100%;height:860px;border:0;display:block"></iframe>
-  <figcaption>‘개편 전’ 화면은 당시 Figma 시안을 그대로 옮긴 것이고 직접 입력해 볼 수 있습니다. 국가를 바꾸거나 주소를 검색하면 그 단계에서 생긴 문제가 오른쪽에 표시됩니다. ‘개편 후’ 탭에서는 바뀐 입력 화면을 같은 방식으로 써볼 수 있습니다. (<a href="{{ '/assets/work/address-compare.html' | relative_url }}">새 창에서 열기</a>)</figcaption>
+  <figcaption>두 화면 모두 당시 Figma 시안을 옮긴 것이고 직접 입력해 볼 수 있습니다. ‘개편 전’에서 국가를 바꾸거나 주소를 검색하면 그 단계에서 생긴 문제가, ‘개편 후’에서 배송지를 입력하고 저장하면 바뀐 점이 오른쪽에 표시됩니다. (<a href="{{ '/assets/work/address-compare.html' | relative_url }}">새 창에서 열기</a>)</figcaption>
 </figure>
 <script>
 addEventListener('message', e => {
