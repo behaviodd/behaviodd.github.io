@@ -232,3 +232,18 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
   .flow-compare ol { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
   .flow-compare .fc-step { flex: 0 0 78%; scroll-snap-align: start; }
 }
+
+/* 이슈 제보 발췌 카드 */
+.report-quotes { margin: 1.75rem 0 2rem; display: grid; gap: 12px; }
+.report-quotes .rq { border: 1px solid #e4e4e7; border-radius: 14px; padding: 16px 18px; background: #fff; }
+.report-quotes p { margin: 0; }
+.report-quotes .rq-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.report-quotes .rq-meta b { color: #18181b; font-size: 14px; }
+.report-quotes .rq-av { width: 26px; height: 26px; border-radius: 8px; background: #fde8ef; color: #e93c78; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+.report-quotes .rq-av2 { background: #ede7ff; color: var(--accent); }
+.report-quotes .rq-title { margin-top: 10px; font-weight: 700; font-size: 15px; }
+.report-quotes blockquote { margin: 6px 0 0; padding: 0 0 0 12px; border-left: 3px solid #e4e4e7; color: #3f3f46; font-size: 14.5px; line-height: 1.7; }
+.report-quotes .rq-ex { margin-top: 10px; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.report-quotes .rq-ex code { font-size: 13px; background: #f4f4f5; border-radius: 6px; padding: 2px 8px; justify-self: start; color: #18181b; }
+.report-quotes .rq-reply { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e4e4e7; }
+.report-quotes figcaption { color: var(--muted); font-size: .88em; }
