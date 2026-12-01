@@ -247,3 +247,5 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
 .report-quotes .rq-ex code { font-size: 13px; background: #f4f4f5; border-radius: 6px; padding: 2px 8px; justify-self: start; color: #18181b; }
 .report-quotes .rq-reply { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e4e4e7; }
 .report-quotes figcaption { color: var(--muted); font-size: .88em; }
+.report-quotes .rq-av3 { background: #e7f3ee; color: #17785a; }
+.report-quotes blockquote + blockquote { margin-top: 8px; }
