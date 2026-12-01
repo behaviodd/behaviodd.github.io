@@ -6,6 +6,8 @@ layout: post
 
 # @makestar/design-system 구축기
 
+> 이 글은 2026년 2월 코드 라이브러리를 처음 세운 기록입니다. 이후 Figma에서 정한 인터랙션을 가이드와 `design.md`로 옮긴 과정은 [메이커와 LLM이 함께 쓰는 메이크스타 디자인 시스템]({{ '/work/makestar-design-system/' | relative_url }})에 정리했습니다.
+
 > Figma 토큰에서 React 컴포넌트까지 — 사내 디자인 시스템을 처음부터 설계하고 구축한 과정을 기록합니다.
 
 React + TypeScript + Tailwind CSS 기반의 사내 디자인 시스템을 구축했습니다. 디자이너와 개발자가 동일한 토큰을 공유하고, Light/Dark 테마 전환이 가능한 12개 컴포넌트 라이브러리입니다.

@@ -2,7 +2,9 @@
 layout: project
 title: 주문서에 쓴 호실이 송장에서 사라지는 이유
 company: 메이크스타
-order: 1
+period: 2주 스프린트
+role: 정책 기획·디자인
+order: 3
 cover: /assets/work/address-ko-zh.svg
 zoom_cover: true
 show_card_description: true
@@ -40,6 +42,11 @@ description: 고객이 호실까지 적어도 출고 단계에서 주소를 다�
 
 다른 지역에도 같은 선택 목록을 적용할 수는 없었습니다. 홍콩에서는 **건물명**으로 검색한 뒤 층과 호를 적도록 했습니다. 대만에서는 **시·현과 구**를 선택하면 우편번호가 채워집니다. 일본에서는 **우편번호**로 주소를 찾도록 일본우정국 데이터를 활용했습니다. 대만과 홍콩에는 현지 주소 API를 사용했습니다. 국가마다 검색의 출발점은 달라도, 찾은 정보는 다시 쓰지 않고 빠진 부분만 보완하는 흐름은 같습니다.
 
+<figure class="design-detail">
+  <a href="{{ '/assets/work/address-regional-forms.png' | relative_url }}" aria-label="중국 본토와 대만 배송지 입력 화면 원본 크게 보기"><img src="{{ '/assets/work/address-regional-forms.png' | relative_url }}" alt="왼쪽은 성·시·구/현 선택과 상세주소 1·2를 입력한 중국 본토 배송지, 오른쪽은 EZ WAY 실명인증 안내와 영문 수취인 이름을 입력하는 대만 배송지" loading="lazy"></a>
+  <figcaption>같은 배송지 화면이라도 국가에 따라 필요한 항목이 달라집니다. 대만 배송지에는 통관에 쓰이는 EZ WAY 실명인증 안내를 함께 두었습니다.</figcaption>
+</figure>
+
 ## 영문 지명은 입력 중에, 호실까지 포함한 전체 주소는 저장 후에 확인합니다
 
 입력란을 나누는 것만으로는 고객이 쓴 현지어 주소가 어떻게 영문 송장으로 옮겨지는지 알기 어려웠습니다. 중국 주소를 예로 들면, 고객이 ‘深圳市’를 고르는 즉시 해당 입력란 아래에 ‘Shenzhen’을 표시했습니다. 지명을 직접 영문으로 옮길 필요가 없고, 다른 지역을 골랐다면 해당 항목에서 바로 다시 선택할 수 있습니다.
@@ -67,3 +74,5 @@ description: 고객이 호실까지 적어도 출고 단계에서 주소를 다�
     <span>최근</span><span aria-hidden="true" style="background:#edf0f2"><span style="display:block;width:7.5%;height:1.15em;background:#176b64"></span></span><strong>약 30건</strong>
   </div>
 </figure>
+
+이 숫자에서 확인한 것은 오류를 고치는 시점이 바뀌었다는 점입니다. 출고 직전에 물류팀이 고객에게 다시 묻던 일을, 주문 중인 고객이 원문과 영문 주소를 대조하며 직접 바로잡는 일로 옮겼습니다. 배송 국가별 입력 화면은 [배송지 수정 프로토타입]({{ '/assets/work/address-demo.html' | relative_url }})에서 직접 입력해 볼 수 있습니다.

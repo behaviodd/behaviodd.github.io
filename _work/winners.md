@@ -3,7 +3,8 @@ layout: project
 title: 팬이 입력한 이름이 행사장 명단에 오르기까지
 company: 메이크스타
 period: 2025.09–2026.03
-order: 2
+role: 응모·당첨자 운영 자동화 — 응모 화면·어드민 설계, 심플당발 구현
+order: 4
 cover: /assets/work/winners-cover.png
 cover_alt: 당첨자 선정 어드민의 리워드 설정과 응모자 정보 입력 화면
 description: 팬 이벤트의 응모 화면과 당첨자 선정 어드민을 설계했습니다. 새 어드민으로 전환하는 동안에는 기존 주문 파일로 업무를 이어갈 수 있도록 Claude Code로 운영 도구 ‘심플당발’을 직접 구현했습니다.

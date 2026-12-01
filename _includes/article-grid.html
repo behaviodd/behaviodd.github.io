@@ -1,4 +1,4 @@
-{% assign works = site.work | sort: 'order' %}
+{% assign works = site.work | where_exp: 'item', 'item.hidden != true' | sort: 'order' %}
 <div class="article-grid{% if include.category == 'home' %} front-page{% endif %}">
   {% for project in works %}
     {% include article-card.html item=project url=project.url eager=forloop.first %}
