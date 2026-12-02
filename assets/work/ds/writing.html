@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX 라이팅 작성 과정 · 메이크스타 디자인 시스템</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.canvas{background:var(--token-bg-default);min-height:420px;display:grid;place-items:center;gap:20px;align-content:center}
+.steps{max-width:100%;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.steps button{border:1px solid #e4e4e7;background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:#71717a}
+.steps button i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f4f4f5;font-size:11px;margin-right:6px}
+.steps button.done{color:#18181b}.steps button.done i{background:#18181b;color:#fff}
+.steps button[aria-current=true]{border-color:#ff4d89;color:#ff4d89}.steps button[aria-current=true] i{background:#ff4d89;color:#fff}
+.nav{display:flex;gap:8px;justify-content:center}
+.nav button{border:0;background:#18181b;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.nav button.ghost{background:#f4f4f5;color:#3f3f46}
+.nav button:disabled{opacity:.35;cursor:default}
+.scene{width:100%;max-width:340px;min-width:0;display:grid;gap:var(--token-spacing-md)}
+.copy{transition:outline-color .4s;outline:2px solid transparent;outline-offset:2px;border-radius:4px}
+.copy.flash{outline-color:#ffc53d}
+/* 장면별 컴포넌트 */
+.dlg{background:var(--token-elevated-surface-overlay);border-radius:var(--token-radius-xl);padding:var(--token-spacing-lg);box-shadow:0 16px 40px var(--token-elevated-shadow-overlay)}
+.dlg h4{font-size:18px;line-height:28px;margin-bottom:var(--token-spacing-xs)}
+.dlg p{color:var(--token-fg-subtle);font-size:14px;line-height:20px}
+.dlg .acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--token-spacing-sm);margin-top:var(--token-spacing-lg)}
+.tst{position:static;transform:none;opacity:1;justify-self:center;white-space:normal;max-width:100%}
+.fld label{display:block;font-weight:600;font-size:14px;line-height:20px;margin-bottom:var(--token-spacing-sm)}
+.fld .in{height:48px;border-radius:var(--token-radius-md);border:1px solid var(--token-border-danger);background:var(--token-elevated-surface-default);padding:0 16px;display:flex;align-items:center;font-size:16px}
+.fld .msg{color:var(--token-fg-danger-default);font-size:13px;line-height:18px;margin-top:var(--token-spacing-sm)}
+.fld .hint{color:var(--token-fg-subtle);font-size:13px;line-height:18px;margin-top:var(--token-spacing-xs)}
+.empty{background:var(--token-elevated-surface-default);border:1px solid var(--token-border-default);border-radius:var(--token-radius-xl);padding:var(--token-spacing-xl) var(--token-spacing-lg);display:grid;justify-items:center;gap:var(--token-spacing-sm);text-align:center}
+.empty svg{color:var(--token-fg-subtlest)}
+.empty b{font-size:16px;line-height:24px}
+.empty p{color:var(--token-fg-subtle);font-size:14px;line-height:20px}
+/* 적용 규칙 */
+.applied{display:grid;gap:6px}
+.applied div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:13px;line-height:19px;color:#3f3f46;padding:8px 10px;border-radius:10px;background:#f8f9fa;border:1px solid #eceef0}
+.applied div b{font-size:11px;letter-spacing:0;color:#ff4d89;padding-top:1px;white-space:nowrap}
+.applied s{color:#a1a1aa}
+.applied .none{color:#a1a1aa;background:none;border-style:dashed}
+</style>
+</head>
+<body data-demo="writing">
+<div class="wrap">
+  <div class="controls">
+    <div class="seg" id="scn"><button data-v="toast" aria-pressed="true">토스트</button><button data-v="dialog" aria-pressed="false">다이얼로그</button><button data-v="error" aria-pressed="false">입력 오류</button><button data-v="empty" aria-pressed="false">빈 상태</button></div>
+  </div>
+  <div class="stage">
+    <div class="canvas">
+      <div class="steps" id="steps"></div>
+      <div class="scene ds" id="scene"></div>
+      <div class="nav"><button class="ghost" id="prev">이전 단계</button><button id="next">다음 단계</button></div>
+    </div>
+    <aside class="notes">
+      <p class="kicker">UX WRITING · <span id="stName"></span></p>
+      <h2 id="h"></h2>
+      <p id="d"></p>
+      <div class="applied" id="applied"></div>
+      <p class="tip">같은 문구를 작성 프로세스의 6단계에 따라 고쳐 나가는 예시입니다. 단계 버튼을 눌러 바로 이동할 수 있습니다.</p>
+    </aside>
+  </div>
+</div>
+<script src="demo.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const STEP=[['초안','전달하려는 정보를 모두 담아 먼저 씁니다.'],['문체 적용','해요체, 능동형, 긍정형으로 바꾸고 과도한 경어와 명사 중복을 덜어냅니다.'],['잡초 제거','의미 전달에 영향이 없는 단어와 문장을 지웁니다.'],['명확성 검토','모호한 표현을 구체적인 행동과 대상으로 바꿉니다.'],['감정 체크','사용자가 이 순간 느낄 감정을 생각해 공감과 다음 단계를 더합니다.'],['최종 검토','체크리스트로 핵심 가치·문체·원칙을 다시 확인합니다.']];
+/* 각 장면: 단계별 문구 상태(f: 필드값) + 단계별 적용 규칙 */
+const S={
+ toast:{name:'토스트',h:'완료를 알리는 한 줄',
+  v:[{t:'장바구니 담기 처리가 정상적으로 완료되었습니다.'},
+     {t:'장바구니 담기를 완료했어요.'},
+     {t:'장바구니에 담았어요.'},
+     {t:'장바구니에 담았어요.'},
+     {t:'장바구니에 담았어요. 주문서에서 한 번에 결제할 수 있어요.'},
+     {t:'장바구니에 담았어요'}],
+  r:[[],[['해요체','완료되었습니다 → 완료했어요'],['능동형','완료되었습니다 → 완료했어요']],[['명사 중복','<s>담기 처리를 완료</s> → 담았어요'],['잡초','<s>정상적으로</s>']],[],[['예측 가능한 힌트','다음에 할 수 있는 일을 덧붙여 봄']],[['핵심 메시지 집중','토스트는 잠깐 떴다 사라지므로 한 줄만 남김'],['간결성','부가 설명은 장바구니 화면에서']]]},
+ dialog:{name:'다이얼로그',h:'되돌릴 수 없는 결정 앞에서',
+  v:[{t:'주문 취소 처리를 진행하시겠습니까?',p:'취소 처리 시 결제하신 금액은 영업일 기준 3~5일 이내에 환불 처리되며 취소된 주문은 복구가 불가능합니다.',a:'취소',b:'확인'},
+     {t:'주문 취소를 진행할까요?',p:'취소하면 결제한 금액은 영업일 기준 3~5일 안에 환불돼요. 취소한 주문은 복구할 수 없어요.',a:'취소',b:'확인'},
+     {t:'주문을 취소할까요?',p:'결제한 금액은 영업일 기준 3~5일 안에 환불돼요. 취소한 주문은 복구할 수 없어요.',a:'취소',b:'확인'},
+     {t:'주문을 취소할까요?',p:'결제한 금액은 영업일 기준 3~5일 안에 환불돼요. 취소한 주문은 복구할 수 없어요.',a:'닫기',b:'주문 취소하기'},
+     {t:'주문을 취소할까요?',p:'결제한 금액은 영업일 기준 3~5일 안에 환불돼요. 한 번 취소한 주문은 다시 되돌릴 수 없어요.',a:'닫기',b:'주문 취소하기'},
+     {t:'주문을 취소할까요?',p:'결제한 금액은 영업일 기준 3~5일 안에 환불돼요. 한 번 취소한 주문은 다시 되돌릴 수 없어요.',a:'닫기',b:'주문 취소하기'}],
+  r:[[],[['캐주얼한 경어','진행하시겠습니까 → 진행할까요'],['해요체','환불 처리되며 → 환불돼요'],['수동형 예외','환불돼요 — 인과관계 설명은 수동형 허용']],[['잡초','<s>진행</s>, <s>처리</s>'],['명사 중복','주문 취소를 → 주문을 취소할까요']],[['구체적인 라벨','취소/확인 → 닫기/주문 취소하기 (취소가 두 번 쓰이지 않게)'],['design.md §11','모호한 라벨 금지 → 구체적인 동사']],[['부정형 예외','중요한 경고는 부정형으로 분명하게 — 되돌릴 수 없어요']],[['존중','환불 기간을 숨기지 않고 그대로 안내'],['자율성','닫기로 언제든 빠져나갈 수 있음']]]},
+ error:{name:'입력 오류',h:'틀린 이유보다 고치는 방법을',
+  v:[{l:'이메일',f:'makestar@',m:'유효하지 않은 이메일 형식입니다.'},
+     {l:'이메일',f:'makestar@',m:'이메일 형식이 유효하지 않아요.'},
+     {l:'이메일',f:'makestar@',m:'이메일 형식이 맞지 않아요.'},
+     {l:'이메일',f:'makestar@',m:'@ 뒤에 도메인을 입력해 주세요.'},
+     {l:'이메일',f:'makestar@',m:'@ 뒤에 도메인을 입력해 주세요.',h:'예: name@example.com'},
+     {l:'이메일',f:'makestar@',m:'@ 뒤에 도메인을 입력해 주세요.',h:'예: name@example.com'}],
+  r:[[],[['해요체','형식입니다 → 유효하지 않아요']],[['쉬운 표현','<s>유효하지 않아요</s> → 맞지 않아요']],[['긍정형','맞지 않아요 → 무엇을 입력하면 되는지 안내'],['명확성','어디가 틀렸는지 구체적으로']],[['예측 가능한 힌트','올바른 형식 예시를 입력란 아래에']],[['경어 예외','오류 상황은 정중하게 — 입력해 주세요'],['design.md §10','placeholder가 아니라 Label과 helper로']]]},
+ empty:{name:'빈 상태',h:'빈 화면에도 다음 행동을',
+  v:[{b:'조회된 내역이 없습니다.',p:''},
+     {b:'조회된 내역이 없어요.',p:''},
+     {b:'조회된 내역이 없어요.',p:''},
+     {b:'아직 주문한 상품이 없어요',p:''},
+     {b:'아직 주문한 상품이 없어요',p:'마음에 드는 앨범과 굿즈를 찾아보세요.',btn:'상품 둘러보기'},
+     {b:'아직 주문한 상품이 없어요',p:'마음에 드는 앨범과 굿즈를 찾아보세요.',btn:'상품 둘러보기'}],
+  r:[[],[['해요체','없습니다 → 없어요']],[['잡초','바꿀 단어 없음 — 그대로 다음 단계로']],[['명확성','조회된 내역 → 주문한 상품 (무엇이 없는지)'],['쉬운 표현','조회 → 일상적인 표현으로']],[['권유','강요 대신 제안하는 톤 — 찾아보세요'],['design.md §11','빈 상태마다 다음 액션 버튼']],[['공감','아직 — 지금은 비어 있지만 곧 채워질 공간']]]}
+};
+let k='toast',i=0;
+function scene(){const v=S[k].v[i],prev=i?S[k].v[i-1]:v,fl=(a,b)=>a!==b?' flash':'';
+ if(k==='toast')return `<div class="toast tst" role="status"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.2l2 2L11 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy${fl(v.t,prev.t)}">${v.t}</span></div>`;
+ if(k==='dialog')return `<div class="dlg" role="dialog"><h4 class="copy${fl(v.t,prev.t)}">${v.t}</h4><p class="copy${fl(v.p,prev.p)}">${v.p}</p><div class="acts"><button class="btn xl outline t-default"><span class="lbl copy${fl(v.a,prev.a)}">${v.a}</span></button><button class="btn xl t-red"><span class="lbl copy${fl(v.b,prev.b)}">${v.b}</span></button></div></div>`;
+ if(k==='error')return `<div class="fld"><label>${v.l}</label><div class="in">${v.f}</div><p class="msg copy${fl(v.m,prev.m)}">${v.m}</p>${v.h?`<p class="hint copy${fl(v.h,prev.h)}">${v.h}</p>`:''}</div>`;
+ return `<div class="empty"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.5 12h-13z M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b class="copy${fl(v.b,prev.b)}">${v.b}</b>${v.p?`<p class="copy${fl(v.p,prev.p)}">${v.p}</p>`:''}${v.btn?`<button class="btn lg"><span class="lbl">${v.btn}</span></button>`:''}</div>`;}
+function render(){
+ $('#steps').innerHTML=STEP.map(([n],j)=>`<button data-j="${j}" class="${j<i?'done':''}" aria-current="${j===i}"><i>${j+1}</i>${n}</button>`).join('');
+ $('#scene').innerHTML=scene();
+ $('#stName').textContent=S[k].name+' · '+(i+1)+'단계';
+ $('#h').textContent=S[k].h;$('#d').textContent=STEP[i][1];
+ const r=S[k].r[i];
+ $('#applied').innerHTML=r.length?r.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join(''):'<div class="none"><span>원래 문장 — 다음 단계를 눌러 고쳐 보세요.</span></div>';
+ $('#prev').disabled=i===0;$('#next').disabled=i===STEP.length-1;
+ setTimeout(()=>document.querySelectorAll('.copy.flash').forEach(e=>e.classList.remove('flash')),700);}
+seg($('#scn'),v=>{k=v;i=0;render()});
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;i=+b.dataset.j;render()});
+$('#next').onclick=()=>{if(i<5){i++;render()}};$('#prev').onclick=()=>{if(i>0){i--;render()}};
+render();
+</script>
+</body>
+</html>

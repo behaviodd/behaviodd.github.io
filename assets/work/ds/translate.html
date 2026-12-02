@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다국어 문구와 용어집 · 메이크스타 디자인 시스템</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.canvas{background:var(--token-bg-default);place-items:stretch;align-content:start;gap:16px;min-height:440px}
+.fsheet{background:var(--token-elevated-surface-default);border:1px solid var(--token-border-default);border-radius:var(--token-radius-xl);padding:var(--token-spacing-lg);display:grid;gap:var(--token-spacing-lg);max-width:420px;width:100%;min-width:0;justify-self:center}
+.fsheet>*{min-width:0}
+@media (max-width:560px){.fsheet{padding:var(--token-spacing-md)}.gl{font-size:12px}.gl th,.gl td{padding:6px}.glwrap{overflow-x:auto}}
+.fld label{display:block;font-weight:600;font-size:15px;line-height:22px;margin-bottom:var(--token-spacing-sm)}
+.fld .in{height:48px;border-radius:var(--token-radius-md);border:1px solid var(--token-border-default);background:var(--token-bg-default);padding:0 16px;display:flex;align-items:center;font-size:15px;color:var(--token-fg-subtlest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld .help{color:var(--token-fg-subtle);font-size:13px;line-height:18px;margin-top:var(--token-spacing-sm)}
+.bad{background:#fadddd;border-radius:3px;box-shadow:0 0 0 2px #fadddd;color:#b81414}
+.dlabel{font-size:11px;font-weight:700;color:#a1a1aa;letter-spacing:0;justify-self:center}
+/* 용어집 */
+.gl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;line-height:19px;background:var(--token-elevated-surface-default);border:1px solid var(--token-border-default);border-radius:var(--token-radius-lg);overflow:hidden}
+.gl th{background:var(--token-bg-subtle);color:var(--token-fg-subtle);font-weight:600;text-align:left;padding:8px 10px;font-size:12px}
+.gl td{padding:8px 10px;border-top:1px solid var(--token-border-subtle);vertical-align:top}
+.gl tr{cursor:pointer}
+.gl tbody tr:hover td{background:var(--token-interaction-hovered)}
+.gl tr[aria-current=true] td{background:var(--token-bg-accent-brand1-subtlest)}
+.gl .diff{color:#b7154b;font-weight:600}
+.gl td:first-child{font-weight:600;white-space:nowrap}
+.rules{display:grid;gap:6px}
+.rules div{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:13px;line-height:19px;color:#3f3f46;padding:8px 10px;border-radius:10px;background:#f8f9fa;border:1px solid #eceef0}
+.rules b{font-size:11px;color:#ff4d89;letter-spacing:0;white-space:nowrap;padding-top:1px}
+</style>
+</head>
+<body data-demo="translate">
+<div class="wrap">
+  <div class="controls">
+    <div class="seg" id="mode"><button data-v="form" aria-pressed="true">화면 문구</button><button data-v="gloss" aria-pressed="false">운영 용어집</button></div>
+    <span class="sp"></span>
+    <div class="seg sm" id="lang"><button data-v="ko" aria-pressed="false">한국어</button><button data-v="en" aria-pressed="true">English</button><button data-v="ja" aria-pressed="false">日本語</button><button data-v="zh" aria-pressed="false">简体</button><button data-v="tw" aria-pressed="false">繁體</button></div>
+    <div class="seg sm" id="src"><button data-v="mt" aria-pressed="false">기계 번역</button><button data-v="rv" aria-pressed="true">검수 번역</button></div>
+  </div>
+  <div class="stage">
+    <div class="canvas" id="cv"></div>
+    <aside class="notes">
+      <p class="kicker" id="k">TRANSLATION</p>
+      <h2 id="h"></h2>
+      <p id="d"></p>
+      <div class="rules" id="rules"></div>
+      <p class="tip" id="tip"></p>
+    </aside>
+  </div>
+</div>
+<script src="demo.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+/* 배송지 입력 화면 문구 — 사내 번역 시트의 검수 번역(rv)과 기계 번역(mt) 원문 */
+const F=[
+ {id:'name',label:{ko:'배송지 이름',en:['Delivery Address Name','Ship to name'],ja:['配送先名称','配送先名'],zh:['地址名称','船名'],tw:['地址名稱','船名']},
+  ph:{ko:'예: 우리집',en:['e.g., My Home','Example: My home'],ja:['例）自宅','はい：我が家'],zh:['例如：我家','举例说明：我的房子'],tw:['例如：我家','举例说明：我的房子']},
+  help:{ko:'배송지 이름은 35글자까지 입력할 수 있습니다.',en:['The delivery address name can be up to 35 characters.','The shipping address name can be up to 35 characters long.'],ja:['配送先名は最大35文字まで入力できます。','配送先名は35文字まで入力できます。'],zh:['收货地址名称最多可输入35个字符','送货地址名称长度不超过 35 个字符。'],tw:['收貨地址名稱最多可輸入35個字元。','送货地址名称长度不超过 35 个字符。']},
+  bad:{zh:['船名'],tw:['船名','送货地址名称长度不超过 35 个字符。'],ja:['はい：'],en:[]}},
+ {id:'rcpt',label:{ko:'받는 사람',en:['Recipient','To'],ja:['お名前（漢字）','受取人'],zh:['收件人(中文实名)','至'],tw:['收件人(中文實名)','至']},
+  ph:{ko:'예: 김원영',en:['e.g., Jane Doe','Example: Won Young Kim'],ja:['例）山田花子','はい：キム・ウォンヨン'],zh:['例如：张伟 or ZHANG WEI','示例：Won-Young KimWon-Young Kim'],tw:['例如：張偉 or ZHANG WEI','示例：Won-Young KimWon-Young Kim']},
+  help:{ko:'받는 사람은 최대 35자까지 입력할 수 있습니다.',en:['The recipient’s name can be up to 35 characters.','Recipients can enter up to 35 characters.'],ja:['受取人名は最大35文字まで入力できます。','受信者は最大35文字まで入力できます。'],zh:['收件人姓名最多可输入35个字符。','收件人最多可输入 35 个字符。'],tw:['收件人姓名最多可輸入35個字元。','收件人最多可输入 35 个字符。']},
+  bad:{en:['To','Won Young Kim'],ja:['はい：','受信者'],zh:['至','Won-Young KimWon-Young Kim'],tw:['至','Won-Young KimWon-Young Kim','收件人最多可输入 35 个字符。']}},
+ {id:'detail',label:{ko:'상세 주소',en:['Address Details','Detailed address'],ja:['詳細住所','詳細住所'],zh:['详细地址','详细地址'],tw:['詳細地址','详细地址']},
+  ph:{ko:'건물 이름, 동, 호수 등(선택)',en:['Apt, suite, unit, building, floor.(Optional)','Building name, wing, lake, etc (optional)'],ja:['建物名／会社名・部屋番号（任意）','建物名、棟名、湖など(選択)'],zh:['公寓、套房、单元、大楼、楼层等（选填）','楼宇名称、侧翼、湖泊等（可选）'],tw:['公寓、套房、單元、樓棟、樓層（選填）','楼宇名称、侧翼、湖泊等（可选）']},
+  help:{ko:'상세주소는 35자까지 입력할 수 있습니다.',en:['Address details can be up to 35 characters.','The detailed address can be up to 35 characters long.'],ja:['詳細住所は最大35文字まで入力できます。','詳細アドレスは35文字まで入力できます。'],zh:['详细地址最多可输入35个字符。','详细地址最长可达 35 个字符。'],tw:['詳細地址最多可輸入35個字元。','详细地址最长可达 35 个字符。']},
+  bad:{en:['lake'],ja:['湖'],zh:['湖泊'],tw:['详细地址','楼宇名称、侧翼、湖泊等（可选）','详细地址最长可达 35 个字符。']}},
+ {id:'phone',label:{ko:'전화번호',en:['Phone Number','Phone number'],ja:['電話番号','電話番号'],zh:['电话号码','电话号码'],tw:['電話號碼','电话号码']},
+  ph:{ko:'예: 010-1234-5678',en:['e.g., (123) 456-7890','For example: 010-1234-5678'],ja:['例）090-1234-5678','はい：010-1234-5678'],zh:['例如：138-0013-8000','例如010-1234-5678'],tw:['例如：0912-345-678','例如010-1234-5678']},
+  help:null,bad:{en:['010-1234-5678'],ja:['はい：010-1234-5678'],zh:['010-1234-5678'],tw:['电话号码','010-1234-5678']}}];
+const RULE_FORM=[
+ ['기계 번역은 초안으로만','‘예:’를 はい(네)로, ‘호수’를 lake(湖)로, ‘배송지 이름’을 船名(배 이름)으로 옮기는 동형이의어 오류가 생깁니다.'],
+ ['예시값은 현지 형식으로','이름·전화번호 예시를 그 나라 사용자가 실제로 쓰는 형식으로 바꿉니다. 예: (123) 456-7890, 090-1234-5678'],
+ ['라벨은 필요한 정보에 맞춰','일본은 한자 이름과 후리가나를, 중국은 통관을 위한 실명을 받기 때문에 같은 ‘받는 사람’도 라벨이 달라집니다.'],
+ ['번체는 따로 검수','번체 화면에 간체 기계 번역이 섞이지 않도록 대만 번체 열을 별도로 둡니다.']];
+/* 운영 용어집 발췌 */
+const G=[
+ ['당첨자 발표','Winner Announcement','当選者発表','中选者公布','中獎者公布',1],
+ ['영상통화 이벤트','Video Call','ビデオ通話イベント','视频通话','視訊通話',1],
+ ['기명사인앨범','signed album with your name','宛名入りサインアルバム','TO签专辑','署名簽名專輯',1],
+ ['포토카드','photocard','フォトカード','小卡','小卡',0],
+ ['사인 포토카드','signed photocard','サイン入りフォトカード','签名小卡','簽名小卡',0],
+ ['앨범 1매당 랜덤 _매','1 random per album','アルバム1枚につきランダム_枚','1张专辑 随机_张','每張專輯隨機 ＿張',1],
+ ['시간미정','TBD','時間未定','时间未定','時間未定',0],
+ ['응모권은 배송되지 않습니다.','No physical coupons will be delivered.','応募券の実物発送はございません。','应募券不会另行配送。','應募券不會進行配送。',0]];
+const GNOTE={
+ 0:['간체와 번체는 글자가 아니라 단어가 다릅니다','당첨자는 간체에서 中选者, 대만 번체에서 中獎者로 씁니다. 간체를 번체 글자로만 바꾸면 대만 사용자에게는 어색한 표현이 됩니다.'],
+ 1:['서비스 용어는 현지에서 쓰는 말로','영상통화는 간체 视频通话, 번체 視訊通話처럼 지역마다 굳어진 표현을 따릅니다.'],
+ 2:['팬덤 용어는 직역하지 않습니다','기명 사인은 중국 팬덤에서 쓰는 TO签으로, 일본어는 宛名入り로 옮깁니다.'],
+ 3:['한 번 정한 용어는 모든 화면에서 같게','포토카드는 중국어권에서 小卡로 통일하여 상품 페이지·특전 안내·주문서가 같은 단어를 씁니다.'],
+ 4:['일본어 サイン은 조합에 따라','단독으로 쓸 때는 サイン, 포토카드처럼 다른 특전과 함께 쓸 때는 サイン入り로 씁니다.'],
+ 5:['자리표시자는 지키고 어순은 언어별로','‘_당’은 중국어에서 단독으로 의미가 없어 앨범 1매당은 每張專輯, 주문 건당은 每個訂單처럼 문맥에 따라 바꿉니다.'],
+ 6:['약어는 언어별 관습대로','영어는 TBD·TBA 같은 약어를, 중국어·일본어는 時間未定처럼 풀어 씁니다.'],
+ 7:['공지 문장도 용어집에서 가져다 씁니다','자주 쓰는 정책·공지 문장을 문장 단위로 등록해 두어, 같은 안내가 이벤트마다 다르게 번역되지 않게 합니다.']};
+let mode='form',lang='en',src='rv',cur=0;
+const pick=(o,l)=>l==='ko'?o.ko:o[l][src==='mt'?1:0];
+function mark(text,f){if(src!=='mt'||lang==='ko')return text;const b=(f.bad[lang]||[]);let h=text;b.forEach(x=>{if(h.includes(x))h=h.split(x).join(`<span class="bad">${x}</span>`)});return h}
+function render(){
+ document.querySelectorAll('#src button').forEach(b=>b.disabled=mode!=='form'||lang==='ko');
+ $('#src').style.opacity=(mode!=='form'||lang==='ko')?.4:1;$('#lang').style.opacity=mode!=='form'?.4:1;document.querySelectorAll('#lang button').forEach(b=>b.disabled=mode!=='form');
+ if(mode==='form'){
+  $('#cv').innerHTML=`<p class="dlabel">${lang==='ko'?'원문':src==='mt'?'기계 번역(DeepL)':'검수 번역'} · 배송지 입력</p><div class="fsheet ds">${F.map(f=>`<div class="fld"><label>${mark(pick(f.label,lang),f)}</label><div class="in">${mark(pick(f.ph,lang),f)}</div>${f.help?`<p class="help">${mark(pick(f.help,lang),f)}</p>`:''}</div>`).join('')}</div>`;
+  $('#k').textContent='TRANSLATION · 화면 문구';$('#h').textContent=src==='mt'&&lang!=='ko'?'기계 번역을 그대로 쓰면':'같은 화면, 다섯 개 언어';
+  $('#d').textContent=src==='mt'&&lang!=='ko'?'빨간 부분이 의미가 달라지거나 현지 형식에 맞지 않는 곳입니다. 기계 번역은 초안으로만 쓰고, 검수 번역과 비교해 확정합니다.':'배송지 입력 화면의 문구를 언어마다 검수한 결과입니다. ‘기계 번역’으로 바꾸면 같은 문구를 DeepL로 옮긴 결과와 비교할 수 있습니다.';
+  $('#rules').innerHTML=RULE_FORM.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  $('#tip').textContent='문구는 사내 번역 시트의 실제 검수 번역과 DeepL 번역을 옮겼습니다.';
+ }else{
+  $('#cv').innerHTML=`<div class="glwrap"><table class="gl ds" style="min-width:520px"><thead><tr><th>국문</th><th>English</th><th>日本語</th><th>简体</th><th>繁體(대만)</th></tr></thead><tbody>${G.map((r,i)=>`<tr data-i="${i}" aria-current="${i===cur}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td${r[5]?' class="diff"':''}>${r[3]}</td><td${r[5]?' class="diff"':''}>${r[4]}</td></tr>`).join('')}</tbody></table></div>`;
+  const [a,b]=GNOTE[cur];
+  $('#k').textContent='TRANSLATION · 운영 용어집';$('#h').textContent=a;$('#d').textContent=b;
+  $('#rules').innerHTML=`<div><b>용어집</b><span>운영 용어 151개 · 문구 패턴 60개 · 5개 언어</span></div><div><b>분류</b><span>공통 운영 용어, 이벤트 유형, 특전 용어, 랜덤·수량·구성, 정책·공지 문구 등</span></div>`;
+  $('#tip').textContent='행을 누르면 그 용어를 정한 기준이 표시됩니다. 분홍 글씨는 간체와 번체의 표현이 다른 항목입니다.';
+ }}
+seg($('#mode'),v=>{mode=v;render()});seg($('#lang'),v=>{lang=v;render()});seg($('#src'),v=>{src=v;render()});
+$('#cv').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;cur=+tr.dataset.i;render()});
+render();
+</script>
+</body>
+</html>

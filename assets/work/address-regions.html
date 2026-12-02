@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국가별 배송지 입력 화면 · 메이크스타 디자인 프로토타입</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#111417;--sub:#657b96;--hint:#899eb3;--line:#dfe7e9;--field:#f0f3f4;--pink:#ff4d89;--or:#ff5a00;--or-soft:#fff1e8;font:16px/24px Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);letter-spacing:-.3px}
+body{margin:0;background:#fff}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+p,h2,h3{margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#f4f4f5}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:600;color:#71717a;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg.small button{padding:6px 12px;font-size:14px}
+.stage{display:grid;grid-template-columns:402px minmax(0,1fr);gap:28px;align-items:start}
+.phone{width:402px;height:760px;border:1px solid #e4e4e7;border-radius:28px;overflow:hidden;background:#fff;position:relative;display:flex;flex-direction:column}
+.sheet-head{height:56px;display:grid;place-items:center;position:relative;flex:none;border-bottom:1px solid transparent}
+.sheet-head b{font-size:16px}
+.sheet-head img{position:absolute;right:16px;top:16px;width:24px}
+.scroll{flex:1;overflow-y:auto;padding:4px 20px 24px}
+.foot{flex:none;display:flex;gap:8px;border-top:1px solid var(--line);padding:10px 12px 14px;background:#fff}
+.foot button{flex:1;height:44px;border-radius:8px;font-weight:700;border:1px solid #bdcad4;background:#fff}
+.foot .primary{background:var(--pink);border:0;color:#fff}
+.f{margin-top:14px}
+.f>label,.f>.t{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.req::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pink);vertical-align:top;margin:2px 0 0 4px}
+.in{display:block;width:100%;height:48px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 15px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select.in{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 9h13l-6.5 7z' fill='%23111417'/%3E%3C/svg%3E") right 14px center/22px no-repeat;padding-right:40px}
+.in::placeholder{color:var(--hint)}
+.in[readonly]{background:#f7f9fa}
+.stack{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.read{display:block;color:var(--sub);font-size:13px;line-height:18px;margin-top:6px}
+.hint{display:block;color:var(--sub);font-size:13px;line-height:19px;margin-top:8px}
+.info{display:flex;gap:4px;color:var(--sub);font-size:13px;line-height:19px;margin-top:8px}
+.search{display:grid;grid-template-columns:1fr auto;gap:8px}
+.search button{border:0;border-radius:8px;background:#c4ced6;font-weight:700;padding:0 14px;font-size:15px}
+.ezway{margin-top:12px;background:#fde8ef;border-radius:12px;padding:14px 16px;font-size:13px;line-height:19px;color:#5f6b78}
+.ezway strong{display:block;color:#e93c78;font-size:14.5px;margin-bottom:4px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:15px}
+.chk i{width:20px;height:20px;border-radius:4px;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3.5 3.5L15 7' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E") center/18px no-repeat}
+.dim{transition:opacity .3s}
+.focus .dim{opacity:.32}
+.cs-label{display:flex;align-items:center;gap:8px;margin:22px 0 -4px;font-size:12px;font-weight:700;color:var(--or);letter-spacing:0}
+.cs-label::after{content:'';flex:1;height:1px;background:#ffd2b8}
+.focus .cs-label{opacity:1}
+/* 저장 후 화면 */
+.checkout{flex:1;background:#eef2f3;padding:12px 8px;overflow-y:auto}
+.card{background:#fff;border:1px solid #dfe7e9;border-radius:16px;overflow:hidden}
+.head{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.head .pin{width:40px;height:40px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#fff}
+.head b{font-weight:600}
+.head .tri{margin-left:auto}
+.saved{border-top:1px solid #dfe7e9;padding:16px}
+.saved .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.saved .top strong{font-size:16px}
+.saved .edit{display:flex;align-items:center;gap:4px;border:1px solid #bdcad4;background:#fff;border-radius:8px;font-weight:700;font-size:14px;height:32px;padding:0 10px}
+.saved .ph{color:var(--sub);margin-top:6px}
+.saved .loc{margin-top:4px;overflow-wrap:anywhere}
+.saved .en{color:var(--sub);font-size:14px;line-height:20px;margin-top:6px}
+.req-box{border-top:8px solid #f0f3f4;padding:16px}
+.req-box .t{font-weight:600;margin-bottom:8px}
+.req-box small{display:block;color:var(--hint);font-size:13px;margin-top:6px}
+/* 설명 */
+.notes{display:grid;gap:12px}
+.notes .kicker{font-size:13px;font-weight:700;color:var(--or)}
+.notes h2{font-size:20px;line-height:28px}
+.notes p{color:#52525b;font-size:15px;line-height:24px}
+.notes ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.notes li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;line-height:21px;color:#3f3f46}
+.notes li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--or);margin:7px 0 0 6px}
+.notes .tip{margin-top:4px;font-size:13px;color:#a1a1aa}
+@media (max-width:760px){.stage{grid-template-columns:1fr}.phone{width:100%;max-width:402px;margin:0 auto;height:680px}.seg button{padding:7px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <div class="seg" id="country" role="group" aria-label="배송 국가">
+      <button data-c="CN" aria-pressed="true">중국 본토</button>
+      <button data-c="TW" aria-pressed="false">대만</button>
+      <button data-c="HK" aria-pressed="false">홍콩</button>
+      <button data-c="JP" aria-pressed="false">일본</button>
+    </div>
+    <div class="seg small" id="view" role="group" aria-label="화면">
+      <button data-v="form" aria-pressed="true">입력 화면</button>
+      <button data-v="saved" aria-pressed="false">저장 후</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div id="form-view">
+        <div class="sheet-head"><b>배송지 수정</b><img src="address-ui/close.svg" alt=""></div>
+      </div>
+      <div class="scroll" id="form"></div>
+      <div class="foot" id="foot"><button type="button">취소</button><button class="primary" type="button" id="save">수정하기</button></div>
+      <div class="checkout" id="checkout" hidden></div>
+    </div>
+    <div class="notes" id="notes"></div>
+  </div>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ICON={
+ loc:'<svg viewBox="0 0 18.0007 20.0051" width="20" fill="currentColor"><path fill-rule="evenodd" d="M9.00318 0C14.9232 0 19.5134 5.70995 17.5335 11.9199C17.0435 13.4899 16.1036 14.88 14.9436 16.04L13.9934 16.9902L11.1838 19.2402C9.90393 20.2602 8.09371 20.26 6.81373 19.2402L4.00318 16.9902L3.05396 16.04C1.89396 14.88 0.963142 13.4899 0.463142 11.9199C-1.50668 5.7101 3.08339 0.000199208 9.00318 0ZM9.00318 4.5C6.93225 4.50016 5.25318 6.17903 5.25318 8.25C5.25318 10.321 6.93225 11.9998 9.00318 12C11.0742 12 12.7532 10.3211 12.7532 8.25C12.7532 6.17893 11.0742 4.5 9.00318 4.5Z"/></svg>',
+ up:'<svg viewBox="0 0 11.6666 7.08278" width="12" fill="#111417"><path d="M4.95606 0.368909C5.44808 -0.123029 6.23398 -0.122911 6.72608 0.368909C6.74437 0.387209 6.76024 0.407849 6.77653 0.427503L11.3013 4.95224C12.077 5.72822 11.5398 7.08249 10.4207 7.08278H1.25407C0.147644 7.08263 -0.426572 5.74185 0.373538 4.95224L4.95606 0.368909Z"/></svg>',
+ info:'<svg viewBox="0 0 20 20" width="15" fill="none" stroke="currentColor" stroke-width="1.6" style="flex:none;margin-top:2px"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>'
+};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const sel=(label,v,read,req=true)=>`<div class="f"><label class="${req?'req':''}">${label}</label><select class="in"><option>${esc(v)}</option></select>${read?`<span class="read">${read}</span>`:''}</div>`;
+const inp=(label,v,{read,req=true,auto=false,ph=''}={})=>`<div class="f"><label class="${req?'req':''}">${label}</label><input class="in" value="${esc(v)}" placeholder="${esc(ph)}"${auto?' readonly':''}>${read?`<span class="read">${read}</span>`:''}</div>`;
+const half=(a,b)=>`<div class="row">${a}${b}</div>`;
+const D={
+ CN:{name:'중국 (China Mainland)',dial:'中国(+86)',who:'CHEN WEI TING',phone:'138 1234 5678',
+  local:()=>half(sel('성','广东省','Guangdong'),sel('시','深圳市','Shenzhen'))+sel('구/현','南山区','Nanshan District')
+   +inp('상세주소','南海大道3688号，深圳清华大学研究院A座1201室',{read:'Room 1201, Block A, Shenzhen Tsinghua University Research Institute, 3688 Nanhai Avenue'})
+   +'<span class="hint">성·시·구/현을 순서대로 선택한 뒤 상세 주소를 입력해 주세요. 같은 주소를 상세 주소에 다시 입력하지 않도록 주의해 주세요.</span>'
+   +inp('우편번호','518000',{ph:'예: 123456'}),
+  saved:['+86 138 1234 5678','(518000) 广东省 深圳市 南山区 南海大道3688号，深圳清华大学研究院A座1201室','(518000) Room 1201, Block A, Shenzhen Tsinghua University Research Institute, 3688 Nanhai Avenue, Nanshan District, Shenzhen, Guangdong, China'],
+  note:{kicker:'중국 본토',h:'검색 대신 성 → 시 → 구를 차례로 고릅니다',p:'기존 Google 주소 검색이 열리지 않던 지역이라, 검색창 대신 행정구역 선택 목록으로 시작합니다.',li:['고른 지명은 입력란 바로 아래에 영문으로 표시돼, 지명을 직접 영어로 옮겨 적지 않아도 됩니다.','상세주소에는 도로·번지와 건물·호실만 적고, 이미 고른 지역명은 다시 적지 않게 안내합니다.']}},
+ TW:{name:'대만 (Taiwan)',dial:'臺灣(+886)',who:'CHEN WEI TING',phone:'912 345 678',ezway:true,
+  local:()=>half(sel('시/현','臺北市','Taipei City'),sel('구/향/진','大安區','Da-an Dist'))
+   +inp('우편번호(자동입력)','106409',{req:false,auto:true})
+   +inp('상세주소','金山南路二段55號3樓',{read:'3F., No. 55, Sec. 2, Jinshan S. Rd'})
+   +'<span class="hint">같은 주소를 상세주소에 중복으로 입력하지 않도록 주의해 주세요.</span>',
+  saved:['+886 912 345 678','(106409) 臺北市 大安區 金山南路二段55號3樓','(106409) 3F., No. 55, Sec. 2, Jinshan S. Rd, Da-an Dist, Taipei City, Taiwan'],
+  note:{kicker:'대만',h:'시·현과 구를 고르면 우편번호가 채워집니다',p:'현지 주소 API로 행정구역과 우편번호를 맞추고, 통관에 필요한 안내를 입력 흐름 안에 넣었습니다.',li:['국가를 고르는 즉시 EZ WAY 실명인증 안내가 나타납니다.','받는 사람과 전화번호는 EZ WAY에 등록한 정보와 같아야 해서, 각 칸 아래에 따로 안내합니다.','우편번호는 고른 구에 맞춰 자동으로 들어갑니다.']}},
+ HK:{name:'홍콩 (Hong Kong)',dial:'홍콩 (Hong Kong) (+852)',who:'CHEN WEI TING',phone:'9123 4567',
+  local:()=>`<div class="f"><label class="req">주소 검색</label><div class="search"><input class="in" placeholder="예: 도로명 또는 건물명 彌敦道 / Nathan Road"><button type="button">주소 검색</button></div></div>`
+   +inp('지역 선택(자동입력)','Hong Kong',{req:false,auto:true})
+   +inp('도로명 및 번지(자동입력)','150 Kennedy Road',{req:false,auto:true})
+   +inp('건물 / 단지(자동입력)','Central Plaza',{req:false,auto:true})
+   +half(inp('층','12F'),inp('호','Flat 24'))
+   +'<span class="hint">같은 주소를 상세 주소에 다시 입력하지 않도록 주의해 주세요.</span>',
+  saved:['+852 9123 4567','Flat 24, 12F, Central Plaza, 150 Kennedy Road, Hong Kong','Flat 24, 12F, Central Plaza, 150 Kennedy Road, Hong Kong'],
+  note:{kicker:'홍콩',h:'건물명으로 찾고, 층과 호만 적습니다',p:'홍콩 주소는 건물 단위로 쓰이기 때문에, 건물명이나 도로명 검색으로 시작합니다.',li:['검색으로 고른 지역·도로·건물은 자동으로 채워지고 고칠 수 없게 두었습니다.','고객이 직접 적는 칸은 층과 호 두 개뿐입니다.']}},
+ JP:{name:'일본 (Japan)',dial:'일본 (Japan) (+81)',who:'YAMADA HANAKO',phone:'090-1234-5678',
+  local:()=>`<div class="f"><label class="req">우편번호</label><div class="search"><input class="in" value="150-0001"><button type="button">주소 검색</button></div><span class="info">${ICON.info}7자리 우편번호를 입력하면 나머지 주소는 자동입력돼요.</span></div>`
+   +half(inp('도도부현(자동입력)','東京都',{req:false,auto:true,read:'Tokyo'}),inp('시구정촌(자동입력)','渋谷区',{req:false,auto:true,read:'Shibuya'}))
+   +inp('정(町) / 지역(자동입력)','神宮前',{req:false,auto:true,read:'Jingumae'})
+   +inp('번지・건물명・호실','1－2－3 〇〇マンション',{read:'1-2-3 OO Mansion'})
+   +'<span class="hint">상세 주소에 앞의 주소를 다시 입력하면 배송이 어려울 수 있어요. 주소 검색으로 찾은 뒤 각 칸에 맞게 입력해 주세요.</span>',
+  saved:['+81 090-1234-5678','(150-0001) 東京都 渋谷区 神宮前 1－2－3 〇〇マンション','(150-0001) 1-2-3 OO Mansion, Jingumae, Shibuya, Tokyo, Japan'],
+  note:{kicker:'일본',h:'우편번호로 주소를 찾습니다',p:'일본에서 가장 익숙한 출발점인 7자리 우편번호로 검색하고, 일본우정국 데이터로 나머지 주소를 채웁니다.',li:['도도부현·시구정촌·정(町)은 자동 입력되고, 아래에 영문 표기가 함께 보입니다.','고객이 직접 적는 칸은 번지·건물명·호실 하나로 줄였습니다.']}}
+};
+let C='CN', V='form', moved=false;
+function render(){
+  const d=D[C];
+  const dim=h=>h.replace('<div class="f">','<div class="f dim">');
+  $('#form').innerHTML=dim(sel('배송지','직접입력'))+dim(inp('배송지 이름','우리집'))
+   +'<div class="f dim"><label class="req">배송 국가/지역</label><select class="in"><option>'+d.name+'</option></select></div>'
+   +(d.ezway?'<div class="ezway"><strong>ⓘ EZ WAY 실명 인증을 완료해 주세요.</strong>EZ WAY 인증이 완료되지 않으면 통관이 지연되거나 상품이 반송될 수 있습니다. EZ WAY 인증 요청을 확인한 뒤 인증을 완료해 주세요.</div>':'')
+   +dim(inp('받는 사람',d.who))+(d.ezway?'<span class="hint">통관을 위해 EZ WAY에 등록된 영문 이름을 입력해 주세요.</span>':'')
+   +dim(inp('이메일','young@email.com'))
+   +`<div class="f dim"><label class="req">전화번호</label><div class="stack"><select class="in"><option>${d.dial}</option></select><input class="in" value="${d.phone}"></div></div>${d.ezway?'<span class="hint">통관을 위해 EZ WAY에 등록한 전화번호를 입력해 주세요.</span>':''}`
+   +'<p class="cs-label" id="local-label">'+d.note.kicker+' 배송지에만 있는 항목</p><div class="local" id="local">'+d.local()+'</div>'
+   +'<div class="chk dim"><i></i>새로운 배송지로 추가하기</div>';
+  const [ph,loc,en]=d.saved;
+  $('#checkout').innerHTML=`<div class="card"><div class="head"><span class="pin">${ICON.loc}</span><b>배송 정보</b><span class="tri">${ICON.up}</span></div>
+   <div class="saved"><div class="top"><strong>${esc(d.who)}(우리집)</strong><button class="edit" type="button" id="edit"><img src="address-ui/edit.svg" alt="" width="16">변경</button></div>
+   <p class="ph">${ph}</p><p class="loc">${esc(loc)}</p><p class="en">${esc(en)}</p></div>
+   <div class="req-box"><div class="t">배송 요청사항</div><input class="in" placeholder="배송 요청사항을 입력해주세요." aria-label="배송 요청사항"><small>배송사 정책에 따라 한글 또는 영문만 입력할 수 있어요.</small></div></div>`;
+  const n=d.note;
+  $('#notes').innerHTML=`<span class="kicker">${n.kicker}</span><h2>${n.h}</h2><p>${n.p}</p><ul>${n.li.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`
+   +`<p class="tip">${V==='form'?'흐리게 표시된 칸은 모든 국가에 공통이고, 주황색 구분선 아래가 이 국가에서만 달라지는 칸입니다. ‘저장 후’를 누르면 결제 화면에 남는 현지어·영문 주소를 볼 수 있습니다.':'저장한 뒤에는 현지어 주소와 송장에 쓰일 영문 주소를 나란히 보여주고, ‘변경’으로 바로 고칠 수 있습니다.'}</p>`;
+  $('#form').hidden=$('#foot').hidden=$('#form-view').hidden=V!=='form';
+  $('#checkout').hidden=V!=='saved';
+  $('#edit')?.addEventListener('click',()=>setView('form'));
+  if(V==='form'){ const l=$('#local-label'), sc=$('#form'); $('#phone').classList.add('focus'); sc.scrollTop=0; sc.scrollTo({top:l.getBoundingClientRect().top-sc.getBoundingClientRect().top-16,behavior:moved?'smooth':'auto'}); }
+  post();
+}
+function setView(v){V=v; $$('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)); render();}
+$$('#country button').forEach(b=>b.addEventListener('click',()=>{C=b.dataset.c; moved=true; $$('#country button').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}));
+$$('#view button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+$('#save').addEventListener('click',()=>setView('saved'));
+const q=new URLSearchParams(location.search);
+if(D[q.get('c')]) { C=q.get('c'); $$('#country button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===C)); }
+if(q.get('v')==='saved') { V='saved'; $$('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='saved')); }
+function post(){ if(parent!==window) parent.postMessage({addressCompareHeight:document.documentElement.scrollHeight},'*'); }
+addEventListener('load',post); new ResizeObserver(post).observe(document.body);
+render();
+</script>
+</body>
+</html>
