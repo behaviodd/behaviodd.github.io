@@ -27,11 +27,13 @@
           <a target="_self" href="{{ resume_url | relative_url }}"{% if page.layout == 'resume' %} aria-current="page"{% endif %} lang="en">resume</a>
           <a target="_self" href="{{ '/works/' | relative_url }}"{% if page.url == '/works/' %} aria-current="page"{% elsif page.collection == 'work' %} aria-current="location"{% endif %} lang="en">works</a>
         </nav>
+        {% if page.layout == 'resume' %}
         <nav class="language-switch" aria-label="{% case locale %}{% when 'en' %}Resume language{% when 'ja' %}履歴書の言語{% else %}이력서 언어{% endcase %}">
           <a target="_self" href="{{ '/resume/' | relative_url }}" lang="ko" hreflang="ko"{% if page.layout == 'resume' and locale == 'ko' %} aria-current="page"{% endif %}>한국어</a>
           <a target="_self" href="{{ '/en/resume/' | relative_url }}" lang="en" hreflang="en"{% if page.layout == 'resume' and locale == 'en' %} aria-current="page"{% endif %}>English</a>
           <a target="_self" href="{{ '/ja/resume/' | relative_url }}" lang="ja" hreflang="ja"{% if page.layout == 'resume' and locale == 'ja' %} aria-current="page"{% endif %}>日本語</a>
         </nav>
+        {% endif %}
       </div>
     </div>
   </header>
