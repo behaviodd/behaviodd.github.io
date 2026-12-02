@@ -75,7 +75,7 @@ img { display: block; max-width: 100%; height: auto; }
 .story-header { width: min(100%,800px); margin-inline: auto; padding: clamp(38px,4.5vw,70px) 0 30px; }
 .back { margin-bottom: 24px; font-size: 14px; }
 .story-header h1 { font-size: clamp(35px,4.4vw,62px); font-weight: 615; letter-spacing: -.062em; line-height: 1.18; }
-.story-meta { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 0; }
+.story-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 16px 0 0; }
 .standfirst { margin-top: 22px; font-size: clamp(17px,1.45vw,21px); color: #505055; line-height: 1.65; letter-spacing: -.025em; word-break: keep-all; }
 .cover { max-width: 930px; margin: 8px auto 50px; overflow: hidden; border-radius: 6px; }
 .cover img { width: 100%; }
@@ -229,8 +229,15 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
 .flow-compare .fc-card a { display: block; margin-top: auto; }
 .flow-compare img { display: block; width: 100%; aspect-ratio: 1.07; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; border: 1px solid rgba(0,0,0,.06); border-bottom: 0; background: #fff; }
 @media (max-width: 760px) {
-  .flow-compare ol { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
-  .flow-compare .fc-step { flex: 0 0 78%; scroll-snap-align: start; }
+  .flow-compare ol { grid-template-columns: 1fr; gap: 28px; }
+  .flow-compare .fc-step { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+  .flow-compare .fc-name { grid-column: 1 / -1; margin-bottom: 2px; }
+  .flow-compare .fc-card { padding: 12px 10px 0; border-radius: 12px; }
+  .flow-compare .fc-tobe { margin-top: 0; }
+  .flow-compare .fc-tobe::before { display: none; }
+  .flow-compare strong { font-size: 13.5px; }
+  .flow-compare .fc-card p { font-size: 12px; min-height: 0; }
+  .flow-compare img { border-radius: 8px 8px 0 0; }
 }
 
 /* 이슈 제보 발췌 카드 */
@@ -258,3 +265,13 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
 .ds-stats small{color:#6b7280;font-size:.8rem;line-height:1.45}
 .ds-stats figcaption{grid-column:1/-1}
 @media (max-width:640px){.ds-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (max-width:560px){
+  .report-quotes .rq { padding: 14px; }
+  .report-quotes .rq-meta { flex-wrap: wrap; row-gap: 2px; }
+  .report-quotes .rq-meta b { white-space: nowrap; }
+  .report-quotes blockquote { font-size: 14px; }
+  .ds-stats { gap: 8px; }
+  .ds-stats div { padding: 14px 14px 12px; }
+  .ds-stats strong { font-size: 1.6rem; }
+}
