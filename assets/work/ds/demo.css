@@ -97,3 +97,15 @@ p,h2,h3,h4{margin:0}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:0s!important}}
 @media (max-width:820px){.stage{grid-template-columns:1fr}.canvas{padding:16px}}
+
+/* 모바일 */
+.stage>*{min-width:0}
+@media (max-width:560px){
+  .wrap{padding:8px 0 16px}
+  .controls{gap:8px;margin-bottom:12px}
+  .seg button{padding:6px 11px;font-size:13px}
+  .seg.sm button{padding:5px 9px;font-size:12.5px}
+  .canvas{padding:16px 12px;border-radius:16px}
+  .stage{gap:20px}
+  .notes h2{font-size:17px;line-height:25px}
+}

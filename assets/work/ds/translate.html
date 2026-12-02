@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="demo.css">
 <style>
 .canvas{background:var(--token-bg-default);place-items:stretch;align-content:start;gap:16px;min-height:440px}
-.fsheet{background:var(--token-elevated-surface-default);border:1px solid var(--token-border-default);border-radius:var(--token-radius-xl);padding:var(--token-spacing-lg);display:grid;gap:var(--token-spacing-lg);max-width:420px;width:100%;justify-self:center}
+.fsheet{background:var(--token-elevated-surface-default);border:1px solid var(--token-border-default);border-radius:var(--token-radius-xl);padding:var(--token-spacing-lg);display:grid;gap:var(--token-spacing-lg);max-width:420px;width:100%;min-width:0;justify-self:center}
+.fsheet>*{min-width:0}
+@media (max-width:560px){.fsheet{padding:var(--token-spacing-md)}.gl{font-size:12px}.gl th,.gl td{padding:6px}.glwrap{overflow-x:auto}}
 .fld label{display:block;font-weight:600;font-size:15px;line-height:22px;margin-bottom:var(--token-spacing-sm)}
 .fld .in{height:48px;border-radius:var(--token-radius-md);border:1px solid var(--token-border-default);background:var(--token-bg-default);padding:0 16px;display:flex;align-items:center;font-size:15px;color:var(--token-fg-subtlest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fld .help{color:var(--token-fg-subtle);font-size:13px;line-height:18px;margin-top:var(--token-spacing-sm)}
@@ -105,7 +107,7 @@ function render(){
   $('#rules').innerHTML=RULE_FORM.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
   $('#tip').textContent='문구는 사내 번역 시트의 실제 검수 번역과 DeepL 번역을 옮겼습니다.';
  }else{
-  $('#cv').innerHTML=`<table class="gl ds"><thead><tr><th>국문</th><th>English</th><th>日本語</th><th>简体</th><th>繁體(대만)</th></tr></thead><tbody>${G.map((r,i)=>`<tr data-i="${i}" aria-current="${i===cur}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td${r[5]?' class="diff"':''}>${r[3]}</td><td${r[5]?' class="diff"':''}>${r[4]}</td></tr>`).join('')}</tbody></table>`;
+  $('#cv').innerHTML=`<div class="glwrap"><table class="gl ds" style="min-width:520px"><thead><tr><th>국문</th><th>English</th><th>日本語</th><th>简体</th><th>繁體(대만)</th></tr></thead><tbody>${G.map((r,i)=>`<tr data-i="${i}" aria-current="${i===cur}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td${r[5]?' class="diff"':''}>${r[3]}</td><td${r[5]?' class="diff"':''}>${r[4]}</td></tr>`).join('')}</tbody></table></div>`;
   const [a,b]=GNOTE[cur];
   $('#k').textContent='TRANSLATION · 운영 용어집';$('#h').textContent=a;$('#d').textContent=b;
   $('#rules').innerHTML=`<div><b>용어집</b><span>운영 용어 151개 · 문구 패턴 60개 · 5개 언어</span></div><div><b>분류</b><span>공통 운영 용어, 이벤트 유형, 특전 용어, 랜덤·수량·구성, 정책·공지 문구 등</span></div>`;

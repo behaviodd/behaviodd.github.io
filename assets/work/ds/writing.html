@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="demo.css">
 <style>
 .canvas{background:var(--token-bg-default);min-height:420px;display:grid;place-items:center;gap:20px;align-content:center}
-.steps{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.steps{max-width:100%;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
 .steps button{border:1px solid #e4e4e7;background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:#71717a}
 .steps button i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f4f4f5;font-size:11px;margin-right:6px}
 .steps button.done{color:#18181b}.steps button.done i{background:#18181b;color:#fff}
@@ -18,7 +18,7 @@
 .nav button{border:0;background:#18181b;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .nav button.ghost{background:#f4f4f5;color:#3f3f46}
 .nav button:disabled{opacity:.35;cursor:default}
-.scene{width:340px;max-width:100%;display:grid;gap:var(--token-spacing-md)}
+.scene{width:100%;max-width:340px;min-width:0;display:grid;gap:var(--token-spacing-md)}
 .copy{transition:outline-color .4s;outline:2px solid transparent;outline-offset:2px;border-radius:4px}
 .copy.flash{outline-color:#ffc53d}
 /* 장면별 컴포넌트 */
@@ -26,7 +26,7 @@
 .dlg h4{font-size:18px;line-height:28px;margin-bottom:var(--token-spacing-xs)}
 .dlg p{color:var(--token-fg-subtle);font-size:14px;line-height:20px}
 .dlg .acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--token-spacing-sm);margin-top:var(--token-spacing-lg)}
-.tst{position:static;transform:none;opacity:1;justify-self:center;white-space:normal}
+.tst{position:static;transform:none;opacity:1;justify-self:center;white-space:normal;max-width:100%}
 .fld label{display:block;font-weight:600;font-size:14px;line-height:20px;margin-bottom:var(--token-spacing-sm)}
 .fld .in{height:48px;border-radius:var(--token-radius-md);border:1px solid var(--token-border-danger);background:var(--token-elevated-surface-default);padding:0 16px;display:flex;align-items:center;font-size:16px}
 .fld .msg{color:var(--token-fg-danger-default);font-size:13px;line-height:18px;margin-top:var(--token-spacing-sm)}
