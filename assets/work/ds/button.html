@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버튼 상태와 토큰 · 메이크스타 디자인 시스템</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.canvas{background:var(--token-bg-default);color:var(--token-fg-default);gap:28px;padding:32px 24px;transition:background .2s}
+.live{display:flex;gap:var(--token-spacing-sm);align-items:center;justify-content:center;flex-wrap:wrap}
+.states{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:100%;max-width:720px}
+.states figure{margin:0;display:grid;justify-items:center;gap:8px;padding:14px 6px 10px;border-radius:12px;border:1px dashed var(--token-border-default);cursor:pointer;transition:border-color .2s,background .2s}
+.states figure[aria-current=true]{border:1px solid var(--token-border-selected);background:var(--token-elevated-surface-default)}
+.states figcaption{font-size:11.5px;line-height:16px;color:var(--token-fg-subtle);font-weight:600;letter-spacing:0}
+.spec{font-size:12px;line-height:18px;color:var(--token-fg-subtle);text-align:center;letter-spacing:0}
+.spec b{color:var(--token-fg-default)}
+.cap{font-size:12px;color:var(--token-fg-subtlest);letter-spacing:0;margin-bottom:-12px}
+@media (max-width:820px){.states{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body data-demo="button">
+<div class="wrap">
+  <div class="controls">
+    <div class="ctl"><span>TYPE</span><div class="seg sm" id="type"><button data-v="brand1" aria-pressed="true">brand1</button><button data-v="brand2" aria-pressed="false">brand2</button><button data-v="default" aria-pressed="false">default</button><button data-v="red" aria-pressed="false">red</button></div></div>
+    <div class="ctl"><span>STYLE</span><div class="seg sm" id="style"><button data-v="solid" aria-pressed="true">Solid</button><button data-v="outline" aria-pressed="false">Outline</button><button data-v="ghost" aria-pressed="false">Ghost</button></div></div>
+    <div class="ctl"><span>SIZE</span><div class="seg sm" id="size"><button data-v="md" aria-pressed="false">32</button><button data-v="lg" aria-pressed="false">40</button><button data-v="xl" aria-pressed="true">48</button><button data-v="x2" aria-pressed="false">56</button></div></div>
+    <div class="ctl"><span>MODE</span><div class="seg sm" id="mode"><button data-v="light" aria-pressed="true">Light</button><button data-v="dark" aria-pressed="false">Dark</button></div></div>
+  </div>
+  <div class="stage">
+    <div class="canvas ds" id="cv">
+      <p class="cap">직접 눌러 보기 — 클릭하면 1.5초 동안 처리 중, Tab 키로 포커스</p>
+      <div class="live"><button class="btn xl outline t-default" id="cancel"><span class="lbl">취소</span></button><button class="btn xl" id="main"><span class="lbl">응모하기</span></button></div>
+      <p class="spec" id="spec"></p>
+      <div class="states" id="states"></div>
+    </div>
+    <aside class="notes">
+      <p class="kicker">BUTTON · <span id="stName">Default</span></p>
+      <h2 id="h">핑크는 가장 중요한 행동 하나에만</h2>
+      <p id="d"></p>
+      <dl class="tok" id="tok"></dl>
+      <p class="tip">아래 상태 칸을 누르면 그 상태에 쓰인 토큰이 표시됩니다. 값은 가이드의 tokens.css와 같습니다.</p>
+    </aside>
+  </div>
+</div>
+<script src="demo.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={type:'brand1',style:'solid',size:'xl',mode:'light',state:'default'};
+const STATES=[['default','Default'],['hovered','Hovered'],['pressed','Pressed'],['focused','Focused'],['loading','Loading'],['disabled','Disabled']];
+const SIZE={md:[32,8,'Label/Medium 13'],lg:[40,10,'Label/Medium 14'],xl:[48,12,'Label/Large 16'],x2:[56,16,'Label/X-Large 18']};
+const DESC={default:'화면에서 가장 중요한 행동 하나만 brand1 솔리드로 채웁니다. 나란히 놓인 ‘취소’는 아웃라인으로 물러나 있습니다.',
+ hovered:'포인터를 올리면 배경이 한 단계 진한 hovered 토큰으로 바뀝니다. 아웃라인·고스트는 회색 알파 오버레이를 덧씌웁니다.',
+ pressed:'누르는 동안에는 pressed 토큰으로 더 진해집니다. 색 전환은 100ms로 짧게 처리합니다.',
+ focused:'키보드로 이동하면 버튼 색은 그대로 두고 바깥에 Blue 링을 더합니다. 핑크를 포커스 표시에 쓰지 않아, 가장 중요한 행동과 지금 실행할 위치를 동시에 읽을 수 있습니다.',
+ loading:'요청을 보낸 뒤에는 라벨 자리에 스피너가 나타나고 버튼 너비는 그대로 유지됩니다. 처리 중에는 다시 누를 수 없습니다.',
+ disabled:'비활성은 disabled 토큰만 씁니다. 투명도를 임의로 낮추지 않아 라이트·다크 어디서든 같은 단계로 보입니다.'};
+const H={default:'핑크는 가장 중요한 행동 하나에만',hovered:'상태는 토큰 이름으로 구분합니다',pressed:'상태는 토큰 이름으로 구분합니다',focused:'포커스는 항상 Blue',loading:'누른 뒤의 상태까지 정의합니다',disabled:'비활성은 전용 토큰으로'};
+function tokens(){const t=S.type==='default'?'gray':S.type, st=S.state, solid=S.style==='solid';
+ const fam=t==='gray'?'accent-gray':'accent-'+t;
+ let bg,fg,bd;
+ if(solid){bg=st==='hovered'?`--token-bg-${fam}-hovered`:st==='pressed'?`--token-bg-${fam}-pressed`:st==='disabled'?`--token-bg-${fam}-disabled`:`--token-bg-${fam}-default`;
+   fg=t==='gray'?'--token-fg-default':'--token-fg-inverse-default';bd='—';}
+ else{bg=st==='hovered'?'--token-interaction-hovered':st==='pressed'?'--token-interaction-pressed':S.style==='outline'?'--token-elevated-surface-default':'transparent';
+   fg=st==='disabled'?'--token-fg-disabled':(t==='gray'?'--token-fg-default':t==='red'?'--token-fg-danger-default':`--token-fg-accent-${t}-default`);
+   bd=S.style==='ghost'?'—':st==='disabled'?'--token-border-disabled':`--token-border-${fam}-default`;}
+ if(st==='disabled'&&solid)fg='--token-fg-inverse-default';
+ const ring=st==='focused'?'--token-border-focused':'—';
+ return [['배경',bg],['글자',fg],['테두리',bd],['포커스 링',ring]];}
+function cls(state){return `btn ${S.size} t-${S.type}${S.style==='solid'?'':' '+S.style}${state&&state!=='default'?' is-'+state:''}`;}
+function render(){
+ $('#cv').classList.toggle('dark',S.mode==='dark');
+ $('#main').className=cls();$('#cancel').className=`btn ${S.size} outline t-default`;
+ const [h,px,ty]=SIZE[S.size];
+ $('#spec').innerHTML=`높이 <b>${h}px</b> · 좌우 여백 <b>${px}px</b> · 반경 <b>8px(radius-md)</b> · 테두리 <b>1.5px</b> · ${ty} <b>700</b>`;
+ $('#states').innerHTML=STATES.map(([k,n])=>`<figure data-k="${k}" aria-current="${k===S.state}"><button tabindex="-1" class="${cls(k)}"${k==='disabled'?' disabled':''}><span class="lbl">응모하기</span></button><figcaption>${n}</figcaption></figure>`).join('');
+ $('#stName').textContent=STATES.find(s=>s[0]===S.state)[1];
+ $('#h').textContent=H[S.state];$('#d').textContent=DESC[S.state];
+ const cs=getComputedStyle($('#cv'));
+ $('#tok').innerHTML=tokens().map(([k,v])=>{const c=v.startsWith('--')?cs.getPropertyValue(v).trim():'transparent';return `<div><dt>${k}</dt><i style="background:${v==='—'?'transparent':c};${v==='—'?'border-style:dashed':''}"></i><dd>${v}</dd></div>`}).join('');
+}
+seg($('#type'),v=>{S.type=v;render()});seg($('#style'),v=>{S.style=v;render()});seg($('#size'),v=>{S.size=v;render()});seg($('#mode'),v=>{S.mode=v;render()});
+$('#states').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;S.state=f.dataset.k;render()});
+const m=$('#main');
+m.addEventListener('click',()=>{if(m.classList.contains('is-loading'))return;m.classList.add('is-loading');m.setAttribute('aria-busy','true');S.state='loading';render();m.classList.add('is-loading');
+ setTimeout(()=>{m.classList.remove('is-loading');m.removeAttribute('aria-busy');S.state='default';render()},1500)});
+m.addEventListener('focus',()=>{if(m.matches(':focus-visible')){S.state='focused';render();m.focus()}});
+m.addEventListener('blur',()=>{if(S.state==='focused'){S.state='default';render()}});
+render();
+</script>
+</body>
+</html>

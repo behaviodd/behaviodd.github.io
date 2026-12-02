@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 테이블 열 너비 조절 · 메이크스타 디자인 시스템</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.canvas{background:var(--token-bg-default);padding:28px 20px;min-height:0}
+.tbl{width:100%;max-width:640px;background:var(--token-elevated-surface-default);border:1px solid var(--token-border-default);border-radius:var(--token-radius-lg);overflow:hidden;font-size:13px;line-height:18px;user-select:none}
+.tr{display:grid;grid-template-columns:var(--cols)}
+.th,.td{padding:10px 12px;position:relative;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thr{background:var(--token-bg-subtle)}
+.th{color:var(--token-fg-subtle);font-weight:600;display:flex;align-items:center;gap:4px;cursor:pointer;overflow:visible;transition:background 100ms}
+.th:hover{background:var(--token-interaction-hovered)}
+.th .ar{width:14px;height:14px;flex:none;opacity:.35}
+.th[aria-sort=ascending] .ar,.th[aria-sort=descending] .ar{opacity:1;color:var(--token-fg-default)}
+.th[aria-sort=descending] .ar{transform:rotate(180deg)}
+.th[aria-sort=ascending],.th[aria-sort=descending]{color:var(--token-fg-default)}
+.td{border-top:1px solid var(--token-border-subtle)}
+.td.n{text-align:right;font-variant-numeric:tabular-nums}
+/* 리사이즈 핸들: 보이는 선 3px, 잡는 영역 16px */
+.hd{position:absolute;top:0;bottom:0;right:-8px;width:16px;z-index:2;cursor:col-resize;display:grid;place-items:center}
+.hd::before{content:'';width:3px;height:100%;border-radius:2px;background:var(--token-border-selected);opacity:0;transition:opacity 100ms}
+.hd:hover::before{opacity:.45}
+.hd.drag::before{opacity:1}
+.show .hd{background:rgba(255,77,137,.14);outline:1px dashed rgba(255,77,137,.6);outline-offset:-1px}
+.legend{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--token-fg-subtle);letter-spacing:0}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#52525b;cursor:pointer}
+.chk input{accent-color:#ff4d89;width:16px;height:16px}
+.w{font:12px ui-monospace,Menlo,monospace;color:#71717a;letter-spacing:0}
+</style>
+</head>
+<body data-demo="table">
+<div class="wrap">
+  <div class="controls"><label class="chk"><input type="checkbox" id="show"> 잡을 수 있는 영역 보기(16px)</label><span class="sp"></span><span class="w" id="w"></span></div>
+  <div class="stage">
+    <div class="canvas">
+      <div style="width:100%;max-width:640px">
+        <div class="tbl ds" id="t" role="table" aria-label="주문 목록"></div>
+        <div class="legend"><span><i style="width:3px;height:12px;background:var(--token-border-selected);border-radius:2px"></i>보이는 선 3px</span><span><i style="width:16px;height:12px;background:rgba(255,77,137,.14);outline:1px dashed rgba(255,77,137,.6)"></i>잡는 영역 16px</span></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p class="kicker">INTERNAL · DATA TABLE</p>
+      <h2>보이는 선과 잡을 수 있는 영역을 따로</h2>
+      <p>열 경계는 평소에는 보이지 않다가, 포인터를 올리면 옅게, 끄는 동안에는 진하게 3px 선으로 나타납니다. 실제로 잡히는 영역은 16px이라 정확히 선 위를 노리지 않아도 됩니다.</p>
+      <ul><li>열 경계를 좌우로 끌어 너비를 바꿔 보세요.</li><li>헤더를 누르면 미정렬 → 오름차순 → 내림차순으로 바뀝니다. 포인터를 올린 상태(호버)와 정렬 방향은 따로 표시합니다.</li></ul>
+      <p class="tip">Figma 데이터 테이블 명세를 옮긴 예시입니다. 데이터 테이블은 아직 작업 중인 컴포넌트입니다.</p>
+    </aside>
+  </div>
+</div>
+<script src="demo.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const cols=[['주문번호',120,'t'],['상품',200,'t'],['수량',72,'n'],['결제 금액',120,'n'],['상태',100,'t']];
+let rows=[['A-1042','앨범 A 버전',2,32000,'배송 준비'],['A-1043','포토카드 세트',1,15000,'결제 완료'],['A-1044','앨범 B 버전',3,48000,'배송 중'],['A-1045','응원봉',1,52000,'결제 완료'],['A-1046','시즌 그리팅',1,38000,'배송 준비']];
+const W=cols.map(c=>c[1]);let sort={i:-1,d:0};
+const arrow='<svg class="ar" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 3v8M4 6l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function draw(){
+ const t=$('#t');t.style.setProperty('--cols',colsCss());
+ const r=[...rows];if(sort.i>=0&&sort.d)r.sort((a,b)=>(a[sort.i]>b[sort.i]?1:-1)*(sort.d===1?1:-1));
+ t.innerHTML=`<div class="tr thr" role="row">${cols.map((c,i)=>`<div class="th" role="columnheader" data-i="${i}" aria-sort="${sort.i===i&&sort.d?(sort.d===1?'ascending':'descending'):'none'}" style="${c[2]==='n'?'justify-content:flex-end':''}">${c[0]}${arrow}${i<cols.length-1?`<span class="hd" data-i="${i}" aria-hidden="true"></span>`:''}</div>`).join('')}</div>`+
+ r.map(x=>`<div class="tr" role="row">${x.map((v,i)=>`<div class="td ${cols[i][2]}" role="cell">${typeof v==='number'&&i===3?v.toLocaleString('ko-KR'):v}</div>`).join('')}</div>`).join('');
+ $('#w').textContent='열 너비 '+W.join(' · ');
+}
+let drag=null;
+function colsCss(){return W.map((w,i)=>i===W.length-1?`minmax(${w}px,1fr)`:w+'px').join(' ')}
+$('#t').addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;e.preventDefault();drag={i:+h.dataset.i,x:e.clientX,w:W[+h.dataset.i]};h.classList.add('drag');h.setPointerCapture(e.pointerId)});
+$('#t').addEventListener('pointermove',e=>{if(!drag)return;W[drag.i]=Math.max(64,Math.min(320,drag.w+e.clientX-drag.x));$('#t').style.setProperty('--cols',colsCss());$('#w').textContent='열 너비 '+W.join(' · ')});
+addEventListener('pointerup',()=>{if(!drag)return;drag=null;draw()});
+$('#t').addEventListener('click',e=>{if(e.target.closest('.hd'))return;const th=e.target.closest('.th');if(!th)return;const i=+th.dataset.i;sort=sort.i===i?{i,d:(sort.d+1)%3}:{i,d:1};draw()});
+$('#show').onchange=e=>$('#t').classList.toggle('show',e.target.checked);
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consumer · Internal 서피스 비교 · 메이크스타 디자인 시스템</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.canvas{min-height:640px;padding:24px}
+/* Consumer — 모바일 */
+.phone{width:360px;height:640px;border-radius:28px;background:var(--token-bg-default);border:1px solid var(--token-border-default);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.topnav{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 var(--token-spacing-md);background:var(--token-elevated-surface-default);border-bottom:1px solid var(--token-border-subtle)}
+.topnav b{font-size:16px;line-height:24px;flex:1;text-align:center;margin-right:24px}
+.c-scroll{flex:1;overflow:hidden;padding:var(--token-spacing-md);display:grid;gap:var(--token-spacing-md);align-content:start}
+.ev{background:var(--token-elevated-surface-default);border-radius:var(--token-radius-xl);overflow:hidden;border:1px solid var(--token-border-default)}
+.ev .ph{height:176px;background:var(--token-bg-accent-brand1-subtlest);display:grid;place-items:center;color:var(--token-fg-accent-brand1-default)}
+.ev .bd{padding:var(--token-spacing-md);display:grid;gap:var(--token-spacing-sm)}
+.ev h3{font-size:18px;line-height:28px}
+.ev .meta{color:var(--token-fg-subtle);font-size:13px;line-height:18px}
+.rowk{display:flex;gap:var(--token-spacing-xs);flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;line-height:20px;background:var(--token-elevated-surface-default);border:1px solid var(--token-border-default);border-radius:var(--token-radius-xl);padding:var(--token-spacing-md)}
+.kv dt{color:var(--token-fg-subtle)}.kv dd{margin:0;text-align:right;font-weight:600}
+.c-foot{flex:none;padding:var(--token-spacing-sm) var(--token-spacing-md) var(--token-spacing-md);background:var(--token-elevated-surface-default);border-top:1px solid var(--token-border-subtle)}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--token-border-subtle);font-size:16px;line-height:24px}
+.opt:last-of-type{border-bottom:0}
+.radio{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--token-border-accent-gray-default);flex:none;display:grid;place-items:center}
+.opt[aria-checked=true] .radio{border-color:var(--token-bg-accent-brand1-default);background:var(--token-bg-accent-brand1-default)}
+.opt[aria-checked=true] .radio::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--token-fg-inverse-default)}
+.opt small{margin-left:auto;color:var(--token-fg-subtle);font-size:13px}
+.sheet h4,.dialog h4{font-size:18px;line-height:28px;margin-bottom:var(--token-spacing-xs)}
+.sheet p,.dialog p{color:var(--token-fg-subtle);font-size:14px;line-height:20px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--token-spacing-sm);margin-top:var(--token-spacing-md)}
+
+/* Internal — 데스크톱 */
+.desk{width:100%;max-width:640px;height:440px;border-radius:12px;border:1px solid var(--token-border-default);background:var(--token-bg-default);overflow:hidden;position:relative;display:grid;grid-template-columns:148px 1fr}
+.side{background:var(--token-elevated-surface-default);border-right:1px solid var(--token-border-default);padding:var(--token-spacing-md) var(--token-spacing-sm);display:grid;gap:2px;align-content:start;font-size:13px;line-height:18px}
+.side .logo{font-weight:700;font-size:14px;padding:0 8px 12px}
+.side a{display:block;padding:8px;border-radius:var(--token-radius-md);color:var(--token-fg-subtle);text-decoration:none;font-weight:600}
+.side a[aria-current]{background:var(--token-bg-accent-brand1-subtlest);color:var(--token-fg-accent-brand1-default)}
+.main{padding:var(--token-spacing-md);display:grid;gap:var(--token-spacing-md);align-content:start;min-width:0}
+.mh{display:flex;align-items:center;gap:var(--token-spacing-sm)}
+.mh b{font-size:16px;line-height:24px;flex:1}
+table{width:100%;border-collapse:collapse;background:var(--token-elevated-surface-default);border:1px solid var(--token-border-default);border-radius:var(--token-radius-lg);overflow:hidden;font-size:13px;line-height:18px}
+th{background:var(--token-bg-subtle);color:var(--token-fg-subtle);font-weight:600;text-align:left;padding:8px}
+td{padding:8px;border-top:1px solid var(--token-border-subtle)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr[aria-selected=true] td{background:var(--token-bg-accent-brand1-subtlest)}
+.cb{width:16px;height:16px;border-radius:var(--token-radius-sm);border:1.5px solid var(--token-border-accent-gray-default);display:inline-grid;place-items:center;vertical-align:middle;background:var(--token-elevated-surface-default);cursor:pointer;padding:0}
+[aria-selected=true] .cb,.cb.on{background:var(--token-bg-accent-brand1-default);border-color:var(--token-bg-accent-brand1-default)}
+[aria-selected=true] .cb::after,.cb.on::after{content:'';width:8px;height:5px;border:2px solid var(--token-fg-inverse-default);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.dialog .acts{grid-template-columns:none;display:flex;justify-content:flex-end}
+
+/* 비교표 */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;border:0;font-size:12.5px;line-height:18px;background:none}
+.cmp th,.cmp td{padding:7px 8px;border:0;border-top:1px solid #eceef0;background:none;text-align:left;vertical-align:top}
+.cmp th{color:#a1a1aa;font-weight:700;font-size:11.5px;width:64px;letter-spacing:0}
+.cmp td{color:#a1a1aa;transition:color .2s,background .2s}
+.cmp td.on{color:#18181b;font-weight:600;background:#fdf2f7}
+.cmp thead td{font-weight:700;color:#a1a1aa;border-top:0}
+.cmp thead td.on{color:#ff4d89;background:none}
+.shared{font-size:12.5px;line-height:19px;color:#52525b;padding:10px 12px;border-radius:12px;background:#f4f4f5}
+.shared b{color:#18181b}
+</style>
+</head>
+<body data-demo="surface">
+<div class="wrap">
+  <div class="controls">
+    <div class="seg" id="sf"><button data-v="consumer" aria-pressed="true">Consumer · 커머스 화면</button><button data-v="internal" aria-pressed="false">Internal · 운영 화면</button></div>
+  </div>
+  <div class="stage">
+    <div class="canvas">
+      <!-- Consumer -->
+      <div class="phone ds" id="consumer">
+        <div class="topnav"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>쇼핑</b></div>
+        <div class="c-scroll">
+          <div class="ev">
+            <div class="ph"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+            <div class="bd">
+              <div class="rowk"><span class="badge">단독 특전</span><span class="badge gray">예약 판매</span></div>
+              <h3>정규 2집 앨범</h3>
+              <p class="meta">35,000원 · 12.18 순차 출고</p>
+            </div>
+          </div>
+          <dl class="kv"><dt>배송</dt><dd>국내·해외 배송</dd><dt>구매 제한</dt><dd>1인 5개</dd></dl>
+        </div>
+        <div class="c-foot"><button class="btn xl block" id="cOpen"><span class="lbl">구매하기</span></button></div>
+        <div class="layer" id="cLayer">
+          <div class="blanket" data-close></div>
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+            <div class="grab"></div>
+            <h4 id="sh-t">옵션을 선택해 주세요</h4>
+            <p>버전마다 포토카드 구성이 다릅니다.</p>
+            <div role="radiogroup" style="margin-top:8px" id="opts">
+              <div class="opt" role="radio" aria-checked="true" tabindex="0"><span class="radio"></span>A 버전<small>35,000원</small></div>
+              <div class="opt" role="radio" aria-checked="false" tabindex="-1"><span class="radio"></span>B 버전<small>35,000원</small></div>
+            </div>
+            <div class="acts"><button class="btn xl outline t-default" id="cCart"><span class="lbl">장바구니 담기</span></button><button class="btn xl" id="cGo"><span class="lbl">구매하기</span></button></div>
+          </div>
+        </div>
+      </div>
+      <!-- Internal -->
+      <div class="desk ds" id="internal" hidden>
+        <nav class="side" aria-label="운영 메뉴"><div class="logo">운영 어드민</div><a href="#">주문</a><a href="#" aria-current="page">정산</a><a href="#">이벤트</a><a href="#">상품</a></nav>
+        <div class="main">
+          <div class="mh"><b>정산 대기</b><button class="btn lg outline t-default" id="iReject"><span class="lbl">정산 반려</span></button><button class="btn lg" id="iOpen"><span class="lbl">정산 승인</span></button></div>
+          <table>
+            <thead><tr><th style="width:28px"><button class="cb on" aria-label="전체 선택" id="all"></button></th><th>이벤트</th><th>판매처</th><th style="text-align:right">정산 금액</th></tr></thead>
+            <tbody id="rows">
+              <tr aria-selected="true"><td><button class="cb" aria-label="선택"></button></td><td>정규 2집 앨범</td><td>공식몰</td><td class="n">1,240,000</td></tr>
+              <tr aria-selected="true"><td><button class="cb" aria-label="선택"></button></td><td>영상통화 응모 이벤트</td><td>공식몰</td><td class="n">860,500</td></tr>
+              <tr aria-selected="true"><td><button class="cb" aria-label="선택"></button></td><td>펀딩 프로젝트</td><td>제휴몰</td><td class="n">312,000</td></tr>
+              <tr aria-selected="false"><td><button class="cb" aria-label="선택"></button></td><td>공식 응원봉</td><td>공식몰</td><td class="n">2,015,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="layer" id="iLayer" style="position:absolute;inset:0;pointer-events:none">
+          <div class="blanket" data-close></div>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dg-t">
+            <h4 id="dg-t"><span id="cnt">3</span>건을 정산 승인할까요?</h4>
+            <p>승인하면 판매처에 정산 예정일이 안내됩니다.</p>
+            <div class="acts"><button class="btn lg outline t-default" data-close><span class="lbl">취소</span></button><button class="btn lg" id="iGo"><span class="lbl">정산 승인</span></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p class="kicker" id="k">CONSUMER</p>
+      <h2 id="h">팬이 휴대폰에서 한 가지 행동에 집중합니다</h2>
+      <p id="d">‘응모하기’를 누르면 아래에서 바텀시트가 열리고, 같은 자리에서 버전을 고른 뒤 응모를 마칩니다.</p>
+      <table class="cmp" aria-label="서피스별 기준">
+        <thead><tr><th></th><td data-s="consumer">Consumer</td><td data-s="internal">Internal</td></tr></thead>
+        <tbody>
+          <tr><th>디바이스</th><td data-s="consumer">모바일 · 낮은 밀도</td><td data-s="internal">데스크톱 · 높은 밀도</td></tr>
+          <tr><th>1차 행동</th><td data-s="consumer">1개(단일 CTA)</td><td data-s="internal">여러 개 허용</td></tr>
+          <tr><th>모달</th><td data-s="consumer">BottomSheet</td><td data-s="internal">Dialog</td></tr>
+          <tr><th>버튼 높이</th><td data-s="consumer">48px</td><td data-s="internal">40px</td></tr>
+          <tr><th>내비</th><td data-s="consumer">TopNav · BottomNav</td><td data-s="internal">사이드바</td></tr>
+          <tr><th>라벨</th><td data-s="consumer">구매하기 · 응모하기</td><td data-s="internal">정산 승인 · 정산 반려</td></tr>
+        </tbody>
+      </table>
+      <p class="shared"><b>두 화면이 공유하는 것</b> — 시맨틱 토큰, 핑크 CTA는 화면당 1개, 키보드 포커스는 Blue 링, 처리 중 버튼은 스피너로 재클릭 차단.</p>
+      <p class="tip">버튼을 눌러 시트와 다이얼로그를 열어 보세요. Tab 키로 이동하면 포커스 링이 보입니다.</p>
+    </aside>
+  </div>
+</div>
+<script src="demo.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const copy={consumer:['CONSUMER','사용자는 휴대폰에서 한 가지 행동에 집중합니다','상품 페이지에서 ‘구매하기’를 누르면 아래에서 바텀시트가 열리고, 같은 자리에서 옵션을 고른 뒤 구매로 이어집니다.'],
+ internal:['INTERNAL','운영자는 데스크톱에서 여러 행을 비교하고 처리합니다','행을 골라 ‘정산 승인’을 누르면 화면 가운데에 다이얼로그가 열리고, 처리할 건수를 확인한 뒤 승인합니다.']};
+function setS(v){$('#consumer').hidden=v!=='consumer';$('#internal').hidden=v!=='internal';
+ const [k,h,d]=copy[v];$('#k').textContent=k;$('#h').textContent=h;$('#d').textContent=d;
+ document.querySelectorAll('.cmp [data-s]').forEach(td=>td.classList.toggle('on',td.dataset.s===v));}
+seg($('#sf'),setS);setS('consumer');
+function layer(l,open){l.classList.toggle('open',open);l.style.pointerEvents=open?'auto':'none';}
+function busy(b,ms,done){b.classList.add('is-loading');b.setAttribute('aria-busy','true');b.disabled=false;b.onclick=null;
+ const lock=e=>{e.preventDefault();e.stopImmediatePropagation()};b.addEventListener('click',lock,true);
+ setTimeout(()=>{b.classList.remove('is-loading');b.removeAttribute('aria-busy');b.removeEventListener('click',lock,true);done()},ms);}
+// consumer
+const cL=$('#cLayer');cL.style.cssText='position:absolute;inset:0;pointer-events:none';
+$('#cOpen').onclick=()=>layer(cL,true);
+cL.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',()=>layer(cL,false)));
+$('#opts').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;$('#opts').querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-checked',x===o);x.tabIndex=x===o?0:-1})});
+$('#cCart').onclick=()=>{layer(cL,false);toast($('#consumer'),'장바구니에 담았어요')};
+$('#cGo').addEventListener('click',function h(){if(this.classList.contains('is-loading'))return;busy(this,1200,()=>{layer(cL,false);toast($('#consumer'),'주문서로 이동합니다')})});
+// internal
+const iL=$('#iLayer');
+const sel=()=>[...document.querySelectorAll('#rows tr')].filter(r=>r.getAttribute('aria-selected')==='true').length;
+$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;tr.setAttribute('aria-selected',tr.getAttribute('aria-selected')!=='true');const n=sel();$('#iOpen').disabled=!n;$('#iReject').disabled=!n;$('#all').classList.toggle('on',n===4)});
+$('#all').onclick=()=>{const on=sel()!==4;document.querySelectorAll('#rows tr').forEach(r=>r.setAttribute('aria-selected',on));$('#all').classList.toggle('on',on);$('#iOpen').disabled=!on;$('#iReject').disabled=!on};
+$('#iOpen').onclick=()=>{$('#cnt').textContent=sel();layer(iL,true)};
+$('#iReject').onclick=()=>toast($('#internal'),'반려 사유 입력 단계로 이동합니다');
+iL.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',()=>layer(iL,false)));
+$('#iGo').addEventListener('click',function(){if(this.classList.contains('is-loading'))return;busy(this,1200,()=>{layer(iL,false);const n=sel();document.querySelectorAll('#rows tr[aria-selected=true]').forEach(r=>r.remove());$('#all').classList.remove('on');$('#iOpen').disabled=true;$('#iReject').disabled=true;toast($('#internal'),n+'건을 정산 승인했어요')})});
+addEventListener('keydown',e=>{if(e.key==='Escape'){layer(cL,false);layer(iL,false)}});
+</script>
+</body>
+</html>
