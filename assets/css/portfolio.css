@@ -472,7 +472,9 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose > figure:not([class]) > img {
   display: block; width: auto; max-width: 100%; height: auto; margin-inline: auto;
 }
-.prose > p > a:only-child { display: block; }
+/* 이미지를 감싼 링크만 블록으로. :only-child는 텍스트 노드를 세지 않아서
+   "문장 중간에 링크 하나" 짜리 문단까지 전부 블록이 되고 있었습니다. */
+.prose > p > a:only-child:has(> img:only-child) { display: block; }
 /* 화면 여러 장을 나란히 놓는 줄. 컨테이너 폭으로 넓히고 가운데 정렬합니다.
    좁은 화면에서는 가로 스크롤 대신 줄바꿈 — 가운데 정렬과 overflow를 같이 쓰면
    넘친 왼쪽이 잘려 닿지 않는 문제가 있습니다. */
@@ -586,3 +588,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .ds-table b.er { color: #b03030; font-weight: 700; }
 .ds-table span.lg { color: var(--muted); font-size: 11px; margin-left: 4px; font-weight: 400; }
 .ds-table b.x { color: #b03030; font-weight: 700; }
+/* 정량 블록을 '만든 것'과 '달라진 것'으로 가르는 묶음 제목 */
+.ds-stats h4 { grid-column: 1 / -1; margin: 6px 0 -2px; font-size: .9rem; font-weight: 700;
+  color: var(--muted); letter-spacing: .02em; }
+.ds-stats h4 + div, .ds-stats h4 { scroll-margin-top: 0; }
