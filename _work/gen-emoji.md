@@ -47,6 +47,64 @@ frame: /assets/frames/gen-emoji.jpg
 
 업무에서 프로덕트를 개편하면서 아이콘 전반을 3D로 바꿀 때 이 도구를 썼습니다. 매일 여는 도구는 아니지만, 아이콘을 한꺼번에 새 스타일로 옮겨야 하는 시점에 필요한 도구였습니다. 여러 개를 따로 만들어도 한 세트로 보여야 한다는 조건이 이때 가장 중요했습니다.
 
+<figure class="fig icon-grid">
+<div class="icon-grid-items">
+  <img src="/assets/images/gen-emoji/icons/alert.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/arrow-left.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/balloon.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/bubbleheart.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/cake.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/calendar.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/cancel-circle.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/cat.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/chair.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/check-circle.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/check-in.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/checkin.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/chevron-left.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/close.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/clover.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/comment.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/cs-headphone.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/do-not-disturb.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/empty-shopping-bag.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/fruitdrink.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/gun.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/hamberger.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/hamberger2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/headphone.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/heartbubble.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/heartcandy.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/hourglass.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/letter.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/lined.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/lock.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/meki.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/minus-circle.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/msbadge.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/name.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/party.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/plus-circle.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/potato.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/ricebuger.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/speaker.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/star.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/takeoutcoffee.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/thumbs-up.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/ticket.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-clear-night.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-mostly-cloudy.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-overcast.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-partly-cloudy-day.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-partly-cloudy-night.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-rain.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-shower.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-sun.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/weather-thunderstorm.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+</div>
+<figcaption>이 도구로 만들어 실제로 쓴 아이콘 52개입니다. 얼굴·음식·날씨·상태 표시처럼 성격이 다른 대상이 섞여 있는데도, 빛의 방향과 재질·단순화 정도가 같아 한 세트로 읽힙니다. 세트를 맞추는 일이 한 장을 잘 만드는 일보다 어려웠습니다.</figcaption>
+</figure>
+
 <div class="shots">
   <img src="/assets/images/gen-emoji/product-signup-complete.jpg" alt="가입 완료 화면. 분홍·흰색 줄무늬 폭죽에서 색종이가 터지는 3D 아이콘" style="height:360px;border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
   <img src="/assets/images/gen-emoji/product-error.jpg" alt="일시적인 오류 화면. 분홍색 원 안에 흰 느낌표가 있는 3D 아이콘" style="height:360px;border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
@@ -167,7 +225,7 @@ frame: /assets/frames/gen-emoji.jpg
 
 ## 레퍼런스 세트
 
-Microsoft Fluent Emoji 3D PNG 200개. 키워드 · 카테고리 · 형태 · 무드 · 색 · 표시 라벨로 검색하고, 매칭된 자산은 최대 3개까지 캔버스에 합성해 참조로 넘깁니다.
+Microsoft Fluent Emoji 3D PNG 200개를 39개 카테고리(얼굴 32 · 제스처 13 · 자연 11 · 동물 11 · 커머스 10 …)로 라벨링했습니다. 키워드 · 카테고리 · 형태 · 무드 · 색 · 표시 라벨로 검색하고, 매칭된 자산은 최대 3개까지 캔버스에 합성해 참조로 넘깁니다.
 
 ## 첨부 이미지 2단계 분석
 

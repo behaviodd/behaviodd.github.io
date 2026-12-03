@@ -454,6 +454,12 @@ pre, code, kbd, samp { font-family: var(--mono); }
    넘친 왼쪽이 잘려 닿지 않는 문제가 있습니다. */
 .prose .shots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; margin: 2rem 0 .75rem; width: var(--wide); margin-left: calc(50% - var(--wide) / 2); }
 .prose .shots img { max-width: 100%; height: auto; }
+/* 아이콘 세트 한눈에 보기. 흰 배경 정사각 이미지를 촘촘히 붙여 한 장처럼 읽히게 합니다. */
+.prose .icon-grid { width: var(--wide); margin-left: calc(50% - var(--wide) / 2); }
+/* 칸 사이 선은 컨테이너 배경이 아니라 칸마다 그립니다 —
+   배경으로 그리면 마지막 줄 빈칸까지 회색으로 남습니다. */
+.icon-grid-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr)); gap: 0; }
+.icon-grid-items img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
 /* {: .text} 본문 폭 · {: .narrow} 한 단(390px).
    위 :has() 규칙보다 명시도가 높아야 덮어쓸 수 있어 :has()를 함께 씁니다. */
 .prose > p.text:has(> img:only-child),
