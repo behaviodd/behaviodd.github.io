@@ -10,6 +10,17 @@
 <li class="card{% if panel %} is-panel{% endif %}"{% if panel %} data-tint="{{ panel }}"{% endif %} data-reveal>
   <a href="{{ include.url | relative_url }}">
     {%- unless panel -%}
+    {%- comment -%} thumb_cycle가 있으면 정지 이미지 대신 세 벌이 돌아가는 썸네일 {%- endcomment -%}
+    {%- if include.item.thumb_cycle -%}
+    <div class="card-thumb is-cycle" style="--cycle-sets: {{ include.item.thumb_cycle | size }}">
+      {%- for set in include.item.thumb_cycle -%}
+      <div class="cycle-set" style="--i: {{ forloop.index0 }}">
+        {%- for src in set -%}<img src="{{ src | relative_url }}" alt="" width="240" height="240" loading="lazy" decoding="async">{%- endfor -%}
+      </div>
+      {%- endfor -%}
+      <span class="visually-hidden">{{ include.item.cover_alt | default: include.item.alt | escape }}</span>
+    </div>
+    {%- else -%}
     <div class="card-thumb"{% if include.item.tint %} data-tint="{{ include.item.tint }}"{% endif %}>
       {%- if cover_ext == 'png' -%}
       {%- assign base = cover | replace: '.png', '' -%}
@@ -20,6 +31,7 @@
       {%- comment -%} 호버하면 교차 전환되는 두 번째 화면. 첫 호버 때 JS가 src를 채웁니다. {%- endcomment -%}
       {%- if include.item.frame %}<img class="card-frame" data-src="{{ include.item.frame | relative_url }}" width="1500" height="1000" alt="" aria-hidden="true" decoding="async">{% endif -%}
     </div>
+    {%- endif -%}
     {%- endunless -%}
     <h3><span class="u">{{ include.item.card_title | default: include.item.title | escape }}</span></h3>
     {%- comment -%}

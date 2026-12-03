@@ -13,6 +13,10 @@ order: 2
 card_year: "2026"
 tags: ["with LLM", "프로토타이핑"]
 frame: /assets/frames/gen-emoji.jpg
+thumb_cycle:
+  - ["/assets/images/gen-emoji/icons/party.jpg", "/assets/images/gen-emoji/icons/cake.jpg", "/assets/images/gen-emoji/icons/star.jpg"]
+  - ["/assets/images/gen-emoji/icons/cat.jpg", "/assets/images/gen-emoji/icons/headphone.jpg", "/assets/images/gen-emoji/icons/takeoutcoffee.jpg"]
+  - ["/assets/images/gen-emoji/icons/ticket.jpg", "/assets/images/gen-emoji/icons/lock.jpg", "/assets/images/gen-emoji/icons/weather-sun.jpg"]
 ---
 
 > 바이브 코딩 시리즈 · 6편 중 5편
