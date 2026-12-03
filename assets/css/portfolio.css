@@ -300,7 +300,8 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
   /* figma.com/ko-kr/blog 실측 그리드: 390px 단 4개 + 24px 간격 */
   --gutter: 24px;
   --unit: 390px;          /* 카드 1단 */
-  --col: 804px;           /* 본문 = 2단 (390*2 + 24) */
+  --col: 1218px;          /* 본문 = 3단 (390*3 + 24*2). 오른쪽 1단은 주석 자리 */
+  --measure: 860px;       /* 캡션처럼 짧게 읽는 글의 폭 */
   --shell: 1632px;        /* 전체 = 4단 (390*4 + 24*3) */
 }
 html { background: var(--paper); color: var(--ink); font: 17px/1.75 var(--ui); -webkit-font-smoothing: antialiased; }
@@ -396,7 +397,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .standfirst { font: 400 clamp(16px, 1.3vw, 17.5px)/1.75 var(--ui); color: var(--muted); }
 .cover { width: min(100%, var(--col)); max-width: none; margin: 10px 0 44px; border-radius: 0; background: var(--paper-2); }
 .prose, .story-end { width: min(100%, var(--col)); }
-.prose { font: 400 18px/1.8 var(--ui); color: var(--ink-2); letter-spacing: -0.012em; word-break: keep-all; overflow-wrap: anywhere; }
+.prose { font: 400 19px/1.85 var(--ui); color: var(--ink-2); letter-spacing: -0.012em; word-break: keep-all; overflow-wrap: anywhere; }
 .post .prose { border-top: 1px solid var(--rule); padding-top: 26px; }
 .prose h2, .prose h1 { font: 700 clamp(21px, 1.9vw, 25px)/1.4 var(--ui); letter-spacing: -0.035em; color: var(--ink); }
 .prose h3 { font: 700 18px/1.5 var(--ui); letter-spacing: -0.025em; color: var(--ink); }
@@ -415,7 +416,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose .fig--wide   { width: min(var(--shell), calc(100vw - 2 * var(--gutter))); }
 .prose .fig--text   { width: 100%; }
 .prose .fig--narrow { width: min(100%, var(--unit)); }
-.prose .fig figcaption { margin: .85rem 0 0; width: min(100%, var(--col)); font-size: 14px; line-height: 1.6; color: var(--muted); }
+.prose .fig figcaption { margin: .85rem 0 0; width: min(100%, var(--measure)); font-size: 14px; line-height: 1.6; color: var(--muted); }
 /* 플레인 마크다운 이미지도 기본은 넓은 단. {: .text} / {: .narrow} 로 줄입니다.
    부모 <p>가 본문 폭이라 전역 max-width: 100%에 걸립니다 — none으로 풀어야 넓어집니다. */
 .prose > p > img:only-child { display: block; width: min(var(--shell), calc(100vw - 2 * var(--gutter))); max-width: none; height: auto; margin-inline: 0; }
@@ -423,7 +424,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose > p.narrow > img:only-child { width: min(100%, var(--unit)); max-width: var(--unit); }
 /* 손으로 쓴 기존 figure 19곳도 같은 규칙을 따릅니다 */
 .wide-figure { width: min(var(--shell), calc(100vw - 2 * var(--gutter))); left: auto; transform: none; margin: 2.25rem 0 2.5rem; }
-.wide-figure figcaption { margin-inline: 0; width: min(100%, var(--col)); max-width: none; }
+.wide-figure figcaption { margin-inline: 0; width: min(100%, var(--measure)); max-width: none; }
 
 /* 오른쪽 여백 주석 */
 .marginnote { margin: 2rem 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.65; color: var(--muted); }
