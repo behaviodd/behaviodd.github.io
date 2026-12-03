@@ -13,6 +13,7 @@ cover_alt: 배송지 등록 화면의 국문과 중문 예시. 같은 위치에�
 description: 해외 배송 주문서에서 반복되던 주소 중복 표기와 송장 주소 잘림 문제를 국가별 입력 방식과 영문 주소 확인 절차로 개선했습니다.
 tags: ["정책 기획", "커머스"]
 tint: sand
+frame: /assets/frames/global-address.jpg
 ---
 
 ## 프로젝트 개요

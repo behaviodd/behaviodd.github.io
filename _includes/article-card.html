@@ -17,6 +17,8 @@
       {%- else -%}
       <img src="{{ cover | relative_url }}" sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 33vw" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
       {%- endif -%}
+      {%- comment -%} 호버하면 교차 전환되는 두 번째 화면. 첫 호버 때 JS가 src를 채웁니다. {%- endcomment -%}
+      {%- if include.item.frame %}<img class="card-frame" data-src="{{ include.item.frame | relative_url }}" width="1500" height="1000" alt="" aria-hidden="true" decoding="async">{% endif -%}
     </div>
     {%- endunless -%}
     <h3><span class="u">{{ include.item.card_title | default: include.item.title | escape }}</span></h3>

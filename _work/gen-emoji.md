@@ -12,6 +12,7 @@ cover_alt: 같은 조명과 재질로 생성한 분홍색 하트 풍선, 꽃다�
 order: 2
 card_year: "2026"
 tags: ["with LLM", "프로토타이핑"]
+frame: /assets/frames/gen-emoji.jpg
 ---
 
 > 바이브 코딩 시리즈 · 6편 중 5편

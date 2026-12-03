@@ -12,6 +12,7 @@ cover_alt: 메이크스타 디자인 시스템 가이드의 버튼 페이지와 
 description: 메이크스타 공식몰의 사용자 커머스 페이지와 주문·정산을 처리하는 어드민을 하나의 컴포넌트로 묶은 디자인 시스템입니다. Figma에서 정한 상태와 규칙을 LLM이 읽는 design.md와 동작하는 가이드로 옮겨 전사에 배포했고, 디자인·개발과 관계없는 팀도 AX 전환 과정에서 같은 기준을 쓰게 됐습니다.
 tags: ["with LLM", "UX 라이팅", "디자인 시스템"]
 tint: blue
+frame: /assets/frames/makestar-design-system.jpg
 ---
 
 ## 프로젝트 개요
