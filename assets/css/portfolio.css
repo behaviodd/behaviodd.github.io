@@ -344,22 +344,28 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card-frame { position: absolute; inset: 0; opacity: 0; transition: opacity .45s cubic-bezier(.8, 0, .2, 1); }
 .card a:hover .card-frame, .card a:focus-visible .card-frame { opacity: 1; }
-.card-thumb[data-tint="blue"]  { background: #ecf1fa; }
-.card-thumb[data-tint="sand"]  { background: #f6f2e9; }
-.card-thumb[data-tint="green"] { background: #ecf3ed; }
-.card-thumb[data-tint="pink"]  { background: #faeef1; }
-.card-thumb[data-tint="lilac"] { background: #f1eef8; }
+/* 틴트 5색. 썸네일에서는 이미지 로딩 전 자리색으로만 보이고,
+   텍스트만 있는 패널 카드에서는 면 전체를 칠하므로 가시성 기준으로 잡았습니다. */
+.card-thumb[data-tint="blue"]  { background: #c3d4f7; }
+.card-thumb[data-tint="sand"]  { background: #efe0bf; }
+.card-thumb[data-tint="green"] { background: #c7e4cf; }
+.card-thumb[data-tint="pink"]  { background: #f8cddd; }
+.card-thumb[data-tint="lilac"] { background: #d9cdf3; }
 
 /* 이미지 없이 컬러 패널에 제목만 넣는 카드 (front matter의 panel: <색>).
    그리드 칸을 꽉 채워 이미지 카드와 높이가 어긋나지 않게 합니다. */
 .card.is-panel a { height: 100%; padding: clamp(22px, 2.2vw, 30px); box-sizing: border-box; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.055); align-content: start; }
 .card.is-panel h3 { font-size: clamp(22px, 2.1vw, 30px); }
-.card.is-panel[data-tint="blue"]  a { background: #ecf1fa; }
-.card.is-panel[data-tint="sand"]  a { background: #f6f2e9; }
-.card.is-panel[data-tint="green"] a { background: #ecf3ed; }
-.card.is-panel[data-tint="pink"]  a { background: #faeef1; }
-.card.is-panel[data-tint="lilac"] a { background: #f1eef8; }
-.card.is-panel .chip { border-color: rgba(0,0,0,.2); }
+.card.is-panel[data-tint="blue"]  a { background: #c3d4f7; }
+.card.is-panel[data-tint="sand"]  a { background: #efe0bf; }
+.card.is-panel[data-tint="green"] a { background: #c7e4cf; }
+.card.is-panel[data-tint="pink"]  a { background: #f8cddd; }
+.card.is-panel[data-tint="lilac"] a { background: #d9cdf3; }
+/* 채운 칩(.chip--lead)은 배경이 잉크색이라 글자색을 건드리면 안 됩니다 —
+   건드렸다가 검정 위 검정(대비 1.1:1)이 됐었습니다. 테두리 칩만 진하게. */
+.card.is-panel .chip:not(.chip--lead) { border-color: rgba(0,0,0,.3); color: var(--ink-2); }
+/* 채도 있는 면 위에서는 muted(#6b6b6b)가 4.5:1에 못 미쳐 한 단계 진하게 */
+.card.is-panel .card-dek, .card.is-panel .card-date { color: var(--ink-2); }
 .card h3 { margin: 0; font: 450 clamp(21px, 1.95vw, 28px)/1.18 var(--ui); letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .card-date { margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .card-by { margin: 5px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
@@ -402,6 +408,8 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose h2, .prose h1 { font: 700 clamp(21px, 1.9vw, 25px)/1.4 var(--ui); letter-spacing: -0.035em; color: var(--ink); }
 .prose h3 { font: 700 18px/1.5 var(--ui); letter-spacing: -0.025em; color: var(--ink); }
 .prose strong, .prose b { color: var(--ink); font-weight: 700; }
+/* 인라인 코드는 배경을 깔아 본문과 구분합니다 (코드블록 안쪽은 제외) */
+.prose :not(pre) > code { padding: .1em .38em; border-radius: 4px; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); font-size: .9em; word-break: break-all; }
 .prose a { text-decoration-color: var(--rule-2); }
 .prose a:hover { color: var(--ink); text-decoration-color: var(--signal); }
 .prose blockquote { border-left: 3px solid var(--rule-2); color: var(--muted); font-style: normal; }
@@ -426,11 +434,29 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose .fig--text   { width: 100%; }
 .prose .fig--narrow { width: min(100%, var(--unit)); }
 .prose .fig figcaption { margin: .85rem auto 0; width: min(100%, var(--col)); font-size: 14px; line-height: 1.6; color: var(--muted); }
-/* 플레인 마크다운 이미지도 기본은 넓은 단. {: .text} / {: .narrow} 로 줄입니다.
-   부모 <p>가 본문 폭이라 전역 max-width: 100%에 걸립니다 — none으로 풀어야 넓어집니다. */
-.prose > p > img:only-child { display: block; width: var(--wide); max-width: none; height: auto; margin-left: calc(50% - var(--wide) / 2); }
-.prose > p.text > img:only-child { width: 100%; max-width: 100%; margin-left: 0; }
-.prose > p.narrow > img:only-child { width: min(100%, var(--unit)); max-width: var(--unit); margin-left: 0; }
+/* 그림은 별도 처리 없이 컨테이너 폭에 맞습니다.
+   그림 자체가 아니라 그림을 감싼 문단·figure를 컨테이너 폭으로 넓히고,
+   그림은 그 안에서 가운데 정렬합니다. 그래야 원본보다 크게 늘어나
+   흐려지는 일 없이(width:auto) 어떤 크기의 그림도 가운데에 옵니다. */
+.prose > p:has(> img:only-child),
+.prose > p:has(> a:only-child > img:only-child),
+.prose > figure:not([class]) {
+  width: var(--wide); margin-left: calc(50% - var(--wide) / 2);
+}
+.prose > p > img:only-child,
+.prose > p > a:only-child > img:only-child,
+.prose > figure:not([class]) > img {
+  display: block; width: auto; max-width: 100%; height: auto; margin-inline: auto;
+}
+.prose > p > a:only-child { display: block; }
+/* {: .text} 본문 폭 · {: .narrow} 한 단(390px).
+   위 :has() 규칙보다 명시도가 높아야 덮어쓸 수 있어 :has()를 함께 씁니다. */
+.prose > p.text:has(> img:only-child),
+.prose > p.narrow:has(> img:only-child) { width: auto; margin-left: 0; }
+.prose > p.text > img:only-child { max-width: 100%; }
+.prose > p.narrow > img:only-child { max-width: var(--unit); }
+/* 본문 폭보다 좁은 그림은 본문 단 안에서 가운데로 */
+.prose .fig--narrow, .prose .design-detail { margin-inline: auto; }
 /* 손으로 쓴 기존 figure 19곳도 같은 규칙을 따릅니다 */
 .wide-figure { width: var(--wide); left: auto; transform: none; margin: 2.25rem 0 2.5rem; margin-left: calc(50% - var(--wide) / 2); }
 .wide-figure figcaption { margin-inline: auto; width: min(100%, var(--col)); max-width: none; }
