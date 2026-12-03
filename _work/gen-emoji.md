@@ -49,60 +49,20 @@ frame: /assets/frames/gen-emoji.jpg
 
 <figure class="fig icon-grid">
 <div class="icon-grid-items">
-  <img src="/assets/images/gen-emoji/icons/alert.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/arrow-left.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/balloon.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/bubbleheart.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/cake.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/calendar.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/cancel-circle.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/cat.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/chair.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/check-circle.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/check-in.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/checkin.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/chevron-left.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/close.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/clover.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/comment.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/cs-headphone.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/do-not-disturb.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/empty-shopping-bag.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/fruitdrink.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/gun.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/hamberger.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/hamberger2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/headphone.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/heartbubble.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/heartcandy.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/hourglass.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/letter.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/lined.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/lock.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/meki.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/minus-circle.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/msbadge.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/name.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
   <img src="/assets/images/gen-emoji/icons/party.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/plus-circle.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/potato.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/ricebuger.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/speaker.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/star.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/cake.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/cat.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/heartbubble.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/headphone.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
   <img src="/assets/images/gen-emoji/icons/takeoutcoffee.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/thumbs-up.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/star.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
   <img src="/assets/images/gen-emoji/icons/ticket.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/weather-clear-night.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/weather-mostly-cloudy.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/weather-overcast.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/weather-partly-cloudy-day.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/weather-partly-cloudy-night.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/weather-rain.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/weather-shower.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/lock.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
   <img src="/assets/images/gen-emoji/icons/weather-sun.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-  <img src="/assets/images/gen-emoji/icons/weather-thunderstorm.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/alert.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
+  <img src="/assets/images/gen-emoji/icons/thumbs-up.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
 </div>
-<figcaption>이 도구로 만들어 실제로 쓴 아이콘 52개입니다. 얼굴·음식·날씨·상태 표시처럼 성격이 다른 대상이 섞여 있는데도, 빛의 방향과 재질·단순화 정도가 같아 한 세트로 읽힙니다. 세트를 맞추는 일이 한 장을 잘 만드는 일보다 어려웠습니다.</figcaption>
+<figcaption>이 도구로 만들어 실제로 쓴 아이콘 중 대표 열두 개입니다. 이벤트·음식·동물·감정·날씨·상태 표시처럼 성격이 다른 대상인데도 빛의 방향과 재질, 단순화 정도가 같아 한 세트로 읽힙니다.</figcaption>
 </figure>
 
 <div class="shots">
@@ -113,7 +73,52 @@ frame: /assets/frames/gen-emoji.jpg
 
 *개편한 프로덕트의 가입 완료·오류·비밀번호 변경 화면. 서로 다른 상황의 아이콘이지만 빛의 방향과 재질이 같고, 세 아이콘 모두 한 면 이상에 메이크스타 핑크가 들어갔습니다.*
 
+### 디자인센터에 열고 나서
+
+MVP를 사내 디자인센터 채널에 공개하고 API 키 발급 방법과 함께 사용법을 올렸습니다. 제가 예상한 쓰임은 "레퍼런스 이미지를 넣어 세트에 맞는 아이콘을 뽑는 것"이었는데, 실제로 돌아온 피드백은 제가 시험해 보지 않은 입력이었습니다.
+
+- **화질이 낮은 실사 사진.** 제품 스쿼드의 한 분이 해상도가 낮은 참고 사진을 넣어 보고, 그런 사진도 잘 바뀐다고 알려주셨습니다. 저는 깨끗한 레퍼런스만 넣어 보고 있었습니다.
+- **잘린 이미지와 키워드 단독 입력.** 디자인팀의 한 분은 일부가 잘린 이미지를 넣어 보고, 잘린 부분까지 그럴듯하게 채워진다고 했습니다. 이미지 없이 키워드만 넣는 경로도 함께 확인해 주셨습니다.
+
+도구를 만든 사람은 도구가 잘 돌아가는 입력만 넣어 보게 됩니다. 다른 직군이 각자의 업무 자료를 그대로 넣어 보면서 입력의 범위가 제가 설계한 것보다 넓다는 걸 알았습니다.
+
+공개 다음 날, 회사 계정으로 발급한 API 키는 회수됐습니다. 호출 상한이 있어서 여러 사람이 동시에 쓰기에 맞지 않았기 때문입니다. 개인 키를 넣는 경로를 처음부터 함께 둔 것이 이때 유일한 대비책이었습니다.
+
 ---
+
+## 레퍼런스 200개를 어떤 축으로 갈랐나
+
+사진이 없을 때도 세트에 맞는 결과가 나오려면, 입력한 단어로 참조할 레퍼런스를 찾아낼 수 있어야 했습니다. 그래서 Fluent 3D 레퍼런스 200개를 직접 라벨링했습니다. 이 분류를 어떤 축으로 가를지가 이 작업에서 가장 오래 붙든 부분입니다.
+
+샘플 한 건이 가져야 할 필드를 먼저 정했습니다.
+
+| 필드 | 구분 | 예시 | 필수 |
+| --- | --- | --- | --- |
+| `id` · `label` | 식별 | `1st-place-medal` · 1st Place Medal | 필수 |
+| `category` | 분류 | 39개 중 하나 | 필수 |
+| `keywords` | 분류 | medal, 1등, 메달, 우승 | 필수 |
+| `colors` | 시각 | gold, red, blue | 필수 |
+| `shape` · `mood` | 시각 | round medal with ribbon · celebratory | 권장 |
+
+검색 축을 **의미(카테고리) · 별칭(키워드) · 형태 · 무드 · 색** 다섯으로 나눈 이유는, 사용자가 찾는 방식이 한 가지가 아니기 때문입니다. "메달"로 찾는 사람도 있고 "1등"으로 찾는 사람도 있으며, 단어가 떠오르지 않아 "금색 둥근 것"으로 찾는 사람도 있습니다. 한글 별칭을 키워드에 함께 넣은 것도 같은 이유입니다.
+
+카테고리는 39개로 갈랐습니다. 얼굴 32 · 제스처 13 · 자연 11 · 동물 11 · 커머스 10 · 음식 9 · 이벤트 8 · 미디어 8 · 감정 7 · 팬덤 7 · 금융 6 · 성취 6 순으로 많습니다. 커머스와 팬덤이 별도 카테고리로 올라온 건 이 도구가 쓰일 곳이 K-POP 커머스이기 때문입니다. 범용 이모지 분류를 그대로 가져왔다면 나오지 않았을 축입니다.
+
+그리고 세트가 공유해야 할 시각 조건을 표로 고정했습니다.
+
+| 항목 | 규칙 |
+| --- | --- |
+| 조명 | 좌상단에서 오는 부드럽고 넓은 키 라이트 |
+| 바디 | 위가 밝고 아래로 진해지는 세로 그라디언트 |
+| 색 | 명도 ~0.82–0.92 · 채도 ~0.5–0.7 · 주요 색 2–3개 |
+| 재질 예외 | 중성·금속·유리·흰색은 본래 톤 유지 |
+| 브랜드 색 | 1면 이상의 표면에 메이크스타 대표 컬러 (‘포인트 컬러 제외’로 끌 수 있음) |
+| 외곽선 | 없음 |
+| 시점 | 정면에서 살짝 튼 3/4 |
+| 캔버스 | 1:1, 피사체가 86–88% |
+| 배경 | 흰색 단색, 드리운 그림자 없음 |
+
+마지막으로 에셋 한 건을 만들 때 확인할 체크리스트를 뒀습니다. 참조 이미지 확보 → 메타 필드 작성 → 프롬프트 버전 고정 → 생성 → 렌더링 표준 부합 확인 → 배경·크기·포맷 확인 → good/hold/reject 분류 → 출처·라이선스 기록 순입니다. 같은 기준으로 다음 사람이 이어 만들 수 있게 하려면 결과물보다 이 절차가 남아야 한다고 봤습니다.
 
 ## 판단이 필요했던 순간들
 
@@ -133,7 +138,7 @@ frame: /assets/frames/gen-emoji.jpg
 
 ![풍선 사진, 평면 고양이 이모지, 별 모양 캐릭터, 음료 사진이 같은 규칙의 3D 아이콘으로 바뀐 예시](/assets/images/gen-emoji/complex-input.jpg)
 
-사진이 없을 때를 위해 Fluent 3D 레퍼런스 200개에 형태·색·분위기 등의 라벨을 직접 달았습니다. 입력한 단어와 어울리는 후보를 찾아 최대 세 개를 참조로 전달합니다. 사용자가 매번 라이브러리를 뒤져 예시를 찾던 일을 도구로 옮긴 것입니다.
+사진이 없을 때는 앞에서 라벨링한 레퍼런스 200개에서 입력한 단어와 어울리는 후보를 찾아 최대 세 개를 참조로 전달합니다. 사용자가 매번 라이브러리를 뒤져 예시를 찾던 일을 도구로 옮긴 것입니다.
 
 ### 3. 마지막으로 더한 조건은 ‘한 면’이었습니다
 
@@ -160,83 +165,3 @@ frame: /assets/frames/gen-emoji.jpg
 **넘길 수 없었던 것.** 렌더링 표준입니다. 대상이 캔버스의 86~88%를 채운다는 숫자도, 브랜드 색을 ‘한 면 이상’에 넣는다는 규칙도 모델이 알려주지 않습니다. 초기 결과와 레퍼런스를 나란히 놓고 이 세트가 공유하는 것이 무엇인지 뽑아낸 다음, 모델이 알아들을 문장으로 옮기는 일입니다.
 
 디자이너가 하던 스타일 가이드 작성과 같은 작업이고, 독자가 사람에서 모델로 바뀌었을 뿐입니다. 레퍼런스 라벨링도 마찬가지입니다. AI에게 라벨을 달아 달라고 하면 달아주지만, 형태·색·분위기 중 무엇을 검색 축으로 삼을지는 이 도구를 어디에 쓸지 아는 사람이 먼저 정해야 했습니다.
-
----
-
-## 회고
-
-### 잘된 점
-
-- **규칙을 숫자로 적은 것.** “여백을 넉넉히” 같은 표현을 빼자 결과가 흔들리는 폭이 줄었습니다.
-- **브랜드 색을 기본값으로 둔 것.** 사람이 매번 켜지 않아도 세트의 일관성이 유지됩니다.
-- **규칙의 버전을 노출한 것.** 결과가 이상할 때 입력과 규칙 중 어느 쪽을 고칠지 바로 판단할 수 있습니다.
-
-### 개선할 점
-
-- 생성 모델이 업데이트될 때마다 같은 규칙으로도 결과가 조금씩 달라집니다. 렌더링 표준은 한 번 정하고 끝나는 문서가 아니라, 모델이 바뀔 때마다 다시 맞춰야 하는 기준입니다.
-
----
-
-<details markdown="1">
-<summary><b>기술 상세</b> — 스택 · 키 라우팅 · 렌더링 표준 · 레퍼런스</summary>
-
-생성 모델은 업데이트에 따라 바뀌고, 그때마다 렌더링 표준을 조금씩 다시 맞춥니다. 아래 모델과 버전은 2026년 8월 기준입니다.
-
-## 기술 스택
-
-| 항목 | 선택 | 이유 |
-| --- | --- | --- |
-| 프레임워크 | Next.js (바닐라 프로토타입에서 이관) | 정적 배포와 서버 경로를 함께 지원 |
-| 서버 | `/api/generate` 프록시 | 개인 키가 없을 때만 사용 |
-| 생성 | Gemini `gemini-3.1-flash-image` / OpenAI `dall-e-3` | 같은 렌더링 표준을 양쪽에 적용 |
-| 분석 | Gemini 동일 모델 / OpenAI GPT-4o vision | 첨부 이미지 2단계 분석 |
-| 저장 | `localStorage` + `data/history.json` | 브라우저 라이브러리 + 서버 동기화 |
-| 배포 | Vercel | — |
-
-## 키 라우팅
-
-```
-생성 요청
-   │
-   ├── provider = openai          → 브라우저가 OpenAI 직접 호출 (개인 키, localStorage)
-   │
-   ├── 개인 Gemini 키 있음         → 브라우저가 Google 직접 호출 (개인 키, localStorage)
-   │
-   └── 개인 키 없음               → /api/generate 로 요청
-                                    서버가 내장 키를 붙여 대신 호출
-                                    (키는 브라우저에 내려가지 않음)
-```
-
-서버 내장 키는 사용자에게 보이지 않을 뿐, 서버에 접근할 수 있는 사람은 누구나 쓸 수 있습니다. 공개 배포에는 인증과 사용량 제한이 따로 필요합니다.
-
-## 렌더링 표준 `phase3-render-standard-v6-3`
-
-| 항목 | 규칙 |
-| --- | --- |
-| 조명 | 좌상단에서 오는 부드럽고 넓은 키 라이트 |
-| 바디 | 위가 밝고 아래로 진해지는 세로 그라디언트 |
-| 색 | 명도 ~0.82–0.92 · 채도 ~0.5–0.7 · 주요 색 2–3개 |
-| 재질 예외 | 중성·금속·유리·흰색은 본래 톤 유지 |
-| 브랜드 색 | 1면 이상의 표면에 메이크스타 대표 컬러 (‘포인트 컬러 제외’로 끌 수 있음) |
-| 외곽선 | 없음 |
-| 시점 | 정면에서 살짝 튼 3/4 |
-| 캔버스 | 1:1, 피사체가 86–88% |
-| 배경 | 흰색 단색, 드리운 그림자 없음 |
-
-## 레퍼런스 세트
-
-Microsoft Fluent Emoji 3D PNG 200개를 39개 카테고리(얼굴 32 · 제스처 13 · 자연 11 · 동물 11 · 커머스 10 …)로 라벨링했습니다. 키워드 · 카테고리 · 형태 · 무드 · 색 · 표시 라벨로 검색하고, 매칭된 자산은 최대 3개까지 캔버스에 합성해 참조로 넘깁니다.
-
-## 첨부 이미지 2단계 분석
-
-```
-[1] 분석      추출: 형태·범주 / 포즈·방향·구도 / 주요 색 팔레트
-              제외: 사진 디테일 · 배경 · 텍스트 · 로고 · 브랜드 마크
-       │
-       ▼
-[2] 생성      분석 결과를 최종 프롬프트에 덧붙여 생성
-```
-
-첨부 원본은 저장하지 않고 파일명 · MIME 타입 · 크기 같은 메타데이터만 남깁니다.
-
-</details>
