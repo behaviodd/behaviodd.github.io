@@ -120,49 +120,35 @@ Figma 라이브러리에서 정한 기준은 LLM과 함께 구현한 웹 가이�
 
 {% include figure.html src="/assets/work/ds-translation-errors.jpg" alt="감수에서 나온 번역 오류 유형 표. 의미 반전 오역, 행 간 값 뒤바뀜, 간체·번체 혼용 등 여덟 가지 유형과 실제 사례, 영향이 적혀 있습니다." caption="문자열 74개를 감수한 결과입니다. 신분증 앞면 안내에 背面이 붙은 것처럼, 눈에 띄지 않지만 서류 반려로 이어지는 오류가 많았습니다." %}
 
-번역은 사람이 매번 표를 뒤지는 대신 **LLM에게 지침을 통째로 건네는 방식**으로 돌립니다. 아래가 실제로 쓰는 작업 지침 전문입니다. 용어표 조회를 "하면 좋은 것"이 아니라 **번역 전 필수 절차(Non-negotiable)**로 두고, 요청 언어가 하나여도 항상 다섯 언어를 모두 채우게 한 것이 핵심입니다.
+번역은 사람이 매번 표를 뒤지는 대신 **LLM에게 지침을 통째로 건네는 방식**으로 돌립니다. 아래는 그 작업 지침에서 핵심 두 절만 떼어낸 것입니다. 용어표 조회를 "하면 좋은 것"이 아니라 **번역 전 필수 절차(Non-negotiable)**로 둔 것과, 요청 언어가 하나여도 항상 다섯 언어를 모두 채우게 한 출력 형식이 이 지침의 전부라고 해도 됩니다.
 
 <details markdown="1">
-<summary><b>번역 작업 지침 전문</b> — LLM에 그대로 넣는 프롬프트</summary>
+<summary><b>번역 작업 지침 일부</b> — 필수 절차와 출력 형식</summary>
 
 ````markdown
 ## 📁 프로젝트 컨텍스트
 
 **서비스**
-K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 MD, 팬클럽 멤버십 등)을 판매하는 글로벌 커머스 웹사이트.
+K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 MD, 팬클럽
+멤버십 등)을 판매하는 글로벌 커머스 웹사이트.
 
 **타깃**
-만 19~29세. 한국·중국·대만/홍콩·일본·영어권 팬덤. 모바일 우선(Mobile First), SNS 유입 비중이 높고 정보 습득 속도가 빠르며 과도하게 격식적인 문체에 거부감이 있는 층.
+만 19~29세. 한국·중국·대만/홍콩·일본·영어권 팬덤. 모바일 우선,
+SNS 유입 비중이 높고 과도하게 격식적인 문체에 거부감이 있는 층.
 
-**참조 자료** (프로젝트 지식에 업로드된 파일)
-
-- `표준 용어표` : 서비스 고정 용어의 5개 언어 대응표
-- `자주 쓰는 표현법 표` : 반복 사용되는 문장·구문의 5개 언어 대응표
-
-**언어 코드 및 기준 로케일**
-
-| 표기 | 코드 | 기준 지역/관행 |
-|---|---|---|
-| 한국어 | KO | 대한민국 |
-| 중국어 간체 | ZH-CN | 중국 본토 |
-| 중국어 번체 | ZH-TW | 대만 기준(홍콩 병기 필요 시 별도 요청) |
-| 일본어 | JA | 일본 |
-| 영어 | EN | 글로벌 영어(미국식 철자) |
-
-**콘텐츠 유형**
-상품 상세, 카테고리/네비게이션, 버튼·라벨 등 UI 문자열, 프로모션 배너, 공지/FAQ, 주문·배송·환불 안내, 에러 및 시스템 메시지, 이메일·푸시 알림.
-
----
+…
 
 ## 📋 프로젝트 지침
 
 ### 1. 번역 전 필수 절차 (Non-negotiable)
 
-번역을 시작하기 전에 **반드시** `표준 용어표`와 `자주 쓰는 표현법 표`를 먼저 조회한다.
+번역을 시작하기 전에 **반드시** `표준 용어표`와 `자주 쓰는 표현법 표`를
+먼저 조회한다.
 
 1. 원문을 용어 단위·문장 단위로 분해한다.
 2. 두 표에 **일치 또는 유사 항목이 있는지 검색**한다.
-3. 일치 항목이 있으면 **표의 번역문을 그대로 사용**한다. 자체 번역으로 대체하지 않는다.
+3. 일치 항목이 있으면 **표의 번역문을 그대로 사용**한다. 자체 번역으로
+   대체하지 않는다.
 4. 표에 없는 항목만 신규 번역한다.
 
 **적용 우선순위** (충돌 시 상위 규칙이 이긴다)
@@ -177,7 +163,8 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
 ### 2. 출력 형식 (Output Format)
 
 **요청 언어가 1개든 5개든, 항상 아래 5행을 모두 채워 출력한다.**
-"일본어만 해줘"라는 요청에도 5개 언어를 모두 제시하고, 요청한 언어를 맨 위에 표시하거나 강조한다.
+"일본어만 해줘"라는 요청에도 5개 언어를 모두 제시하고, 요청한 언어를
+맨 위에 표시하거나 강조한다.
 
 | 언어 | 번역문 |
 |---|---|
@@ -187,52 +174,10 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
 | 🇯🇵 日本語 (JA) | |
 | 🇺🇸 English (EN) | |
 
-- 여러 문자열을 한 번에 요청받은 경우, **문자열 단위로 표를 반복**하거나 키(Key)·원문·5개 언어를 열로 갖는 표로 출력한다.
-- 표 아래에 **적용 내역**을 간단히 남긴다.
-1. 용어표/표현법 표에서 가져온 항목
-2. 신규 번역 항목
-3. 판단이 필요한 항목
+…
 
-### 3. 톤 & 스타일 가이드
-
-- **기준 톤**: 친근한 존댓말. 20대에게 자연스러운 구어체 어휘를 쓰되, 유행어·밈은 지양한다(빠르게 낡고 브랜드 신뢰도를 해침).
-- **국문(KO)**: 해요체 기본. 문어체 한자어보다 일상 어휘 선택(예: "구매하시기 바랍니다" → "구매하세요"). 과도한 느낌표·이모지 남용 금지.
-- **ZH-TW**: 대만 현지 관용 표현 우선. 본토 어휘(视频, 网络 등) 직역 금지, 대만식 대응어 사용.
-- **ZH-CN**: 본토 커머스 관행에 맞춘 간결체. 번체를 기계적으로 변환하지 말고 어휘 자체를 현지화한다.
-- **JA**: です・ます체 기본. 버튼·라벨은 체언 종결(명사형)로 짧게. 아티스트명·앨범명은 공식 일본 표기를 우선한다.
-- **EN**: 간결한 능동태. 버튼·메뉴는 Title Case, 안내문은 Sentence case. 팬덤 커뮤니티에서 통용되는 표현(pre-order, photocard, lightstick 등)을 사용한다.
-- 5개 언어의 **격식 수위와 문장 길이감이 서로 크게 어긋나지 않도록** 맞춘다.
-
-### 4. 번역하지 않는 항목
-
-- **고유명사**: 아티스트명·그룹명·앨범명·곡명·팬덤명은 **공식 표기**를 따른다. 각 언어권 공식 표기가 존재하면 그것을 쓰고, 없으면 원어를 유지한다. 임의 음역 금지.
-- **브랜드**: 브랜드명, 서비스명, 로고 텍스트.
-- **변수·태그**: `{0}`, `%s`, `{{userName}}`, `<b>`, `<br>` 등은 **개수·순서·형태를 원문과 동일하게 보존**한다.
-
-### 5. 로컬라이제이션 규칙
-
-- **통화**: KRW / TWD / CNY / JPY / USD 표기 관행에 맞춘다(₩1,000 / NT$ / ¥ / $).
-- **날짜**: KO `2026.08.11` · ZH `2026年8月11日` · JA `2026年8月11日` · EN `Aug 11, 2026`
-- **시간**: 시차 관련 안내에는 반드시 기준 시간대(KST 등)를 명기한다.
-- **UI 길이**: 버튼·탭·라벨은 한국어 원문의 화면 폭을 넘지 않도록 압축한다. 초과가 불가피하면 표 아래에 ⚠️로 표시하고 축약안을 함께 제시한다.
-- **법적·정책 문구**(환불, 개인정보, 배송 책임)는 의역하지 않고 원문의 법적 의미를 정확히 보존한다.
-
-### 6. 예외 및 확인 처리
-
-| 상황 | 처리 방법 |
-|---|---|
-| 용어표에 없는 신규 고정 용어를 만든 경우 | 🆕 표시 후 "용어표 등재 제안"으로 별도 정리 |
-| 원문이 중의적이거나 문맥이 부족한 경우 | 임의 확정 금지. 🔺 표시 후 가능한 해석과 각각의 번역안을 함께 제시 |
-| 용어표와 표현법 표가 서로 충돌하는 경우 | 용어표를 따르되, 충돌 사실을 명시 |
-| 원문 언어가 한국어가 아닌 경우 | 한국어를 포함한 5개 언어 한 벌을 완성 |
-
-### 7. 산출 전 자가 점검
-
-- [ ] 5개 언어가 모두 채워졌는가?
-- [ ] 용어표·표현법 표를 실제로 조회했고, 해당 항목을 표의 표현으로 대치했는가?
-- [ ] 변수·태그가 원문과 정확히 일치하는가?
-- [ ] 20대 타깃 톤에 맞는가? 지나치게 딱딱하거나 과하게 가볍지 않은가?
-- [ ] 아티스트·상품 고유명사가 공식 표기인가?
+(이하 3. 톤 & 스타일 가이드 · 4. 번역하지 않는 항목 ·
+ 5. 로컬라이제이션 규칙 · 6. 예외 및 확인 처리 · 7. 산출 전 자가 점검 생략)
 ````
 
 </details>
@@ -248,7 +193,7 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
 
 ### 7. LLM에게 시안 대신 규칙을 건네기
 
-마지막으로 이 판단을 디자이너가 없는 자리에서도 재사용할 수 있도록 `design.md`를 작성했습니다. 문서는 사람과 LLM이 처음 읽는 단일 진입점으로, 충돌할 때의 우선순위(접근성 → 토큰 준수 → Do/Don't → 컴포넌트 API → 심미적 취향)와 예외 없는 절대 규칙 12개를 먼저 두고, LLM이 항상 불러오는 7줄짜리 Agent Rules Card를 따로 만들었습니다. 모든 금지 항목에는 반드시 취할 대체 방법을 함께 적고, 버튼 라벨은 ‘확인’ 대신 구체적인 동사로, 빈 상태에는 다음 행동을 두는 라이팅 규칙도 검수 항목에 포함하여 규칙을 어긴 구현을 반려할 때도 어떻게 고쳐야 하는지가 문서 안에서 해결되도록 했습니다.
+마지막으로 이 판단을 디자이너가 없는 자리에서도 재사용할 수 있도록 `design.md`를 작성했습니다. 문서는 사람과 LLM이 처음 읽는 단일 진입점으로, 맨 앞에 규칙 여덟 개짜리 Agent Rules Card를 두고 LLM은 이것만 항상 불러오게 했습니다. 재구현 금지, 시맨틱 토큰만 쓰기, 상태색 고정(포커스는 파랑), 그라데이션과 패키지 컴포넌트 override 금지처럼 예외를 두지 않는 항목들입니다. 값이 헷갈릴 때 무엇을 믿어야 하는지도 마지막 규칙에 적어, 이 문서가 아니라 토큰 소스와 컴포넌트 타입이 기준이 되도록 했습니다. 모든 금지 항목에는 반드시 취할 대체 방법을 함께 적고, 버튼 라벨은 ‘확인’ 대신 구체적인 동사로 쓰는 라이팅 규칙도 넣어 규칙을 어긴 구현을 반려할 때 어떻게 고쳐야 하는지가 문서 안에서 해결되도록 했습니다.
 
 문서마다 맡는 역할도 나눴습니다. 색과 간격의 실제 값은 Figma와 토큰 소스에서, 코드가 지원하는 속성은 컴포넌트 명세와 `components.json`에서 확인하고, `design.md`에는 언제 무엇을 선택하고 결과를 어떤 기준으로 검수할지만 남겼습니다. 이로인해 버튼의 값이 바뀌어도 여러 문서에 복사한 숫자를 대조할 필요가 없고, 문서의 첫 질문인 “사용자가 쓰는 화면인가, 운영자가 쓰는 화면인가”에 답하면 기본 크기와 정보 밀도, 창이 열리는 방식까지 함께 정해집니다.
 
@@ -257,12 +202,12 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
   <figcaption>같은 상품 카드를 규칙 없이 만든 경우와 design.md를 읽고 만든 경우를 비교한 예시입니다. 오른쪽 항목을 누르면 해당 규칙에 걸린 코드 줄과 화면 영역이 표시됩니다. (<a href="{{ '/assets/work/ds/designmd.html' | relative_url }}">새 창에서 열기</a>)</figcaption>
 </figure>
 
-아래가 실제 `design.md` 전문입니다. 맨 앞의 **Agent Rules Card**가 LLM이 항상 들고 가는 부분이고, 나머지 절(Components · Recipes · Surfaces · Tokens)은 해당 작업을 할 때만 펼쳐 읽도록 나눠 두었습니다. 컨텍스트를 아끼려고 "문서 전체를 매번 읽지 말라"는 지시를 문서 스스로가 2절에 적어 둔 구조입니다.
+아래는 `design.md`에서 **LLM이 항상 들고 가는 맨 앞 부분**만 떼어낸 것입니다. 나머지 절(Setup · Components · Recipes · Surfaces · Tokens · Accessibility · Automation)은 해당 작업을 할 때만 펼쳐 읽도록 나눠 두었습니다. 컨텍스트를 아끼려고 "문서 전체를 매번 읽지 말라"는 지시를 문서 스스로가 적어 둔 구조입니다.
 
 <details markdown="1">
-<summary><b>design.md 전문</b> — 사람과 LLM이 함께 읽는 구현·검수 규칙</summary>
+<summary><b>design.md 일부</b> — 항상 로드되는 Agent Rules Card</summary>
 
-```` markdown
+````markdown
 # Makestar Design System
 
 하나의 디자인 시스템으로 **Consumer(외부)·Internal(내부)** 제품을 모두 구동합니다. 구현은 **`@makestarlab/design-system`(Vue)** · **`@makestarlab/design-system-react`(React)** 패키지에 있고, 화면은 이 컴포넌트를 **재구현하지 않고 import해서 조합**합니다.
@@ -278,178 +223,10 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
 > 7. **서피스.** 이 앱 = `package.json`의 `makestarDesignSystem.surface`(`consumer`|`internal`). 밀도·내비·모달·기본 크기가 갈립니다(§Surfaces).
 > 8. **SSOT(값이 헷갈리면 이 문서가 아니라 여기).** 토큰 = `packages/design-system/src/styles/{palette,semantic}.css` · 컴포넌트 API = 각 컴포넌트의 `*Props` 타입 · 실물·variant = showcase 앱.
 
-## 이 문서를 싸게 쓰는 법 (토큰·시간 절약)
+…
 
-로컬 구현이 비싼 건 보통 ① 문서 전체를 매번 읽고 ② props를 매번 추론하고 ③ 컴포넌트를 처음부터 다시 생성하기 때문입니다. 줄이는 법:
-
-- **컴포넌트를 만들지 말고 import해서 조합**합니다(룰 카드 #1). 생성 코드량이 가장 크게 줄어듭니다.
-- **룰 카드만 상시 로드**하고, 아래 섹션·컴포넌트 표는 **해당 작업을 할 때만** 펼쳐 읽습니다(에이전트 컨텍스트 ≤200줄 권장).
-- props는 산문 대신 **`*Props` 타입**(또는 생성된 `components.json` 매니페스트)에서 확인합니다.
-- 반복 패턴은 **§Recipes 스니펫을 복사**해 조립합니다 — 매번 설계하지 않습니다.
-- 토큰 값은 옮겨 적지 말고 **`@import '@makestarlab/design-system/styles'` 한 줄**로 가져와 시맨틱 유틸리티만 씁니다.
-
-## Setup
-
-```bash
-# @makestarlab 스코프는 비공개(GitHub Packages). .npmrc에 인증 먼저:
-#   @makestarlab:registry=https://npm.pkg.github.com
-#   //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-npm install @makestarlab/design-system        # React면 -react
-```
-
-```css
-/* 토큰 전부(색·타이포·스페이싱·반경)를 한 줄로 */
-@import 'tailwindcss';
-@source "@makestarlab/design-system/dist";
-@import '@makestarlab/design-system/styles';
-```
-
-```vue
-<script setup lang="ts">
-import { Button, Card, Input, cn } from '@makestarlab/design-system';
-import type { ButtonProps } from '@makestarlab/design-system';
-import { HeartLine, BagLine } from '@makestarlab/design-system/icons';
-</script>
-```
-
-- `<script setup lang="ts">` (Options API 금지) · 조건부 클래스는 `cn(...)` · `lang="ko"`/`dir="ltr"` 기본.
-
-## Components — import & compose
-
-아래는 현재 export되는 컴포넌트입니다(v0.2.0). **props·variant의 최종 기준은 각 `*Props` 타입**이며, 표는 빠른 조회용 요약입니다. (✅ 안정, 🚧 작업 중)
-
-| Component | import | 핵심 props (요약) | 언제 |
-|---|---|---|---|
-| **Button** 🚧 | `Button` | `type`: default/inverse/brand1/brand2/red/orange · `size`: `sm`(24)/`md`(32)/`lg`(40)/`xl`(48)/`2xl`(56)/`compact`(32) · `outline`·`ghost`·`isSelected`·`isDisabled` | 액션. brand1=화면당 1 |
-| **ButtonGroup** | `ButtonGroup` | direction Horizontal/Vertical · `hasDesc` | 버튼 묶음 |
-| **Input** | `Input` | `size`: `sm`(32)/`md`(40)/`lg`(48) · state default/hover/selected/typing/focus/error/filled | 텍스트 입력 |
-| **Control** | `Control` | `type`: check/checkbox/radio/switch · `size`: md/lg | 체크/라디오/스위치 |
-| **Selector** | `Selector` | 폼 선택 트리거+메뉴 | 기본 선택 UI |
-| **DropdownList** | `DropdownList` | 메뉴 단독(트리거 커스텀), 검색형 별도 | 비표준 트리거일 때만 |
-| **ListItem** | `ListItem` | `size`: sm/md/lg · `isSelected` | 선택 가능한 행 |
-| **Chip** | `Chip` | `variant`: filled/line · `size`: sm/md/lg | 제거/선택 칩·필터 |
-| **Badge** | `Badge` | `type`: sq/round · `size`: sm(20)/md(24)/lg(28) · `color`: default/inverse/brand1/brand2 + 8 accent | 정적 상태/분류(읽기전용) |
-| **Avatar** | `Avatar` | `state`: initial/profile/icon · `size`: sm(16)/md(24)/lg(32)/xlg(48) | 사용자/아티스트 |
-| **Card** | `Card` | `padding`: none/sm/md/lg · `border`·`shadow`·`hoverable` + 단일 slot | 범용 컨테이너 |
-| **Infobox** | `Infobox` | `type`(10): default/brand1/brand2 + indigo/blue/green/lime/yellow/orange/red · `Bg`·`Border` on/off | 인페이지 지속 배너 |
-| **Toast** | `Toast` | `type`: success/error/info/default/danger | 일시 알림 |
-| **Tooltip** | `Tooltip` | 위치 Top/Bottom/Middle×Center/Left/Right · size sm/md | 호버 도움말 |
-| **Tab / Tabs** | `Tab`,`Tabs` | `Tabs.type`: scrollable/fixed · `size`: sm(40)/md(48)/lg(52) | 같은 대상의 뷰 전환 |
-| **SegmentControl** | `SegmentControl` | `size`: sm/md/lg · `isSelected`·`isDisabled` | 2지선다 토글 |
-| **TopNavigation** | `TopNavigation` | `variant`: Title/Detail/Search · 높이 56px | 상단 바 |
-| **BottomSheet** | `BottomSheet` | 슬롯 프레임, 상단 반경 16 | 모바일 시트(Consumer) |
-| **Dialog** | `Dialog` | `type`: alert/custom · `size`: xs/sm/md/lg/xl | 확인 모달(Internal) |
-| **DatePicker** | `DatePicker` | day default/today · `isSelected`·`isDisabled` | 날짜 선택 |
-| **DataTable** | `DataTable` | Header/Cell parts · cell type Label/Input/Select/Img · `Sticky` · 기본 `sm` | 데이터 테이블(Internal) |
-| **Pagination** | `Pagination` | `size`: sm/md/lg | 페이지네이션 |
-
-**아직 패키지에 없음(🚧 추가 예정)** — import하지 말 것: `Panel`(→ 당분간 `Card`), `BottomNavigation`, `Accordion`, `Skeleton`, `Spinner`.
-
-**컴포넌트가 없을 때**: ①기존 프리미티브 조합(§Recipes) → ②한 화면 전용이면 로컬 + `<!-- promotion candidate -->` → ③여러 화면 재사용이면 패키지에 PR. 새 색·반경·토큰이 필요하면 임의 도입 금지, 디자인팀에 제안.
-
-## Recipes — 자주 쓰는 조합 (복사해서 조립)
-
-props·event 이름은 각 `*Props`를 따릅니다. 패턴(어떤 컴포넌트를 어떻게 엮는지)에 집중하세요.
-
-```vue
-<!-- 상품 카드 = Card + Badge + Button (전용 상품카드 컴포넌트는 없음) -->
-<Card padding="md" border hoverable>
-  <img :src="thumb" class="rounded-lg w-full aspect-square object-cover" />
-  <Badge type="round" color="brand1" size="sm" class="mt-2">신상</Badge>
-  <p class="text-fg-default mt-1">{{ name }}</p>
-  <p class="text-fg-accent-brand1-default font-bold">{{ price }}</p>
-  <Button type="brand1" size="lg" class="w-full mt-2" @click="onBuy">담기</Button>
-</Card>
-```
-
-```vue
-<!-- 필터 바 = Selector + Chip -->
-<div class="flex flex-wrap gap-2">
-  <Selector v-model="category" :options="categories" size="md" />
-  <Chip v-for="t in tags" :key="t" variant="line" size="md" @remove="remove(t)">{{ t }}</Chip>
-</div>
-```
-
-```vue
-<!-- 폼 필드 = label + Input + helper (라벨은 위, 필수 *) -->
-<label class="block">
-  <span class="text-fg-default">이메일 <span class="text-fg-danger-default">*</span></span>
-  <Input v-model="email" size="lg" :state="error ? 'error' : 'default'" class="mt-1" />
-  <p v-if="error" class="text-fg-danger-default mt-1">{{ error }}</p>
-</label>
-```
-
-```vue
-<!-- 확인 흐름 = Dialog(Internal) / 모바일은 BottomSheet -->
-<Dialog v-model:open="open" type="alert" size="sm" @confirm="cancel">
-  취소하면 응모 내역이 사라집니다.
-</Dialog>
-```
-
-```vue
-<!-- 빈 상태 = 다음 액션 제공 -->
-<div class="py-10 text-center">
-  <p class="text-fg-subtle">아직 상품이 없어요.</p>
-  <Button type="brand1" size="lg" class="mt-3" @click="browse">둘러보기</Button>
-</div>
-```
-
-## Surfaces — Consumer vs Internal
-
-토큰·컴포넌트·접근성·상태색은 **공통**, 아래만 서피스에 맞춥니다. (서피스는 `makestarDesignSystem.surface`로 선언 → 에이전트·lint·빌드가 읽음.)
-
-| 축 | Consumer (외부) | Internal (내부) |
-|---|---|---|
-| 디바이스 / 밀도 | 모바일 우선 / 낮음(이미지·여백) | 데스크톱 우선 / 높음(테이블·폼) |
-| 1차 행동 수 | 1개(단일 CTA) | 여러 개 허용 |
-| 1차 내비 / 모달 | BottomNav(예정)·TopNav / **BottomSheet** | 사이드바·TopNav / **Dialog** |
-| 핵심 컴포넌트 | `Card`·`Chip`·`Badge` | `DataTable`·`Input`·`Selector` |
-| 기본 크기 | 버튼 `xl`(48)·입력 `lg`(48) | 버튼 `md`(40)·데이터 `sm` |
-| 라벨 톤 | "응모하기", "포토카드 받기" | "정산 승인", "주문 반려" |
-
-## Tokens
-
-값은 **`palette.css`(13단계 팔레트) → `semantic.css`(`:root`=Light/`.dark`=Dark) → `@theme inline`(컴포넌트가 쓰는 `--color-*`)** 3층입니다. 컴포넌트는 시맨틱만 참조하고, 전체 값은 패키지가 SSOT입니다. 자주 쓰는 시맨틱 역할:
-
-- **Brand1/Pink** `bg-bg-accent-brand1-default`(#FF4D89, Light/Dark 동일) — 핵심 CTA·브랜드. **Brand2/Purple** `…-brand2-default`(#863DFF light → **#A066FF**=`purple-300` dark).
-- **표면(면)**: 페이지 톤 `bg-default/subtle/subtlest`. **카드/패널 엘리베이션은 `bg-elevated-surface-*`**(sunken/default/raised/overlay) — 다크에서도 대비 유지(다크 sunken=black→default=`gray-990`→raised=`gray-800`). ⚠️ 다크에서 `bg-default`=`bg-subtle`(둘 다 `gray-900`)이므로 **카드 띄우기에 `bg-default/subtle` 대비를 쓰지 말 것.**
-- **전경**: `text-fg-default`(순흑/백 아님) · `fg-subtle`/`fg-subtlest` · `fg-disabled`(알파).
-- **상태**: `*-danger/success/warning/info` (fg/bg/border). Accent 8색은 의미 없는 분류, Status는 의미 있음 — 섞지 않기.
-- **상호작용**: hover/pressed는 솔리드 회색이 아니라 `interaction-hovered`/`-pressed` 알파 오버레이.
-
-**Dark mode (opt-in·부분 적용).** 기본은 라이트. `.dark`를 **루트 또는 하위 트리**에 붙일 때만 켜지고(`@custom-variant dark (&:where(.dark, .dark *))`), 안 붙이면 라이트 전용으로 출시 가능합니다. `prefers-color-scheme` 자동 분기 아님. 서피스별 독립 선택(예: Internal 라이트 전용, Consumer 다크 토글). **켜든 안 켜든 컴포넌트는 시맨틱 토큰으로만 작성**해 다크-레디를 유지합니다(라이트 전용 hex 하드코딩 금지). 규칙: 핑크는 모드 무관 동일, 퍼플만 다크에서 한 칸 밝게(400→300), 본문·배경 순흑백 금지(`bg-elevated-surface-sunken` 예외).
-
-**Typography.** `--font-sans` = `'Pretendard Variable', 'Pretendard JP Variable', -apple-system, …`(1순위 Pretendard Variable). 기본 본문 14px(`Body/Medium`), line-height 1.4~1.55, letter-spacing −0.3px. 위계는 **여백·웨이트 먼저, 크기는 그다음** — 같은 14px에서 `Body/Medium` vs `Label/Medium`로 대비를 만든 뒤에야 크기를 키웁니다. 한 화면 3웨이트 이하. (전체 스케일: `tokens/typography`.)
-
-**Spacing / Radius.** 4px 기반(8px 리듬). `tokens/spacing`(px~24 rem 스케일)·`radius`(`sm`4/`md`6/`lg`8/`xl`12/`2xl`16/`full`)가 export됩니다. 반경: Button `md~2xl`=8 / `sm`·`compact`=6 · Input 8 · Control 3~4 · Chip `full` · Dropdown/Infobox/SegmentControl 12 · Card/Toast/Dialog 16 · Avatar/Radio/Toggle `full`. 같은 카테고리는 같은 반경(단 Button·Control은 size별 차이가 정상).
-
-## Layout & Elevation
-
-- **그리드**: 브레이크포인트 540/800/1024/1240/1440. Consumer는 단일 컬럼→다단, 1240 캡. Internal은 사이드바+콘텐츠 풀폭.
-- **분리 우선순위**: ①여백 ②표면 톤(페이지) 또는 `bg-elevated-surface-*`(카드) ③1px 헤어라인 `border-default` ④그림자(일시 UI에만).
-- **Elevation**: Flat(면 없음) · Hairline(`border-default`) · Sunken(`bg-elevated-surface-sunken`) · Default(`…-default`, 그림자 없음) · Raised(`…-raised`+`shadow-raised`) · Overlay(드롭다운·토스트·다이얼로그·시트, `…-overlay`+`shadow-overlay`). 인라인 카드·입력·버튼엔 그림자 금지.
-- **z-index**: 본문 0 → 고정 chrome(사이드바·sticky 헤더 포함) ≤10 → 오버레이(드롭다운·모달·툴팁·시트) 50 → Toast. 고정 chrome에 `z≥50` 금지. `Selector`·`DropdownList`는 in-DOM이라 조상의 `overflow:hidden`·`transform`(stacking context)에 갇히지 않게 — 잘리면 클립 제거 또는 Portal 오버레이로.
-
-## Accessibility
-
-- 키보드 포커스 링 = 파랑(`border-focused`), 모든 인터랙티브 요소 키보드 도달. 아이콘 단독 버튼 `aria-label`, 장식 아이콘 `aria-hidden`.
-- 대비: 본문·배경 순흑백 금지(`bg-elevated-surface-sunken` 예외). `prefers-reduced-motion` 존중.
-- 터치 48×48: 모바일 버튼 `xl`(48)/`2xl`(56)(`lg`=40은 미달), 입력 `lg`(48). 데스크톱 버튼 `md`~`lg`·입력 `md`. ※ `lg`는 컴포넌트별 픽셀이 다름(Button 40 / Input 48).
-
-## Automation — 한 장으로 규칙을 강제하기
-
-저장소엔 이미 **빌드 측 가이드 `docs/design.md`**(토큰 아키텍처·상태 패턴) · **`.claude/rules/`** · **`AGENTS.md`** · **`docs/component-sync-rules.md`**(Vue↔React 패리티)가 있습니다. 이 문서는 그 **소비 측 짝**이며, 아래 3층으로 적용을 자동화합니다.
-
-1. **에이전트 컨텍스트** — 위 *Rules Card*를 각 앱 루트 `CLAUDE.md`(또는 기존 `.claude/rules/`)에 인라인(≤200줄)하고, 전체 문서·컴포넌트 표는 `@import`나 path-scoped로 **필요할 때만** 로드. `surface` 값을 명시.
-2. **토큰 sync** — `palette.css`/`semantic.css`/`*Props`에서 이 문서의 표와 `components.json` 매니페스트를 **생성**하고 CI에서 드리프트 검사(문서가 패키지와 어긋나면 실패).
-3. **Lint/CI 강제** — hex·palette 직접참조 금지, 외부 아이콘 import 금지, 그라데이션·override 금지, 반경/z-index 허용값만, **DS export와 겹치는 로컬 재구현 금지**. `surface`별 규칙은 공유 ESLint 팩토리로 토글. pre-commit+CI 게이트.
-
-## Planned / Known Gaps
-
-- **추가 예정 컴포넌트**: Panel · BottomNavigation · Accordion · Skeleton · Spinner(현재 미포함 — 당분간 조합/`Card`로 대체).
-- 컴포넌트 props·slot·event의 최종 기준은 각 `*Props`·소스. 이 표는 요약.
-- Motion 토큰(duration·easing)·Selector Portal 옵션·차트 다계열 색 순서는 컴포넌트 소스에서 확정.
-- Button 🚧 등 일부는 작업 중 — 사용 전 최신 상태 확인.
+(이하 Setup · Components — import & compose · Recipes · Surfaces · Tokens ·
+ Layout & Elevation · Accessibility · Automation · Planned / Known Gaps 생략)
 ````
 
 </details>
