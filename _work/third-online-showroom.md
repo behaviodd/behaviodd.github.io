@@ -10,6 +10,8 @@ cover: /assets/work/showroom-cover.png
 cover_alt: 삼분의일 온라인 체험관의 제품 선택, 체험 예약, 주문 화면
 show_card_description: true
 description: 매장에서 설명을 듣고 사던 매트리스를 온라인에서는 어떻게 고를 수 있을까요? 광고에서 본 제품을 찾는 순간부터 옵션 선택과 체험 예약까지, 고객이 결정을 내리는 순서에 맞춰 공식몰을 개편했습니다.
+tags: ["커머스", "리서치"]
+tint: sand
 ---
 
 ## 문제 정의 · 매장에 갈 수 없을 때 구매가 멈추는 지점

@@ -11,6 +11,8 @@ zoom_cover: true
 show_card_description: true
 cover_alt: 배송지 등록 화면의 국문과 중문 예시. 같은 위치에서 배송 국가를 고른 뒤 현지 주소를 입력합니다.
 description: 해외 배송 주문서에서 반복되던 주소 중복 표기와 송장 주소 잘림 문제를 국가별 입력 방식과 영문 주소 확인 절차로 개선했습니다.
+tags: ["커머스", "정책 기획"]
+tint: sand
 ---
 
 ## 프로젝트 개요

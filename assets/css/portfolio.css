@@ -333,12 +333,18 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .card-grid { list-style: none; margin: 0; padding: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 28px); row-gap: clamp(44px, 4.5vw, 64px); }
 .card { min-width: 0; }
 .card a { display: grid; gap: 0; color: inherit; }
-/* 썸네일 톤이 제각각이라(검은 UI와 흰 UI가 섞임) 같은 밝은 매트를 깔아 묶습니다 */
+/* 썸네일 톤이 제각각이라(검은 UI와 흰 UI가 섞임) 같은 매트를 깔아 묶습니다.
+   매트 색은 작업별 tint로 간헐적으로만 바뀝니다 — 채도를 낮춘 다섯 가지. */
 .card-thumb { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.055); margin-bottom: 18px; padding: clamp(10px, 1.1vw, 16px); box-sizing: border-box; }
 .card-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.card-thumb[data-tint="blue"]  { background: #ecf1fa; }
+.card-thumb[data-tint="sand"]  { background: #f6f2e9; }
+.card-thumb[data-tint="green"] { background: #ecf3ed; }
+.card-thumb[data-tint="pink"]  { background: #faeef1; }
+.card-thumb[data-tint="lilac"] { background: #f1eef8; }
 .card h3 { margin: 0; font: 450 clamp(21px, 1.95vw, 28px)/1.18 var(--ui); letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
-.card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
-.card-meta .dot { color: var(--rule-2); }
+.card-date { margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.card-by { margin: 5px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
 .card-dek { margin: 10px 0 0; font-size: 15px; line-height: 1.62; letter-spacing: -0.01em; color: var(--muted); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card-tags { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid var(--rule-2); border-radius: 100px; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
