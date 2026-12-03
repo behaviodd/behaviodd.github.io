@@ -572,3 +572,16 @@ pre, code, kbd, samp { font-family: var(--mono); }
 }
 .prose pre code { color: inherit; font-size: inherit; background: none; box-shadow: none; padding: 0; }
 .prose pre ::selection { background: rgba(134, 118, 255, .45); }
+
+/* ==== 본문 데이터 표 ============================================== */
+/* 스크린샷 대신 진짜 표입니다. 확대해도 또렷하고, 복사·검색되고,
+   좁은 화면에서는 가로로 밀어 볼 수 있습니다. */
+.ds-table .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ds-table table { display: table; width: 100%; min-width: 620px; margin: 0;
+  border-collapse: collapse; table-layout: fixed; font-size: 13.5px; line-height: 1.55; }
+.ds-table th, .ds-table td { padding: 8px 11px; text-align: left; vertical-align: top;
+  border: 1px solid var(--rule); word-break: keep-all; }
+.ds-table th { background: var(--paper-2); font-weight: 700; font-size: 12.5px; }
+.ds-table b.hl { background: #fff3b0; padding: 0 2px; border-radius: 2px; font-weight: 700; }
+.ds-table b.er { color: #b03030; font-weight: 700; }
+.ds-table span.lg { color: var(--muted); font-size: 11px; margin-left: 4px; font-weight: 400; }

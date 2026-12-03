@@ -91,9 +91,33 @@ Figma 라이브러리에서 정한 기준은 LLM과 함께 구현한 웹 가이�
 
 다만 화면의 모든 문구를 해요체로 쓰지는 않습니다. 톤을 통일한다는 이유로 환불·개인정보·통관 책임 조항까지 부드럽게 바꾸면 법적 의미가 흐려지기 때문에, 콘텐츠 유형별로 문체를 따로 정하고 **법적 문구와 정형 문구는 톤 규칙보다 상위에 두었습니다.** 요청과 법적 고지가 한 문장에 붙어 있으면 문장 단위로 나눠 각각 적용합니다 — "신분증을 올려 **주세요.** 훼손된 신분증은 통관이 거절될 수 **있습니다.**"처럼요.
 
-{% include figure.html src="/assets/work/ds-writing-scope.jpg" alt="국문 문체 적용 범위 표. 콘텐츠 유형 아홉 가지에 각각 문체와 예시가 적혀 있습니다." caption="유형별로 문체를 따로 정했습니다. 아래 세 줄(법적 고지·정형 문구)은 톤 규칙보다 우선합니다." %}
+<figure class="wide-figure ds-table">
+  <div class="scroll"><table><colgroup><col style="width:26%"><col style="width:26%"><col style="width:48%"></colgroup><thead><tr><th>콘텐츠 유형</th><th>문체</th><th>예시</th></tr></thead><tbody><tr><td>버튼 · 탭 · 라벨</td><td>종결어미 없음 (명사형 / ~하기)</td><td><code>저장하기</code> <code>주소 검색하기</code></td></tr><tr><td>플레이스홀더</td><td>종결어미 없음, 실제 예시 제시</td><td><code>예: 문 앞에 놓아 주세요</code></td></tr><tr><td>인풋 힌트 · 헬프텍스트</td><td><b>해요체</b></td><td>배송지 이름은 35자까지 쓸 수 있어요.</td></tr><tr><td>에러 · 시스템 메시지</td><td><b>해요체 + 해결 행동</b></td><td>전화번호를 다시 확인해 주세요.</td></tr><tr><td>프로모션 · 배너 · 푸시</td><td><b>해요체</b> (짧게, 감탄사 절제)</td><td>지금 예약하면 특전이 함께 와요.</td></tr><tr><td>주문 · 배송 일반 안내</td><td><b>해요체</b></td><td>주소를 바꾸면 배송비가 달라질 수 있어요.</td></tr><tr><td>환불 · 개인정보 · 통관 책임</td><td><b class="x">합니다체 유지</b></td><td>훼손된 신분증은 통관이 거절될 수 있습니다.</td></tr><tr><td>약관 · 법적 고지</td><td><b class="x">합니다체 유지</b></td><td>—</td></tr><tr><td>특전 정형 문구 (표 등재분)</td><td><b class="x">표의 문장 그대로</b></td><td>랜덤으로 제공됩니다.</td></tr></tbody></table></div>
+  <figcaption>유형별로 문체를 따로 정했습니다. 아래 세 줄(법적 고지·정형 문구)은 톤 규칙보다 우선합니다.</figcaption>
+</figure>
 
 에러 메시지는 따로 공식을 뒀습니다. **무슨 일이 있었는지 → (왜) → 어떻게 하면 되는지**이고, "왜"는 생략해도 "어떻게"는 생략하지 않습니다. `이메일 주소 형식이 맞지 않습니다`가 `이메일 주소를 다시 확인해 주세요. @와 뒤 주소(.com 등)가 모두 필요해요`가 되는 식입니다. 사용자를 판정하는 대신 다음 행동을 알려 주는 쪽으로 바꿨습니다.
+
+<details markdown="1" open>
+<summary><b>UX 라이팅 지침 일부</b> — 1.5 에러 메시지 3단 공식</summary>
+
+````markdown
+## 1.5 에러 메시지 3단 공식
+
+```
+무슨 일이 있었는지  →  (왜)  →  어떻게 하면 되는지
+```
+
+**"왜"는 생략 가능하지만 "어떻게"는 절대 생략하지 않습니다.**
+사용자를 판정하지 말고, 다음 행동을 알려주세요.
+
+| ❌ Before | ✅ After |
+|---|---|
+| 이메일 주소 형식이 맞지 않습니다. | 이메일 주소를 다시 확인해 주세요. @와 뒤 주소(.com 등)가 모두 필요해요. |
+| 유효하지 않은 전화번호 입니다. | 전화번호를 다시 확인해 주세요. 국가 번호가 맞는지도 함께 봐 주세요. |
+````
+
+</details>
 
 <figure class="wide-figure ds-demo">
   <iframe src="{{ '/assets/work/ds/writing.html' | relative_url }}" title="UX 라이팅 작성 과정 미리보기" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
@@ -108,48 +132,41 @@ Figma 라이브러리에서 정한 기준은 LLM과 함께 구현한 웹 가이�
 
 톤도 함께 정했습니다. 해요체는 한국어만의 규칙이라 그대로 번역할 수 없고, 그렇다고 한국어만 다정하고 영어는 딱딱하면 같은 서비스가 언어마다 다른 사람처럼 보입니다. 그래서 **각 언어에서 같은 눈높이에 해당하는 레지스터를 지정**했습니다. 실제로 국문 `이런 사진은 안 돼요!`가 영문 `Don't!`로 옮겨져 정보량과 길이감이 모두 어긋난 사례가 있었고, `Avoid these!`로 고쳤습니다.
 
-{% include figure.html src="/assets/work/ds-registers.jpg" alt="다섯 개 언어의 대응 레지스터 표. KO 해요체, ZH-CN 본토 커머스 간결체, ZH-TW 대만 관용 표현, JA です・ます체, EN 간결한 능동태." caption="해요체를 번역하는 대신 각 언어의 대응 레지스터를 지정했습니다. 번체는 간체를 기계 변환하지 않고 어휘 자체를 현지 표현으로 바꿉니다." %}
+<figure class="wide-figure ds-table">
+  <div class="scroll"><table><colgroup><col style="width:18%"><col style="width:24%"><col style="width:58%"></colgroup><thead><tr><th>언어</th><th>대응 레지스터</th><th>세부 규칙</th></tr></thead><tbody><tr><td><b>KO</b> 한국어</td><td>해요체</td><td>합쇼체 ✕ · 반말 ✕</td></tr><tr><td><b>ZH-CN</b> 중국 본토</td><td>본토 커머스 간결체</td><td><code>您</code> 남발 ✕ · 번체 기계 변환 ✕ · 어휘 자체를 현지화 <code>搜索</code></td></tr><tr><td><b>ZH-TW</b> 대만</td><td>대만 현지 관용 표현</td><td>본토 어휘(<code>视频</code> <code>网络</code>) 직역 ✕ · <code>搜尋</code> <code>儲存</code> <code>字元</code></td></tr><tr><td><b>JA</b> 일본</td><td>です・ます체</td><td>버튼·라벨은 체언 종결 (<code>保存する</code> → <code>保存</code>)</td></tr><tr><td><b>EN</b> 영어</td><td>간결한 능동태</td><td>버튼·메뉴 Title Case / 안내문 Sentence case · 팬덤 통용어 사용</td></tr></tbody></table></div>
+  <figcaption>해요체를 번역하는 대신 각 언어의 대응 레지스터를 지정했습니다. 번체는 간체를 기계 변환하지 않고 어휘 자체를 현지 표현으로 바꿉니다.</figcaption>
+</figure>
 
-{% include figure.html src="/assets/work/ds-glossary.jpg" alt="표준 용어표 발췌. 대면 팬사인회·영상통화 이벤트·온라인 하이터치 같은 팬덤 용어와 주문정보·연락처·접지 배송 같은 커머스 용어가 다섯 개 언어로 정리돼 있습니다." caption="팬덤 용어와 커머스 운영 용어를 같은 표에 모았습니다. 노랗게 표시한 자리가 간체를 그대로 바꾸면 안 되는 곳입니다 — 영상통화는 本土 视频通话 / 대만 視訊通話, 당첨자는 中选者 / 中獎者로 단어 자체가 다릅니다." %}
+<figure class="wide-figure ds-table">
+  <div class="scroll"><table><colgroup><col style="width:17%"><col style="width:22%"><col style="width:21%"><col style="width:21%"><col style="width:19%"></colgroup><thead><tr><th>국문</th><th>English</th><th>中文(简体)</th><th>中文(繁體)</th><th>日本語</th></tr></thead><tbody><tr><td>대면 팬사인회</td><td>Face-to-face Fansign</td><td>线下签名会</td><td>線下簽名會</td><td>対面ファンサイン会</td></tr><tr><td>영상통화 이벤트</td><td>Video Call</td><td><b class="hl">视频通话</b></td><td><b class="hl">視訊通話</b></td><td>ビデオ通話イベント</td></tr><tr><td>1:1 랜선 미니 팬미팅</td><td>1:1 Online Mini Fanmeeting</td><td>1:1 线上迷你粉丝见面会</td><td>1:1 線上迷你粉絲見面會</td><td>1:1 オンラインミニファンミーティング</td></tr><tr><td>온라인 하이터치</td><td>Online Hi-Touch</td><td>线上拍手会</td><td>線上拍手會</td><td>オンラインハイタッチ</td></tr><tr><td>일일점장 이벤트</td><td>ONE-DAY Manager Event</td><td>一日店长</td><td>一日店長</td><td>一日店長イベント</td></tr><tr><td>당첨자 발표</td><td>Winner Announcement</td><td><b class="hl">中选者</b>公布</td><td><b class="hl">中獎者</b>公布</td><td>当選者発表</td></tr><tr><td>응모자 정보</td><td>applicant information</td><td>应募者信息</td><td>應募者資訊</td><td>応募者情報</td></tr><tr><td>주문정보</td><td>order information</td><td>订单信息</td><td>訂單資訊</td><td>注文情報</td></tr><tr><td>연락처</td><td>phone number</td><td>联系方式</td><td>聯絡方式</td><td>電話番号</td></tr><tr><td>접지 배송</td><td>folded shipping</td><td>折叠配送</td><td>折疊配送</td><td>折りたたみ配送</td></tr><tr><td>초도한정</td><td>first edition limited</td><td>初回限定</td><td>初回限定</td><td>初回限定</td></tr><tr><td>현지시간</td><td>local time</td><td>当地时间</td><td>當地時間</td><td>現地時間</td></tr></tbody></table></div>
+  <figcaption>팬덤 용어와 커머스 운영 용어를 같은 표에 모았습니다. 노랗게 표시한 자리가 간체를 그대로 바꾸면 안 되는 곳입니다 — 영상통화는 本土 视频通话 / 대만 視訊通話, 당첨자는 中选者 / 中獎者로 단어 자체가 다릅니다.</figcaption>
+</figure>
 
 화면 문구는 기계 번역을 초안으로만 사용했습니다. 배송지 입력 화면을 DeepL로 옮기면 ‘예:’가 일본어 はい(네)로, 상세주소의 ‘호수’가 영어 lake(湖)로, ‘배송지 이름’이 중국어 船名(배 이름)으로 바뀌는 동형이의어 오류가 생겼기 때문에, 언어마다 검수 번역과 기계 번역을 나란히 비교한 뒤 확정했습니다. 이름과 전화번호 같은 예시값은 그 나라 사용자가 실제로 쓰는 형식으로 바꾸고, 일본은 한자 이름과 후리가나를, 중국은 통관을 위한 실명을 받는 것처럼 국가마다 필요한 정보가 다른 항목은 라벨부터 다르게 정했습니다.
 
 배송지 입력 화면의 문자열 74개를 다섯 개 언어로 감수해 보니, **문체 교정은 30건인데 실제 번역 오류가 21건**이었습니다. 톤보다 정확성이 더 큰 문제였던 셈입니다.
 
-{% include figure.html src="/assets/work/ds-deepl.jpg" alt="DeepL 번역과 검수 번역을 나란히 놓은 표. 배송지 이름이 船名으로, 예:가 はい로 바뀐 사례 등 아홉 가지." caption="배송지 입력 화면을 DeepL로 옮긴 결과입니다. ‘배송지 이름’이 船名(배 이름)이 되고 ‘예:’가 はい(네)가 되는 동형이의어 오류 외에, 다른 행의 문장이 통째로 들어오거나 예시값을 현지 형식으로 바꾸지 않는 문제도 있었습니다." %}
+<figure class="wide-figure ds-table">
+  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:28%"><col style="width:24%"><col style="width:26%"></colgroup><thead><tr><th>국문</th><th>검수 번역</th><th>기계 번역 (DeepL)</th><th>무엇이 어긋났나</th></tr></thead><tbody><tr><td>배송지 이름</td><td>地址名称 <span class=lg>간체</span></td><td><b class="er">船名</b></td><td>‘배송지’를 <b>배(船)</b>로 읽었습니다</td></tr><tr><td>배송지</td><td>收货地址 <span class=lg>간체</span></td><td><b class="er">寄往</b></td><td>명사 자리에 ‘~로 보냄’이 들어왔습니다</td></tr><tr><td>받는 사람</td><td>收件人(中文实名) <span class=lg>간체</span></td><td><b class="er">至</b></td><td>라벨이 전치사 ‘~에게’가 됐습니다</td></tr><tr><td>예: 우리집</td><td>例）自宅 <span class=lg>일문</span></td><td><b class="er">はい：我が家</b></td><td>‘예:’를 <b>네(はい)</b>로 읽었습니다</td></tr><tr><td>예: 우리집</td><td>例如：我家 <span class=lg>간체</span></td><td><b class="er">举例说明：我的房子</b></td><td>플레이스홀더가 설명문이 됐습니다</td></tr><tr><td>통관번호</td><td>身份证号码 <span class=lg>간체</span></td><td><b class="er">海关清关（ID）编号</b></td><td>현지에서 실제로 쓰는 용어가 아닙니다</td></tr><tr><td>원활한 통관을 위해 여권과 동일한 로마자로…</td><td>为了通关，请务必输入与护照相同的罗马字…<span class=lg>간체</span></td><td><b class="er">您只能用韩语或英语参赛。</b></td><td>다른 행의 문장이 들어왔습니다</td></tr><tr><td>예: 김원영</td><td>例如：张伟 or ZHANG WEI <span class=lg>간체</span></td><td><b class="er">示例：Won-Young Kim</b></td><td>예시 이름을 현지 형식으로 바꾸지 않았습니다</td></tr><tr><td>예: 학동로23길 29</td><td>例如：朝阳区建国路88号 <span class=lg>간체</span></td><td><b class="er">例如：鹤洞路 23 街 29 号</b></td><td>한국 주소를 그대로 음역했습니다</td></tr></tbody></table></div>
+  <figcaption>배송지 입력 화면을 DeepL로 옮긴 결과입니다. ‘배송지 이름’이 船名(배 이름)이 되고 ‘예:’가 はい(네)가 되는 동형이의어 오류 외에, 다른 행의 문장이 통째로 들어오거나 예시값을 현지 형식으로 바꾸지 않는 문제도 있었습니다.</figcaption>
+</figure>
 
-{% include figure.html src="/assets/work/ds-translation-errors.jpg" alt="감수에서 나온 번역 오류 유형 표. 의미 반전 오역, 행 간 값 뒤바뀜, 간체·번체 혼용 등 여덟 가지 유형과 실제 사례, 영향이 적혀 있습니다." caption="문자열 74개를 감수한 결과입니다. 신분증 앞면 안내에 背面이 붙은 것처럼, 눈에 띄지 않지만 서류 반려로 이어지는 오류가 많았습니다." %}
+<figure class="wide-figure ds-table">
+  <div class="scroll"><table><colgroup><col style="width:20%"><col style="width:48%"><col style="width:32%"></colgroup><thead><tr><th>유형</th><th>실제 사례</th><th>영향</th></tr></thead><tbody><tr><td>의미 반전 오역</td><td><code>저장하기</code> → <code>节省 / 節省</code> (비용 절약)</td><td>버튼 기능이 통하지 않음</td></tr><tr><td>행 간 값 뒤바뀜</td><td>신분증 <code>앞면</code> 안내에 <code>背面</code>, <code>뒷면</code>에 <code>正面</code></td><td>서류 반려 직결</td></tr><tr><td>간체 · 번체 혼용</td><td>ZH-TW에 <code>编辑</code> <code>身份证</code> / ZH-CN에 <code>請</code> <code>號碼</code></td><td>현지 사용자에게 즉시 눈에 띔</td></tr><tr><td>다른 행 값 복사</td><td><code>받는 사람(후리가나)</code> ZH에 <code>收件人(中文实名)</code></td><td>필드 의미 상실</td></tr><tr><td>드롭다운 기본값 오류</td><td><code>선택</code> ZH-TW에 <code>臺灣</code></td><td>국가가 선택된 것처럼 보임</td></tr><tr><td>숫자 오기</td><td><code>18자리</code> → JA <code>8桁</code></td><td>입력 실패 유발</td></tr><tr><td>문장 누락</td><td>에러 메시지 두 번째 문장(해결 행동)만 미번역</td><td>국문 대비 정보 부족</td></tr><tr><td>동일 국문 중복 등록</td><td><code>통관번호</code> / <code>통관 번호</code>가 별개 키, 번역도 상이</td><td>화면마다 다른 표기 노출</td></tr></tbody></table></div>
+  <figcaption>문자열 74개를 감수한 결과입니다. 신분증 앞면 안내에 背面이 붙은 것처럼, 눈에 띄지 않지만 서류 반려로 이어지는 오류가 많았습니다.</figcaption>
+</figure>
 
 번역은 사람이 매번 표를 뒤지는 대신 **LLM에게 지침을 통째로 건네는 방식**으로 돌립니다. 아래는 그 작업 지침에서 핵심 두 절만 떼어낸 것입니다. 용어표 조회를 "하면 좋은 것"이 아니라 **번역 전 필수 절차(Non-negotiable)**로 둔 것과, 요청 언어가 하나여도 항상 다섯 언어를 모두 채우게 한 출력 형식이 이 지침의 전부라고 해도 됩니다.
 
-<details markdown="1">
-<summary><b>번역 작업 지침 일부</b> — 필수 절차와 출력 형식</summary>
+<details markdown="1" open>
+<summary><b>번역 작업 지침 일부</b> — 용어표 조회를 필수 절차로</summary>
 
 ````markdown
-## 📁 프로젝트 컨텍스트
-
-**서비스**
-K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 MD, 팬클럽
-멤버십 등)을 판매하는 글로벌 커머스 웹사이트.
-
-**타깃**
-만 19~29세. 한국·중국·대만/홍콩·일본·영어권 팬덤. 모바일 우선,
-SNS 유입 비중이 높고 과도하게 격식적인 문체에 거부감이 있는 층.
-
-…
-
-## 📋 프로젝트 지침
-
 ### 1. 번역 전 필수 절차 (Non-negotiable)
 
 번역을 시작하기 전에 **반드시** `표준 용어표`와 `자주 쓰는 표현법 표`를
-먼저 조회한다.
-
-1. 원문을 용어 단위·문장 단위로 분해한다.
-2. 두 표에 **일치 또는 유사 항목이 있는지 검색**한다.
-3. 일치 항목이 있으면 **표의 번역문을 그대로 사용**한다. 자체 번역으로
-   대체하지 않는다.
-4. 표에 없는 항목만 신규 번역한다.
+먼저 조회한다. 일치 항목이 있으면 **표의 번역문을 그대로 사용**하고,
+자체 번역으로 대체하지 않는다. 표에 없는 항목만 신규 번역한다.
 
 **적용 우선순위** (충돌 시 상위 규칙이 이긴다)
 
@@ -160,24 +177,8 @@ SNS 유입 비중이 높고 과도하게 격식적인 문체에 거부감이 있
 > 일반 번역
 ```
 
-### 2. 출력 형식 (Output Format)
-
-**요청 언어가 1개든 5개든, 항상 아래 5행을 모두 채워 출력한다.**
-"일본어만 해줘"라는 요청에도 5개 언어를 모두 제시하고, 요청한 언어를
-맨 위에 표시하거나 강조한다.
-
-| 언어 | 번역문 |
-|---|---|
-| 🇰🇷 한국어 (KO) | |
-| 🇨🇳 中文(简体) (ZH-CN) | |
-| 🇹🇼 中文(繁體) (ZH-TW) | |
-| 🇯🇵 日本語 (JA) | |
-| 🇺🇸 English (EN) | |
-
-…
-
-(이하 3. 톤 & 스타일 가이드 · 4. 번역하지 않는 항목 ·
- 5. 로컬라이제이션 규칙 · 6. 예외 및 확인 처리 · 7. 산출 전 자가 점검 생략)
+…(2 출력 형식 · 3 톤 & 스타일 · 4 번역하지 않는 항목 ·
+   5 로컬라이제이션 · 6 예외 처리 · 7 자가 점검 생략)
 ````
 
 </details>
@@ -204,29 +205,20 @@ SNS 유입 비중이 높고 과도하게 격식적인 문체에 거부감이 있
 
 아래는 `design.md`에서 **LLM이 항상 들고 가는 맨 앞 부분**만 떼어낸 것입니다. 나머지 절(Setup · Components · Recipes · Surfaces · Tokens · Accessibility · Automation)은 해당 작업을 할 때만 펼쳐 읽도록 나눠 두었습니다. 컨텍스트를 아끼려고 "문서 전체를 매번 읽지 말라"는 지시를 문서 스스로가 적어 둔 구조입니다.
 
-<details markdown="1">
+<details markdown="1" open>
 <summary><b>design.md 일부</b> — 항상 로드되는 Agent Rules Card</summary>
 
 ````markdown
-# Makestar Design System
-
-하나의 디자인 시스템으로 **Consumer(외부)·Internal(내부)** 제품을 모두 구동합니다. 구현은 **`@makestarlab/design-system`(Vue)** · **`@makestarlab/design-system-react`(React)** 패키지에 있고, 화면은 이 컴포넌트를 **재구현하지 않고 import해서 조합**합니다.
-
 > ## ⚡ Agent Rules Card — 이것만 항상 로드 (나머지 섹션은 필요할 때만)
 >
-> 1. **import, 재구현 금지.** UI = 패키지 컴포넌트 조합. DS export와 겹치는 컴포넌트를 로컬에 만들지 않습니다. 없는 패턴은 기존 컴포넌트 조합으로 해결(§Recipes). — *토큰·시간 절약의 1순위.*
-> 2. **시맨틱 토큰만.** hex(`#FF4D89`)·palette(`pink-400`) 직접 사용 금지. 색은 유틸리티로: `bg-bg-*` / `text-fg-*` / `border-border-*` (예: `bg-bg-accent-brand1-default`, `text-fg-default`, `border-border-focused`).
-> 3. **상태색 고정.** Focused=Blue(`border-focused`) · Selected 면=Pink(`bg-selected`)·외곽선=Blue(`border-selected`). Brand1 핑크 솔리드는 **화면당 1 CTA**, 병렬 트랙은 `type="brand2"`.
-> 4. **다크모드 opt-in.** `.dark`를 붙인 루트/하위 트리에서만 켜집니다(안 붙이면 라이트 전용·부분 적용 가능). 그래도 시맨틱 토큰으로 작성해 **다크-레디** 유지(§Tokens).
-> 5. **금지.** 그라데이션 · 4번째 표면 톤 · 패키지 컴포넌트 override(`:deep()`·`!important`·자손 셀렉터·fork) · 외부 아이콘 라이브러리 · 모호한 라벨("확인"/"제출" → 구체 동사).
-> 6. **반경·아이콘.** 같은 컴포넌트 카테고리는 같은 반경. 아이콘은 `@makestarlab/design-system/icons`(181종, 1.5px 아웃라인) 먼저, 없을 때만 Material Symbols Rounded.
-> 7. **서피스.** 이 앱 = `package.json`의 `makestarDesignSystem.surface`(`consumer`|`internal`). 밀도·내비·모달·기본 크기가 갈립니다(§Surfaces).
-> 8. **SSOT(값이 헷갈리면 이 문서가 아니라 여기).** 토큰 = `packages/design-system/src/styles/{palette,semantic}.css` · 컴포넌트 API = 각 컴포넌트의 `*Props` 타입 · 실물·variant = showcase 앱.
-
-…
-
-(이하 Setup · Components — import & compose · Recipes · Surfaces · Tokens ·
- Layout & Elevation · Accessibility · Automation · Planned / Known Gaps 생략)
+> 1. **import, 재구현 금지.** UI = 패키지 컴포넌트 조합. DS export와
+>    겹치는 컴포넌트를 로컬에 만들지 않습니다.
+> 2. **시맨틱 토큰만.** hex(`#FF4D89`)·palette(`pink-400`) 직접 사용 금지.
+>    색은 유틸리티로: `bg-bg-*` / `text-fg-*` / `border-border-*`
+> 3. **상태색 고정.** Focused=Blue · Selected 면=Pink·외곽선=Blue.
+>    Brand1 핑크 솔리드는 **화면당 1 CTA**.
+>
+> …(4 다크모드 · 5 금지 · 6 반경·아이콘 · 7 서피스 · 8 SSOT 생략)
 ````
 
 </details>
