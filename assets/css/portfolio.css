@@ -585,3 +585,4 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .ds-table b.hl { background: #fff3b0; padding: 0 2px; border-radius: 2px; font-weight: 700; }
 .ds-table b.er { color: #b03030; font-weight: 700; }
 .ds-table span.lg { color: var(--muted); font-size: 11px; margin-left: 4px; font-weight: 400; }
+.ds-table b.x { color: #b03030; font-weight: 700; }
