@@ -49,7 +49,7 @@ panel: lilac
 
 혼자 읽으면 내가 밑줄 친 문장만 남습니다. 친구가 어디서 멈췄는지는 책을 돌려받아도 알 수 없습니다. 교환독서는 한 권을 돌려 읽던 교환일기처럼, 같은 글 위에 여러 사람의 흔적이 쌓이게 만든 독서방입니다.
 
-<div style="display:flex;gap:8px;overflow-x:auto;padding:8px 0;">
+<div class="shots">
   <img src="/assets/images/praise-mvp/reading-room.jpg" alt="교환독서 독서방. 다섯 명이 각자의 색으로 칠한 형광펜이 겹쳐 있고, 모두가 칠한 마지막 문장에는 분홍 밑줄과 반짝임이 나타납니다." style="width:min(420px,80vw);border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
   <img src="/assets/images/praise-mvp/reading-room-comments.jpg" alt="같은 독서방에서 코멘트를 모두 펼친 화면. 형광펜 끝에 참여자 색의 말풍선 코멘트가 붙어 있습니다." style="width:min(420px,80vw);border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
 </div>

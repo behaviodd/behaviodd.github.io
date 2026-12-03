@@ -449,6 +449,11 @@ pre, code, kbd, samp { font-family: var(--mono); }
   display: block; width: auto; max-width: 100%; height: auto; margin-inline: auto;
 }
 .prose > p > a:only-child { display: block; }
+/* 화면 여러 장을 나란히 놓는 줄. 컨테이너 폭으로 넓히고 가운데 정렬합니다.
+   좁은 화면에서는 가로 스크롤 대신 줄바꿈 — 가운데 정렬과 overflow를 같이 쓰면
+   넘친 왼쪽이 잘려 닿지 않는 문제가 있습니다. */
+.prose .shots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; margin: 2rem 0 .75rem; width: var(--wide); margin-left: calc(50% - var(--wide) / 2); }
+.prose .shots img { max-width: 100%; height: auto; }
 /* {: .text} 본문 폭 · {: .narrow} 한 단(390px).
    위 :has() 규칙보다 명시도가 높아야 덮어쓸 수 있어 :has()를 함께 씁니다. */
 .prose > p.text:has(> img:only-child),

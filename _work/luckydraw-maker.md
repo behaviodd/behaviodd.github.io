@@ -18,7 +18,7 @@ tint: pink
 
 이벤트 카페에서 쓰는 럭키드로우를 웹으로 만들고 URL 하나로 공유하는 도구입니다. 손님은 QR을 찍고 로그인 없이 바로 뽑습니다. [luckydraw-maker.vercel.app](https://luckydraw-maker.vercel.app)
 
-<div style="display:flex;gap:8px;overflow-x:auto;padding:8px 0;">
+<div class="shots">
   <img src="/assets/images/luckydraw-maker/play.png" alt="뽑기 대기 화면" style="height:320px;border:2px solid #333;">
   <img src="/assets/images/luckydraw-maker/drawing.png" alt="셔플 애니메이션" style="height:320px;border:2px solid #333;">
   <img src="/assets/images/luckydraw-maker/result.png" alt="당첨 결과" style="height:320px;border:2px solid #333;">

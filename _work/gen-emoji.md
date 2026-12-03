@@ -47,7 +47,7 @@ frame: /assets/frames/gen-emoji.jpg
 
 업무에서 프로덕트를 개편하면서 아이콘 전반을 3D로 바꿀 때 이 도구를 썼습니다. 매일 여는 도구는 아니지만, 아이콘을 한꺼번에 새 스타일로 옮겨야 하는 시점에 필요한 도구였습니다. 여러 개를 따로 만들어도 한 세트로 보여야 한다는 조건이 이때 가장 중요했습니다.
 
-<div style="display:flex;gap:8px;overflow-x:auto;padding:8px 0;">
+<div class="shots">
   <img src="/assets/images/gen-emoji/product-signup-complete.jpg" alt="가입 완료 화면. 분홍·흰색 줄무늬 폭죽에서 색종이가 터지는 3D 아이콘" style="height:360px;border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
   <img src="/assets/images/gen-emoji/product-error.jpg" alt="일시적인 오류 화면. 분홍색 원 안에 흰 느낌표가 있는 3D 아이콘" style="height:360px;border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">
   <img src="/assets/images/gen-emoji/product-password-changed.jpg" alt="비밀번호 변경 완료 화면. 노란 몸체에 분홍 띠가 둘린 3D 자물쇠 아이콘" style="height:360px;border:1px solid #e5e7eb;border-radius:8px;" loading="lazy">

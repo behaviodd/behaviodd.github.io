@@ -182,6 +182,27 @@ description: 이 사이트에서 쓸 수 있는 모든 마크다운 서식과 �
 
 {% include note.html label="주석이 놓이는 자리" text="본문 오른쪽 414px 여백에 390px 폭으로 붙습니다. 쓴 자리의 세로 위치를 그대로 지킵니다." %}
 
+## 화면 여러 장 나란히
+
+폰 화면처럼 세로로 긴 그림을 여러 장 늘어놓을 때 씁니다. 컨테이너 폭으로 넓어지고 가운데로 모입니다. 좁은 화면에서는 가로 스크롤 대신 **줄바꿈**됩니다.
+
+```html
+<div class="shots">
+  <img src="/assets/images/luckydraw-maker/play.png" alt="뽑기 대기 화면" style="height:320px;">
+  <img src="/assets/images/luckydraw-maker/drawing.png" alt="셔플 애니메이션" style="height:320px;">
+</div>
+```
+
+<div class="shots">
+  <img src="/assets/images/luckydraw-maker/play.png" alt="뽑기 대기 화면" style="height:320px;border:2px solid #333;" loading="lazy">
+  <img src="/assets/images/luckydraw-maker/drawing.png" alt="셔플 애니메이션" style="height:320px;border:2px solid #333;" loading="lazy">
+  <img src="/assets/images/luckydraw-maker/result.png" alt="당첨 결과" style="height:320px;border:2px solid #333;" loading="lazy">
+</div>
+
+*캡션은 바로 아래 문단에 기울임으로 답니다.*
+
+장마다 높이(`height`)나 폭(`width`)을 인라인으로 지정해 크기를 맞춥니다. 테두리·모서리도 여기서 정합니다.
+
 ## 접는 영역
 
 `markdown="1"`이 **없으면 안쪽이 렌더링되지 않습니다.** 꼭 넣어야 합니다.
