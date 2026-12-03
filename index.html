@@ -1,10 +1,11 @@
 ---
 layout: default
 ---
-{%- assign resume = site.data.resume.ko -%}
-{%- assign lead = resume.intro | split: '. ' | first -%}
 <header class="intro">
-  <h1><span lang="en">{{ site.display_name | default: site.title }}</span><span class="intro-role" lang="en">Product Designer</span></h1>
-  <p class="lead">{{ lead }}.</p>
+  <h1>
+    <a target="_self" href="{{ '/resume/' | relative_url }}">
+      <span class="intro-name" lang="en">{{ site.display_name | default: site.title }}</span><span class="intro-role" lang="en">Product Designer</span>
+    </a>
+  </h1>
 </header>
 {% include article-grid.html %}

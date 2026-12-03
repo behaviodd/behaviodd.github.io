@@ -318,11 +318,13 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .mast .language-switch { gap: 14px; border-left-color: var(--rule); }
 .mast .language-switch a[aria-current] { color: var(--ink); font-weight: 600; }
 
-/* 홈 소개 */
+/* 홈 소개 — 이름·포지션만. 통째로 resume 링크 */
 .intro { max-width: var(--col); padding: clamp(40px, 6vw, 76px) 0 clamp(26px, 4vw, 40px); }
-.intro h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font: 600 clamp(27px, 3.3vw, 36px)/1.2 var(--serif); letter-spacing: -0.025em; }
+.intro h1 { margin: 0; font: 600 clamp(27px, 3.3vw, 36px)/1.2 var(--serif); letter-spacing: -0.025em; }
+.intro h1 a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: inherit; }
 .intro-role { font: 400 16px/1.4 var(--serif); color: var(--muted); letter-spacing: 0; }
-.lead { margin: 14px 0 0; font-size: 18px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.intro h1 a:hover .intro-name, .intro h1 a:focus-visible .intro-name { text-decoration: underline 1px currentColor; text-underline-offset: .14em; }
+.intro h1 a:hover .intro-role, .intro h1 a:focus-visible .intro-role { color: var(--ink); }
 
 /* 작업 목록 — 제목·설명이 주인공, 썸네일은 오른쪽 보조 */
 .entry-list { list-style: none; margin: 0; padding: 0; max-width: var(--col); border-top: 1px solid var(--rule); padding-bottom: clamp(48px, 7vw, 88px); }
@@ -341,6 +343,12 @@ pre, code, kbd, samp { font-family: var(--mono); }
 /* works, resume 제목 */
 .page-heading { max-width: var(--col); padding: clamp(40px, 6vw, 76px) 0 clamp(20px, 3vw, 30px); }
 .page-heading h1 { font: 600 clamp(27px, 3.3vw, 36px)/1.2 var(--serif); letter-spacing: -0.025em; }
+
+/* resume 언어 전환 — 본문 안쪽. 상단 메뉴 위치가 흔들리지 않게 */
+.resume-langs { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; }
+.resume-langs a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--muted); text-decoration: underline 1px transparent; text-underline-offset: .3em; transition: color .2s ease, text-decoration-color .2s ease; }
+.resume-langs a[aria-current] { color: var(--ink); font-weight: 600; }
+.resume-langs a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 /* 글 상세 */
 .story-header { width: min(100%, var(--col)); padding: clamp(34px, 5vw, 60px) 0 22px; }
@@ -405,11 +413,6 @@ pre, code, kbd, samp { font-family: var(--mono); }
   .site-footer-inner { flex-direction: column; align-items: start; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mast nav a, .footer-links a { transition: none; }
+  .mast nav a, .footer-links a, .resume-langs a { transition: none; }
 }
-/* resume: 언어 전환이 있는 헤더는 모바일에서 두 줄로 */
-.mast .language-switch a { white-space: nowrap; }
-@media (max-width: 760px) {
-  .mast-inner:has(.language-switch) { flex-wrap: wrap; row-gap: 0; padding-block: 8px; }
-  .mast-inner:has(.language-switch) .header-actions { width: 100%; justify-content: space-between; }
-}
+.resume-langs a { white-space: nowrap; }

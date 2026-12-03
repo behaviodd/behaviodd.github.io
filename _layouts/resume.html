@@ -3,7 +3,14 @@ layout: default
 ---
 {% assign locale = page.lang | default: 'ko' %}
 {% assign resume = site.data.resume[locale] %}
-<header class="page-heading"><h1 lang="en">Resume</h1></header>
+<header class="page-heading">
+  <h1 lang="en">Resume</h1>
+  <nav class="resume-langs" aria-label="{% case locale %}{% when 'en' %}Resume language{% when 'ja' %}履歴書の言語{% else %}이력서 언어{% endcase %}">
+    <a target="_self" href="{{ '/resume/' | relative_url }}" lang="ko" hreflang="ko"{% if locale == 'ko' %} aria-current="page"{% endif %}>한국어</a>
+    <a target="_self" href="{{ '/en/resume/' | relative_url }}" lang="en" hreflang="en"{% if locale == 'en' %} aria-current="page"{% endif %}>English</a>
+    <a target="_self" href="{{ '/ja/resume/' | relative_url }}" lang="ja" hreflang="ja"{% if locale == 'ja' %} aria-current="page"{% endif %}>日本語</a>
+  </nav>
+</header>
 <div class="about resume">
   <header class="about-person">
     <h2>{{ resume.name }}</h2>
