@@ -7,13 +7,9 @@ layout: default
 {%- assign featured = works | slice: 0, 3 -%}
 {%- assign rest = works | slice: 3, 100 -%}
 <section class="hero" aria-labelledby="hero-heading">
-  <h1 id="hero-heading"><span lang="en">{{ site.display_name | default: site.title }}</span><span class="visually-hidden">, 천지영 포트폴리오</span></h1>
+  <h1 id="hero-heading"><span lang="en">{{ site.hero_title | default: 'Portfolio' }}</span><span class="visually-hidden"> — 천지영, Product Designer</span></h1>
   <div class="hero-side">
     <p class="lead">{{ lead }}.</p>
-    <div class="actions">
-      <a class="btn btn--primary" target="_self" href="#work">작업 전체 보기</a>
-      <a class="btn btn--secondary" target="_self" href="{{ '/resume/' | relative_url }}">이력서</a>
-    </div>
   </div>
 </section>
 <section class="featured" aria-labelledby="featured-heading">

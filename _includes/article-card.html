@@ -12,7 +12,7 @@
 {%- else -%}
   {%- assign img_sizes = '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw' -%}
 {%- endif -%}
-<li class="article-card{% if include.lead %} is-lead{% endif %}">
+<li class="article-card{% if include.lead %} is-lead{% endif %}" data-reveal>
   <a href="{{ include.url | relative_url }}">
     <div class="article-image">
       {%- if cover_ext == 'png' -%}
