@@ -560,3 +560,15 @@ pre, code, kbd, samp { font-family: var(--mono); }
   .mast nav a, .footer-links a, .resume-langs a, .u, .intro-name { transition: none; }
 }
 .resume-langs a { white-space: nowrap; }
+
+/* ==== 코드블록 ==================================================== */
+/* 긴 참고 문서(프롬프트·design.md)를 본문과 확실히 가르기 위해
+   어두운 배경에 작은 글자로 둡니다. 인라인 코드는 밝은 그대로입니다. */
+.prose pre {
+  background: #1b1b21; color: #e7e7ec;
+  font-size: .78em; line-height: 1.72;
+  padding: 20px 22px; border-radius: 6px;
+  box-shadow: none; -webkit-text-size-adjust: 100%;
+}
+.prose pre code { color: inherit; font-size: inherit; background: none; box-shadow: none; padding: 0; }
+.prose pre ::selection { background: rgba(134, 118, 255, .45); }
