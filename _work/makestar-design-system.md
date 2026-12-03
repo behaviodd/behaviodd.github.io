@@ -251,6 +251,203 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
   <figcaption>같은 상품 카드를 규칙 없이 만든 경우와 design.md를 읽고 만든 경우를 비교한 예시입니다. 오른쪽 항목을 누르면 해당 규칙에 걸린 코드 줄과 화면 영역이 표시됩니다. (<a href="{{ '/assets/work/ds/designmd.html' | relative_url }}">새 창에서 열기</a>)</figcaption>
 </figure>
 
+아래가 실제 `design.md` 전문입니다. 맨 앞의 **Agent Rules Card**가 LLM이 항상 들고 가는 부분이고, 나머지 절(Components · Recipes · Surfaces · Tokens)은 해당 작업을 할 때만 펼쳐 읽도록 나눠 두었습니다. 컨텍스트를 아끼려고 "문서 전체를 매번 읽지 말라"는 지시를 문서 스스로가 2절에 적어 둔 구조입니다.
+
+<details markdown="1">
+<summary><b>design.md 전문</b> — 사람과 LLM이 함께 읽는 구현·검수 규칙</summary>
+
+```` markdown
+# Makestar Design System
+
+하나의 디자인 시스템으로 **Consumer(외부)·Internal(내부)** 제품을 모두 구동합니다. 구현은 **`@makestarlab/design-system`(Vue)** · **`@makestarlab/design-system-react`(React)** 패키지에 있고, 화면은 이 컴포넌트를 **재구현하지 않고 import해서 조합**합니다.
+
+> ## ⚡ Agent Rules Card — 이것만 항상 로드 (나머지 섹션은 필요할 때만)
+>
+> 1. **import, 재구현 금지.** UI = 패키지 컴포넌트 조합. DS export와 겹치는 컴포넌트를 로컬에 만들지 않습니다. 없는 패턴은 기존 컴포넌트 조합으로 해결(§Recipes). — *토큰·시간 절약의 1순위.*
+> 2. **시맨틱 토큰만.** hex(`#FF4D89`)·palette(`pink-400`) 직접 사용 금지. 색은 유틸리티로: `bg-bg-*` / `text-fg-*` / `border-border-*` (예: `bg-bg-accent-brand1-default`, `text-fg-default`, `border-border-focused`).
+> 3. **상태색 고정.** Focused=Blue(`border-focused`) · Selected 면=Pink(`bg-selected`)·외곽선=Blue(`border-selected`). Brand1 핑크 솔리드는 **화면당 1 CTA**, 병렬 트랙은 `type="brand2"`.
+> 4. **다크모드 opt-in.** `.dark`를 붙인 루트/하위 트리에서만 켜집니다(안 붙이면 라이트 전용·부분 적용 가능). 그래도 시맨틱 토큰으로 작성해 **다크-레디** 유지(§Tokens).
+> 5. **금지.** 그라데이션 · 4번째 표면 톤 · 패키지 컴포넌트 override(`:deep()`·`!important`·자손 셀렉터·fork) · 외부 아이콘 라이브러리 · 모호한 라벨("확인"/"제출" → 구체 동사).
+> 6. **반경·아이콘.** 같은 컴포넌트 카테고리는 같은 반경. 아이콘은 `@makestarlab/design-system/icons`(181종, 1.5px 아웃라인) 먼저, 없을 때만 Material Symbols Rounded.
+> 7. **서피스.** 이 앱 = `package.json`의 `makestarDesignSystem.surface`(`consumer`|`internal`). 밀도·내비·모달·기본 크기가 갈립니다(§Surfaces).
+> 8. **SSOT(값이 헷갈리면 이 문서가 아니라 여기).** 토큰 = `packages/design-system/src/styles/{palette,semantic}.css` · 컴포넌트 API = 각 컴포넌트의 `*Props` 타입 · 실물·variant = showcase 앱.
+
+## 이 문서를 싸게 쓰는 법 (토큰·시간 절약)
+
+로컬 구현이 비싼 건 보통 ① 문서 전체를 매번 읽고 ② props를 매번 추론하고 ③ 컴포넌트를 처음부터 다시 생성하기 때문입니다. 줄이는 법:
+
+- **컴포넌트를 만들지 말고 import해서 조합**합니다(룰 카드 #1). 생성 코드량이 가장 크게 줄어듭니다.
+- **룰 카드만 상시 로드**하고, 아래 섹션·컴포넌트 표는 **해당 작업을 할 때만** 펼쳐 읽습니다(에이전트 컨텍스트 ≤200줄 권장).
+- props는 산문 대신 **`*Props` 타입**(또는 생성된 `components.json` 매니페스트)에서 확인합니다.
+- 반복 패턴은 **§Recipes 스니펫을 복사**해 조립합니다 — 매번 설계하지 않습니다.
+- 토큰 값은 옮겨 적지 말고 **`@import '@makestarlab/design-system/styles'` 한 줄**로 가져와 시맨틱 유틸리티만 씁니다.
+
+## Setup
+
+```bash
+# @makestarlab 스코프는 비공개(GitHub Packages). .npmrc에 인증 먼저:
+#   @makestarlab:registry=https://npm.pkg.github.com
+#   //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+npm install @makestarlab/design-system        # React면 -react
+```
+
+```css
+/* 토큰 전부(색·타이포·스페이싱·반경)를 한 줄로 */
+@import 'tailwindcss';
+@source "@makestarlab/design-system/dist";
+@import '@makestarlab/design-system/styles';
+```
+
+```vue
+<script setup lang="ts">
+import { Button, Card, Input, cn } from '@makestarlab/design-system';
+import type { ButtonProps } from '@makestarlab/design-system';
+import { HeartLine, BagLine } from '@makestarlab/design-system/icons';
+</script>
+```
+
+- `<script setup lang="ts">` (Options API 금지) · 조건부 클래스는 `cn(...)` · `lang="ko"`/`dir="ltr"` 기본.
+
+## Components — import & compose
+
+아래는 현재 export되는 컴포넌트입니다(v0.2.0). **props·variant의 최종 기준은 각 `*Props` 타입**이며, 표는 빠른 조회용 요약입니다. (✅ 안정, 🚧 작업 중)
+
+| Component | import | 핵심 props (요약) | 언제 |
+|---|---|---|---|
+| **Button** 🚧 | `Button` | `type`: default/inverse/brand1/brand2/red/orange · `size`: `sm`(24)/`md`(32)/`lg`(40)/`xl`(48)/`2xl`(56)/`compact`(32) · `outline`·`ghost`·`isSelected`·`isDisabled` | 액션. brand1=화면당 1 |
+| **ButtonGroup** | `ButtonGroup` | direction Horizontal/Vertical · `hasDesc` | 버튼 묶음 |
+| **Input** | `Input` | `size`: `sm`(32)/`md`(40)/`lg`(48) · state default/hover/selected/typing/focus/error/filled | 텍스트 입력 |
+| **Control** | `Control` | `type`: check/checkbox/radio/switch · `size`: md/lg | 체크/라디오/스위치 |
+| **Selector** | `Selector` | 폼 선택 트리거+메뉴 | 기본 선택 UI |
+| **DropdownList** | `DropdownList` | 메뉴 단독(트리거 커스텀), 검색형 별도 | 비표준 트리거일 때만 |
+| **ListItem** | `ListItem` | `size`: sm/md/lg · `isSelected` | 선택 가능한 행 |
+| **Chip** | `Chip` | `variant`: filled/line · `size`: sm/md/lg | 제거/선택 칩·필터 |
+| **Badge** | `Badge` | `type`: sq/round · `size`: sm(20)/md(24)/lg(28) · `color`: default/inverse/brand1/brand2 + 8 accent | 정적 상태/분류(읽기전용) |
+| **Avatar** | `Avatar` | `state`: initial/profile/icon · `size`: sm(16)/md(24)/lg(32)/xlg(48) | 사용자/아티스트 |
+| **Card** | `Card` | `padding`: none/sm/md/lg · `border`·`shadow`·`hoverable` + 단일 slot | 범용 컨테이너 |
+| **Infobox** | `Infobox` | `type`(10): default/brand1/brand2 + indigo/blue/green/lime/yellow/orange/red · `Bg`·`Border` on/off | 인페이지 지속 배너 |
+| **Toast** | `Toast` | `type`: success/error/info/default/danger | 일시 알림 |
+| **Tooltip** | `Tooltip` | 위치 Top/Bottom/Middle×Center/Left/Right · size sm/md | 호버 도움말 |
+| **Tab / Tabs** | `Tab`,`Tabs` | `Tabs.type`: scrollable/fixed · `size`: sm(40)/md(48)/lg(52) | 같은 대상의 뷰 전환 |
+| **SegmentControl** | `SegmentControl` | `size`: sm/md/lg · `isSelected`·`isDisabled` | 2지선다 토글 |
+| **TopNavigation** | `TopNavigation` | `variant`: Title/Detail/Search · 높이 56px | 상단 바 |
+| **BottomSheet** | `BottomSheet` | 슬롯 프레임, 상단 반경 16 | 모바일 시트(Consumer) |
+| **Dialog** | `Dialog` | `type`: alert/custom · `size`: xs/sm/md/lg/xl | 확인 모달(Internal) |
+| **DatePicker** | `DatePicker` | day default/today · `isSelected`·`isDisabled` | 날짜 선택 |
+| **DataTable** | `DataTable` | Header/Cell parts · cell type Label/Input/Select/Img · `Sticky` · 기본 `sm` | 데이터 테이블(Internal) |
+| **Pagination** | `Pagination` | `size`: sm/md/lg | 페이지네이션 |
+
+**아직 패키지에 없음(🚧 추가 예정)** — import하지 말 것: `Panel`(→ 당분간 `Card`), `BottomNavigation`, `Accordion`, `Skeleton`, `Spinner`.
+
+**컴포넌트가 없을 때**: ①기존 프리미티브 조합(§Recipes) → ②한 화면 전용이면 로컬 + `<!-- promotion candidate -->` → ③여러 화면 재사용이면 패키지에 PR. 새 색·반경·토큰이 필요하면 임의 도입 금지, 디자인팀에 제안.
+
+## Recipes — 자주 쓰는 조합 (복사해서 조립)
+
+props·event 이름은 각 `*Props`를 따릅니다. 패턴(어떤 컴포넌트를 어떻게 엮는지)에 집중하세요.
+
+```vue
+<!-- 상품 카드 = Card + Badge + Button (전용 상품카드 컴포넌트는 없음) -->
+<Card padding="md" border hoverable>
+  <img :src="thumb" class="rounded-lg w-full aspect-square object-cover" />
+  <Badge type="round" color="brand1" size="sm" class="mt-2">신상</Badge>
+  <p class="text-fg-default mt-1">{{ name }}</p>
+  <p class="text-fg-accent-brand1-default font-bold">{{ price }}</p>
+  <Button type="brand1" size="lg" class="w-full mt-2" @click="onBuy">담기</Button>
+</Card>
+```
+
+```vue
+<!-- 필터 바 = Selector + Chip -->
+<div class="flex flex-wrap gap-2">
+  <Selector v-model="category" :options="categories" size="md" />
+  <Chip v-for="t in tags" :key="t" variant="line" size="md" @remove="remove(t)">{{ t }}</Chip>
+</div>
+```
+
+```vue
+<!-- 폼 필드 = label + Input + helper (라벨은 위, 필수 *) -->
+<label class="block">
+  <span class="text-fg-default">이메일 <span class="text-fg-danger-default">*</span></span>
+  <Input v-model="email" size="lg" :state="error ? 'error' : 'default'" class="mt-1" />
+  <p v-if="error" class="text-fg-danger-default mt-1">{{ error }}</p>
+</label>
+```
+
+```vue
+<!-- 확인 흐름 = Dialog(Internal) / 모바일은 BottomSheet -->
+<Dialog v-model:open="open" type="alert" size="sm" @confirm="cancel">
+  취소하면 응모 내역이 사라집니다.
+</Dialog>
+```
+
+```vue
+<!-- 빈 상태 = 다음 액션 제공 -->
+<div class="py-10 text-center">
+  <p class="text-fg-subtle">아직 상품이 없어요.</p>
+  <Button type="brand1" size="lg" class="mt-3" @click="browse">둘러보기</Button>
+</div>
+```
+
+## Surfaces — Consumer vs Internal
+
+토큰·컴포넌트·접근성·상태색은 **공통**, 아래만 서피스에 맞춥니다. (서피스는 `makestarDesignSystem.surface`로 선언 → 에이전트·lint·빌드가 읽음.)
+
+| 축 | Consumer (외부) | Internal (내부) |
+|---|---|---|
+| 디바이스 / 밀도 | 모바일 우선 / 낮음(이미지·여백) | 데스크톱 우선 / 높음(테이블·폼) |
+| 1차 행동 수 | 1개(단일 CTA) | 여러 개 허용 |
+| 1차 내비 / 모달 | BottomNav(예정)·TopNav / **BottomSheet** | 사이드바·TopNav / **Dialog** |
+| 핵심 컴포넌트 | `Card`·`Chip`·`Badge` | `DataTable`·`Input`·`Selector` |
+| 기본 크기 | 버튼 `xl`(48)·입력 `lg`(48) | 버튼 `md`(40)·데이터 `sm` |
+| 라벨 톤 | "응모하기", "포토카드 받기" | "정산 승인", "주문 반려" |
+
+## Tokens
+
+값은 **`palette.css`(13단계 팔레트) → `semantic.css`(`:root`=Light/`.dark`=Dark) → `@theme inline`(컴포넌트가 쓰는 `--color-*`)** 3층입니다. 컴포넌트는 시맨틱만 참조하고, 전체 값은 패키지가 SSOT입니다. 자주 쓰는 시맨틱 역할:
+
+- **Brand1/Pink** `bg-bg-accent-brand1-default`(#FF4D89, Light/Dark 동일) — 핵심 CTA·브랜드. **Brand2/Purple** `…-brand2-default`(#863DFF light → **#A066FF**=`purple-300` dark).
+- **표면(면)**: 페이지 톤 `bg-default/subtle/subtlest`. **카드/패널 엘리베이션은 `bg-elevated-surface-*`**(sunken/default/raised/overlay) — 다크에서도 대비 유지(다크 sunken=black→default=`gray-990`→raised=`gray-800`). ⚠️ 다크에서 `bg-default`=`bg-subtle`(둘 다 `gray-900`)이므로 **카드 띄우기에 `bg-default/subtle` 대비를 쓰지 말 것.**
+- **전경**: `text-fg-default`(순흑/백 아님) · `fg-subtle`/`fg-subtlest` · `fg-disabled`(알파).
+- **상태**: `*-danger/success/warning/info` (fg/bg/border). Accent 8색은 의미 없는 분류, Status는 의미 있음 — 섞지 않기.
+- **상호작용**: hover/pressed는 솔리드 회색이 아니라 `interaction-hovered`/`-pressed` 알파 오버레이.
+
+**Dark mode (opt-in·부분 적용).** 기본은 라이트. `.dark`를 **루트 또는 하위 트리**에 붙일 때만 켜지고(`@custom-variant dark (&:where(.dark, .dark *))`), 안 붙이면 라이트 전용으로 출시 가능합니다. `prefers-color-scheme` 자동 분기 아님. 서피스별 독립 선택(예: Internal 라이트 전용, Consumer 다크 토글). **켜든 안 켜든 컴포넌트는 시맨틱 토큰으로만 작성**해 다크-레디를 유지합니다(라이트 전용 hex 하드코딩 금지). 규칙: 핑크는 모드 무관 동일, 퍼플만 다크에서 한 칸 밝게(400→300), 본문·배경 순흑백 금지(`bg-elevated-surface-sunken` 예외).
+
+**Typography.** `--font-sans` = `'Pretendard Variable', 'Pretendard JP Variable', -apple-system, …`(1순위 Pretendard Variable). 기본 본문 14px(`Body/Medium`), line-height 1.4~1.55, letter-spacing −0.3px. 위계는 **여백·웨이트 먼저, 크기는 그다음** — 같은 14px에서 `Body/Medium` vs `Label/Medium`로 대비를 만든 뒤에야 크기를 키웁니다. 한 화면 3웨이트 이하. (전체 스케일: `tokens/typography`.)
+
+**Spacing / Radius.** 4px 기반(8px 리듬). `tokens/spacing`(px~24 rem 스케일)·`radius`(`sm`4/`md`6/`lg`8/`xl`12/`2xl`16/`full`)가 export됩니다. 반경: Button `md~2xl`=8 / `sm`·`compact`=6 · Input 8 · Control 3~4 · Chip `full` · Dropdown/Infobox/SegmentControl 12 · Card/Toast/Dialog 16 · Avatar/Radio/Toggle `full`. 같은 카테고리는 같은 반경(단 Button·Control은 size별 차이가 정상).
+
+## Layout & Elevation
+
+- **그리드**: 브레이크포인트 540/800/1024/1240/1440. Consumer는 단일 컬럼→다단, 1240 캡. Internal은 사이드바+콘텐츠 풀폭.
+- **분리 우선순위**: ①여백 ②표면 톤(페이지) 또는 `bg-elevated-surface-*`(카드) ③1px 헤어라인 `border-default` ④그림자(일시 UI에만).
+- **Elevation**: Flat(면 없음) · Hairline(`border-default`) · Sunken(`bg-elevated-surface-sunken`) · Default(`…-default`, 그림자 없음) · Raised(`…-raised`+`shadow-raised`) · Overlay(드롭다운·토스트·다이얼로그·시트, `…-overlay`+`shadow-overlay`). 인라인 카드·입력·버튼엔 그림자 금지.
+- **z-index**: 본문 0 → 고정 chrome(사이드바·sticky 헤더 포함) ≤10 → 오버레이(드롭다운·모달·툴팁·시트) 50 → Toast. 고정 chrome에 `z≥50` 금지. `Selector`·`DropdownList`는 in-DOM이라 조상의 `overflow:hidden`·`transform`(stacking context)에 갇히지 않게 — 잘리면 클립 제거 또는 Portal 오버레이로.
+
+## Accessibility
+
+- 키보드 포커스 링 = 파랑(`border-focused`), 모든 인터랙티브 요소 키보드 도달. 아이콘 단독 버튼 `aria-label`, 장식 아이콘 `aria-hidden`.
+- 대비: 본문·배경 순흑백 금지(`bg-elevated-surface-sunken` 예외). `prefers-reduced-motion` 존중.
+- 터치 48×48: 모바일 버튼 `xl`(48)/`2xl`(56)(`lg`=40은 미달), 입력 `lg`(48). 데스크톱 버튼 `md`~`lg`·입력 `md`. ※ `lg`는 컴포넌트별 픽셀이 다름(Button 40 / Input 48).
+
+## Automation — 한 장으로 규칙을 강제하기
+
+저장소엔 이미 **빌드 측 가이드 `docs/design.md`**(토큰 아키텍처·상태 패턴) · **`.claude/rules/`** · **`AGENTS.md`** · **`docs/component-sync-rules.md`**(Vue↔React 패리티)가 있습니다. 이 문서는 그 **소비 측 짝**이며, 아래 3층으로 적용을 자동화합니다.
+
+1. **에이전트 컨텍스트** — 위 *Rules Card*를 각 앱 루트 `CLAUDE.md`(또는 기존 `.claude/rules/`)에 인라인(≤200줄)하고, 전체 문서·컴포넌트 표는 `@import`나 path-scoped로 **필요할 때만** 로드. `surface` 값을 명시.
+2. **토큰 sync** — `palette.css`/`semantic.css`/`*Props`에서 이 문서의 표와 `components.json` 매니페스트를 **생성**하고 CI에서 드리프트 검사(문서가 패키지와 어긋나면 실패).
+3. **Lint/CI 강제** — hex·palette 직접참조 금지, 외부 아이콘 import 금지, 그라데이션·override 금지, 반경/z-index 허용값만, **DS export와 겹치는 로컬 재구현 금지**. `surface`별 규칙은 공유 ESLint 팩토리로 토글. pre-commit+CI 게이트.
+
+## Planned / Known Gaps
+
+- **추가 예정 컴포넌트**: Panel · BottomNavigation · Accordion · Skeleton · Spinner(현재 미포함 — 당분간 조합/`Card`로 대체).
+- 컴포넌트 props·slot·event의 최종 기준은 각 `*Props`·소스. 이 표는 요약.
+- Motion 토큰(duration·easing)·Selector Portal 옵션·차트 다계열 색 순서는 컴포넌트 소스에서 확정.
+- Button 🚧 등 일부는 작업 중 — 사용 전 최신 상태 확인.
+````
+
+</details>
+
 ## 결과
 
 `design.md`와 UX 라이팅 지침은 디자이너와 개발자만을 위한 문서로 끝나지 않았습니다. 전사에 배포하여 사업운영팀, 고객감동팀처럼 디자인이나 개발과 관계없는 직군의 구성원도 LLM으로 화면과 문구를 만들 때 같은 기준을 쓰게 되었고, 회사 전체가 AX로 전환하는 과정에서도 팀마다 다른 디자인이 생기지 않도록 하는 공통 기준이 되었습니다.

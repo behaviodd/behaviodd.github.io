@@ -297,6 +297,8 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
   --rule: #e8e8e8;
   --rule-2: #c4c4c4;
   --signal: #3d3d3d;
+  --link: #5646d6;      /* 본문 링크 포인트 컬러(청보라). 흰 배경 대비 6.48:1 */
+  --link-strong: #4336b8;
   /* figma.com/ko-kr/blog 실측 그리드: 390px 단 4개 + 24px 간격 */
   --gutter: 24px;
   --unit: 390px;          /* 카드 1단 */
@@ -426,8 +428,10 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose strong, .prose b { color: var(--ink); font-weight: 700; }
 /* 인라인 코드는 배경을 깔아 본문과 구분합니다 (코드블록 안쪽은 제외) */
 .prose :not(pre) > code { padding: .1em .38em; border-radius: 4px; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); font-size: .9em; word-break: break-all; }
-.prose a { text-decoration-color: var(--rule-2); }
-.prose a:hover { color: var(--ink); text-decoration-color: var(--signal); }
+/* 본문 마크다운 링크는 포인트 컬러. 색만으로 구분하지 않도록 밑줄은 유지합니다. */
+.prose a { color: var(--link); text-decoration-color: rgba(86, 70, 214, .45); }
+.prose a:hover, .prose a:focus-visible { color: var(--link-strong); text-decoration-color: currentColor; }
+.prose a code { color: inherit; }
 .prose blockquote { border-left: 3px solid var(--rule-2); color: var(--muted); font-style: normal; }
 .prose pre, .prose th { background: var(--paper-2); }
 /* 접힘 영역에 넣는 긴 참고 텍스트(프롬프트 전문 등)는 가로 스크롤 대신 줄바꿈합니다.
