@@ -13,6 +13,7 @@ kramdown:
   input: GFM
 exclude:
   - README.md
+  - CLAUDE.md
   - docs/HANDOFF.md
   - docs/diagrams
   - work-hours-calculator/
