@@ -1,12 +1,15 @@
 {%- comment -%}
-  Figma 블로그(Shortcut) 구조의 카드.
-  썸네일(틴트 선택) → 제목 → 날짜 → 회사 → 설명 → 태그 칩
+  Figma 블로그(Shortcut) 구조의 카드. 두 가지 모습:
+    기본      썸네일(틴트 선택) → 제목 → 날짜 → 회사 → 설명 → 태그
+    panel     이미지 없이 컬러 패널 안에 같은 내용 (front matter의 panel: <색>)
   include 인자: item(필수) / url(필수) / eager(첫 화면이면 true)
 {%- endcomment -%}
 {%- assign cover = include.item.cover -%}
 {%- assign cover_ext = cover | split: '.' | last -%}
-<li class="card" data-reveal>
+{%- assign panel = include.item.panel -%}
+<li class="card{% if panel %} is-panel{% endif %}"{% if panel %} data-tint="{{ panel }}"{% endif %} data-reveal>
   <a href="{{ include.url | relative_url }}">
+    {%- unless panel -%}
     <div class="card-thumb"{% if include.item.tint %} data-tint="{{ include.item.tint }}"{% endif %}>
       {%- if cover_ext == 'png' -%}
       {%- assign base = cover | replace: '.png', '' -%}
@@ -15,6 +18,7 @@
       <img src="{{ cover | relative_url }}" sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 33vw" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
       {%- endif -%}
     </div>
+    {%- endunless -%}
     <h3>{{ include.item.card_title | default: include.item.title | escape }}</h3>
     {%- comment -%}
       Jekyll은 front matter에 date가 없는 컬렉션 문서에도 빌드 시각을 넣습니다.
@@ -24,7 +28,6 @@
     <p class="card-date">{% if include.item.layout == 'post' %}<time datetime="{{ include.item.date | date_to_xmlschema }}">{{ include.item.date | date: '%Y년 %-m월 %-d일' }}</time>{% else %}<span class="num">{{ include.item.card_year }}</span>{% endif %}</p>
     {%- if include.item.company %}<p class="card-by">{{ include.item.company | escape }}</p>{% endif -%}
     {%- if include.item.description %}<p class="card-dek">{{ include.item.description | escape }}</p>{% endif -%}
-    {%- assign chips = include.item.tags | default: nil -%}
-    {%- if chips %}<p class="card-tags">{% for tag in chips %}<span class="chip"{% if tag == 'with LLM' or tag == '3D' or tag == 'IoT' %} lang="en"{% endif %}>{{ tag | escape }}</span>{% endfor %}</p>{% endif -%}
+    {%- if include.item.tags %}<p class="card-tags">{% for tag in include.item.tags %}<span class="chip"{% if tag == 'with LLM' or tag == '3D' or tag == 'IoT' %} lang="en"{% endif %}>{{ tag | escape }}</span>{% endfor %}</p>{% endif -%}
   </a>
 </li>

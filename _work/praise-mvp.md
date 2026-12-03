@@ -12,6 +12,7 @@ cover_alt: 친구들에게 칭찬을 받는 방법을 안내하는 한 문장 �
 order: 6
 card_year: "2026"
 tags: ["with LLM", "프로토타입"]
+panel: lilac
 ---
 
 > 바이브 코딩 시리즈 · 6편 중 6편
