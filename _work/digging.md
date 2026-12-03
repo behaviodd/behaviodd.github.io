@@ -10,7 +10,7 @@ cover_alt: 뉴진스 Ditto에서 찾은 해외 음악 두 곡이 보이는 검�
 order: 7
 card_year: "2026"
 description: 좋아하는 K-POP 트랙 하나를 넣으면 K-POP을 뺀 전 세계 곡을 최대 30곡 찾아주는 음악 디스커버리 도구입니다.
-tags: ["with LLM", "프로토타입"]
+tags: ["with LLM", "프로토타이핑"]
 panel: sand
 ---
 

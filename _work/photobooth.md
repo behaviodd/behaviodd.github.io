@@ -11,7 +11,7 @@ order: 10
 card_year: "2026"
 hidden: true  # 포트폴리오 목록에서 잠시 제외. 주소(/blog/photobooth/)는 유지
 description: 브라우저에서 바로 네 컷을 찍어 세로 포토 스트립으로 저장하는 웹 포토부스입니다. 설치도 가입도 없고, 사진은 기기 밖으로 나가지 않습니다.
-tags: ["with LLM", "프로토타입"]
+tags: ["with LLM", "프로토타이핑"]
 ---
 
 > 바이브 코딩 시리즈 · 6편 중 4편

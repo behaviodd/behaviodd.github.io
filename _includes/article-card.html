@@ -19,7 +19,7 @@
       {%- endif -%}
     </div>
     {%- endunless -%}
-    <h3>{{ include.item.card_title | default: include.item.title | escape }}</h3>
+    <h3><span class="u">{{ include.item.card_title | default: include.item.title | escape }}</span></h3>
     {%- comment -%}
       Jekyll은 front matter에 date가 없는 컬렉션 문서에도 빌드 시각을 넣습니다.
       그래서 item.date 유무가 아니라 레이아웃으로 가릅니다 —
@@ -28,6 +28,8 @@
     <p class="card-date">{% if include.item.layout == 'post' %}<time datetime="{{ include.item.date | date_to_xmlschema }}">{{ include.item.date | date: '%Y년 %-m월 %-d일' }}</time>{% else %}<span class="num">{{ include.item.card_year }}</span>{% endif %}</p>
     {%- if include.item.company %}<p class="card-by">{{ include.item.company | escape }}</p>{% endif -%}
     {%- if include.item.description %}<p class="card-dek">{{ include.item.description | escape }}</p>{% endif -%}
-    {%- if include.item.tags %}<p class="card-tags">{% for tag in include.item.tags %}<span class="chip"{% if tag == 'with LLM' or tag == '3D' or tag == 'IoT' %} lang="en"{% endif %}>{{ tag | escape }}</span>{% endfor %}</p>{% endif -%}
+    {%- comment -%} 활동 태그(LLM·정책 기획·UX 라이팅 등)는 채운 칩으로 앞세우고, 도메인은 테두리 칩 {%- endcomment -%}
+    {%- assign activities = 'with LLM,UX 라이팅,정책 기획,리서치,프로토타이핑' | split: ',' -%}
+    {%- if include.item.tags %}<p class="card-tags">{% for tag in include.item.tags %}<span class="chip{% if activities contains tag %} chip--lead{% endif %}"{% if tag == 'with LLM' %} lang="en"{% endif %}>{{ tag | escape }}</span>{% endfor %}</p>{% endif -%}
   </a>
 </li>
