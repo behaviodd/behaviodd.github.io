@@ -140,9 +140,22 @@ MVP를 사내 디자인센터 채널에 공개하고 API 키 발급 방법과 �
 
 그래서 이미지를 먼저 분석해 대상의 형태와 방향, 주요 색만 읽고, 사진 속 배경이나 글자, 로고는 생성 단계로 넘기지 않습니다. 촛불이 꽂힌 케이크 사진이라면 케이크의 형태와 초의 위치는 살리고, 사진을 찍은 곳의 조명은 세트의 기준으로 바꿉니다. 참조는 “이런 형태와 색”까지이고, 그 너머는 복제입니다. 그 선을 사용자가 아니라 도구가 긋습니다.
 
-{% include figure.html src="/assets/images/gen-emoji/pairs-photo-to-emoji.jpg" alt="왼쪽에 햄버거·감자튀김·트로피·총기 사진 네 장, 오른쪽에 같은 대상을 3D 이모지로 바꾼 결과 네 개" caption="사진에서 형태와 주요 색만 가져오고, 조명과 재질은 세트의 기준으로 바꿉니다. 포장지의 로고나 배경은 넘기지 않습니다." %}
+<figure class="fig pairs">
+<ul class="pairs-list">
+  <li><img src="/assets/images/gen-emoji/pairs/in-hourglass.jpg" alt="회색 배경에서 찍은 모래시계 사진" loading="lazy"><span class="pairs-arrow" aria-hidden="true">→</span><img src="/assets/images/gen-emoji/pairs/out-hourglass.jpg" alt="흰 배경의 3D 모래시계 이모지" loading="lazy"></li>
+  <li><img src="/assets/images/gen-emoji/pairs/in-burger.jpg" alt="나무 도마 위의 햄버거 사진" loading="lazy"><span class="pairs-arrow" aria-hidden="true">→</span><img src="/assets/images/gen-emoji/pairs/out-burger.jpg" alt="흰 배경의 3D 햄버거 이모지" loading="lazy"></li>
+  <li><img src="/assets/images/gen-emoji/pairs/in-fries.jpg" alt="맥도날드 로고가 찍힌 감자튀김 포장 사진" loading="lazy"><span class="pairs-arrow" aria-hidden="true">→</span><img src="/assets/images/gen-emoji/pairs/out-fries.jpg" alt="로고가 사라진 3D 감자튀김 이모지" loading="lazy"></li>
+</ul>
+<figcaption>사진에서 형태와 주요 색만 가져옵니다. 촬영한 곳의 배경과 조명, 포장지의 로고는 생성 단계로 넘기지 않습니다. 오른쪽은 모두 같은 조명과 재질로 다시 세워진 결과입니다.</figcaption>
+</figure>
 
-{% include figure.html src="/assets/images/gen-emoji/pairs-complex-to-emoji.jpg" alt="풍선 사진, 평면 고양이 이모지, 별 모양 캐릭터, 음료 사진 네 가지가 같은 규칙의 3D 아이콘으로 바뀐 예시" caption="입력이 사진이든 평면 이모지든 캐릭터든 같은 규칙으로 단순화됩니다. 캐릭터는 고유한 형태를 남기고 재질만 세트에 맞췄습니다." %}
+<figure class="fig pairs">
+<ul class="pairs-list">
+  <li><img src="/assets/images/gen-emoji/pairs/in-balloon.jpg" alt="HAPPY BIRTHDAY 글자가 적힌 풍선 카드 이미지" loading="lazy"><span class="pairs-arrow" aria-hidden="true">→</span><img src="/assets/images/gen-emoji/pairs/out-balloon.jpg" alt="글자 없이 풍선 다발만 남은 3D 이모지" loading="lazy"></li>
+  <li><img src="/assets/images/gen-emoji/pairs/in-drinks.jpg" alt="야외 테이블에 놓인 음료 세 잔 사진" loading="lazy"><span class="pairs-arrow" aria-hidden="true">→</span><img src="/assets/images/gen-emoji/pairs/out-drinks.jpg" alt="한 잔으로 단순화된 3D 음료 이모지" loading="lazy"></li>
+</ul>
+<figcaption>복잡한 구성도 하나의 대상으로 단순화됩니다. 왼쪽 카드의 글자는 사라지고 풍선만 남았고, 음료 세 잔은 한 잔이 됐습니다.</figcaption>
+</figure>
 
 사진이 없을 때는 앞에서 라벨링한 레퍼런스 200개에서 입력한 단어와 어울리는 후보를 찾아 최대 세 개를 참조로 전달합니다. 사용자가 매번 라이브러리를 뒤져 예시를 찾던 일을 도구로 옮긴 것입니다.
 

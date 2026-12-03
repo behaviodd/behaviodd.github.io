@@ -469,6 +469,13 @@ pre, code, kbd, samp { font-family: var(--mono); }
    넘친 왼쪽이 잘려 닿지 않는 문제가 있습니다. */
 .prose .shots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; margin: 2rem 0 .75rem; width: var(--wide); margin-left: calc(50% - var(--wide) / 2); }
 .prose .shots img { max-width: 100%; height: auto; }
+/* 입력 → 결과 짝. 배경색 없이 글과 같은 흰 바탕에 놓입니다.
+   구운 이미지가 아니라 실제 요소라 좁은 화면에서 자연스럽게 접힙니다. */
+.prose .pairs { width: var(--wide); margin-left: calc(50% - var(--wide) / 2); }
+.pairs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px 24px; justify-content: center; }
+.pairs-list li { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.pairs-list img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.pairs-arrow { color: var(--rule-2); font-size: 18px; line-height: 1; }
 /* 아이콘 세트 한눈에 보기. 흰 배경 정사각 이미지를 촘촘히 붙여 한 장처럼 읽히게 합니다. */
 .prose .icon-grid { width: var(--wide); margin-left: calc(50% - var(--wide) / 2); }
 /* 칸 사이 선은 컨테이너 배경이 아니라 칸마다 그립니다 —
