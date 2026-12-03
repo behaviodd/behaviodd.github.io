@@ -458,7 +458,11 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose .icon-grid { width: var(--wide); margin-left: calc(50% - var(--wide) / 2); }
 /* 칸 사이 선은 컨테이너 배경이 아니라 칸마다 그립니다 —
    배경으로 그리면 마지막 줄 빈칸까지 회색으로 남습니다. */
-.icon-grid-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr)); gap: 0; }
+/* auto-fill은 아이템이 없어도 트랙을 남겨 오른쪽에 빈칸이 생깁니다(= 왼쪽 정렬로 보임).
+   auto-fit은 빈 트랙을 접습니다. 남는 폭은 justify-content가 가운데로 모읍니다. */
+.icon-grid-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 128px)); gap: 0; }
+/* 본문 안의 가로 묶음은 컨테이너를 다 못 채워도 가운데에 모입니다 */
+.prose .icon-grid-items, .prose .shots, .prose .flow-compare ol { justify-content: center; }
 .icon-grid-items img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
 /* {: .text} 본문 폭 · {: .narrow} 한 단(390px).
    위 :has() 규칙보다 명시도가 높아야 덮어쓸 수 있어 :has()를 함께 씁니다. */
