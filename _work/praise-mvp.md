@@ -10,6 +10,7 @@ description: 친구의 한 문장 칭찬을 모으는 ‘한 문장 칭찬’에
 cover: /assets/ai-covers/praise-mvp.png
 cover_alt: 친구들에게 칭찬을 받는 방법을 안내하는 한 문장 칭찬 첫 화면
 order: 6
+card_year: "2026"
 ---
 
 > 바이브 코딩 시리즈 · 6편 중 6편

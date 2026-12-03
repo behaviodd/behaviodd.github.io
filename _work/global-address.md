@@ -5,6 +5,7 @@ company: 메이크스타
 period: 2주 스프린트
 role: 정책 기획·디자인
 order: 3
+card_year: "2026"
 cover: /assets/work/address-ko-zh.svg
 zoom_cover: true
 show_card_description: true

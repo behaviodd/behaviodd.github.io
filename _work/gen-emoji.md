@@ -10,6 +10,7 @@ description: 이미지 한 장을 넣으면 같은 세트에 쓸 3D 이모지를
 cover: /assets/ai-covers/gen-emoji.png
 cover_alt: 같은 조명과 재질로 생성한 분홍색 하트 풍선, 꽃다발, 선물 상자
 order: 2
+card_year: "2026"
 ---
 
 > 바이브 코딩 시리즈 · 6편 중 5편

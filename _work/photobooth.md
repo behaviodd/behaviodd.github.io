@@ -8,6 +8,7 @@ card_title: "WHAT'S IN MY JO?"
 cover: /assets/ai-covers/photobooth.png
 cover_alt: 네 컷 데모 사진과 프레임·필터를 고르는 편집 화면
 order: 10
+card_year: "2026"
 hidden: true  # 포트폴리오 목록에서 잠시 제외. 주소(/blog/photobooth/)는 유지
 ---
 

@@ -5,6 +5,7 @@ company: 메이크스타
 period: 2025–2026
 role: 디자인 토큰·컴포넌트·가이드 제작 (디자이너 2명)
 order: 1
+card_year: "2025~2026"
 cover: /assets/work/makestar-ds-cover.png
 zoom_cover: true
 cover_alt: 메이크스타 디자인 시스템 가이드의 버튼 페이지와 design.md의 Agent Rules Card

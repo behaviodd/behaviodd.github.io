@@ -1,10 +1,28 @@
-<article class="article-card" data-reveal>
+{%- comment -%}
+  Editorial 카드. include 인자:
+    item   필수. _work 컬렉션 문서
+    url    필수. 링크 주소
+    lead   대표 작업 중 첫 칸(2칸 폭)이면 true
+    eager  첫 화면에 보이는 카드면 true (loading="lazy" 생략)
+{%- endcomment -%}
+{%- assign cover = include.item.cover -%}
+{%- assign cover_ext = cover | split: '.' | last -%}
+{%- if include.lead -%}
+  {%- assign img_sizes = '(max-width: 640px) 100vw, 66vw' -%}
+{%- else -%}
+  {%- assign img_sizes = '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw' -%}
+{%- endif -%}
+<li class="article-card{% if include.lead %} is-lead{% endif %}">
   <a href="{{ include.url | relative_url }}">
     <div class="article-image">
-      <img src="{{ include.item.cover | relative_url }}" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
+      {%- if cover_ext == 'png' -%}
+      {%- assign base = cover | replace: '.png', '' -%}
+      <img src="{{ base | append: '.800.webp' | relative_url }}" srcset="{{ base | append: '.800.webp' | relative_url }} 800w, {{ base | append: '.1600.webp' | relative_url }} 1600w" sizes="{{ img_sizes }}" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
+      {%- else -%}
+      <img src="{{ cover | relative_url }}" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
+      {%- endif -%}
     </div>
-    {% if include.item.series_tag %}<span class="series-tag" lang="en">{{ include.item.series_tag | escape }}</span>{% endif %}
-    <h2>{{ include.item.card_title | default: include.item.title | escape }}</h2>
-    {% if include.item.show_card_description %}<p class="card-subtitle">{{ include.item.description | escape }}</p>{% endif %}
+    <h3>{{ include.item.card_title | default: include.item.title | escape }}</h3>
+    <p class="card-meta">{% if include.item.company %}<span>{{ include.item.company | escape }}</span>{% else %}<span lang="en">{{ include.item.series_tag | escape }}</span>{% endif %}<span class="num">{{ include.item.card_year }}</span></p>
   </a>
-</article>
+</li>

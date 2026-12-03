@@ -5,6 +5,7 @@ company: 삼분의일
 period: 2022–2024
 role: 기획·토큰·컴포넌트 제작 (디자인 1명, 프론트엔드 1명)
 order: 11
+card_year: "2022~2024"
 cover: /assets/work/third-system-library.png
 cover_alt: Figma 라이브러리의 Toggle 문서 페이지. 라이트·다크 테마 예시와 Tokens Studio 토큰 패널이 함께 보입니다.
 zoom_cover: true

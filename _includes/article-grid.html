@@ -1,6 +1,7 @@
-{% assign works = site.work | where_exp: 'item', 'item.hidden != true' | sort: 'order' %}
-<div class="article-grid{% if include.category == 'home' %} front-page{% endif %}">
-  {% for project in works %}
-    {% include article-card.html item=project url=project.url eager=forloop.first %}
-  {% endfor %}
-</div>
+{%- comment -%} works 페이지용 단일 목록. 홈은 index.html이 직접 구성합니다. {%- endcomment -%}
+{%- assign works = site.work | where_exp: 'item', 'item.hidden != true' | sort: 'order' -%}
+<ul class="item-list">
+  {%- for project in works -%}
+  {%- include article-card.html item=project url=project.url eager=forloop.first -%}
+  {%- endfor -%}
+</ul>
