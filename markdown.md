@@ -152,14 +152,14 @@ description: 이 사이트에서 쓸 수 있는 모든 마크다운 서식과 �
 ```liquid
 {% raw %}{% include figure.html src="/assets/work/third-system-colors.png"
                        alt="컬러 스케일" caption="캡션은 본문 폭에 맞춰 들어갑니다."
-                       size="wide" zoom=true %}{% endraw %}
+                       width="wide" zoom=true %}{% endraw %}
 ```
 
-{% include figure.html src="/assets/work/third-system-colors.png" alt="컬러 스케일" caption="size=wide(기본). 그림은 전체 폭, 캡션은 본문 폭에 맞춰 들어갑니다. zoom=true라 눌러서 원본을 볼 수 있습니다." size="wide" zoom=true %}
+{% include figure.html src="/assets/work/third-system-colors.png" alt="컬러 스케일" caption="width=wide(기본). 그림은 전체 폭, 캡션은 본문 폭에 맞춰 들어갑니다. zoom=true라 눌러서 원본을 볼 수 있습니다." width="wide" zoom=true %}
 
-{% include figure.html src="/assets/work/winners-writing.png" alt="응모 화면 문구" caption="size=text. 본문과 같은 폭입니다." size="text" %}
+{% include figure.html src="/assets/work/winners-writing.png" alt="응모 화면 문구" caption="width=text. 본문과 같은 폭입니다." width="text" %}
 
-{% include figure.html src="/assets/images/luckydraw-maker/landing.png" alt="뽑기 첫 화면" caption="size=narrow. 한 단(390px)." size="narrow" %}
+{% include figure.html src="/assets/images/luckydraw-maker/landing.png" alt="뽑기 첫 화면" caption="width=narrow. 한 단(390px)." width="narrow" %}
 
 인자는 이렇습니다.
 
@@ -168,7 +168,7 @@ description: 이 사이트에서 쓸 수 있는 모든 마크다운 서식과 �
 | `src` | 이미지 경로 (필수) |
 | `alt` | 대체 텍스트 (필수) |
 | `caption` | 캡션. 없으면 생략됩니다 |
-| `size` | `wide`(기본) · `text` · `narrow` |
+| `width` | `wide`(기본) · `text` · `narrow` |
 | `zoom` | `true`면 눌러서 원본 보기 |
 | `src2` | 2배 해상도 파일이 있으면 `srcset`으로 함께 |
 

@@ -87,12 +87,12 @@ GitHub Pages 자동 빌드라 커스텀 플러그인이 동작하지 않는다. 
 
   ```liquid
   {% raw %}{% include figure.html src="/assets/work/x.png" alt="대체 텍스트"
-                         caption="설명" size="wide" zoom=true %}{% endraw %}
+                         caption="설명" width="wide" zoom=true %}{% endraw %}
   ```
 
   | 인자 | 값 |
   |---|---|
-  | `size` | `wide`(기본, 1200px) · `text`(본문 폭 700px) · `narrow`(480px, 세로 화면용) |
+  | `width` | `wide`(기본, 컨테이너 폭) · `text`(본문 폭) · `narrow`(한 단) |
   | `zoom` | `true`면 원본을 새 탭에서 열 수 있게 감싼다 |
   | `src2` | 2배 해상도 파일이 있으면 `srcset`으로 함께 제공한다 |
 
