@@ -3,28 +3,8 @@ layout: default
 ---
 {%- assign resume = site.data.resume.ko -%}
 {%- assign lead = resume.intro | split: '. ' | first -%}
-{%- assign works = site.work | where_exp: 'item', 'item.hidden != true' | sort: 'order' -%}
-{%- assign featured = works | slice: 0, 3 -%}
-{%- assign rest = works | slice: 3, 100 -%}
-<section class="hero" aria-labelledby="hero-heading">
-  <h1 id="hero-heading"><span lang="en">{{ site.hero_title | default: 'Portfolio' }}</span><span class="visually-hidden"> — 천지영, Product Designer</span></h1>
-  <div class="hero-side">
-    <p class="lead">{{ lead }}.</p>
-  </div>
-</section>
-<section class="featured" aria-labelledby="featured-heading">
-  <h2 id="featured-heading" class="visually-hidden">대표 작업</h2>
-  <ol class="feature-list">
-    {%- for project in featured -%}
-    {%- include article-card.html item=project url=project.url eager=true lead=forloop.first -%}
-    {%- endfor -%}
-  </ol>
-</section>
-<section id="work" class="index" aria-labelledby="index-heading">
-  <div class="index-head"><h2 id="index-heading" lang="en">More work</h2></div>
-  <ul class="item-list">
-    {%- for project in rest -%}
-    {%- include article-card.html item=project url=project.url -%}
-    {%- endfor -%}
-  </ul>
-</section>
+<header class="intro">
+  <h1><span lang="en">{{ site.display_name | default: site.title }}</span><span class="intro-role" lang="en">Product Designer</span></h1>
+  <p class="lead">{{ lead }}.</p>
+</header>
+{% include article-grid.html %}
