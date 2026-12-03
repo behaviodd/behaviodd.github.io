@@ -335,12 +335,12 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .intro h1 a:hover .intro-role, .intro h1 a:focus-visible .intro-role { color: var(--ink); }
 
 /* 작업 목록 — Figma 블로그 구조. 썸네일이 위, 제목은 크고 가볍게 */
-.card-grid { list-style: none; margin: 0; padding: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(48px, 6vw, 96px); }
+.card-grid { list-style: none; margin: 0; padding: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--unit)), var(--unit))); justify-content: start; column-gap: var(--gutter); row-gap: clamp(48px, 6vw, 96px); }
 .card { min-width: 0; }
 .card a { display: grid; gap: 0; color: inherit; }
-/* 썸네일은 여백 없이 꽉 채웁니다. tint는 이미지가 뜨기 전 자리색으로만 남습니다.
-   frame이 있는 작업은 호버하면 두 번째 화면으로 교차 전환됩니다. */
-.card-thumb { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.055); margin-bottom: 18px; }
+/* 썸네일은 390x219(16:9) 고정 — Figma 실측값. 여백 없이 꽉 채웁니다.
+   tint는 이미지가 뜨기 전 자리색으로만 남고, frame이 있으면 호버 시 교차 전환됩니다. */
+.card-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.055); margin-bottom: 18px; }
 .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card-frame { position: absolute; inset: 0; opacity: 0; transition: opacity .45s cubic-bezier(.8, 0, .2, 1); }
 .card a:hover .card-frame, .card a:focus-visible .card-frame { opacity: 1; }
@@ -460,12 +460,6 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--muted); text-decoration: underline 1px transparent; text-underline-offset: .3em; }
 .footer-links a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
-@media (max-width: 1400px) {
-  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 1040px) {
-  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 760px) {
   .mast-inner { flex-wrap: nowrap; padding-block: 0; }
   .signature { flex-basis: auto; }
@@ -474,7 +468,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 @media (max-width: 640px) {
   .signature { font-size: 18px; }
   .mast nav { gap: 16px; }
-  .card-grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .card-grid { row-gap: 40px; }
   .card h3 { font-size: 20px; }
   .prose { font-size: 18px; line-height: 1.78; }
   .site-footer-inner { flex-direction: column; align-items: start; gap: 4px; }
