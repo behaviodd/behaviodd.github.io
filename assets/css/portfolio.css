@@ -416,7 +416,8 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .story-meta { font-size: 14px; color: var(--muted); }
 .story-meta .series-tag, .series-tag { border-radius: 2px; border-color: var(--rule); color: var(--muted); font-size: 13px; }
 .standfirst { font: 400 clamp(16px, 1.3vw, 17.5px)/1.75 var(--ui); color: var(--muted); }
-.cover { width: min(100%, var(--col)); max-width: none; margin: 10px 0 44px; border-radius: 0; background: var(--paper-2); }
+/* margin 단축 속성이 위의 margin-inline: auto를 0으로 덮어써서 표지가 왼쪽에 붙었습니다 */
+.cover { width: min(100%, var(--col)); max-width: none; margin: 10px auto 44px; border-radius: 0; background: var(--paper-2); }
 .prose, .story-end { width: min(100%, var(--col)); }
 .prose { font: 400 18px/1.85 var(--ui); color: var(--ink-2); letter-spacing: -0.012em; word-break: keep-all; overflow-wrap: anywhere; }
 .post .prose { border-top: 1px solid var(--rule); padding-top: 26px; }
@@ -429,6 +430,10 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose a:hover { color: var(--ink); text-decoration-color: var(--signal); }
 .prose blockquote { border-left: 3px solid var(--rule-2); color: var(--muted); font-style: normal; }
 .prose pre, .prose th { background: var(--paper-2); }
+/* 접힘 영역에 넣는 긴 참고 텍스트(프롬프트 전문 등)는 가로 스크롤 대신 줄바꿈합니다.
+   읽고 복사하는 용도라 잘리면 안 됩니다. */
+.prose details pre { white-space: pre-wrap; word-break: break-word; overflow-x: visible; }
+.prose details pre code { white-space: inherit; }
 .prose td, .prose th { border-color: var(--rule); }
 .prose summary:hover, .prose summary:focus-visible { color: var(--ink); }
 /* 용어 정의(dl)와 각주 — 마크다운 기준 아티클에 문서화한 서식 */
