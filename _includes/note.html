@@ -1,0 +1,12 @@
+{%- comment -%}
+  오른쪽 여백 주석. Figma 블로그의 사이드노트와 같은 자리입니다.
+
+    {% include note.html label="3D 변환 사용하기" text="본문과 떨어뜨려 둘 보조 설명" %}
+
+  label  생략 가능한 작은 제목
+  넓은 화면에서는 본문 오른쪽 여백에, 좁은 화면에서는 본문 흐름 안에 들어갑니다.
+{%- endcomment -%}
+<aside class="marginnote">
+  {%- if include.label %}<b class="marginnote-label">{{ include.label }}</b>{% endif -%}
+  <p>{{ include.text }}</p>
+</aside>

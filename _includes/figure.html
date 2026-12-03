@@ -1,0 +1,17 @@
+{%- comment -%}
+  본문 그림. 캡션과 폭을 한 줄로 지정합니다. (GitHub Pages에서 동작 — 플러그인 없음)
+
+    {% include figure.html src="/assets/work/x.png" alt="대체 텍스트"
+                           caption="설명" size="wide" zoom=true %}
+
+  size   wide(기본, 1200px) / text(본문 폭 700px) / narrow(480px, 세로 화면용)
+  zoom   true면 원본을 새 탭에서 열 수 있게 감쌉니다
+  src2   있으면 srcset으로 2배 해상도를 함께 제공합니다
+{%- endcomment -%}
+{%- assign size = include.size | default: 'wide' -%}
+<figure class="fig fig--{{ size }}">
+  {% if include.zoom %}<a href="{{ include.src | relative_url }}" aria-label="원본 크게 보기">{% endif %}
+  <img src="{{ include.src | relative_url }}"{% if include.src2 %} srcset="{{ include.src | relative_url }} 1x, {{ include.src2 | relative_url }} 2x"{% endif %} alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+  {% if include.zoom %}</a>{% endif %}
+  {%- if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif -%}
+</figure>

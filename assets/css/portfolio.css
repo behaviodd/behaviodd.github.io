@@ -91,7 +91,7 @@ img { display: block; max-width: 100%; height: auto; }
 .prose a:hover { color: var(--accent); }
 .prose p > img { margin: 25px auto; border-radius: 4px; }
 .prose img { object-fit: contain; }
-.design-detail { width: min(100%, 460px); margin: 1.5rem auto 2rem; }
+.design-detail { width: min(100%, 460px); margin: 1.5rem 0 2rem; }
 .design-detail img { width: 100%; height: auto; }
 .design-detail > a, .cover > a { display: block; cursor: zoom-in; }
 .design-detail figcaption { margin-top: .6rem; color: var(--muted); font-size: .88em; }
@@ -405,8 +405,32 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .prose td, .prose th { border-color: var(--rule); }
 .prose summary:hover, .prose summary:focus-visible { color: var(--ink); }
 .design-detail figcaption, .wide-figure figcaption, .report-quotes figcaption { font-size: 14px; }
-.wide-figure { width: 100%; left: auto; transform: none; margin: 2rem 0 2.25rem; }
-.wide-figure figcaption { margin-inline: 0; max-width: none; }
+/* 본문 그림 — 글은 좁은 단(700px), 그림은 넓은 단(1200px)까지 나갑니다.
+   왼쪽 끝선은 어느 폭에서나 본문과 같습니다. */
+.prose .fig { margin: 2.25rem 0 2.5rem; }
+.prose .fig img, .prose .fig iframe { display: block; width: 100%; height: auto; }
+.prose .fig--wide   { width: min(var(--shell), calc(100vw - 2 * clamp(20px, 5vw, 48px))); }
+.prose .fig--text   { width: 100%; }
+.prose .fig--narrow { width: min(100%, 480px); }
+.prose .fig figcaption { margin: .85rem 0 0; width: min(100%, var(--col)); font-size: 14px; line-height: 1.6; color: var(--muted); }
+/* 플레인 마크다운 이미지도 기본은 넓은 단. {: .text} / {: .narrow} 로 줄입니다.
+   부모 <p>가 본문 폭이라 전역 max-width: 100%에 걸립니다 — none으로 풀어야 넓어집니다. */
+.prose > p > img:only-child { display: block; width: min(var(--shell), calc(100vw - 2 * clamp(20px, 5vw, 48px))); max-width: none; height: auto; margin-inline: 0; }
+.prose > p.text > img:only-child { width: 100%; max-width: 100%; }
+.prose > p.narrow > img:only-child { width: min(100%, 480px); max-width: 480px; }
+/* 손으로 쓴 기존 figure 19곳도 같은 규칙을 따릅니다 */
+.wide-figure { width: min(var(--shell), calc(100vw - 2 * clamp(20px, 5vw, 48px))); left: auto; transform: none; margin: 2.25rem 0 2.5rem; }
+.wide-figure figcaption { margin-inline: 0; width: min(100%, var(--col)); max-width: none; }
+
+/* 오른쪽 여백 주석 */
+.marginnote { margin: 2rem 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.65; color: var(--muted); }
+.marginnote p { margin: 0; }
+.marginnote-label { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--ink-2); }
+@media (min-width: 1100px) {
+  /* 본문 오른쪽 여백으로 빼냅니다 (셸 1200 − 본문 700 = 500px) */
+  .marginnote { position: absolute; left: calc(var(--col) + 40px); width: calc(var(--shell) - var(--col) - 40px); margin: 0; }
+  .prose { position: relative; }
+}
 .story-end { border-top: 1px solid var(--rule); }
 
 /* resume — 한 단. 읽기 폭으로 묶고 셸 왼쪽 선에 붙입니다 */

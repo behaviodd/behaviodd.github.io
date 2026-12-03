@@ -74,6 +74,47 @@ order: 11                         # 작은 숫자부터 목록에 표시
 - **분량 기준**: 접힘 위 본문 2,000~2,500자. 넘으면 판단 항목 수를 줄인다
 - **문체**: 존댓말. 수식어·부연 최소화. 같은 일화를 두 섹션에서 반복하지 않는다
 
+## 그림·주석 표기 (2026-12 추가)
+
+GitHub Pages 자동 빌드라 커스텀 플러그인이 동작하지 않는다. 그래서 **kramdown IAL**과
+**Jekyll include** 두 가지만 쓴다. 손으로 `<figure>` HTML을 쓰던 방식은 그대로 두되
+새 글에서는 아래를 쓴다.
+
+**글은 좁은 단(700px), 그림은 넓은 단(1200px)이 기본이다.** 왼쪽 끝선은 어느 폭에서나
+본문과 같다. 캡션은 그림이 넓어도 본문 폭에 맞춘다.
+
+- **그림 + 캡션** — `_includes/figure.html`
+
+  ```liquid
+  {% raw %}{% include figure.html src="/assets/work/x.png" alt="대체 텍스트"
+                         caption="설명" size="wide" zoom=true %}{% endraw %}
+  ```
+
+  | 인자 | 값 |
+  |---|---|
+  | `size` | `wide`(기본, 1200px) · `text`(본문 폭 700px) · `narrow`(480px, 세로 화면용) |
+  | `zoom` | `true`면 원본을 새 탭에서 열 수 있게 감싼다 |
+  | `src2` | 2배 해상도 파일이 있으면 `srcset`으로 함께 제공한다 |
+
+- **여백 주석** — `_includes/note.html`. 1100px 이상에서 본문 오른쪽 여백(460px)으로
+  빠지고, 좁은 화면에서는 본문 흐름 안에 들어간다.
+
+  ```liquid
+  {% raw %}{% include note.html label="작은 제목" text="본문을 끊지 않고 덧붙일 보조 설명" %}{% endraw %}
+  ```
+
+- **플레인 마크다운 이미지**는 기본이 넓은 단이다. 줄이려면 IAL을 붙인다.
+
+  ```markdown
+  ![설명](/assets/work/x.png)
+  {: .narrow}
+  ```
+
+  `{: .text}`는 본문 폭, `{: .narrow}`는 480px. 아무것도 안 붙이면 1200px.
+
+- **세로로 긴 폰 화면**(비율 1 미만)은 반드시 `narrow`로. 넓은 단에 넣으면 화면 높이를
+  다 차지한다.
+
 ## 케이스 스터디(`layout: project`) 규약
 
 - **메타 줄**: `company` · `period` · `role` 순으로 제목 아래 한 줄에 표시된다. `role`에는 맡은 범위와 팀 구성을 적는다
