@@ -296,15 +296,16 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
   --muted: #6b6b6b;
   --rule: #e8e8e8;
   --rule-2: #c4c4c4;
-  --signal: #1a8917;
-  --col: 728px;
+  --signal: #3d3d3d;
+  --col: 700px;
+  --shell: 1200px;
 }
 html { background: var(--paper); color: var(--ink); font: 17px/1.75 var(--ui); -webkit-font-smoothing: antialiased; }
 pre, code, kbd, samp { font-family: var(--mono); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 ::selection { background: #cfe9cb; color: var(--ink); }
-/* 하나의 단. 상단·본문·하단이 모두 같은 좌우 끝선을 씁니다. */
-.wrap { width: min(var(--col), calc(100% - 2 * clamp(20px, 5vw, 32px))); }
+/* 상단·본문·하단이 모두 같은 좌우 끝선을 씁니다. 읽기 단(--col)은 그 안에서 왼쪽 정렬. */
+.wrap { width: min(var(--shell), calc(100% - 2 * clamp(20px, 5vw, 48px))); }
 .skip { background: var(--ink); color: var(--paper); }
 .num { font-variant-numeric: lining-nums tabular-nums; }
 
@@ -328,19 +329,21 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .intro h1 a:hover .intro-name, .intro h1 a:focus-visible .intro-name { text-decoration: underline 1px currentColor; text-underline-offset: .14em; }
 .intro h1 a:hover .intro-role, .intro h1 a:focus-visible .intro-role { color: var(--ink); }
 
-/* 작업 목록 — 제목·설명이 주인공, 썸네일은 오른쪽 보조 */
-.entry-list { list-style: none; margin: 0; padding: 0; max-width: var(--col); border-top: 1px solid var(--rule); padding-bottom: clamp(48px, 7vw, 88px); }
-.entry { border-bottom: 1px solid var(--rule); }
-.entry a { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 30px; align-items: start; padding: 26px 0; color: inherit; }
-.entry-text { min-width: 0; }
-.entry h3 { margin: 0; font: 700 clamp(18px, 1.5vw, 21px)/1.4 var(--ui); letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
-.entry-dek { margin: 7px 0 0; font-size: 15px; line-height: 1.65; letter-spacing: -0.01em; color: var(--muted); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.entry-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; font-size: 13.5px; line-height: 1.4; letter-spacing: -0.005em; color: var(--muted); }
-.entry-meta .dot { color: var(--rule-2); }
-.entry-thumb { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); }
-.entry-thumb img { width: 100%; height: 100%; object-fit: contain; }
-.entry a:hover h3, .entry a:focus-visible h3 { text-decoration: underline 1px var(--ink); text-underline-offset: .18em; }
-.entry a:hover, .entry a:active, .entry a:hover .entry-thumb img { transform: none; }
+/* 작업 목록 — Figma 블로그 구조. 썸네일이 위, 제목은 크고 가볍게 */
+.card-grid { list-style: none; margin: 0; padding: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 28px); row-gap: clamp(44px, 4.5vw, 64px); }
+.card { min-width: 0; }
+.card a { display: grid; gap: 0; color: inherit; }
+/* 썸네일 톤이 제각각이라(검은 UI와 흰 UI가 섞임) 같은 밝은 매트를 깔아 묶습니다 */
+.card-thumb { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.055); margin-bottom: 18px; padding: clamp(10px, 1.1vw, 16px); box-sizing: border-box; }
+.card-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.card h3 { margin: 0; font: 450 clamp(21px, 1.95vw, 28px)/1.18 var(--ui); letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.card-meta .dot { color: var(--rule-2); }
+.card-dek { margin: 10px 0 0; font-size: 15px; line-height: 1.62; letter-spacing: -0.01em; color: var(--muted); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-tags { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid var(--rule-2); border-radius: 100px; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.card a:hover h3, .card a:focus-visible h3 { text-decoration: underline 1px var(--ink); text-underline-offset: .16em; }
+.card a:hover, .card a:active, .card a:hover .card-thumb img { transform: none; }
 
 /* works, resume 제목 */
 .page-heading { max-width: var(--col); padding: clamp(40px, 6vw, 76px) 0 clamp(20px, 3vw, 30px); }
@@ -353,6 +356,8 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .resume-langs a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 /* 글 상세 */
+/* 읽기 단은 셸의 왼쪽 선에 붙입니다 — 상단·하단과 왼쪽 끝선을 공유 */
+.story-header, .prose, .story-end, .cover { margin-inline: 0; }
 .story-header { width: min(100%, var(--col)); padding: clamp(34px, 5vw, 60px) 0 22px; }
 .back, .inline-link { min-height: 44px; font: 400 14.5px/1 var(--ui); color: var(--muted); }
 .inline-link:hover, .back:hover { color: var(--ink); }
@@ -360,7 +365,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .story-meta { font-size: 14px; color: var(--muted); }
 .story-meta .series-tag, .series-tag { border-radius: 2px; border-color: var(--rule); color: var(--muted); font-size: 13px; }
 .standfirst { font: 400 clamp(16px, 1.3vw, 17.5px)/1.75 var(--ui); color: var(--muted); }
-.cover { border-radius: 0; background: var(--paper-2); }
+.cover { width: min(100%, var(--col)); max-width: none; margin: 10px 0 44px; border-radius: 0; background: var(--paper-2); }
 .prose, .story-end { width: min(100%, var(--col)); }
 .prose { font: 400 17px/1.85 var(--ui); color: var(--ink-2); letter-spacing: -0.012em; word-break: keep-all; overflow-wrap: anywhere; }
 .post .prose { border-top: 1px solid var(--rule); padding-top: 26px; }
@@ -378,8 +383,8 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .wide-figure figcaption { margin-inline: 0; max-width: none; }
 .story-end { border-top: 1px solid var(--rule); }
 
-/* resume — 단 하나로 펴서 본문이 좁아지지 않게 */
-.about { display: block; border-top: 1px solid var(--rule); padding-top: 30px; }
+/* resume — 한 단. 읽기 폭으로 묶고 셸 왼쪽 선에 붙입니다 */
+.about { display: block; width: min(100%, var(--col)); margin-inline: 0; border-top: 1px solid var(--rule); padding-top: 30px; }
 .about-person { padding-bottom: 26px; margin-bottom: 30px; border-bottom: 1px solid var(--rule); }
 .resume-contacts { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .about-person h2 { font: 700 24px/1.3 var(--ui); letter-spacing: -0.035em; }
@@ -401,6 +406,9 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--muted); text-decoration: underline 1px transparent; text-underline-offset: .3em; }
 .footer-links a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
+@media (max-width: 1040px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .mast-inner { flex-wrap: nowrap; padding-block: 0; }
   .signature { flex-basis: auto; }
@@ -409,9 +417,8 @@ pre, code, kbd, samp { font-family: var(--mono); }
 @media (max-width: 640px) {
   .signature { font-size: 18px; }
   .mast nav { gap: 16px; }
-  .entry a { grid-template-columns: minmax(0, 1fr) 96px; gap: 16px; padding: 20px 0; }
-  .entry-dek { font-size: 15px; margin-top: 5px; }
-  .entry-meta { margin-top: 10px; }
+  .card-grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .card h3 { font-size: 20px; }
   .prose { font-size: 18px; line-height: 1.78; }
   .site-footer-inner { flex-direction: column; align-items: start; gap: 4px; }
 }
