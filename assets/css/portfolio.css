@@ -91,7 +91,7 @@ img { display: block; max-width: 100%; height: auto; }
 .prose a:hover { color: var(--accent); }
 .prose p > img { margin: 25px auto; border-radius: 4px; }
 .prose img { object-fit: contain; }
-.design-detail { width: min(100%, 460px); margin: 1.5rem 0 2rem; }
+.design-detail { width: min(100%, var(--unit)); margin: 1.5rem 0 2rem; }
 .design-detail img { width: 100%; height: auto; }
 .design-detail > a, .cover > a { display: block; cursor: zoom-in; }
 .design-detail figcaption { margin-top: .6rem; color: var(--muted); font-size: .88em; }
@@ -297,15 +297,18 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
   --rule: #e8e8e8;
   --rule-2: #c4c4c4;
   --signal: #3d3d3d;
-  --col: 700px;
-  --shell: 1200px;
+  /* figma.com/ko-kr/blog 실측 그리드: 390px 단 4개 + 24px 간격 */
+  --gutter: 24px;
+  --unit: 390px;          /* 카드 1단 */
+  --col: 804px;           /* 본문 = 2단 (390*2 + 24) */
+  --shell: 1632px;        /* 전체 = 4단 (390*4 + 24*3) */
 }
 html { background: var(--paper); color: var(--ink); font: 17px/1.75 var(--ui); -webkit-font-smoothing: antialiased; }
 pre, code, kbd, samp { font-family: var(--mono); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 ::selection { background: #cfe9cb; color: var(--ink); }
 /* 상단·본문·하단이 모두 같은 좌우 끝선을 씁니다. 읽기 단(--col)은 그 안에서 왼쪽 정렬. */
-.wrap { width: min(var(--shell), calc(100% - 2 * clamp(20px, 5vw, 48px))); }
+.wrap { width: min(var(--shell), calc(100% - 2 * var(--gutter))); }
 .skip { background: var(--ink); color: var(--paper); }
 .num { font-variant-numeric: lining-nums tabular-nums; }
 
@@ -331,7 +334,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .intro h1 a:hover .intro-role, .intro h1 a:focus-visible .intro-role { color: var(--ink); }
 
 /* 작업 목록 — Figma 블로그 구조. 썸네일이 위, 제목은 크고 가볍게 */
-.card-grid { list-style: none; margin: 0; padding: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 28px); row-gap: clamp(44px, 4.5vw, 64px); }
+.card-grid { list-style: none; margin: 0; padding: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(48px, 6vw, 96px); }
 .card { min-width: 0; }
 .card a { display: grid; gap: 0; color: inherit; }
 /* 썸네일은 여백 없이 꽉 채웁니다. tint는 이미지가 뜨기 전 자리색으로만 남습니다.
@@ -393,7 +396,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .standfirst { font: 400 clamp(16px, 1.3vw, 17.5px)/1.75 var(--ui); color: var(--muted); }
 .cover { width: min(100%, var(--col)); max-width: none; margin: 10px 0 44px; border-radius: 0; background: var(--paper-2); }
 .prose, .story-end { width: min(100%, var(--col)); }
-.prose { font: 400 17px/1.85 var(--ui); color: var(--ink-2); letter-spacing: -0.012em; word-break: keep-all; overflow-wrap: anywhere; }
+.prose { font: 400 18px/1.8 var(--ui); color: var(--ink-2); letter-spacing: -0.012em; word-break: keep-all; overflow-wrap: anywhere; }
 .post .prose { border-top: 1px solid var(--rule); padding-top: 26px; }
 .prose h2, .prose h1 { font: 700 clamp(21px, 1.9vw, 25px)/1.4 var(--ui); letter-spacing: -0.035em; color: var(--ink); }
 .prose h3 { font: 700 18px/1.5 var(--ui); letter-spacing: -0.025em; color: var(--ink); }
@@ -409,26 +412,26 @@ pre, code, kbd, samp { font-family: var(--mono); }
    왼쪽 끝선은 어느 폭에서나 본문과 같습니다. */
 .prose .fig { margin: 2.25rem 0 2.5rem; }
 .prose .fig img, .prose .fig iframe { display: block; width: 100%; height: auto; }
-.prose .fig--wide   { width: min(var(--shell), calc(100vw - 2 * clamp(20px, 5vw, 48px))); }
+.prose .fig--wide   { width: min(var(--shell), calc(100vw - 2 * var(--gutter))); }
 .prose .fig--text   { width: 100%; }
-.prose .fig--narrow { width: min(100%, 480px); }
+.prose .fig--narrow { width: min(100%, var(--unit)); }
 .prose .fig figcaption { margin: .85rem 0 0; width: min(100%, var(--col)); font-size: 14px; line-height: 1.6; color: var(--muted); }
 /* 플레인 마크다운 이미지도 기본은 넓은 단. {: .text} / {: .narrow} 로 줄입니다.
    부모 <p>가 본문 폭이라 전역 max-width: 100%에 걸립니다 — none으로 풀어야 넓어집니다. */
-.prose > p > img:only-child { display: block; width: min(var(--shell), calc(100vw - 2 * clamp(20px, 5vw, 48px))); max-width: none; height: auto; margin-inline: 0; }
+.prose > p > img:only-child { display: block; width: min(var(--shell), calc(100vw - 2 * var(--gutter))); max-width: none; height: auto; margin-inline: 0; }
 .prose > p.text > img:only-child { width: 100%; max-width: 100%; }
-.prose > p.narrow > img:only-child { width: min(100%, 480px); max-width: 480px; }
+.prose > p.narrow > img:only-child { width: min(100%, var(--unit)); max-width: var(--unit); }
 /* 손으로 쓴 기존 figure 19곳도 같은 규칙을 따릅니다 */
-.wide-figure { width: min(var(--shell), calc(100vw - 2 * clamp(20px, 5vw, 48px))); left: auto; transform: none; margin: 2.25rem 0 2.5rem; }
+.wide-figure { width: min(var(--shell), calc(100vw - 2 * var(--gutter))); left: auto; transform: none; margin: 2.25rem 0 2.5rem; }
 .wide-figure figcaption { margin-inline: 0; width: min(100%, var(--col)); max-width: none; }
 
 /* 오른쪽 여백 주석 */
 .marginnote { margin: 2rem 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.65; color: var(--muted); }
 .marginnote p { margin: 0; }
 .marginnote-label { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--ink-2); }
-@media (min-width: 1100px) {
-  /* 본문 오른쪽 여백으로 빼냅니다 (셸 1200 − 본문 700 = 500px) */
-  .marginnote { position: absolute; left: calc(var(--col) + 40px); width: calc(var(--shell) - var(--col) - 40px); margin: 0; }
+@media (min-width: 1280px) {
+  /* 본문 오른쪽 3번째 단 자리에 390px로 놓습니다 (세로 위치는 쓴 자리 유지) */
+  .marginnote { position: absolute; left: calc(var(--col) + var(--gutter)); width: var(--unit); margin: 0; }
   .prose { position: relative; }
 }
 .story-end { border-top: 1px solid var(--rule); }
@@ -456,6 +459,9 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--muted); text-decoration: underline 1px transparent; text-underline-offset: .3em; }
 .footer-links a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
+@media (max-width: 1400px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 1040px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
