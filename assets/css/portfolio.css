@@ -338,6 +338,10 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
   /* figma.com/ko-kr/blog 실측 그리드: 390px 단 4개 + 24px 간격 */
   --gutter: 24px;
   --unit: 390px;          /* 카드 1단 */
+  /* 목록 카드가 줄을 꽉 채우도록 늘어나는 하한. 390이면 820px 화면에서 1열(772px)이 되어
+     카드 하나가 과하게 커집니다. 340이면 752px부터 2열이 되고, 가장 큰 카드가 652px여서
+     2배 화면 요구(1304px)가 표지 원본 1440px 안에 들어옵니다. */
+  --card-min: 340px;
   --col: 804px;           /* 본문 = 2단. 좌우 414px(=1단+간격) 여백을 두고 가운데 정렬 */
   --wide: min(1632px, calc(100vw - 48px)); /* 넓은 그림 = 컨테이너 전체 폭 */
   --shell: 1632px;        /* 전체 = 4단 (390*4 + 24*3) */
@@ -377,7 +381,11 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .intro h1 a:hover .intro-role, .intro h1 a:focus-visible .intro-role { color: var(--ink); }
 
 /* 작업 목록 — Figma 블로그 구조. 썸네일이 위, 제목은 크고 가볍게 */
-.card-grid { list-style: none; margin: 0; padding: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--unit)), var(--unit))); justify-content: start; column-gap: var(--gutter); row-gap: clamp(48px, 6vw, 96px); }
+/* 1fr 최대값이라 트랙이 줄을 꽉 채웁니다. 큰 화면(1632px)에서는 4열 390px으로 Figma 실측과 같고,
+   그 아래에서는 카드가 늘어나 오른쪽에 빈 공간이 남지 않습니다. 항목 수가 열 수보다 적을 때
+   빈 트랙이 생기지 않도록 auto-fit을 씁니다(1fr이 남은 폭을 다 먹으므로 justify-content는 무의미).
+   폭이 바뀌면 _includes/article-card.html의 썸네일 sizes도 같이 맞춰야 합니다. */
+.card-grid { list-style: none; margin: 0; padding: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr)); column-gap: var(--gutter); row-gap: clamp(48px, 6vw, 96px); }
 .card { min-width: 0; }
 .card a { display: grid; gap: 0; color: inherit; }
 /* 썸네일은 390x219(16:9) 고정 — Figma 실측값. 여백 없이 꽉 채웁니다.
