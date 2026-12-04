@@ -425,7 +425,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .card.is-panel .chip:not(.chip--lead) { border-color: rgba(0,0,0,.3); color: var(--ink-2); }
 /* 채도 있는 면 위에서는 muted(#6b6b6b)가 4.5:1에 못 미쳐 한 단계 진하게 */
 .card.is-panel .card-dek, .card.is-panel .card-date { color: var(--ink-2); }
-.card h3 { margin: 0; font: 450 clamp(21px, 1.95vw, 28px)/1.18 var(--ui); letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.card h3 { margin: 0; font: 600 clamp(21px, 1.95vw, 28px)/1.18 var(--ui); letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .card-date { margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .card-by { margin: 5px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
 .card-dek { margin: 10px 0 0; font-size: 15px; line-height: 1.62; letter-spacing: -0.01em; color: var(--muted); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -468,6 +468,14 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .story-meta { font-size: 14px; color: var(--muted); }
 .story-meta .series-tag, .series-tag { border-radius: 2px; border-color: var(--rule); color: var(--muted); font-size: 13px; }
 .standfirst { font: 400 clamp(16px, 1.3vw, 17.5px)/1.75 var(--ui); color: var(--muted); }
+/* 케이스 스터디 3줄 요약 — 끝까지 읽지 않아도 문제·역할·결과를 가져가게 */
+.tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; border-top: 1px solid var(--ink); }
+.tldr > div { padding: 16px 20px 4px 0; }
+.tldr > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.tldr dt { font: 700 13px/1.4 var(--ui); color: var(--ink); margin: 0 0 8px; }
+.tldr dd { margin: 0; font: 400 15px/1.65 var(--ui); color: var(--ink-2); letter-spacing: -0.015em; word-break: keep-all; }
+.tldr > div:last-child dd { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) { .tldr { grid-template-columns: 1fr; } .tldr > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
 /* margin 단축 속성이 위의 margin-inline: auto를 0으로 덮어써서 표지가 왼쪽에 붙었습니다 */
 .cover { width: min(100%, var(--col)); max-width: none; margin: 10px auto 44px; border-radius: 0; background: var(--paper-2); }
 .prose, .story-end { width: min(100%, var(--col)); }

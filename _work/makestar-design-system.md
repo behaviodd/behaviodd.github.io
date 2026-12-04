@@ -9,8 +9,8 @@ card_year: "2025~2026"
 cover: /assets/work/makestar-ds-cover.png
 zoom_cover: true
 cover_alt: 메이크스타 디자인 시스템 가이드의 버튼 페이지와 design.md의 Agent Rules Card
-description: 메이크스타 공식몰의 사용자 커머스 페이지와 주문·정산을 처리하는 어드민을 하나의 컴포넌트로 묶은 디자인 시스템입니다. Figma에서 정한 상태와 규칙을 LLM이 읽는 design.md와 동작하는 가이드로 옮겨 전사에 배포했고, 디자인·개발과 관계없는 팀도 AX 전환 과정에서 같은 기준을 쓰게 됐습니다.
-tags: ["with LLM", "UX 라이팅", "디자인 시스템"]
+description: 커머스와 어드민을 하나로 묶은 디자인 시스템을 LLM이 읽는 design.md로 옮겨, 디자인·개발 밖의 팀도 AI로 화면과 문구를 만들 때 같은 기준을 쓰게 했습니다.
+tags: ["UX 라이팅", "디자인 시스템"]
 tint: blue
 # 리스트 썸네일: 색 토큰 → 상태 → 컴포넌트 세 벌이 돌아갑니다 (SVG, 확대해도 안 깨짐)
 thumb_cycle:
@@ -19,6 +19,10 @@ thumb_cycle:
   - ["/assets/work/ds-thumb/shape-1.svg", "/assets/work/ds-thumb/shape-2.svg", "/assets/work/ds-thumb/shape-3.svg"]
 cover_alt_cycle: 분홍·파랑·보라 색상 토큰, 버튼의 기본·포커스·비활성 상태, 칩·입력·카드 컴포넌트
 frame: /assets/frames/makestar-design-system.jpg
+tldr:
+  - "시안만으로는 누른 뒤의 상태를 알 수 없었고, 디자이너 없이 만들어지는 화면과 문구가 팀마다 달라졌습니다."
+  - "디자인 토큰·컴포넌트·사용 가이드 제작 (디자이너 2명). UX 라이팅과 5개 언어 번역 지침까지 같은 시스템에 담았습니다."
+  - "시맨틱 토큰 60여 개, 운영 용어 151개(5개 언어)를 design.md로 전사 배포. 배송지 화면 감수에서 번역 오류 21건을 찾아 고쳤습니다."
 ---
 
 ## 프로젝트 개요

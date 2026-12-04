@@ -7,6 +7,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     <p class="story-meta">{{ page.company }}{% if page.period %}<span aria-hidden="true">·</span>{{ page.period }}{% endif %}{% if page.role %}<span aria-hidden="true">·</span>{{ page.role }}{% endif %}</p>
     {% if page.description %}<p class="standfirst">{{ page.description }}</p>{% endif %}
+    {% if page.tldr %}<dl class="tldr">{% assign tl_k = "문제,역할,결과" | split: "," %}{% for t in page.tldr %}<div><dt>{{ tl_k[forloop.index0] }}</dt><dd>{{ t }}</dd></div>{% endfor %}</dl>{% endif %}
   </header>
   {% if page.cover_include %}<div class="cover cover--live">{% include {{ page.cover_include }} %}</div>{% else %}<div class="cover">{% if page.zoom_cover %}<a href="{{ page.cover | relative_url }}" aria-label="표지 이미지 크게 보기">{% endif %}<img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}" fetchpriority="high">{% if page.zoom_cover %}</a>{% endif %}</div>{% endif %}
   <div class="prose">{{ content }}</div>
