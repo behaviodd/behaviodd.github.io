@@ -9,13 +9,13 @@ show_card_description: true
 description: 친구의 한 문장 칭찬을 모으는 ‘한 문장 칭찬’에서 시작해 익명 질문, 친구와 같은 글을 읽는 ‘교환독서’까지 하나의 계정으로 이어지는 모바일 웹입니다.
 cover: /assets/ai-covers/praise-mvp.png
 cover_alt: 친구들에게 칭찬을 받는 방법을 안내하는 한 문장 칭찬 첫 화면
-order: 6
+order: 7
 card_year: "2026"
 tags: ["with LLM", "프로토타이핑"]
 panel: lilac
 ---
 
-> 바이브 코딩 시리즈 · 6편 중 6편
+> 바이브 코딩 시리즈 · 7편 중 6편
 
 **한 문장 칭찬**은 친구 아홉 명의 한 문장이 모이면 내가 몰랐던 내 장점이 열리는 모바일 웹입니다. 같은 계정으로 친구와 한 글을 함께 읽는 **교환독서**도 이어서 만들었습니다. 두 서비스는 호메큐우(homekyu.com)라는 이름 아래 계정과 프로필을 함께 씁니다. 칭찬과 질문을 쓴 사람은 끝까지 알 수 없습니다. [한 문장 칭찬](https://homekyu.com/) · [데모 프로필](https://homekyu.com/u/u_me) · [교환독서](https://read.homekyu.com/) · [업데이트 노트](https://homekyu.com/updates)
 

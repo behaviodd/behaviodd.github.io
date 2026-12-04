@@ -4,7 +4,7 @@ title: 침대 온도를 맞추던 앱에서, 어젯밤의 수면을 확인하기
 company: 삼분의일
 period: 2022–2024.10
 role: 단독 프로덕트 디자이너 · 로드맵 수립 (디자인 1명, 기획 1명, 개발 4명, 마케팅 1명)
-order: 5
+order: 6
 card_year: "2022~2024"
 cover: /assets/work/sleepcube-cover.png
 cover_alt: 슬립큐브 스마트 매트리스와 온도 조절 및 수면 리포트 앱 화면

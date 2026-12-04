@@ -7,14 +7,14 @@ permalink: /blog/review-mvp/
 card_title: "사내 리뷰 시스템"
 cover: /assets/ai-covers/review-mvp.png
 cover_alt: 메이크스타 리뷰 시스템의 계정 로그인 화면
-order: 9
+order: 10
 card_year: "2026"
 description: 조직의 인사평가를 처음부터 끝까지 처리하는 사내 시스템입니다. 평가 주기 발행, 셀프·조직장·동료 리뷰, 승인, 결과 공유가 한 곳에서 돌아갑니다.
 tags: ["with LLM", "어드민"]
 tint: green
 ---
 
-> 바이브 코딩 시리즈 · 6편 중 3편
+> 바이브 코딩 시리즈 · 7편 중 3편
 
 조직의 인사평가를 처음부터 끝까지 처리하는 사내 시스템입니다. 평가 주기 발행, 셀프·조직장·동료 리뷰 작성, 승인, 결과 공유가 한 곳에서 돌아갑니다. 사내용이라 URL은 비공개입니다.
 

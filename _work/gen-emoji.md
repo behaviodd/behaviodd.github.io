@@ -9,7 +9,7 @@ show_card_description: true
 description: 이미지 한 장을 넣으면 같은 세트에 쓸 3D 이모지를 만드는 도구입니다. 초기 결과 세 점과 최종 네 점을 비교하며 크기, 조명, 재질과 브랜드 색의 기준을 정했고, 프로덕트 개편 때 아이콘을 3D로 바꾸는 데 썼습니다.
 cover: /assets/ai-covers/gen-emoji.png
 cover_alt: 같은 조명과 재질로 생성한 분홍색 하트 풍선, 꽃다발, 선물 상자
-order: 2
+order: 3
 card_year: "2026"
 tags: ["with LLM", "프로토타이핑"]
 frame: /assets/frames/gen-emoji.jpg
@@ -19,7 +19,7 @@ thumb_cycle:
   - ["/assets/images/gen-emoji/icons/ticket.jpg", "/assets/images/gen-emoji/icons/lock.jpg", "/assets/images/gen-emoji/icons/weather-sun.jpg"]
 ---
 
-> 바이브 코딩 시리즈 · 6편 중 5편
+> 바이브 코딩 시리즈 · 7편 중 5편
 
 이미지나 키워드를 넣으면 기존 세트에 바로 추가할 수 있는 3D 이모지를 만드는 생성 도구입니다. 생성 자체보다 **같은 스타일로 계속 뽑아내는 것**이 목표였습니다. [Emoji Studio 생성기](https://gen-emoji-tawny.vercel.app/#generator)
 
@@ -111,6 +111,53 @@ MVP를 사내 디자인센터 채널에 공개하고 API 키 발급 방법과 �
 {% include figure.html src="/assets/images/gen-emoji/sheet-render-standard.jpg" alt="렌더링 표준 시트. 조명·색 표면·정반사·형태 외곽선·프레이밍·배경 여섯 묶음에 열일곱 개 기준이 적혀 있습니다." caption="렌더링 표준 시트입니다. “여백을 넉넉히” 같은 말 대신 명도 0.82~0.92, 캔버스의 86~88% 같은 숫자로 적었습니다. 모델이 해석할 여지를 줄이기 위해서입니다." %}
 
 마지막으로 에셋 한 건을 만들 때 확인할 체크리스트를 뒀습니다. 참조 이미지 확보 → 메타 필드 작성 → 프롬프트 버전 고정 → 생성 → 렌더링 표준 부합 확인 → 배경·크기·포맷 확인 → good/hold/reject 분류 → 출처·라이선스 기록 순입니다. 같은 기준으로 다음 사람이 이어 만들 수 있게 하려면 결과물보다 이 절차가 남아야 한다고 봤습니다.
+
+## 프롬프트는 이렇게 조립됩니다
+
+사용자가 화면에서 고르는 것은 키워드, 이미지, 이모지 유형, 품질 프리셋, 그리고 포인트 컬러를 뺄지 여부입니다. 도구는 이 선택을 영문 프롬프트 한 장으로 조립해 모델에 넘깁니다. 프롬프트는 아홉 블록으로 나뉘고, 대부분은 사용자가 무엇을 고르든 바뀌지 않습니다.
+
+<figure class="wide-figure ds-table">
+  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup><thead><tr><th>블록</th><th>담은 내용</th><th>누가 정하나</th></tr></thead><tbody><tr><td><code>Task</code></td><td>무엇을 만들지 한 줄로</td><td>키워드·이미지 유무에 따라 문장이 바뀜</td></tr><tr><td><code>Output format</code></td><td>정사각 이미지 한 장, 글자·워터마크·목업 없음</td><td>고정</td></tr><tr><td><code>Subject specification</code></td><td>이모지 유형과 품질 프리셋</td><td><b>사용자 선택</b> — 유형 6종 × 프리셋 4종</td></tr><tr><td><code>Style direction</code></td><td>하나의 대상, 큰 실루엣, 2~3색</td><td>고정</td></tr><tr><td><code>Rendering standard</code></td><td>조명·색·광택·외곽선·프레이밍·배경</td><td>고정 · 렌더링 표준 시트와 같은 숫자</td></tr><tr><td><code>Brand accent color</code></td><td>한 면 이상에 메이크스타 핑크</td><td><b>기본으로 들어감</b> · ‘포인트 컬러 제외’를 고르면 빠짐</td></tr><tr><td><code>Reference image handling</code></td><td>이미지에서 가져올 것과 버릴 것</td><td><b>이미지를 첨부했을 때만</b> 들어감</td></tr><tr><td><code>Negative constraints</code></td><td>실사·일러스트·화면·장면·여러 개 금지</td><td>고정</td></tr><tr><td><code>Final quality target</code></td><td>“한 세트의 앱 이모지처럼”</td><td>고정</td></tr></tbody></table></div>
+  <figcaption>생성 프롬프트의 아홉 블록. 사용자의 선택으로 달라지는 곳은 유형·프리셋, 핑크 규칙, 이미지 블록 세 곳뿐입니다.</figcaption>
+</figure>
+
+바뀌는 블록은 정해진 문장을 통째로 갈아 끼웁니다. 유형은 Basic · Cute · Event/Gift · Finance/Reward · Profile · App Icon 여섯 가지이고, 각각 방향을 한 줄로 적었습니다. 예를 들어 App Icon은 “작고 가운데 모인 심볼, 분명한 실루엣, 작은 장식 없음”입니다. 프리셋은 Simple · Cute · Icon · Reward 네 가지로, 디테일을 얼마나 허용할지를 정합니다. 기본값인 Simple은 “한 개의 대상, 최소한의 디테일, 2~3색”이고, Reward만 축하 요소 하나를 허용합니다.
+
+사용자가 자유롭게 문장을 쓰게 하지 않은 이유는 앞에서 본 초기 결과와 같습니다. 문장이 달라지면 결과도 달라집니다. 고를 수 있는 것은 몇 개의 이름으로 묶고, 그 이름이 가리키는 문장은 도구가 정해 두었습니다.
+
+아래는 실제 프롬프트의 일부입니다. 이미지 없이 키워드만 넣고 Basic 유형과 Simple 프리셋을 고른 경우입니다.
+
+```text
+Subject specification
+- Emoji type: Basic
+- Type direction: minimal polished 3D emoji asset, one clear subject,
+  bold simple silhouette, readable at small sizes
+- Quality preset: Simple
+- Prioritize a clear silhouette over decoration.
+- Use 2-3 colors maximum.
+```
+
+렌더링 표준 시트의 숫자는 프롬프트에 그대로 들어갑니다. “밝고 선명하게”나 “여백을 적당히” 같은 표현은 쓰지 않았습니다.
+
+```text
+Color and surface
+- bright, vivid candy/toy colors: high brightness (value ~0.82-0.92)
+  with medium-high saturation (~0.5-0.7), never neon, never muted
+Framing
+- the subject fills the frame tightly: it should span about 86-88%
+  of the square canvas with only ~6-10% margin on each side
+- do not change zoom level or camera distance between variations
+```
+
+아래에서 다룰 메이크스타 핑크 규칙도 별도 블록으로 붙습니다. ‘포인트 컬러 제외’를 고르면 이 블록만 빠지고 나머지는 그대로입니다.
+
+```text
+Brand accent color
+- include Makestar's signature pink on at least one surface of the subject
+- decide which surface and how much area from the subject itself
+- keep the colors that identify the subject in their own tone;
+  add the pink, do not recolor the whole subject
+```
 
 ## 판단이 필요했던 순간들
 

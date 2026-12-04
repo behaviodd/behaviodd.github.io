@@ -22,7 +22,7 @@ cover_alt: {표지 이미지 설명}
 order: 11                         # 작은 숫자부터 목록에 표시
 ---
 
-> 바이브 코딩 시리즈 · 6편 중 N편
+> 바이브 코딩 시리즈 · 7편 중 N편
 
 {2~3줄 리드. 무엇인지 한 문장 + URL 공개 여부}
 
@@ -57,7 +57,7 @@ order: 11                         # 작은 숫자부터 목록에 표시
 ## 세부 규약
 
 - **제목**: front matter `title`만 사용. 본문 H1 금지 (`post.html`이 이미 출력 → 중복)
-- **시리즈 표기**: `> 바이브 코딩 시리즈 · 6편 중 N편`
+- **시리즈 표기**: `> 바이브 코딩 시리즈 · 7편 중 N편`
   1. K-POP Digging Club / 2. Luckydraw Maker / 3. 사내 리뷰 시스템 /
   4. WHAT'S IN MY JO?(photobooth) / 5. Emoji Studio(gen-emoji) / 6. 한 문장 칭찬(praise-mvp)
   ※ Matome Keyword는 서비스 종료(배포 내려감)로 2026-08-07 글 삭제 — 시리즈에서 제외

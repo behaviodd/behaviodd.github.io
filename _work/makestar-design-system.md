@@ -4,7 +4,7 @@ title: 메이커와 LLM이 같이 쓰는 디자인 시스템과 UX 라이팅
 company: 메이크스타
 period: 2025–2026
 role: 디자인 토큰·컴포넌트·가이드 제작 (디자이너 2명)
-order: 1
+order: 2
 card_year: "2025~2026"
 cover: /assets/work/makestar-ds-cover.png
 zoom_cover: true
