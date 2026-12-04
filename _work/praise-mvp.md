@@ -11,7 +11,7 @@ cover: /assets/ai-covers/praise-mvp.png
 cover_alt: 친구들에게 칭찬을 받는 방법을 안내하는 한 문장 칭찬 첫 화면
 order: 7
 card_year: "2026"
-tags: ["with LLM", "프로토타이핑"]
+tags: ["with LLM", "사이드 프로젝트"]
 panel: lilac
 ---
 
