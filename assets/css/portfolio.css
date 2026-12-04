@@ -257,6 +257,31 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
 .report-quotes .rq-av3 { background: #e7f3ee; color: #17785a; }
 .report-quotes blockquote + blockquote { margin-top: 8px; }
 
+/* 타임라인 — 작업기 연대기. 왼쪽 세로선 + 점, 항목마다 날짜·제목·본문·스크린샷 */
+.prose .tl { list-style: none; position: relative; margin: 2rem 0 3rem; padding: 0; }
+.prose .tl::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: #f3d3dc; }
+.prose .tl-item { position: relative; padding-left: 40px; margin: 0 0 3rem; }
+.prose .tl-item:last-child { margin-bottom: 0; }
+.prose .tl-item::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 3px solid #e86c95; }
+.prose .tl-item.is-now::before { background: #e86c95; box-shadow: 0 0 0 6px #fbe4ec; }
+.prose .tl-date { margin: 0 0 .3rem; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #c9416f; font-variant-numeric: tabular-nums; }
+.prose .tl-item h3 { margin: 0 0 .6rem; }
+.prose .tl-item p { margin: 0 0 .75rem; }
+.prose .tl-shot { display: flex; flex-wrap: wrap; gap: 16px; margin: 1.25rem 0 0; }
+.prose .tl-shot img { width: min(280px, 100%); height: auto; border-radius: 20px; border: 1px solid #e4e4e7; box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+.prose .tl-shot figcaption { flex-basis: 100%; color: var(--muted); font-size: 14px; }
+@media (min-width: 900px) {
+  /* 스크린샷이 한 장이면 글 옆에 폰 화면을 세운다 */
+  .prose .tl-item:has(> .tl-shot img:only-of-type) { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: 40px; align-items: start; }
+  .prose .tl-item:has(> .tl-shot img:only-of-type) > .tl-shot { grid-column: 2; grid-row: 1 / span 10; margin: 0; }
+  .prose .tl-item:has(> .tl-shot img:only-of-type) > .tl-shot img { width: 240px; }
+}
+@media (max-width: 640px) {
+  .prose .tl-item { padding-left: 32px; }
+  .prose .tl-shot img { width: calc(50% - 8px); }
+  .prose .tl-shot img:only-of-type { width: min(260px, 100%); }
+}
+
 /* 가로 막대 그래프 — 막대 길이는 인라인 --v(%)로 넘김 */
 .bar-chart { width: 100%; max-width: var(--col); margin: 1.5rem auto; }
 .bar-chart .bc-rows { display: grid; grid-template-columns: 2.5em 1fr 5em; align-items: center; gap: .65em; margin-top: 1em; }
