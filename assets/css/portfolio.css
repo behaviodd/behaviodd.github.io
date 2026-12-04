@@ -257,6 +257,14 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
 .report-quotes .rq-av3 { background: #e7f3ee; color: #17785a; }
 .report-quotes blockquote + blockquote { margin-top: 8px; }
 
+/* 가로 막대 그래프 — 막대 길이는 인라인 --v(%)로 넘김 */
+.bar-chart { width: 100%; max-width: var(--col); margin: 1.5rem auto; }
+.bar-chart .bc-rows { display: grid; grid-template-columns: 2.5em 1fr 5em; align-items: center; gap: .65em; margin-top: 1em; }
+.bar-chart .bc-track { background: #edf0f2; }
+.bar-chart .bc-bar { display: block; width: var(--v, 0%); height: 1.15em; }
+.bar-chart .bc-before { background: #657487; }
+.bar-chart .bc-after { background: #176b64; }
+
 /* 디자인 시스템 — 구성 규모 */
 .ds-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.75rem 0}
 .ds-stats div{display:grid;gap:2px;align-content:start;padding:18px 18px 16px;border:1px solid #e7e9ec;border-radius:14px;background:#fafbfb}

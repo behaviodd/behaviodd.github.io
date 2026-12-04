@@ -295,17 +295,17 @@ document.querySelectorAll('.flow-slider').forEach(f => {
 });
 </script>
 
-사용자는 자신이 입력한 주소가 송장에서 어떻게 보일지 주문 전에 직접 확인하고 고칠 수 있게 되었고, 물류기획팀은 출고 직전에 원문과 대조하며 주소를 줄이던 작업을 크게 덜 수 있었습니다. 주소와 관련한 고객 문의도 확실히 줄었고, 잘못 입력된 주소로 반송되면서 들던 반송 물류비도 줄었습니다. 2차 개편에서는 35자 제한을 입력 단계로 옮기고 주문서와 어드민의 계산을 하나로 맞추어, 1차에서 주문서 밖에 남아 있던 문제까지 정리했습니다.
+사용자는 자신이 입력한 주소가 송장에서 어떻게 보일지 주문 전에 직접 확인하고 고칠 수 있게 되었고, 물류기획팀은 출고 직전에 원문과 대조하며 주소를 줄이던 작업을 크게 덜 수 있었습니다. 2차 개편에서는 35자 제한을 입력 단계로 옮기고 주문서와 어드민의 계산을 하나로 맞추어, 1차에서 주문서 밖에 남아 있던 문제까지 정리했습니다.
 
 ## 정량적 결과
 
 개편 전에는 이벤트 하나에서 주소 오류로 확인이 필요한 주문이 적게는 10건 미만, 많게는 400건 이상 발생했고, 물류기획팀이 이를 한 건씩 줄이고 수정하는 동안 출고가 늦어지기도 했습니다.
 
-<figure style="margin-top:1.5rem;margin-bottom:1.5rem;width:100%;max-width:var(--col);margin-left:auto;margin-right:auto" aria-label="물류기획팀이 확인한 이벤트당 최대 주소 오류 건수. 이전 약 400건, 최근 약 30건.">
+<figure class="bar-chart" aria-label="물류기획팀이 확인한 이벤트당 최대 주소 오류 건수. 이전 약 400건, 최근 약 30건.">
   <figcaption><strong>이벤트당 최대 주소 오류 건수</strong></figcaption>
-  <div style="display:grid;grid-template-columns:2.5em 1fr 5em;align-items:center;gap:.65em;margin-top:1em">
-    <span>이전</span><span aria-hidden="true" style="background:#edf0f2"><span style="display:block;width:100%;height:1.15em;background:#657487"></span></span><strong>약 400건</strong>
-    <span>최근</span><span aria-hidden="true" style="background:#edf0f2"><span style="display:block;width:7.5%;height:1.15em;background:#176b64"></span></span><strong>약 30건</strong>
+  <div class="bc-rows">
+    <span>이전</span><span class="bc-track" aria-hidden="true"><span class="bc-bar bc-before" style="--v:100%"></span></span><strong>약 400건</strong>
+    <span>최근</span><span class="bc-track" aria-hidden="true"><span class="bc-bar bc-after" style="--v:7.5%"></span></span><strong>약 30건</strong>
   </div>
 </figure>
 
