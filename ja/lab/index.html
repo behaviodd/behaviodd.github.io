@@ -1,0 +1,10 @@
+---
+layout: default
+i18n: true
+title: lab
+permalink: /ja/lab/
+lang: ja
+---
+{% assign locale = page.lang | default: 'ko' %}{% assign t = site.data.i18n[locale] %}
+<header class="page-heading"><h1 lang="en">AI Lab</h1><p class="intro-pitch">{{ t.lab_sub }}</p></header>
+{% include article-grid.html only='lab' %}

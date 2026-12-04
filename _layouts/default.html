@@ -1,15 +1,17 @@
 <!doctype html>
-{% assign locale = page.lang | default: 'ko' %}
+{% assign locale = page.lang | default: 'ko' %}{% assign t = site.data.i18n[locale] %}{% assign P = t.prefix %}
+{%- assign base = page.url -%}{%- if locale != 'ko' -%}{%- assign base = page.url | remove_first: P -%}{%- endif -%}
+{%- assign has_i18n = false -%}{%- if page.i18n or locale != 'ko' -%}{%- assign has_i18n = true -%}{%- elsif page.collection == 'work' and page.hidden != true -%}{%- assign has_i18n = true -%}{%- endif -%}
 <html lang="{{ locale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
-  {% if page.layout == 'resume' %}
-  <link rel="alternate" hreflang="ko" href="{{ '/resume/' | absolute_url }}">
-  <link rel="alternate" hreflang="en" href="{{ '/en/resume/' | absolute_url }}">
-  <link rel="alternate" hreflang="ja" href="{{ '/ja/resume/' | absolute_url }}">
-  <link rel="alternate" hreflang="x-default" href="{{ '/resume/' | absolute_url }}">
+  {% if has_i18n or page.layout == 'resume' %}
+  <link rel="alternate" hreflang="ko" href="{{ base | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/en' | append: base | absolute_url }}">
+  <link rel="alternate" hreflang="ja" href="{{ '/ja' | append: base | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ base | absolute_url }}">
   {% endif %}
   <link rel="icon" type="image/png" href="{{ '/assets/identity/monogram.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -20,15 +22,21 @@
   <a class="skip" href="#content" target="_self">{% case locale %}{% when 'en' %}Skip to content{% when 'ja' %}本文へ移動{% else %}본문으로 이동{% endcase %}</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a target="_self" class="signature" href="{{ '/' | relative_url }}" lang="en">{{ site.display_name | default: site.title }}</a>
+      <a target="_self" class="signature" href="{{ P | append: '/' | relative_url }}" lang="en">{{ site.display_name | default: site.title }}</a>
       <div class="header-actions">
         <nav class="primary-nav" aria-label="{% case locale %}{% when 'en' %}Main navigation{% when 'ja' %}メインナビゲーション{% else %}주 메뉴{% endcase %}">
-          {% assign resume_url = '/resume/' %}
-          {% if locale == 'en' %}{% assign resume_url = '/en/resume/' %}{% elsif locale == 'ja' %}{% assign resume_url = '/ja/resume/' %}{% endif %}
-          <a target="_self" href="{{ '/works/' | relative_url }}"{% if page.url == '/works/' %} aria-current="page"{% elsif page.collection == 'work' and page.kind != 'lab' %} aria-current="location"{% endif %} lang="en">works</a>
-          <a target="_self" href="{{ '/lab/' | relative_url }}"{% if page.url == '/lab/' %} aria-current="page"{% elsif page.kind == 'lab' %} aria-current="location"{% endif %} lang="en">lab</a>
+          {% assign resume_url = P | append: '/resume/' %}{% assign works_url = P | append: '/works/' %}{% assign lab_url = P | append: '/lab/' %}
+          <a target="_self" href="{{ works_url | relative_url }}"{% if page.url == works_url %} aria-current="page"{% elsif page.collection contains 'work' and page.kind != 'lab' %} aria-current="location"{% endif %} lang="en">works</a>
+          <a target="_self" href="{{ lab_url | relative_url }}"{% if page.url == lab_url %} aria-current="page"{% elsif page.kind == 'lab' %} aria-current="location"{% endif %} lang="en">lab</a>
           <a target="_self" href="{{ resume_url | relative_url }}"{% if page.layout == 'resume' %} aria-current="page"{% endif %} lang="en">resume</a>
         </nav>
+        {%- if has_i18n and page.layout != 'resume' %}
+        <nav class="lang-switch" aria-label="{{ t.lang_nav }}">
+          <a target="_self" href="{{ base | relative_url }}" lang="ko" hreflang="ko"{% if locale == 'ko' %} aria-current="true"{% endif %}>KO</a>
+          <a target="_self" href="{{ '/en' | append: base | relative_url }}" lang="en" hreflang="en"{% if locale == 'en' %} aria-current="true"{% endif %}>EN</a>
+          <a target="_self" href="{{ '/ja' | append: base | relative_url }}" lang="ja" hreflang="ja"{% if locale == 'ja' %} aria-current="true"{% endif %}>JA</a>
+        </nav>
+        {%- endif %}
       </div>
     </div>
   </header>
@@ -37,8 +45,8 @@
     <div class="wrap site-footer-inner">
       <p class="footer-mark" lang="en">{{ site.display_name | default: site.title }}</p>
       <nav class="footer-links" aria-label="{% case locale %}{% when 'en' %}Footer navigation{% when 'ja' %}フッターメニュー{% else %}하단 메뉴{% endcase %}" lang="en">
-        <a target="_self" href="{{ '/works/' | relative_url }}">works</a>
-        <a target="_self" href="{{ '/lab/' | relative_url }}">lab</a>
+        <a target="_self" href="{{ works_url | relative_url }}">works</a>
+        <a target="_self" href="{{ lab_url | relative_url }}">lab</a>
         <a target="_self" href="{{ resume_url | default: '/resume/' | relative_url }}">resume</a>
         <a href="{{ site.data.resume[locale].linkedin | default: site.data.resume.ko.linkedin }}">LinkedIn</a>
         <a target="_self" href="#top">top</a>

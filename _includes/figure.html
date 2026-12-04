@@ -13,7 +13,7 @@
 {%- assign width = include.width -%}
 {%- unless width == 'wide' or width == 'text' or width == 'narrow' -%}{%- assign width = 'wide' -%}{%- endunless -%}
 <figure class="fig fig--{{ width }}">
-  {% if include.zoom %}<a href="{{ include.src | relative_url }}" aria-label="원본 크게 보기">{% endif %}
+  {% if include.zoom %}<a href="{{ include.src | relative_url }}" aria-label="{{ site.data.i18n[page.lang].zoom | default: site.data.i18n.ko.zoom }}">{% endif %}
   <img src="{{ include.src | relative_url }}"{% if include.src2 %} srcset="{{ include.src | relative_url }} 1x, {{ include.src2 | relative_url }} 2x"{% endif %} alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
   {% if include.zoom %}</a>{% endif %}
   {%- if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif -%}

@@ -9,6 +9,12 @@ collections:
   work:
     output: true
     permalink: /work/:name/
+  work_en:
+    output: true
+    permalink: /en/work/:name/
+  work_ja:
+    output: true
+    permalink: /ja/work/:name/
 kramdown:
   input: GFM
 exclude:

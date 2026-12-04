@@ -1,7 +1,9 @@
 ---
 layout: default
+i18n: true
 title: lab
 permalink: /lab/
 ---
-<header class="page-heading"><h1 lang="en">AI Lab</h1><p class="intro-pitch">AI로 직접 만들어 본 도구와 실험. 기획부터 배포까지 혼자 진행한 작업기입니다.</p></header>
+{% assign locale = page.lang | default: 'ko' %}{% assign t = site.data.i18n[locale] %}
+<header class="page-heading"><h1 lang="en">AI Lab</h1><p class="intro-pitch">{{ t.lab_sub }}</p></header>
 {% include article-grid.html only='lab' %}

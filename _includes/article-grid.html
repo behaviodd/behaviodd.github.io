@@ -1,4 +1,6 @@
-{%- assign visible = site.work | where_exp: 'item', 'item.hidden != true' | sort: 'order' -%}
+{%- assign locale = page.lang | default: 'ko' -%}{%- assign t = site.data.i18n[locale] -%}
+{%- if locale == 'ko' %}{% assign source = site.work %}{% else %}{% assign coll = 'work_' | append: locale %}{% assign source = site[coll] %}{% endif -%}
+{%- assign visible = source | where_exp: 'item', 'item.hidden != true' | sort: 'order' -%}
 {%- assign cases = visible | where_exp: 'item', 'item.kind != "lab"' -%}
 {%- assign lab = visible | where: 'kind', 'lab' -%}
 {%- unless include.only == 'lab' %}
@@ -14,8 +16,8 @@
 {%- if lab.size > 0 and include.only != 'cases' %}
 <section class="works-group" {% unless include.only %}aria-labelledby="lab-h"{% endunless %}>
   {%- unless include.only %}
-  <h2 class="works-h" id="lab-h" lang="en"><a target="_self" href="{{ '/lab/' | relative_url }}">AI Lab</a></h2>
-  <p class="works-sub">AI로 직접 만들어 본 도구와 실험. 기획부터 배포까지 혼자 진행한 작업기입니다.</p>
+  <h2 class="works-h" id="lab-h" lang="en"><a target="_self" href="{{ t.prefix | append: '/lab/' | relative_url }}">AI Lab</a></h2>
+  <p class="works-sub">{{ t.lab_sub }}</p>
   {%- endunless %}
   <ul class="card-grid">
     {%- for project in lab -%}

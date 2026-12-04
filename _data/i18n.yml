@@ -1,0 +1,51 @@
+# 화면 고정 문구. 글 본문 번역은 _work_en/, _work_ja/ 에 있습니다.
+ko:
+  prefix: ""
+  pitch: 정책이 복잡한 글로벌 커머스·운영 제품을 구조화하고, AI로 팀의 디자인 판단을 확장합니다.
+  lab_sub: AI로 직접 만들어 본 도구와 실험. 기획부터 배포까지 혼자 진행한 작업기입니다.
+  works_list: works 목록
+  lab_list: lab 목록
+  home: 홈
+  tldr: [문제, 역할, 결과]
+  zoom: 원본 크게 보기
+  cover_zoom: 표지 이미지 크게 보기
+  date: "%Y년 %-m월 %-d일"
+  lang_nav: 언어
+  activities: [with LLM, UX 라이팅, 정책 기획, 리서치, 프로토타이핑]
+  sc_hint: 폰의 <b>▲ ▼</b>를 눌러 침대 온도를 바꿔 보세요
+  sc_down: 침대 온도 낮추기
+  sc_up: 침대 온도 높이기
+en:
+  prefix: /en
+  pitch: I bring structure to global commerce and operations products with complex policies, and use AI to scale my team's design judgment.
+  lab_sub: Tools and experiments I built with AI — each one planned, designed and shipped on my own.
+  works_list: All works
+  lab_list: All lab projects
+  home: Home
+  tldr: [Problem, Role, Result]
+  zoom: Open full-size image
+  cover_zoom: Open full-size cover image
+  date: "%b %-d, %Y"
+  lang_nav: Language
+  activities: [with LLM, UX writing, Policy design, Research, Prototyping]
+  notice: This page was translated from Korean with AI. Interactive demos and some screenshots remain in Korean.
+  sc_hint: Tap <b>▲ ▼</b> on the phone to change the bed temperature
+  sc_down: Lower bed temperature
+  sc_up: Raise bed temperature
+ja:
+  prefix: /ja
+  pitch: ポリシーが複雑なグローバルコマース・運用プロダクトを構造化し、AIでチームのデザイン判断を広げます。
+  lab_sub: AIで自ら作ったツールと実験。企画からリリースまで一人で進めた制作記です。
+  works_list: works 一覧
+  lab_list: lab 一覧
+  home: ホーム
+  tldr: [課題, 役割, 成果]
+  zoom: 原寸で見る
+  cover_zoom: 表紙画像を原寸で見る
+  date: "%Y年%-m月%-d日"
+  lang_nav: 言語
+  activities: [with LLM, UXライティング, ポリシー設計, リサーチ, プロトタイピング]
+  notice: このページは韓国語の原文をAIで翻訳したものです。インタラクティブなデモと一部のスクリーンショットは韓国語のままです。
+  sc_hint: スマホの <b>▲ ▼</b> を押してベッドの温度を変えてみてください
+  sc_down: ベッドの温度を下げる
+  sc_up: ベッドの温度を上げる

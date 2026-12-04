@@ -1,0 +1,10 @@
+---
+layout: default
+i18n: true
+title: works
+lang: en
+permalink: /en/works/
+---
+{% assign locale = page.lang | default: 'ko' %}{% assign t = site.data.i18n[locale] %}
+<header class="page-heading"><h1 lang="en">Works</h1><p class="intro-pitch">{{ t.pitch }}</p></header>
+{% include article-grid.html only='cases' %}

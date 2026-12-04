@@ -3,6 +3,7 @@
   왼쪽 폰의 ▲▼를 누르면 온도 숫자·상태 문구가 바뀌고, 침대 주변 빛이 따뜻하게/시원하게 물듭니다.
   좌표는 폰 이미지(836px 원본) 기준 cqw로 맞췄습니다.
 {%- endcomment -%}
+{%- assign sct = site.data.i18n[page.lang] | default: site.data.i18n.ko -%}
 <div class="sc-cover" data-temp="3">
   <img class="sc-bed" src="{{ '/assets/work/sleepcube/cover-bed.jpg' | relative_url }}" alt="{{ page.cover_alt | escape }}" width="2200" height="1580" fetchpriority="high">
   <span class="sc-glow" aria-hidden="true"></span>
@@ -10,13 +11,13 @@
     <img src="{{ '/assets/work/sleepcube/cover-phone-left.png' | relative_url }}" alt="" width="600" height="1232">
     <span class="sc-pill" aria-hidden="true">따듯하게</span>
     <output class="sc-val" aria-live="polite">+3</output>
-    <button type="button" class="sc-btn sc-down" aria-label="침대 온도 낮추기"></button>
-    <button type="button" class="sc-btn sc-up" aria-label="침대 온도 높이기"></button>
+    <button type="button" class="sc-btn sc-down" aria-label="{{ sct.sc_down }}"></button>
+    <button type="button" class="sc-btn sc-up" aria-label="{{ sct.sc_up }}"></button>
   </div>
   <div class="sc-phone sc-phone-r">
     <img src="{{ '/assets/work/sleepcube/cover-phone-right.png' | relative_url }}" alt="" width="600" height="1232">
   </div>
-  <p class="sc-hint">폰의 <b>▲ ▼</b>를 눌러 침대 온도를 바꿔 보세요</p>
+  <p class="sc-hint">{{ sct.sc_hint }}</p>
 </div>
 <script>
 (() => {
