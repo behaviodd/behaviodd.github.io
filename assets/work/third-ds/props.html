@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figma 속성과 같은 이름의 컴포넌트 props — 삼분의일</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.grid { display: grid; grid-template-columns: minmax(250px, 300px) 1fr; gap: 18px; align-items: stretch; }
+.panel { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; font-size: 12.5px; }
+.panel h3 { margin: 0 0 10px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.panel h3 small { font-weight: 500; color: var(--muted); }
+.row { display: grid; grid-template-columns: 92px 1fr; align-items: center; min-height: 34px; }
+.row > span { color: var(--sub); }
+.row.hit > span { color: var(--purple); font-weight: 700; }
+select { font: inherit; font-size: 12.5px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); }
+select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.sw { all: unset; cursor: pointer; width: 32px; height: 18px; border-radius: 999px; background: #d6d9de; position: relative; transition: background .2s; }
+.sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .2s; }
+.sw[aria-checked="true"] { background: var(--blue); }
+.sw[aria-checked="true"]::after { transform: translateX(14px); }
+.sw:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.right { display: grid; grid-template-rows: 1fr auto; gap: 14px; min-width: 0; }
+.stage { border-radius: 14px; background: var(--panel); display: grid; place-items: center; min-height: 190px; transition: background .25s; }
+.stage.dark { background: #17181b; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 26px; border-radius: 12px; font-size: 19px; font-weight: 600; border: 1.5px solid transparent; transition: background .2s, color .2s, border-color .2s, opacity .2s, width .2s, padding .2s; }
+.btn.default { background: #e6e8eb; color: var(--ink); }
+.btn.primary { background: var(--mint); color: var(--ink); }
+.btn.subtle { background: transparent; color: #14805a; }
+.btn.outline { background: #fff; color: var(--ink); border-color: var(--ink); }
+.btn.inverse { background: #fff; color: var(--ink); }
+.btn.sel { background: #0b46f5; color: #fff; border-color: #0b46f5; }
+.btn.dis { opacity: .35; cursor: not-allowed; }
+.btn.only { width: 56px; padding: 0; border-radius: 50%; }
+.btn svg { flex: none; }
+.spin { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: sp .8s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: #17181b; color: #e6e8eb; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; }
+pre .k { color: #8fb3ff; } pre .s { color: #9ef2c9; } pre .b { color: #ff8f8f; } pre .t { color: #f2cb34; }
+pre .new { background: rgba(109,61,245,.45); border-radius: 3px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><span class="hint" style="margin-left:0">왼쪽 Figma 속성을 바꾸면, 같은 이름의 props가 코드에 그대로 나타납니다</span></div>
+  <div class="grid">
+    <div class="panel" aria-label="Figma 컴포넌트 속성">
+      <h3>◇ Button <small>Figma 컴포넌트 속성</small></h3>
+      <div class="row" data-p="appearance"><span>appearance</span><select id="appearance"><option>default</option><option selected>primary</option><option>subtle</option><option>outline</option><option>inverse</option></select></div>
+      <div class="row" data-p="isSelected"><span>isSelected</span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="isSelected"></button></div>
+      <div class="row" data-p="isDisabled"><span>isDisabled</span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="isDisabled"></button></div>
+      <div class="row" data-p="iconOnly"><span>iconOnly</span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="iconOnly"></button></div>
+      <div class="row" data-p="isLoading"><span>isLoading</span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="isLoading"></button></div>
+      <div class="row" data-p="iconAfter"><span>iconAfter</span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="iconAfter"></button></div>
+    </div>
+    <div class="right">
+      <div class="stage" aria-live="polite"><span class="btn" id="btn"></span></div>
+      <pre id="code" aria-label="React 코드"></pre>
+    </div>
+  </div>
+</div>
+<script>
+const S = { appearance: 'primary', isSelected: false, isDisabled: false, iconOnly: false, isLoading: false, iconAfter: true };
+const D = { appearance: 'default', isSelected: false, isDisabled: false, iconOnly: false, isLoading: false, iconAfter: false };
+const bolt = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z" fill="currentColor"/></svg>';
+const done = sel => `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="${sel ? '#fff' : 'currentColor'}"/><path d="m7.5 12.2 3 3 6-6.2" fill="none" stroke="${sel ? '#0b46f5' : (S.appearance === 'primary' ? '#6ff2c4' : '#fff')}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const btn = document.getElementById('btn'), code = document.getElementById('code'), stage = document.querySelector('.stage');
+let last = null;
+function render() {
+  btn.className = 'btn ' + S.appearance + (S.isSelected ? ' sel' : '') + (S.isDisabled ? ' dis' : '') + (S.iconOnly ? ' only' : '');
+  stage.classList.toggle('dark', S.appearance === 'inverse');
+  if (S.isLoading) btn.innerHTML = '<span class="spin" aria-label="로딩 중"></span>';
+  else if (S.iconOnly) btn.innerHTML = bolt;
+  else btn.innerHTML = '<span>Text Label</span>' + (S.iconAfter ? done(S.isSelected) : '');
+  const attrs = [];
+  for (const k of Object.keys(S)) {
+    if (S[k] === D[k]) continue;
+    let a;
+    if (k === 'appearance') a = `<span class="k">appearance</span>=<span class="s">"${S[k]}"</span>`;
+    else if (k === 'iconAfter') a = `<span class="k">iconAfter</span>={<span class="t">&lt;IconDone /&gt;</span>}`;
+    else a = `<span class="k">${k}</span>={<span class="b">true</span>}`;
+    attrs.push(k === last ? `<span class="new">${a}</span>` : a);
+  }
+  const open = '<span class="t">&lt;Button</span>';
+  const body = S.iconOnly ? '' : 'Text Label';
+  code.innerHTML = attrs.length
+    ? `${open}\n  ${attrs.join('\n  ')}\n<span class="t">${body ? '&gt;' : '/&gt;'}</span>${body ? body + '<span class="t">&lt;/Button&gt;</span>' : ''}`
+    : `${open}<span class="t">&gt;</span>${body}<span class="t">&lt;/Button&gt;</span>`;
+  document.querySelectorAll('.row').forEach(r => r.classList.toggle('hit', r.dataset.p === last));
+}
+document.getElementById('appearance').addEventListener('change', e => { S.appearance = e.target.value; last = 'appearance'; render(); });
+document.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', () => {
+  const k = sw.closest('.row').dataset.p; S[k] = !S[k]; sw.setAttribute('aria-checked', String(S[k])); last = k; render();
+}));
+render();
+</script>
+<script src="demo.js"></script>
+</body>
+</html>

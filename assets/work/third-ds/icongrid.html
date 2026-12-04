@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>픽셀 그리드에 맞춘 아이콘 — 삼분의일</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 16px; align-items: start; }
+figure { margin: 0; }
+figcaption { margin-top: 8px; font-size: 12.5px; color: var(--sub); text-align: center; }
+.box { aspect-ratio: 1; width: 100%; max-width: 300px; margin: 0 auto; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.box svg, .box canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.real { display: grid; gap: 14px; justify-items: center; padding: 14px 16px; border-radius: 12px; background: var(--panel); min-width: 120px; }
+.real .t { font-size: 12px; font-weight: 700; color: var(--muted); }
+.real div { display: grid; justify-items: center; gap: 4px; font-size: 11.5px; color: var(--sub); }
+.real canvas { display: block; background: #fff; }
+.note { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--panel); font-size: 14px; color: var(--sub); }
+.note b { color: var(--ink); }
+@media (max-width: 640px) { .views { grid-template-columns: 1fr 1fr; } .real { grid-column: 1 / -1; grid-auto-flow: column; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar" role="group" aria-label="그리드 맞춤 비교">
+    <button class="chip" type="button" data-m="off" aria-pressed="false">그리드 맞춤 전</button>
+    <button class="chip" type="button" data-m="on" aria-pressed="true">그리드 맞춤 후</button>
+    <span class="hint">24×24 아트보드 · 오른쪽은 실제 크기</span>
+  </div>
+  <div class="views">
+    <figure><div class="box"><svg id="vec" viewBox="0 0 24 24" aria-label="벡터 키라인"></svg></div><figcaption>벡터 패스와 기준점</figcaption></figure>
+    <figure><div class="box"><canvas id="px" width="240" height="240" aria-label="24픽셀 렌더링을 10배 확대"></canvas></div><figcaption>24px로 렌더링한 결과 (10배 확대)</figcaption></figure>
+    <div class="real" aria-label="실제 크기"><span class="t">실제 크기</span>
+      <div><canvas id="r1" width="24" height="24" style="width:24px;height:24px"></canvas>24px · 1x</div>
+      <div><canvas id="r2" width="48" height="48" style="width:24px;height:24px"></canvas>24px · 2x</div>
+    </div>
+  </div>
+  <div class="note" aria-live="polite"></div>
+</div>
+<script>
+// 화살표: 몸통 + 머리. 맞춤 전은 기준점이 픽셀 사이에 걸쳐 있습니다.
+const G = {
+  on:  { w: 2,   shaft: [[4, 12], [19, 12]],      head: [[13, 6], [19, 12], [13, 18]] },
+  off: { w: 1.7, shaft: [[3.6, 12.4], [19.3, 12.4]], head: [[12.7, 5.8], [19.3, 12.4], [12.7, 18.6]] },
+};
+const N = {
+  on: '<b>그리드 맞춤 후</b> 기준점과 선 두께를 픽셀 경계에 맞추자 몸통이 정확히 2픽셀에 떨어집니다. 작은 크기에서도 흐린 회색 픽셀 없이 또렷합니다.',
+  off: '<b>그리드 맞춤 전</b> 기준점이 픽셀 사이에 걸치면 한 줄이 두 픽셀에 나눠 칠해져 회색으로 번집니다. 24px처럼 작은 아이콘에서는 메타포가 흐려 보입니다.',
+};
+function draw(ctx, n, g) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, n, n); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, n, n);
+  ctx.scale(n / 24, n / 24); ctx.strokeStyle = '#111'; ctx.lineWidth = g.w; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+  ctx.beginPath(); ctx.moveTo(...g.shaft[0]); ctx.lineTo(...g.shaft[1]); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(...g.head[0]); ctx.lineTo(...g.head[1]); ctx.lineTo(...g.head[2]); ctx.stroke();
+}
+const src = document.createElement('canvas'); src.width = src.height = 24;
+const px = document.getElementById('px').getContext('2d');
+function render(m) {
+  const g = G[m];
+  // 벡터 뷰
+  let s = '';
+  for (let i = 0; i <= 24; i++) s += `<path d="M${i} 0V24M0 ${i}H24" stroke="${i % 4 ? '#f1ecfb' : '#e2d8f7'}" stroke-width=".06"/>`;
+  s += `<rect x="2" y="2" width="20" height="20" fill="none" stroke="#ff7ad9" stroke-width=".08" stroke-dasharray=".3 .3"/>`;
+  const P = a => a.map(p => p.join(' ')).join(' L');
+  s += `<path d="M${P(g.shaft)}" stroke="#111" stroke-width="${g.w}" fill="none"/><path d="M${P(g.head)}" stroke="#111" stroke-width="${g.w}" fill="none" stroke-linejoin="miter"/>`;
+  [...g.shaft, g.head[0], g.head[2]].forEach(([x, y]) => { const ok = Number.isInteger(x) && Number.isInteger(y); s += `<circle cx="${x}" cy="${y}" r=".55" fill="${ok ? '#7b83ff' : '#ff6b4a'}" opacity=".9"/>`; });
+  document.getElementById('vec').innerHTML = s;
+  // 픽셀 뷰
+  draw(src.getContext('2d'), 24, g);
+  px.imageSmoothingEnabled = false; px.clearRect(0, 0, 240, 240); px.drawImage(src, 0, 0, 240, 240);
+  px.strokeStyle = 'rgba(0,0,0,.07)'; px.lineWidth = 1;
+  for (let i = 0; i <= 24; i++) { px.beginPath(); px.moveTo(i * 10 + .5, 0); px.lineTo(i * 10 + .5, 240); px.moveTo(0, i * 10 + .5); px.lineTo(240, i * 10 + .5); px.stroke(); }
+  draw(document.getElementById('r1').getContext('2d'), 24, g);
+  draw(document.getElementById('r2').getContext('2d'), 48, g);
+  document.querySelector('.note').innerHTML = N[m];
+}
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(b.dataset.m);
+}));
+render('on');
+</script>
+<script src="demo.js"></script>
+</body>
+</html>

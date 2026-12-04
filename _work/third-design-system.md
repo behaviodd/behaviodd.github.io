@@ -51,8 +51,14 @@ tint: lilac
 
 <figure class="wide-figure ds-demo">
   <iframe src="{{ '/assets/work/third-ds/process.html' | relative_url }}" title="디자인 시스템 적용 프로세스" loading="lazy" style="width:100%;height:520px;border:0;display:block"></iframe>
-  <figcaption>단계를 누르면 그 단계에서 한 일이 보입니다. ‘순서대로 보기’를 누르면 처음부터 차례로 진행됩니다.</figcaption>
+  <figcaption>단계를 누르면 그 단계에서 한 일이 보입니다. 파란 구간을 누르면 개발이 지연됐던 병목이 보입니다.</figcaption>
 </figure>
+
+### 예기치 못한 개발 지연
+
+기초 요소(색상, 크기, 간격, 글꼴)를 먼저 정해 기초를 탄탄히 다졌는데도, 실제로는 **디자인 시스템 문서를 업데이트하고 프로젝트에 적용하는 시점마다 개발이 늦어졌습니다.** 컴포넌트를 만들고, 라이브러리로 배포하고, 문서로 정리하는 구간에서 개발 구현이 디자인의 속도를 따라오지 못하는 병목이 생긴 것입니다.
+
+이 과정에서 디자인 시스템이 모든 프로젝트에 자리 잡으려면 디자이너 혼자 애써서는 안 된다는 걸 깨달았습니다. 디자이너와 개발자의 소통은 문서와 디자인 파일만으로는 부족했고, 함께 앉아 맞춰 보는 대면 커뮤니케이션도 필요했습니다.
 
 ## 디자인 토큰
 
@@ -82,13 +88,42 @@ UI 컴포넌트를 이루는 기초 요소인 컬러와 아이콘은 설계 단�
 
 팔레트에는 단계마다 텍스트를 올렸을 때의 대비 등급을 함께 표시했습니다. 예를 들어 회색 40(#5B6471) 위의 흰 글자는 6.0:1로 AA, 회색 30(#444B55) 위의 흰 글자는 8.8:1로 AAA를 충족합니다. 어떤 단계에 어떤 글자색을 올려도 되는지 색을 고르는 순간 알 수 있게 했습니다.
 
+### 어떤 디스플레이에서도 선명한 그리드 맞춤 아이콘
+
+모든 아이콘은 가로세로 24픽셀 아트보드 안에 그렸습니다. 크기가 조정되더라도 메타포가 일그러지거나 흐려지지 않게, 모서리와 기준점을 픽셀 그리드에 정확히 맞췄습니다. 이렇게 고친 아이콘을 디자인 시스템에 다시 올려, 어떤 환경에서도 같은 완성도로 보이게 했습니다.
+
+<figure class="wide-figure ds-demo">
+  <iframe src="{{ '/assets/work/third-ds/icongrid.html' | relative_url }}" title="픽셀 그리드에 맞추기 전과 후의 아이콘 렌더링" loading="lazy" style="width:100%;height:440px;border:0;display:block"></iframe>
+  <figcaption>그리드 맞춤 전과 후를 바꿔 보세요. 기준점이 픽셀 사이에 걸치면 선이 두 픽셀로 나뉘어 회색으로 번집니다.</figcaption>
+</figure>
+
 ## 컴포넌트
 
 ### 모듈화된 UI 컴포넌트
 
 UI 컴포넌트는 디자인 시스템의 핵심인 재사용 UI 요소입니다. 기능을 명확히 정의하고, 다양한 속성 옵션을 제공하고, 문서로 남겼습니다. 덕분에 개발자의 반복 작업이 줄었고 프로젝트의 확장성과 유지 보수성이 높아졌습니다.
 
+### 개발자의 언어로 만든 컴포넌트
+
+컴포넌트를 만들 때 가장 신경 쓴 부분은 개발자가 구현하기 쉽도록 기능과 구조를 명확하게 전달하는 것이었습니다. 그래서 Figma 컴포넌트의 상태를 `isSelected`, `isDisabled`처럼 **프런트엔드 코드의 props와 같은 이름과 형태**로 표현했습니다. 디자이너가 Figma에서 고른 속성이 그대로 코드가 되니, 화면을 설명하는 말이 한 번 더 번역될 필요가 없었습니다.
+
+<figure class="wide-figure ds-demo">
+  <iframe src="{{ '/assets/work/third-ds/props.html' | relative_url }}" title="Figma 컴포넌트 속성과 같은 이름의 React props" loading="lazy" style="width:100%;height:440px;border:0;display:block"></iframe>
+  <figcaption>왼쪽 Figma 속성을 바꾸면 버튼과 코드가 함께 바뀝니다. 기본값과 다른 속성만 코드에 남습니다.</figcaption>
+</figure>
+
 {% include figure.html src="/assets/work/third-ds/components.png" alt="버튼, 텍스트 입력, 라디오·체크박스, 토글, 날짜 선택, 리스트, 슬라이더, 토스트, 시간 선택, 다이얼로그 컴포넌트 모음" caption="버튼부터 다이얼로그까지, 상태와 속성 옵션을 함께 정의한 컴포넌트" width="wide" zoom=true %}
+
+## 결과
+
+<div class="td-stats">
+  <div><strong>0일</strong><b>신규 기능을 위한 디자인 소요 시간</b><p>배포된 재사용 컴포넌트를 쓰면 ‘개발 정책’ 문서만으로 신규 기능을 개발하고 릴리즈할 수 있었습니다.</p></div>
+  <div><strong>6주</strong><b>신규 브랜드·커머스 사이트 리뉴얼</b><p>이 시스템을 바탕으로 <a href="{{ '/work/third-online-showroom/' | relative_url }}">삼분의일 온라인 체험관 리뉴얼</a>을 6주 만에 사용자 출시까지 마쳤습니다.</p></div>
+</div>
+
+삼분의일 어드민의 입고 요청, 체험관 예약 관리, 예약 상세 화면은 따로 화면을 디자인하지 않고 디자인 시스템 컴포넌트를 조합해 만들었습니다.
+
+{% include figure.html src="/assets/work/third-ds/admin.jpg" alt="삼분의일 어드민의 입고요청 표, 강남체험관 예약관리 달력, 예약 상세(Booking) 화면이 겹쳐 있는 모습" caption="별도 디자인 없이 컴포넌트와 개발 정책 문서만으로 만든 어드민 화면" width="text" zoom=true %}
 
 ## 회고
 
@@ -98,10 +133,7 @@ UI 컴포넌트는 디자인 시스템의 핵심인 재사용 UI 요소입니다
 
 수백 개의 토큰에 이름을 붙이고 가이드를 쓰는 일은 쉽지 않았습니다. 그래도 기초를 탄탄히 다진 디자인 시스템 덕분에 이전보다 효율적인 조직이 될 수 있었습니다.
 
-<div class="td-stats">
-  <div><strong>0일</strong><b>신규 기능을 위한 디자인 소요 시간</b><p>재사용 컴포넌트가 갖춰진 뒤에는 ‘개발 정책’ 문서만으로 신규 기능을 개발하고 릴리즈할 수 있었습니다.</p></div>
-  <div><strong>6주</strong><b>신규 브랜드·커머스 사이트 리뉴얼</b><p>이 시스템을 바탕으로 <a href="{{ '/work/third-online-showroom/' | relative_url }}">삼분의일 온라인 체험관 리뉴얼</a>을 6주 만에 사용자 출시까지 마쳤습니다.</p></div>
-</div>
+{% include figure.html src="/assets/work/third-ds/docs.jpg" alt="Button, Checkbox, Toggle, Text Input, Dialog 컴포넌트 문서 페이지. 각 페이지에 설명, 작성자, 수정일, 라이트·다크 예시가 있습니다" caption="컴포넌트마다 쓰임과 상태를 적은 디자인 시스템 문서. 작성자와 마지막 수정일로 히스토리를 관리했습니다." width="text" zoom=true %}
 
 <script>
 addEventListener('message', e => {

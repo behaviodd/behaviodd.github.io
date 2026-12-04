@@ -7,7 +7,15 @@
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="demo.css">
 <style>
-.scroller { overflow-x: auto; padding: 30px 16px 12px; scrollbar-width: thin; }
+.scroller { overflow-x: auto; padding: 58px 16px 16px; scrollbar-width: thin; }
+.flow { position: relative; }
+.st, .link { position: relative; z-index: 1; }
+.jam { position: absolute; z-index: 0; top: -44px; bottom: -10px; border-radius: 14px; background: #e8eeff; border-top: 1.5px solid var(--blue); transition: background .25s, box-shadow .25s; }
+.jam button { all: unset; cursor: pointer; position: absolute; left: 0; right: 0; top: 8px; text-align: center; font-size: 13px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+.jam button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.jam.on { background: #dbe4ff; box-shadow: 0 0 0 2px var(--blue); }
+.detail.warn { background: #e8eeff; }
+.detail.warn .n { color: var(--blue); }
 .flow { display: flex; align-items: flex-start; width: max-content; min-width: 100%; justify-content: space-between; }
 .st { display: flex; flex-direction: column; align-items: center; flex: none; }
 .node { all: unset; cursor: pointer; display: grid; place-items: center; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.4; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, opacity .25s, filter .25s; }
@@ -53,10 +61,11 @@
 <div class="wrap">
   <div class="bar">
     <button class="play" type="button" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg><span>순서대로 보기</span></button>
-    <span class="hint">단계를 누르면 그 단계에서 한 일이 보입니다 · 좁은 화면은 옆으로 스크롤</span>
+    <span class="hint">단계나 파란 병목 구간을 누르면 설명이 보입니다 · 좁은 화면은 옆으로 스크롤</span>
   </div>
   <div class="scroller" tabindex="0" aria-label="디자인 시스템 적용 프로세스">
   <div class="flow">
+    <div class="jam" aria-hidden="false"><button type="button">⚠ 이 구간의 병목 · 개발 구현이 디자인 속도를 따라오지 못함</button></div>
     <div class="st"><button class="node box" type="button">디자인 시스템 기획&amp;설계</button>
       <ul class="items">
         <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4.5" cy="5" r=".9" fill="currentColor"/><circle cx="7.4" cy="4.6" r=".9" fill="currentColor"/></svg>Color</li>
@@ -103,8 +112,11 @@ const D = [
 const st = [...document.querySelectorAll('.st')], links = [...document.querySelectorAll('.link')];
 const det = document.querySelector('.detail');
 let cur = 0, timer = null;
+const jam = document.querySelector('.jam');
+function placeJam() { const a = st[2], b = st[4]; jam.style.left = (a.offsetLeft - 14) + 'px'; jam.style.width = (b.offsetLeft + b.offsetWidth - a.offsetLeft + 28) + 'px'; }
+addEventListener('resize', placeJam); document.fonts && document.fonts.ready.then(placeJam);
 function go(i, scroll) {
-  cur = i;
+  cur = i; jam.classList.remove('on'); det.classList.remove('warn');
   st.forEach((s, k) => { s.classList.toggle('cur', k === i); s.classList.toggle('past', k < i); s.classList.toggle('future', k > i);
     s.querySelector('.node').setAttribute('aria-current', k === i ? 'step' : 'false'); });
   links.forEach((l, k) => l.classList.toggle('on', k < i));
@@ -122,7 +134,14 @@ playBtn.addEventListener('click', () => {
   timer = setInterval(() => { if (cur >= D.length - 1) return stop(); go(cur + 1, true); }, 1800);
 });
 st.forEach((s, i) => s.querySelector('.node').addEventListener('click', () => { stop(); go(i, true); }));
-go(5);
+jam.querySelector('button').addEventListener('click', () => {
+  stop(); go(3, false); jam.classList.add('on'); det.classList.add('warn');
+  st.forEach((s, k) => { s.classList.toggle('cur', false); s.classList.toggle('future', k < 2 || k > 4); s.classList.toggle('past', k >= 2 && k <= 4); });
+  det.querySelector('.n').textContent = '!';
+  det.querySelector('b').textContent = '예기치 못한 개발 지연';
+  det.querySelector('p').textContent = '기초 요소를 탄탄히 다졌는데도, 문서를 업데이트하고 프로젝트에 적용하는 시점마다 개발이 늦어졌습니다. 컴포넌트를 만들고 배포하고 문서화하는 속도를 개발 구현이 따라오지 못했습니다.';
+});
+placeJam(); go(5);
 </script>
 <script src="demo.js"></script>
 </body>
