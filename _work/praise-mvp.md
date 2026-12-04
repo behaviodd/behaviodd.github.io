@@ -30,7 +30,7 @@ panel: lilac
   <p class="tl-date">시작</p>
   <h3>앤팀 자컨에서 본 칭찬 캐치볼</h3>
   <p>&amp;TEAM의 자체 콘텐츠에 멤버들이 서로 칭찬을 한마디씩 건네면서 야구공을 주고받는 장면이 있었습니다. 칭찬하는 쪽도 받는 쪽도 쑥스러워하는데, 보는 사람은 그게 그렇게 즐겁습니다.</p>
-  {% comment %}TODO: 앤팀 자컨 유튜브 영상 임베드 — URL 받으면 여기에{% endcomment %}
+  <figure class="tl-video"><iframe src="https://www.youtube-nocookie.com/embed/iq390EWtlVI?start=570" title="앤팀 야구부 #1 | 고시엔을 향해 가자! | &amp;TEAM" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>앤팀 야구부 #1 「고시엔을 향해 가자!」. 칭찬 캐치볼 장면(9분 30초)부터 재생됩니다. 출처: <a href="https://www.youtube.com/watch?v=iq390EWtlVI&amp;t=570s">&amp;TEAM 공식 YouTube</a></figcaption></figure>
   <p>친구들끼리도 해 보고 싶었습니다. 다만 얼굴을 마주 보고 칭찬을 주고받기엔 너무 낯간지럽습니다. 그래서 공 대신 한 문장을, 이름 대신 익명을 주고받기로 했습니다.</p>
 </li>
 <li class="tl-item">
