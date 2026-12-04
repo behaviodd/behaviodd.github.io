@@ -781,3 +781,11 @@ body.theme-dark .prose img { border-radius: 12px; }
 .td-stats b { display: block; margin: 8px 0 4px; font-size: 15px; }
 .td-stats p { margin: 0 !important; font-size: 14px; line-height: 1.6; color: var(--muted); }
 @media (max-width: 760px) { .td-pair, .td-stats { grid-template-columns: 1fr; } }
+
+/* ── 사내 리뷰 시스템 글 (rv-*) ── */
+.rv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1.5rem 0 2rem; }
+.rv-stats > div { background: var(--paper-2); border-radius: 14px; padding: 18px 18px 16px; }
+.rv-stats strong { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.03em; }
+.rv-stats > div:last-child strong { color: #14a06f; }
+.rv-stats span { display: block; margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 760px) { .rv-stats { grid-template-columns: 1fr; } }
