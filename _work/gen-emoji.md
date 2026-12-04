@@ -9,7 +9,7 @@ show_card_description: true
 description: 이미지 한 장을 넣으면 같은 세트에 쓸 3D 이모지를 만드는 도구입니다. 초기 결과 세 점과 최종 네 점을 비교하며 크기, 조명, 재질과 브랜드 색의 기준을 정했고, 프로덕트 개편 때 아이콘을 3D로 바꾸는 데 썼습니다.
 cover: /assets/ai-covers/gen-emoji.png
 cover_alt: 같은 조명과 재질로 생성한 분홍색 하트 풍선, 꽃다발, 선물 상자
-order: 3
+order: 4
 card_year: "2026"
 tags: ["with LLM", "프로토타이핑"]
 frame: /assets/frames/gen-emoji.jpg
