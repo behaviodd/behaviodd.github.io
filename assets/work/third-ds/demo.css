@@ -1,0 +1,21 @@
+/* 삼분의일 디자인 시스템 글의 인터랙티브 다이어그램 공용 스타일 */
+:root {
+  --ink: #17181b; --sub: #4b5563; --muted: #8a8f98;
+  --panel: #f3f4f6; --panel-2: #eceef1; --line: #d6d9de;
+  --purple: #6d3df5; --purple-soft: #efe9ff;
+  --mint: #6ff2c4; --yellow: #f2cb34; --blue: #2f5cf5;
+  --focus: #2f5cf5;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: var(--ink);
+  font: 15px/1.5 "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { padding: 22px 4px 26px; }
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
+.bar .hint { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+.chip { all: unset; cursor: pointer; padding: 6px 13px; border-radius: 999px; background: var(--panel); font-size: 13px; font-weight: 600; color: var(--sub); transition: background .15s, color .15s; }
+.chip:hover { background: var(--panel-2); }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

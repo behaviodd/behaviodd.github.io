@@ -1,0 +1,48 @@
+{%- comment -%}
+  슬립큐브 인터랙티브 표지. 원본: Figma 포트폴리오 21번 장표(침대 렌더 2x, 폰 목업 4x).
+  왼쪽 폰의 ▲▼를 누르면 온도 숫자·상태 문구가 바뀌고, 침대 주변 빛이 따뜻하게/시원하게 물듭니다.
+  좌표는 폰 이미지(836px 원본) 기준 cqw로 맞췄습니다.
+{%- endcomment -%}
+<div class="sc-cover" data-temp="3">
+  <img class="sc-bed" src="{{ '/assets/work/sleepcube/cover-bed.jpg' | relative_url }}" alt="{{ page.cover_alt | escape }}" width="2200" height="1580" fetchpriority="high">
+  <span class="sc-glow" aria-hidden="true"></span>
+  <div class="sc-phone sc-phone-l">
+    <img src="{{ '/assets/work/sleepcube/cover-phone-left.png' | relative_url }}" alt="" width="600" height="1232">
+    <span class="sc-pill" aria-hidden="true">따듯하게</span>
+    <output class="sc-val" aria-live="polite">+3</output>
+    <button type="button" class="sc-btn sc-down" aria-label="침대 온도 낮추기"></button>
+    <button type="button" class="sc-btn sc-up" aria-label="침대 온도 높이기"></button>
+  </div>
+  <div class="sc-phone sc-phone-r">
+    <img src="{{ '/assets/work/sleepcube/cover-phone-right.png' | relative_url }}" alt="" width="600" height="1232">
+  </div>
+  <p class="sc-hint">폰의 <b>▲ ▼</b>를 눌러 침대 온도를 바꿔 보세요</p>
+</div>
+<script>
+(() => {
+  const c = document.querySelector('.sc-cover'); if (!c) return;
+  const val = c.querySelector('.sc-val'), pill = c.querySelector('.sc-pill');
+  let t = 3;
+  const set = v => {
+    t = Math.max(-5, Math.min(5, v));
+    c.dataset.temp = t;
+    c.style.setProperty('--heat', t / 5);
+    val.textContent = t > 0 ? '+' + t : String(t);
+    val.dataset.sign = t > 0 ? 'warm' : t < 0 ? 'cool' : 'zero';
+    pill.textContent = t > 0 ? '따듯하게' : t < 0 ? '시원하게' : '';
+    pill.dataset.sign = val.dataset.sign;
+    val.classList.remove('bump'); void val.offsetWidth; val.classList.add('bump');
+  };
+  c.querySelector('.sc-up').addEventListener('click', () => set(t + 1));
+  c.querySelector('.sc-down').addEventListener('click', () => set(t - 1));
+  set(3);
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      c.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--mx', 0); c.style.setProperty('--my', 0); });
+  }
+})();
+</script>

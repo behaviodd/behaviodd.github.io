@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 시스템 적용 프로세스 — 삼분의일</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.scroller { overflow-x: auto; padding: 30px 16px 12px; scrollbar-width: thin; }
+.flow { display: flex; align-items: flex-start; width: max-content; min-width: 100%; justify-content: space-between; }
+.st { display: flex; flex-direction: column; align-items: center; flex: none; }
+.node { all: unset; cursor: pointer; display: grid; place-items: center; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.4; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, opacity .25s, filter .25s; }
+.node:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.box { width: 156px; padding: 0 8px; height: 62px; border-radius: 12px; background: var(--panel); }
+.dot { width: 100px; height: 100px; border-radius: 50%; background: var(--mint); font-size: 13.5px; }
+.dot.goal { width: 124px; height: 124px; background: var(--yellow); font-size: 14px; margin-top: -12px; }
+.dot svg { display: block; margin: 0 auto 2px; }
+.box, .dot:not(.goal) { margin-top: 0; }
+.dot:not(.goal) { margin-top: -19px; }
+.link { flex: 1 1 24px; min-width: 24px; height: 62px; position: relative; }
+.link::before { content: ""; position: absolute; left: 2px; right: 6px; top: 30px; height: 1.5px; background: var(--line); }
+.link::after { content: ""; position: absolute; left: 2px; right: 6px; top: 30px; height: 1.5px; background: var(--ink); transform: scaleX(var(--on, 0)); transform-origin: left; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.link i { position: absolute; right: 5px; top: 26.5px; width: 8px; height: 8px; border-top: 1.5px solid var(--line); border-right: 1.5px solid var(--line); transform: rotate(45deg); transition: border-color .3s; }
+.link.on { --on: 1; } .link.on i { border-color: var(--ink); }
+.items { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; justify-items: start; position: relative; }
+.items::before { content: ""; position: absolute; left: 14px; top: 14px; bottom: 14px; border-left: 1.5px dotted var(--line); }
+.items li { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, background .3s; }
+.items li svg { flex: none; color: var(--muted); }
+.items.two { grid-template-columns: auto auto; column-gap: 8px; align-items: start; }
+.items.two::before { display: none; }
+.items .tok { border-color: #b7e7d4; }
+/* 상태 */
+.st.past .node { filter: none; }
+.st.future .node { opacity: .35; }
+.st.future .items { opacity: .35; }
+.st.cur .node { transform: scale(1.06); box-shadow: 0 0 0 2px var(--ink), 0 12px 24px rgba(23,24,27,.12); }
+.st.cur .box { background: #fff; }
+.st.cur .items li { border-color: var(--ink); }
+.st.cur .items li:nth-child(n) { animation: pop .35s cubic-bezier(.2,.7,.2,1) both; }
+.st.cur .items li:nth-child(2) { animation-delay: .05s; } .st.cur .items li:nth-child(3) { animation-delay: .1s; }
+.st.cur .items li:nth-child(4) { animation-delay: .15s; } .st.cur .items li:nth-child(5) { animation-delay: .2s; } .st.cur .items li:nth-child(6) { animation-delay: .25s; }
+@keyframes pop { from { transform: translateY(6px); opacity: 0; } }
+.detail { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--panel); min-height: 74px; }
+.detail .n { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
+.detail b { display: block; font-size: 15px; }
+.detail p { margin: 2px 0 0; color: var(--sub); font-size: 14px; }
+.play { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 700; }
+.play:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <button class="play" type="button" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg><span>순서대로 보기</span></button>
+    <span class="hint">단계를 누르면 그 단계에서 한 일이 보입니다 · 좁은 화면은 옆으로 스크롤</span>
+  </div>
+  <div class="scroller" tabindex="0" aria-label="디자인 시스템 적용 프로세스">
+  <div class="flow">
+    <div class="st"><button class="node box" type="button">디자인 시스템 기획&amp;설계</button>
+      <ul class="items">
+        <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4.5" cy="5" r=".9" fill="currentColor"/><circle cx="7.4" cy="4.6" r=".9" fill="currentColor"/></svg>Color</li>
+        <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 10.5 6 6 10.5 1.5 6z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Icon</li>
+        <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5v9M8 1.5v9M1.5 4h9M1.5 8h9" stroke="currentColor" stroke-width="1.2"/></svg>Spacing</li>
+        <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 1.5 3.5 10.5M8.5 1.5l-1 9M1.8 4.2h8.6M1.5 7.8h8.6" stroke="currentColor" stroke-width="1.2"/></svg>Typography</li>
+      </ul></div>
+    <div class="link" aria-hidden="true"><i></i></div>
+    <div class="st"><button class="node dot" type="button">프로젝트에<br>기초요소 적용</button></div>
+    <div class="link" aria-hidden="true"><i></i></div>
+    <div class="st"><button class="node box" type="button">재사용 컴포넌트 제작</button>
+      <ul class="items two">
+        <li class="tok"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.3 10.2 3.7v4.6L6 10.7 1.8 8.3V3.7z" fill="none" stroke="#14805a" stroke-width="1.3"/></svg>디자인 토큰</li>
+        <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 10.5 6 6 10.5 1.5 6zM6 4 8 6 6 8 4 6z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Button</li>
+        <li style="grid-column:2"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 10.5 6 6 10.5 1.5 6zM6 4 8 6 6 8 4 6z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Checkbox</li>
+        <li style="grid-column:2"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 10.5 6 6 10.5 1.5 6zM6 4 8 6 6 8 4 6z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Text Input</li>
+        <li style="grid-column:2"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 10.5 6 6 10.5 1.5 6zM6 4 8 6 6 8 4 6z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>List</li>
+        <li style="grid-column:2"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 10.5 6 6 10.5 1.5 6zM6 4 8 6 6 8 4 6z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Dialog</li>
+      </ul></div>
+    <div class="link" aria-hidden="true"><i></i></div>
+    <div class="st"><button class="node dot" type="button"><span><svg width="14" height="21" viewBox="0 0 38 57" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1abcfe"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0acf83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19z" fill="#ff7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#f24e1e"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#a259ff"/></svg>라이브러리 배포</span></button></div>
+    <div class="link" aria-hidden="true"><i></i></div>
+    <div class="st"><button class="node box" type="button">디자인 시스템 문서(정책)화</button>
+      <ul class="items">
+        <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5h4l2 2v7H3z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>유지보수(수정 및 보완)</li>
+        <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5h4l2 2v7H3z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>모션정의</li>
+        <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5h4l2 2v7H3z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>히스토리 관리</li>
+      </ul></div>
+    <div class="link" aria-hidden="true"><i></i></div>
+    <div class="st"><button class="node dot goal" type="button">전체 프로젝트에<br>디자인 시스템 적용</button></div>
+  </div>
+  </div>
+  <div class="detail" aria-live="polite"><span class="n">01</span><div><b></b><p></p></div></div>
+</div>
+<script>
+const D = [
+  ['디자인 시스템 기획&설계', '가장 먼저 기본이 되는 디자인 요소(색상, 크기, 간격, 글꼴)를 명확하게 지정하는 작업을 끝내 탄탄한 기초공사를 다졌습니다.'],
+  ['프로젝트에 기초요소 적용', '이미 많은 프로젝트가 진행되고 있어 한 번에 모두 바꾸기는 어려웠습니다. 기초 요소부터 진행 중인 프로젝트에 적용했습니다.'],
+  ['재사용 컴포넌트 제작', '기초 요소를 바탕으로 프로젝트에서 자주 쓰는 재사용 컴포넌트(모듈러 디자인)를 우선 제작했습니다.'],
+  ['라이브러리 배포', '만든 컴포넌트는 Figma 라이브러리로 먼저 릴리즈해 앱·웹 개발자에게 공유했습니다.'],
+  ['디자인 시스템 문서(정책)화', '상세 정책을 담은 가이드 문서는 Confluence와 Storybook으로 배포해 실제 프로젝트에 적용하기 쉽게 했습니다.'],
+  ['전체 프로젝트에 디자인 시스템 적용', '컴포넌트가 순차적으로 디자인에 적용되면서 개발 구현 부담이 줄었습니다.'],
+];
+const st = [...document.querySelectorAll('.st')], links = [...document.querySelectorAll('.link')];
+const det = document.querySelector('.detail');
+let cur = 0, timer = null;
+function go(i, scroll) {
+  cur = i;
+  st.forEach((s, k) => { s.classList.toggle('cur', k === i); s.classList.toggle('past', k < i); s.classList.toggle('future', k > i);
+    s.querySelector('.node').setAttribute('aria-current', k === i ? 'step' : 'false'); });
+  links.forEach((l, k) => l.classList.toggle('on', k < i));
+  det.querySelector('.n').textContent = String(i + 1).padStart(2, '0');
+  det.querySelector('b').textContent = D[i][0];
+  det.querySelector('p').textContent = D[i][1];
+  if (scroll) st[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+}
+const playBtn = document.querySelector('.play');
+function stop() { clearInterval(timer); timer = null; playBtn.setAttribute('aria-pressed', 'false'); playBtn.querySelector('span').textContent = '순서대로 보기'; }
+playBtn.addEventListener('click', () => {
+  if (timer) return stop();
+  playBtn.setAttribute('aria-pressed', 'true'); playBtn.querySelector('span').textContent = '멈추기';
+  go(0, true);
+  timer = setInterval(() => { if (cur >= D.length - 1) return stop(); go(cur + 1, true); }, 1800);
+});
+st.forEach((s, i) => s.querySelector('.node').addEventListener('click', () => { stop(); go(i, true); }));
+go(5);
+</script>
+<script src="demo.js"></script>
+</body>
+</html>

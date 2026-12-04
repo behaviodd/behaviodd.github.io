@@ -8,7 +8,7 @@ layout: default
     <p class="story-meta">{{ page.company }}{% if page.period %}<span aria-hidden="true">·</span>{{ page.period }}{% endif %}{% if page.role %}<span aria-hidden="true">·</span>{{ page.role }}{% endif %}</p>
     {% if page.description %}<p class="standfirst">{{ page.description }}</p>{% endif %}
   </header>
-  <div class="cover">{% if page.zoom_cover %}<a href="{{ page.cover | relative_url }}" aria-label="표지 이미지 크게 보기">{% endif %}<img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}" fetchpriority="high">{% if page.zoom_cover %}</a>{% endif %}</div>
+  {% if page.cover_include %}<div class="cover cover--live">{% include {{ page.cover_include }} %}</div>{% else %}<div class="cover">{% if page.zoom_cover %}<a href="{{ page.cover | relative_url }}" aria-label="표지 이미지 크게 보기">{% endif %}<img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}" fetchpriority="high">{% if page.zoom_cover %}</a>{% endif %}</div>{% endif %}
   <div class="prose">{{ content }}</div>
   <div class="story-end"><a target="_self" class="inline-link" href="{{ '/works/' | relative_url }}"><span aria-hidden="true">←</span> works 목록</a></div>
 </article>

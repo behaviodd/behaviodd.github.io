@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 토큰 흐름 — 삼분의일 디자인 시스템</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root { --c: #C5202E; }
+.mono { font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace; font-size: 12px; }
+.stage { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 44px; align-items: start; }
+.pn { position: relative; z-index: 1; background: var(--panel); border-radius: 16px; padding: 16px 16px 18px; }
+.pn h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; }
+.kinds { display: flex; gap: 6px; margin-bottom: 14px; overflow: hidden; }
+.kinds span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: #e7e9ec; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.kinds span i { width: 22px; height: 22px; border-radius: 50%; background: #dcdfe3; display: grid; place-items: center; font-style: normal; font-size: 11px; }
+.kinds span.on { background: #fff; color: var(--ink); font-weight: 600; }
+.kinds span.on i { background: #5b2bd8; color: #fff; }
+.chain { display: grid; gap: 4px; padding-left: 8px; position: relative; }
+.chain::before { content: ""; position: absolute; left: 13px; top: 22px; bottom: 36px; border-left: 1.5px dotted #b4b8bf; }
+.chain .lb { font-size: 11.5px; color: var(--muted); margin: 4px 0 0 18px; }
+.pill { position: relative; display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 3px 9px 3px 4px; border-radius: 999px; background: #fff; }
+.sw { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; transition: background .35s; }
+.pill.hit { animation: hit .5s ease; }
+@keyframes hit { 40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); } }
+.field .lb2 { font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+.input { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1.5px solid var(--c); border-radius: 6px; background: #fff; font-size: 13.5px; transition: border-color .35s; }
+.input svg.u { color: var(--muted); }
+.input .warn { margin-left: auto; color: var(--c); transition: color .35s; }
+.help { margin-top: 5px; font-size: 12px; color: var(--c); transition: color .35s; }
+.outs { display: grid; gap: 16px; }
+.out { display: grid; grid-template-columns: 38px 1fr; gap: 4px 12px; align-items: center; }
+.out .ic { grid-row: span 2; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: #fff; }
+.out b { font-size: 12.5px; font-weight: 600; }
+.out .pill { font-size: 11.5px; }
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+svg.wires path { fill: none; stroke: #9aa0a8; stroke-width: 1.3; }
+svg.wires path.flow { stroke: var(--c); stroke-width: 2; stroke-dasharray: 26 2000; stroke-dashoffset: 26; opacity: 0; }
+svg.wires path.flow.go { animation: run 1s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes run { 0% { opacity: 1; stroke-dashoffset: 26; } 90% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -1000; } }
+.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; }
+.picker .t { font-size: 13px; font-weight: 600; margin-right: 4px; }
+.picker button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border-radius: 999px; background: var(--panel); }
+.picker button .sw { background: var(--v); }
+.picker button[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 1.5px var(--ink); }
+.picker button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.picker .note { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; gap: 14px; }
+  svg.wires { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="picker" role="group" aria-label="red.40의 값 바꿔 보기">
+    <span class="t">red.40 값 바꿔 보기</span>
+    <button type="button" style="--v:#C5202E" data-v="#C5202E" aria-pressed="true"><span class="sw"></span><span class="mono">#C5202E</span></button>
+    <button type="button" style="--v:#E0352B" data-v="#E0352B" aria-pressed="false"><span class="sw"></span><span class="mono">#E0352B</span></button>
+    <button type="button" style="--v:#A3183F" data-v="#A3183F" aria-pressed="false"><span class="sw"></span><span class="mono">#A3183F</span></button>
+    <button type="button" style="--v:#D4520F" data-v="#D4520F" aria-pressed="false"><span class="sw"></span><span class="mono">#D4520F</span></button>
+    <span class="note">원래 값은 #C5202E, 나머지는 설명을 위한 예시 값</span>
+  </div>
+  <div class="stage">
+    <svg class="wires" aria-hidden="true"></svg>
+    <section class="pn" aria-label="기초 디자인 요소">
+      <h3>기초 디자인 요소</h3>
+      <div class="kinds"><span class="on"><i>●</i>Color</span><span><i>◇</i>Icon</span><span><i>#</i>Spacing</span><span><i>T</i>Typography</span></div>
+      <div class="chain">
+        <span class="lb">Raw value</span>
+        <span class="pill" data-p="raw"><span class="sw"></span><span class="mono" id="raw">#C5202E</span></span>
+        <span class="lb">Base token</span>
+        <span class="pill" data-p="base"><span class="sw"></span><span class="mono">red.40</span></span>
+        <span class="lb">Semantic design token</span>
+        <span class="pill" data-p="sem" id="sem"><span class="sw"></span><span class="mono">color.text.red.default</span></span>
+      </div>
+    </section>
+    <section class="pn" aria-label="UI 디자인 및 재사용 컴포넌트">
+      <h3>UI 디자인 및 재사용 컴포넌트</h3>
+      <div class="field">
+        <div class="lb2">Text Input</div>
+        <div class="input" id="inp"><svg class="u" width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3.6" r="2.3" fill="currentColor"/><path d="M1.6 11c.4-2.6 2.2-4 4.4-4s4 1.4 4.4 4z" fill="currentColor"/></svg>Placeholder
+          <svg class="warn" width="15" height="14" viewBox="0 0 15 14" aria-hidden="true"><path d="M7.5 .8 14.4 13H.6z" fill="currentColor"/><path d="M7.5 5v3.6M7.5 10.2v.9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="help" id="help">User opted out of paperless</div>
+      </div>
+    </section>
+    <section class="pn" aria-label="개발">
+      <h3>개발</h3>
+      <div class="outs">
+        <div class="out" data-o="0"><span class="ic" style="background:#111"><svg width="13" height="19" viewBox="0 0 38 57" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1abcfe"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0acf83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19z" fill="#ff7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#f24e1e"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#a259ff"/></svg></span><b>Figma variables</b><span class="pill"><span class="sw"></span><span class="mono">color/text/red/default</span></span></div>
+        <div class="out" data-o="1"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2 8.3 10 3.6 6.4 2 7.2v9.6l1.6.8L8.3 14l8.7 8 5-2.4V4.4zM4 15V9l3 3zm13 2.3L11.4 12 17 6.7z" fill="#0a7acc"/></svg></span><b>Token function</b><span class="pill"><span class="sw"></span><span class="mono">token('color.text.red.default');</span></span></div>
+        <div class="out" data-o="2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e8453c"/><path d="M12 2a10 10 0 0 1 8.7 5H12z" fill="#e8453c"/><path d="M3.3 7A10 10 0 0 0 7 20.7L11 14z" fill="#34a853"/><path d="M20.7 7A10 10 0 0 1 12 22l4-7.5z" fill="#fbbc05"/><circle cx="12" cy="12" r="4.2" fill="#fff"/><circle cx="12" cy="12" r="3.3" fill="#4285f4"/></svg></span><b>CSS variable</b><span class="pill"><span class="sw"></span><span class="mono">var(--ds-text-red-default)</span></span></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+const stage = document.querySelector('.stage'), svg = document.querySelector('svg.wires');
+const NS = 'http://www.w3.org/2000/svg';
+function pt(el, side) {
+  const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return [side === 'l' ? r.left - s.left : r.right - s.left, r.top - s.top + r.height / 2];
+}
+let paths = [];
+function draw() {
+  svg.innerHTML = ''; paths = [];
+  if (getComputedStyle(svg).display === 'none') return;
+  const sem = document.getElementById('sem'), inp = document.getElementById('inp'), help = document.getElementById('help');
+  const [ax, ay] = pt(sem, 'r'); const [bx, by] = pt(help, 'l');
+  const p1 = document.querySelectorAll('.pn')[0].getBoundingClientRect(), p2 = document.querySelectorAll('.pn')[1].getBoundingClientRect(), S = stage.getBoundingClientRect();
+  const mid = ((p1.right + p2.left) / 2) - S.left;
+  const d1 = `M${ax + 4},${ay} H${mid - 10} q10,0 10,-10 V${by + 10} q0,-10 10,-10 H${bx - 4}`;
+  const inpBox = inp.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  const cx = inpBox.right - s.left;
+  const outs = [...document.querySelectorAll('.out .ic')];
+  const tx = outs[0].getBoundingClientRect().left - s.left;
+  const p3 = document.querySelectorAll('.pn')[2].getBoundingClientRect();
+  const jx = ((p2.right + p3.left) / 2) - S.left;
+  const ds = outs.map(o => { const [ox, oy] = pt(o, 'l'); const dy = oy - by;
+    return `M${cx + 2},${by} H${jx - 10} ${Math.abs(dy) < 1 ? '' : `q10,0 10,${dy > 0 ? 10 : -10} V${oy + (dy > 0 ? -10 : 10)} q0,${dy > 0 ? 10 : -10} 10,${dy > 0 ? 10 : -10}`} H${ox - 3}`; });
+  for (const d of [d1, ...ds]) {
+    const base = document.createElementNS(NS, 'path'); base.setAttribute('d', d); svg.append(base);
+    const f = document.createElementNS(NS, 'path'); f.setAttribute('d', d); f.setAttribute('class', 'flow'); svg.append(f); paths.push(f);
+  }
+}
+new ResizeObserver(draw).observe(stage); addEventListener('load', draw);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pulse() {
+  if (reduce) return;
+  const hit = el => { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); };
+  document.querySelectorAll('.chain .pill').forEach((p, i) => setTimeout(() => hit(p), i * 150));
+  setTimeout(() => { if (paths[0]) { paths[0].classList.remove('go'); void paths[0].getBBox(); paths[0].classList.add('go'); } }, 380);
+  setTimeout(() => { paths.slice(1).forEach(p => { p.classList.remove('go'); void p.getBBox(); p.classList.add('go'); }); }, 1000);
+  setTimeout(() => document.querySelectorAll('.out .pill').forEach(hit), 1700);
+}
+document.querySelectorAll('.picker button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.picker button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const v = b.dataset.v;
+  document.getElementById('raw').textContent = v;
+  // 값은 raw → base → semantic 순서로 흘러가며 바뀝니다
+  const set = () => document.documentElement.style.setProperty('--c', v);
+  if (reduce) set(); else { setTimeout(set, 700); }
+  pulse();
+}));
+</script>
+<script src="demo.js"></script>
+</body>
+</html>

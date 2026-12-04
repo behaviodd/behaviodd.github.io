@@ -29,6 +29,8 @@
       <img src="{{ cover | relative_url }}" sizes="390px" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
       {%- endif -%}
       {%- comment -%} 호버하면 교차 전환되는 두 번째 화면. 첫 호버 때 JS가 src를 채웁니다. {%- endcomment -%}
+      {%- comment -%} card_video가 있으면 화면에 들어왔을 때만 내려받아 소리 없이 반복 재생합니다. 정지 이미지는 그대로 포스터 역할 {%- endcomment -%}
+      {%- if include.item.card_video %}<video class="card-video" data-src="{{ include.item.card_video | relative_url }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif -%}
       {%- if include.item.frame %}<img class="card-frame" data-src="{{ include.item.frame | relative_url }}" width="1500" height="1000" alt="" aria-hidden="true" decoding="async">{% endif -%}
     </div>
     {%- endif -%}

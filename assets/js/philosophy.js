@@ -38,3 +38,16 @@ for (const frame of document.querySelectorAll('.card-frame[data-src]')) {
   card.addEventListener('pointerenter', load, { once: true });
   card.addEventListener('focusin', load, { once: true });
 }
+
+// 카드 영상: 움직임 줄이기 설정이면 건너뛰고, 화면에 보일 때만 재생합니다.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const vio = new IntersectionObserver(entries => {
+    for (const { target: v, isIntersecting } of entries) {
+      if (isIntersecting) {
+        if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+        v.play().then(() => v.classList.add('is-playing')).catch(() => {});
+      } else v.pause();
+    }
+  }, { threshold: 0.25 });
+  for (const v of document.querySelectorAll('.card-video')) vio.observe(v);
+}

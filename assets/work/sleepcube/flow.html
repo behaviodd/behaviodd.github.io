@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>슬립큐브 사용자 튜토리얼 플로우</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#111214; --line:#4a4e57; --dash:#555a63;
+  --scr-fg:#f4f4f6; --scr-bd:#e9e9ee;
+  --dev-bg:#14256b; --dev-fg:#8fa8ff;
+  --act-bg:#34373e; --act-fg:#e6e6ea;
+  --dim-bg:#24262a; --dim-fg:#6d7079;
+  --mint:#3ddc97; --muted:#8b8e96;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--scr-fg);font:14px/1.4 "Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{padding:28px 28px 32px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:24px;color:var(--muted);font-size:13px}
+.legend button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;transition:background .15s}
+.legend button:hover,.legend button[aria-pressed=true]{background:#1d1f23}
+.legend button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.legend .hint{margin-left:auto;font-size:12px}
+.scroller{overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
+.flow{display:flex;align-items:flex-start;gap:0;width:max-content}
+.col{display:flex;flex-direction:column;align-items:flex-start;position:relative}
+.step{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mint);margin:0 0 12px 2px;white-space:nowrap}
+.stack{display:flex;flex-direction:column;align-items:center;position:relative;width:176px}
+.stack::before{content:"";position:absolute;left:50%;top:20px;bottom:20px;width:1.5px;margin-left:-.75px;background:var(--line)}
+.row{display:flex;align-items:center;gap:0;position:relative}
+.row .stack-slot{width:176px;display:flex;justify-content:center}
+.n{position:relative;z-index:1;display:grid;place-items:center;text-align:center;margin:7px 0;white-space:nowrap}
+.scr{min-width:152px;padding:8px 16px;border:1.5px solid var(--scr-bd);border-radius:999px;background:var(--bg);font-weight:700;font-size:13.5px;line-height:1.3}
+.scr small{display:block;font-weight:500;font-size:11.5px;color:#c9cad0;letter-spacing:.02em}
+.dev,.act,.dim{min-width:152px;padding:7px 14px;border-radius:999px;font-weight:600;font-size:12px}
+.dev{background:var(--dev-bg);color:var(--dev-fg)}
+.act{background:var(--act-bg);color:var(--act-fg)}
+.dim{background:var(--dim-bg);color:var(--dim-fg)}
+.home{border-color:var(--mint)}
+.arrow{width:44px;flex:none;align-self:stretch;position:relative}
+.arrow::before{content:"";position:absolute;left:6px;right:10px;top:47px;height:1.5px;background:var(--line)}
+.arrow::after{content:"";position:absolute;right:8px;top:43px;width:7px;height:7px;border-top:1.5px solid var(--line);border-right:1.5px solid var(--line);transform:rotate(45deg)}
+.branch{display:flex;align-items:center;margin-left:-4px}
+.dots{width:30px;height:0;border-top:2px dotted #8b8e96;position:relative;margin-right:6px}
+.dots::after{content:"";position:absolute;right:-2px;top:-5px;width:6px;height:6px;border-top:1.5px solid #8b8e96;border-right:1.5px solid #8b8e96;transform:rotate(45deg)}
+.box{border:1.5px dashed var(--dash);border-radius:12px;padding:10px 12px 8px;display:flex;flex-direction:column;align-items:center;position:relative}
+.box::before{content:"";position:absolute;left:50%;top:44px;bottom:26px;width:1.5px;margin-left:-.75px;background:var(--line)}
+.box .t{align-self:flex-start;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.box .n{min-width:124px}
+/* 범례 강조 */
+body[data-focus] .n{opacity:.18;transition:opacity .2s}
+body[data-focus=scr] .scr,body[data-focus=dev] .dev,body[data-focus=act] .act,body[data-focus=act] .dim{opacity:1}
+.n{transition:opacity .2s}
+body[data-focus] .legend .n{opacity:1}
+@media (prefers-reduced-motion:reduce){.n,.legend button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="legend" role="group" aria-label="노드 종류 강조">
+    <button type="button" data-k="scr" aria-pressed="false"><span class="n scr" style="min-width:0;margin:0;padding:4px 12px">앱 화면<small>화면 번호</small></span></button>
+    <button type="button" data-k="dev" aria-pressed="false"><span class="n dev" style="min-width:0;margin:0">슬립큐브 상태</span></button>
+    <button type="button" data-k="act" aria-pressed="false"><span class="n act" style="min-width:0;margin:0">사용자 행동</span></button>
+    <span class="hint">범례를 누르면 해당 단계만 강조됩니다 · 옆으로 스크롤</span>
+  </div>
+
+  <div class="scroller" tabindex="0" aria-label="튜토리얼 플로우">
+  <div class="flow">
+
+    <div class="col">
+      <p class="step">01 설치 준비</p>
+      <div class="stack">
+        <div class="n scr">튜토리얼 인트로<small>TU-3000</small></div>
+        <div class="row"><div class="stack-slot"><div class="n scr">설치 시작전 안내<small>TU-3100</small></div></div></div>
+        <div class="n scr">슬립큐브 전원연결<small>TU-3110</small></div>
+        <div class="n scr">수면센서 연결<small>TU-3120</small></div>
+        <div class="n dev">슬립큐브 인디케이터 ON</div>
+        <div class="n act">슬립큐브 인디케이터 확인</div>
+        <div class="n scr">연결 준비 확인<small>TU-3130</small></div>
+        <div class="n dev">슬립큐브 AP 모드 ON</div>
+      </div>
+    </div>
+
+    <div class="col" style="padding-top:26px">
+      <div class="branch" style="margin-top:29px">
+        <span class="dots" aria-hidden="true"></span>
+        <div class="box"><span class="t">파트너 프로필 설정 flow</span>
+          <div class="n act">기연결 파트너 있음</div>
+          <div class="n scr">QR 스캔<small>TU-3000P</small></div>
+        </div>
+      </div>
+      <div class="branch" style="margin-top:57px">
+        <span class="dots" aria-hidden="true"></span>
+        <div class="box"><span class="t">오류 해결 flow</span>
+          <div class="n act">연결 오류확인</div>
+          <div class="n scr">연결 오류 안내<small>TU-3131P</small></div>
+          <div class="n act">고객센터 연결</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true"></div>
+
+    <div class="col">
+      <p class="step">02 기기 연결</p>
+      <div class="stack">
+        <div class="n scr">AP(슬립큐브) 목록<small>TU-3210</small></div>
+        <div class="n act">연결할 슬립큐브 선택</div>
+        <div class="n scr">AP 연결 대기<small>TU-3220</small></div>
+        <div class="n dev">슬립큐브 인디케이터 ON</div>
+        <div class="n act">슬립큐브 인디케이터 확인</div>
+        <div class="n scr">AP 연결 확인<small>TU-3230</small></div>
+      </div>
+    </div>
+
+    <div class="col" style="padding-top:26px">
+      <div class="branch" style="margin-top:150px">
+        <span class="dots" aria-hidden="true"></span>
+        <div class="box"><span class="t">오류 해결 flow</span>
+          <div class="n act">연결 오류확인</div>
+          <div class="n scr">연결 오류 안내<small>TU-3131P</small></div>
+          <div class="n act">고객센터 연결</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true"></div>
+
+    <div class="col">
+      <p class="step">03 Wi-Fi</p>
+      <div class="stack">
+        <div class="n scr">Wi-Fi 목록<small>TU-3310</small></div>
+        <div class="n act">연결할 Wi-Fi 선택</div>
+        <div class="n act">Wi-Fi 비밀번호 입력</div>
+        <div class="n dev">슬립큐브 Wi-Fi 연결 시도</div>
+        <div class="n scr">Wi-Fi 연결 대기<small>TU-3320</small></div>
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true"></div>
+
+    <div class="col">
+      <p class="step">04 서버 확인</p>
+      <div class="stack">
+        <div class="n scr">서버 응답 대기<small>TU-3320</small></div>
+        <div class="n dev">서버에 큐브 정보 등록</div>
+        <div class="n scr">서버 연결 최종 확인<small>TU-3344</small></div>
+        <div class="n dev">인디케이터 OFF</div>
+        <div class="n dev">AP 모드 OFF</div>
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true"></div>
+
+    <div class="col">
+      <p class="step">05 수면 프로필</p>
+      <div class="stack">
+        <div class="n scr">수면프로필 설정<small>TU-3400</small></div>
+        <div class="n act">눕는 자리 선택</div>
+        <div class="n dim">수면 일정 설정</div>
+        <div class="n dim">수면 온도 설정</div>
+        <div class="n dim">프로필 설정 완료</div>
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true"></div>
+
+    <div class="col">
+      <p class="step">06 최적화</p>
+      <div class="stack">
+        <div class="n scr">최적화 모드 안내<small>TU-3500</small></div>
+        <div class="n act">최적화 실행</div>
+        <div class="n dev">슬립큐브 최적화</div>
+        <div class="n dev">인디케이터 ON</div>
+        <div class="n scr">최적화 모드 실행중<small>TU-3550</small></div>
+        <div class="n dev">물부족 감지</div>
+        <div class="n scr">물보충 안내<small>TU-3551</small></div>
+        <div class="n scr">최적화 완료<small>TU-3560</small></div>
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true"></div>
+
+    <div class="col">
+      <p class="step">07 홈 진입</p>
+      <div class="stack">
+        <div class="n dev">연결 상태 조회</div>
+        <div class="n dev">펌웨어 업데이트 확인</div>
+        <div class="n dev">슬립큐브 통신상태 확인</div>
+        <div class="n dev">서버 통신상태 확인</div>
+        <div class="n dev">오류해결 신호 수신</div>
+        <div class="n scr home">홈<small>HM-4000</small></div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.legend button').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('.legend button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  if (on) { b.setAttribute('aria-pressed', 'true'); document.body.dataset.focus = b.dataset.k; }
+  else delete document.body.dataset.focus;
+}));
+const post = () => parent !== window && parent.postMessage({ dsHeight: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+addEventListener('load', post); new ResizeObserver(post).observe(document.body);
+</script>
+</body>
+</html>
