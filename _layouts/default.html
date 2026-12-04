@@ -1,13 +1,13 @@
 <!doctype html>
 {% assign locale = page.lang | default: 'ko' %}{% assign t = site.data.i18n[locale] %}{% assign P = t.prefix %}
 {%- assign base = page.url -%}{%- if locale != 'ko' -%}{%- assign base = page.url | remove_first: P -%}{%- endif -%}
-{%- assign has_i18n = false -%}{%- if page.i18n or locale != 'ko' -%}{%- assign has_i18n = true -%}{%- elsif page.collection == 'work' and page.hidden != true -%}{%- assign has_i18n = true -%}{%- endif -%}
 <html lang="{{ locale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
-  {% if has_i18n or page.layout == 'resume' %}
+  {% if locale != 'ko' and page.layout != 'resume' %}<meta name="robots" content="noindex">{% endif %}
+  {% if page.layout == 'resume' %}
   <link rel="alternate" hreflang="ko" href="{{ base | absolute_url }}">
   <link rel="alternate" hreflang="en" href="{{ '/en' | append: base | absolute_url }}">
   <link rel="alternate" hreflang="ja" href="{{ '/ja' | append: base | absolute_url }}">
