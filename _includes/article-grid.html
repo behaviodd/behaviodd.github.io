@@ -1,6 +1,22 @@
-{%- assign works = site.work | where_exp: 'item', 'item.hidden != true' | sort: 'order' -%}
-<ul class="card-grid">
-  {%- for project in works -%}
-  {%- include article-card.html item=project url=project.url eager=forloop.first -%}
-  {%- endfor -%}
-</ul>
+{%- assign visible = site.work | where_exp: 'item', 'item.hidden != true' | sort: 'order' -%}
+{%- assign cases = visible | where_exp: 'item', 'item.kind != "lab"' -%}
+{%- assign lab = visible | where: 'kind', 'lab' -%}
+<section class="works-group" aria-labelledby="cases-h">
+  <h2 class="works-h" id="cases-h" lang="en">Case Studies</h2>
+  <ul class="card-grid">
+    {%- for project in cases -%}
+    {%- include article-card.html item=project url=project.url eager=forloop.first -%}
+    {%- endfor -%}
+  </ul>
+</section>
+{%- if lab.size > 0 %}
+<section class="works-group" aria-labelledby="lab-h">
+  <h2 class="works-h" id="lab-h" lang="en">AI Lab</h2>
+  <p class="works-sub">AI로 직접 만들어 본 도구와 실험. 기획부터 배포까지 혼자 진행한 작업기입니다.</p>
+  <ul class="card-grid">
+    {%- for project in lab -%}
+    {%- include article-card.html item=project url=project.url -%}
+    {%- endfor -%}
+  </ul>
+</section>
+{%- endif %}

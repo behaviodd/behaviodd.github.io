@@ -4,7 +4,7 @@ title: 팬데믹 시대, 매트리스 체험관의 상담을 온라인으로 옮
 company: 삼분의일
 period: 2020–2024
 role: UX/UI 디자인 (디자인 1명, 프론트엔드 1명, 백엔드 1명, 마케팅 2명)
-order: 13
+order: 6
 card_year: "2020~2024"
 cover: /assets/work/showroom-card.png
 card_video: /assets/work/showroom-card.webm

@@ -4,7 +4,7 @@ title: 침대 온도를 맞추던 앱에서, 어젯밤의 수면을 확인하기
 company: 삼분의일
 period: 2022–2024.10
 role: 단독 프로덕트 디자이너 · 로드맵 수립 (디자인 1명, 기획 1명, OS 개발 2명, 백엔드 2명, 마케팅 1명)
-order: 6
+order: 3
 card_year: "2022~2024"
 cover: /assets/work/sleepcube-cover.png
 card_video: /assets/work/sleepcube-card.webm

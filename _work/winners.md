@@ -4,7 +4,7 @@ title: 어드민 밖에서 끊기던 당첨자 발표를 하나의 워크플로�
 company: 메이크스타
 period: 2025.06–2026.08
 role: 디자인·정책 기획(PM) — 백엔드·프론트엔드 개발자 각 1명, QA와 함께
-order: 5
+order: 4
 card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
 cover_alt: 검은 바탕에 놓인 세 장의 카드 — 이름 가운데를 가린 당첨자 명단, 최종 컨펌용 스프레드시트, 4개 언어 탭이 있는 안내 메일

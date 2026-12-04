@@ -7,7 +7,8 @@ permalink: /blog/review-mvp/
 card_title: "사내 리뷰 시스템"
 cover: /assets/work/review-mvp-cover.png
 cover_alt: 리뷰 사용료 월 0원, 1인당 과금에 취소선, 120여 명 구성원 아바타
-order: 10
+order: 12
+kind: lab
 card_year: "2026"
 description: 1인당 과금이던 Flex·레몬베이스 리뷰를 AI로 100% 직접 만든 사내 시스템으로 옮겨, 120여 명분의 리뷰 사용료를 0원으로 만들었습니다.
 tags: ["with LLM", "어드민"]

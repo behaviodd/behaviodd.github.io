@@ -4,7 +4,7 @@ title: 새 기능을 디자인 없이 출시할 수 있게 한 디자인 시스�
 company: 삼분의일
 period: 2022–2024
 role: 기획·토큰·컴포넌트 제작 (디자인 1명, 프론트엔드 1명)
-order: 12
+order: 5
 card_year: "2022~2024"
 cover: /assets/work/third-ds-cover.png
 cover_alt: 회색 팔레트, 버튼, 토글, 체크박스, 시맨틱 토큰을 담은 삼분의일 디자인 시스템 요소

@@ -9,7 +9,8 @@ show_card_description: true
 description: 제가 없어도 동료들이 화면을 만들고, 더 나은 판단과 제안을 할 수 있도록 저처럼 생각하고 판단하는 Claude 스킬을 만들었습니다. 원칙과 결정 사례, 화면 규칙, 문구 지침을 어떻게 나눠 담았는지 소개합니다.
 cover: /assets/ai-covers/robot-jiyoung.png
 cover_alt: 검은 바탕에 놓인 세 장의 카드 — 'A안? B안?' 질문과 [확인 필요] 표시, 어드민 화면 골격, 24·16·12·8·4 여백 막대
-order: 1
+order: 11
+kind: lab
 card_year: "2026"
 tags: ["with LLM"]
 ---

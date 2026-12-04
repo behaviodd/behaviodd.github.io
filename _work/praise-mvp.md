@@ -9,7 +9,8 @@ show_card_description: true
 description: 앤팀 자컨을 보고 친구들끼리 놀려고 만든 익명 칭찬 서비스가, 아무말 한마디로 친구와 같은 글을 읽는 ‘교환독서’까지 커진 이야기입니다.
 cover: /assets/ai-covers/praise-mvp.png
 cover_alt: 친구들에게 칭찬을 받는 방법을 안내하는 한 문장 칭찬 첫 화면
-order: 7
+order: 14
+kind: lab
 card_year: "2026"
 tags: ["with LLM", "사이드 프로젝트"]
 panel: lilac
