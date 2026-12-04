@@ -58,7 +58,7 @@ tint: green
 
 ## 리뷰 한 번이 돌아가는 순서
 
-구독료만 없앤 것이 아니라, 리뷰 한 번을 돌릴 때 사람이 손으로 하던 일도 줄이도록 설계했습니다. 단계를 눌러 보세요.
+구독료와 함께, 리뷰 한 번을 돌릴 때 사람이 손으로 하던 일도 줄이도록 설계했습니다. 단계를 눌러 보세요.
 
 <figure class="wide-figure ds-demo">
   <iframe src="{{ '/assets/work/review-mvp/tour.html' | relative_url }}" title="리뷰 사이클 진행 순서와 화면" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
