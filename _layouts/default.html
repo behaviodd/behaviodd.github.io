@@ -30,13 +30,6 @@
           <a target="_self" href="{{ lab_url | relative_url }}"{% if page.url == lab_url %} aria-current="page"{% elsif page.kind == 'lab' %} aria-current="location"{% endif %} lang="en">lab</a>
           <a target="_self" href="{{ resume_url | relative_url }}"{% if page.layout == 'resume' %} aria-current="page"{% endif %} lang="en">resume</a>
         </nav>
-        {%- if has_i18n and page.layout != 'resume' %}
-        <nav class="lang-switch" aria-label="{{ t.lang_nav }}">
-          <a target="_self" href="{{ base | relative_url }}" lang="ko" hreflang="ko"{% if locale == 'ko' %} aria-current="true"{% endif %}>KO</a>
-          <a target="_self" href="{{ '/en' | append: base | relative_url }}" lang="en" hreflang="en"{% if locale == 'en' %} aria-current="true"{% endif %}>EN</a>
-          <a target="_self" href="{{ '/ja' | append: base | relative_url }}" lang="ja" hreflang="ja"{% if locale == 'ja' %} aria-current="true"{% endif %}>JA</a>
-        </nav>
-        {%- endif %}
       </div>
     </div>
   </header>
