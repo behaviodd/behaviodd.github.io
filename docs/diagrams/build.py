@@ -97,135 +97,12 @@ class Svg:
 
 def lane_label(s, x, y, label):
     """레인 왼쪽 위의 작은 라벨"""
+
+
     s.text(x, y, label, 12, SUB, 600, "start")
 
-
 # ─────────────────────────────────────────────
-# 1. 온라인 체험관: 사용자 여정
-# ─────────────────────────────────────────────
-def showroom_journey():
-    s = Svg(
-        960, 452,
-        "온라인 광고에서 구매까지, 체험관과 공식몰 두 경로의 사용자 여정",
-        "온라인 광고를 본 고객은 오프라인 체험관(인지, 체험관 예약, 체험관 방문, 세일즈 상담)이나 공식몰(인지, 공식몰 방문)을 거쳐 구매합니다. "
-        "체험관 경로에서는 방문 부담, 노쇼, 기대에 못 미친 체험과 상담이 구매를 막고, 공식몰 경로에서는 찾는 제품이 없음, 가격이 비쌈, "
-        "후기가 부족하거나 나쁨, 설명이 충분하지 않음, 체험 후 사는 제품이라는 인식이 구매를 막습니다. 공식몰 방문 이후 구간을 풀면 온라인 구매 동기가 커진다고 보았습니다.",
-        "sj",
-    )
-    # 레인
-    s.rect(156, 16, 690, 164, fill="#fff", stroke=STROKE, r=16)
-    lane_label(s, 176, 42, "오프라인 체험관")
-    s.rect(156, 228, 690, 208, fill="#fff", stroke=STROKE, r=16)
-    lane_label(s, 176, 254, "공식몰")
-
-    # 시작
-    s.box(16, 180, 108, 48, "온라인 광고", fill=INK, stroke=INK, color="#fff", weight=600)
-    s.path([(124, 204), (140, 204), (140, 92), (172, 92)])
-    s.path([(124, 204), (140, 204), (140, 316), (172, 316)])
-
-    # 오프라인 단계
-    xs = [176, 342, 508, 674]
-    for x, t in zip(xs, ["인지", "체험관 예약", "체험관 방문", "세일즈 상담"]):
-        s.box(x, 70, 128, 44, t)
-    for a, b in zip(xs, xs[1:]):
-        s.path([(a + 128, 92), (b - 4, 92)])
-    for cx, t in [(323, "방문 부담"), (489, "노쇼")]:
-        s.dot(cx, 92)
-        s.text(cx, 144, t, 12.5, ORANGE, 600)
-    s.text(738, 144, "기대에 못 미친 체험·상담", 12.5, ORANGE, 600)
-
-    # 공식몰 단계
-    s.box(176, 294, 128, 44, "인지")
-    s.box(342, 294, 128, 44, "공식몰 방문")
-    s.path([(304, 316), (338, 316)])
-    s.path([(470, 316), (492, 316)], arrow=False)
-
-    # 개선 대상 구간
-    s.rect(492, 270, 336, 150, fill=ORANGE_SOFT, stroke="none", r=14)
-    s.text(508, 292, "이 구간을 풀면 온라인 구매 동기가 커진다", 12.5, ORANGE, 700, "start")
-    chips = [
-        (508, 306, 124, "찾는 제품이 없음"), (640, 306, 96, "가격이 비쌈"),
-        (508, 342, 164, "후기가 부족하거나 나쁨"), (680, 342, 136, "설명이 충분하지 않음"),
-        (508, 378, 200, "체험 후 사는 제품이라는 인식"),
-    ]
-    for x, y, w, t in chips:
-        s.pill(x, y, w, t, fill="#fff", color=ORANGE, stroke=ORANGE)
-
-    # 구매로 합류
-    s.path([(828, 345), (864, 345), (864, 204)], arrow=False)
-    s.path([(802, 92), (864, 92), (864, 204), (878, 204)])
-    s.box(882, 180, 66, 48, "구매", fill=ORANGE, stroke=ORANGE, color="#fff", weight=700)
-    return s
-
-
-# ─────────────────────────────────────────────
-# 2. 온라인 체험관: 서비스 흐름도
-# ─────────────────────────────────────────────
-def showroom_service():
-    W = 1080
-    s = Svg(
-        W, 540,
-        "고객의 구매 단계별로 공식몰, 체험관 구매계약 시스템, 어드민이 맡는 일",
-        "고객의 여섯 단계(인지, 탐색, 구매 고려, 구매 결정, 구매 후, 사용)에 맞춰 공식몰은 제품 상세, 체험 예약, 구매와 예약 관리, 배송 추적과 반품, 리뷰 작성을 맡습니다. "
-        "체험관 구매계약 시스템은 구매 결정 단계에서 전자 구매계약서를 작성하고, 계약은 어드민의 구매 정보 확인과 발주·출고로 바로 이어집니다. "
-        "어드민은 제품 등록과 프로모션, 체험관 예약 관리, FAQ 운영도 맡습니다.",
-        "ss",
-    )
-    left, colw, gap = 170, 140, 8
-    cx = [left + i * (colw + gap) for i in range(6)]
-    stages = [
-        ("인지", "검색·포털·광고로 유입"), ("탐색", "상세 조회, 체험관 예약"),
-        ("구매 고려", "리뷰 확인, 방문·상담"), ("구매 결정", "옵션 선택, 결제·계약"),
-        ("구매 후", "배송 일정, 설치"), ("사용", "조작, 리뷰 작성"),
-    ]
-    # 단계 헤더
-    s.text(24, 46, "고객 행동", 13, SUB, 700, "start")
-    for i, (t, d) in enumerate(stages):
-        hi = i == 3
-        s.rect(cx[i], 20, colw, 62, fill=ORANGE if hi else SOFT, stroke=ORANGE if hi else STROKE, r=12)
-        s.text(cx[i] + colw / 2, 46, t, 14, "#fff" if hi else INK, 700)
-        s.text(cx[i] + colw / 2, 66, d, 11.5, "#fff" if hi else SUB, 500)
-    for i in range(5):
-        s.path([(cx[i] + colw + 1, 51), (cx[i + 1] - 1, 51)], arrow=False, sw=1.2)
-
-    rows = [
-        (118, "삼분의일 공식몰", "고객이 보는 화면", [None, "제품 상세페이지", "체험 예약", ["마이페이지", "구매·예약 관리"], ["배송 추적", "반품·환불"], "리뷰 작성"]),
-        (254, "체험관 구매계약", "매니저가 쓰는 태블릿", [None, None, None, ["전자 구매계약서", "작성"], None, None]),
-        (390, "삼분의일 어드민", "내부 담당자 화면", [None, ["제품 등록", "프로모션 관리"], "체험관 예약 관리", ["구매·배송", "정보 확인"], "발주 및 출고", "FAQ 운영"]),
-    ]
-    for (y, name, sub, cells) in rows:
-        s.rect(16, y, W - 32, 112, fill="#fff", stroke=STROKE, r=16)
-        s.text(36, y + 50, name, 14, INK, 700, "start")
-        s.text(36, y + 70, sub, 11.5, SUB, 500, "start")
-        for i, c in enumerate(cells):
-            if not c:
-                continue
-            key = (name, i)
-            if key in {("체험관 구매계약", 3), ("삼분의일 어드민", 3)}:
-                fill, stroke, color, wt = ORANGE_SOFT, ORANGE, ORANGE, 700
-            elif key == ("삼분의일 어드민", 4):
-                fill, stroke, color, wt = "#fff", ORANGE, ORANGE, 700
-            else:
-                fill, stroke, color, wt = "#fff", STROKE, INK, 500
-            s.box(cx[i] + 6, y + 30, colw - 12, 52, c, fill=fill, stroke=stroke, color=color, size=13, weight=wt)
-
-    # 경계선 라벨
-    for y, label in [(242, "↑ 고객에게 보이는 영역"), (378, "↓ 내부 업무 영역")]:
-        s.add(f'<line x1="36" y1="{y}" x2="{W-36}" y2="{y}" stroke="{LINE}" stroke-width="1" stroke-dasharray="3 5" stroke-linecap="round"/>')
-        s.add(f'<rect x="{W-196}" y="{y-9}" width="168" height="18" rx="9" fill="#fff"/>')
-        s.text(W - 40, y + 4, label, 11, SUB, 600, "end")
-
-    # 계약 → 어드민 자동 발주
-    c3 = cx[3] + colw / 2
-    s.path([(c3, 336), (c3, 416)], color=ORANGE, sw=1.8)
-    s.path([(cx[3] + colw - 6, 446), (cx[4] + 2, 446)], color=ORANGE, sw=1.8)
-    s.add(f'<rect x="{c3+8}" y="349" width="122" height="20" rx="10" fill="#fff"/>')
-    s.text(c3 + 14, 363, "계약 즉시 자동 발주", 11.5, ORANGE, 700, "start")
-    return s
-
-
-# ─────────────────────────────────────────────
-# 3. 사내 리뷰 시스템: 개념 구조도 (보안상 식별자 없음)
+# 1. 사내 리뷰 시스템: 개념 구조도 (보안상 식별자 없음)
 # ─────────────────────────────────────────────
 def review_structure():
     s = Svg(
@@ -275,7 +152,7 @@ def review_structure():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in [("showroom-journey", showroom_journey), ("showroom-service", showroom_service), ("review-structure", review_structure)]:
+    for name, fn in [("review-structure", review_structure)]:
         (OUT / f"{name}.svg").write_text(fn().render(), encoding="utf-8")
         print("wrote", OUT / f"{name}.svg")
 

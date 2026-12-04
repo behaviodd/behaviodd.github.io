@@ -11,7 +11,7 @@ card_video: /assets/work/sleepcube-card.webm
 cover_alt: 슬립큐브 스마트 매트리스와 온도 조절 및 수면 리포트 앱 화면
 show_card_description: true
 description: 스마트 매트리스와 연동되는 모바일 앱의 유일한 디자이너로서 설치 과정과 전체 UI를 설계했습니다. 제품 로드맵과 베타테스트 범위를 정하고, 출시 후 사용 데이터를 바탕으로 홈 화면을 개선하는 일까지 맡았습니다.
-tags: ["모바일 앱"]
+tags: ["모바일 앱", "IoT"]
 body_class: theme-dark
 cover_include: sleepcube-cover.html
 ---

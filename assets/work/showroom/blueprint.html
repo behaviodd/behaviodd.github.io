@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구매 단계별 공식몰·구매계약 시스템·어드민의 역할</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../third-ds/demo.css">
+<style>
+.scroller { overflow-x: auto; padding-bottom: 6px; }
+.bp { display: grid; grid-template-columns: 170px repeat(6, minmax(118px, 1fr)); gap: 8px 8px; min-width: 900px; align-items: stretch; }
+.stage { all: unset; cursor: pointer; position: relative; display: grid; place-items: center; text-align: center; padding: 10px 14px 10px 22px; min-height: 64px; background: var(--panel); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); transition: background .2s, color .2s; }
+.stage b { display: block; font-size: 14px; }
+.stage small { display: block; font-size: 11px; color: var(--muted); line-height: 1.35; }
+.stage:hover { background: var(--panel-2); }
+.stage[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.stage[aria-pressed="true"] small { color: #c9ccd2; }
+.stage:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.h { font-size: 13px; font-weight: 700; display: flex; align-items: center; }
+.sep { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 700; color: var(--sub); margin-top: 6px; }
+.sep::after { content: ""; flex: 1; border-top: 1.5px solid var(--ink); }
+.lane { font-size: 13.5px; font-weight: 700; padding: 12px 4px; display: flex; align-items: center; }
+.cell { display: grid; place-items: center; text-align: center; padding: 10px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 600; min-height: 52px; transition: opacity .25s, transform .25s, box-shadow .25s; }
+.cell.web { background: #e3e6ff; } .cell.ct { background: #efe8ff; } .cell.adm { background: #dcfaf0; }
+.cell.empty { background: transparent; }
+body[data-st] .cell:not(.empty) { opacity: .25; }
+body[data-st] .cell.hit { opacity: 1; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(23,24,27,.1); }
+.note { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--panel); min-height: 64px; font-size: 14px; color: var(--sub); }
+.note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><span class="hint" style="margin-left:0">구매 단계를 누르면 그 단계에서 각 시스템이 맡는 일이 강조됩니다</span></div>
+  <div class="scroller" tabindex="0" aria-label="서비스 블루프린트">
+  <div class="bp" id="bp">
+    <span class="h">사용자 행동</span>
+    <button class="stage" type="button" data-i="0" aria-pressed="false"><span><b>인지</b><small>검색 엔진, 포털, 광고로 유입</small></span></button>
+    <button class="stage" type="button" data-i="1" aria-pressed="false"><span><b>탐색</b><small>상세페이지 조회, 체험관 예약</small></span></button>
+    <button class="stage" type="button" data-i="2" aria-pressed="false"><span><b>구매고려</b><small>리뷰 확인, 체험관 방문 및 상담</small></span></button>
+    <button class="stage" type="button" data-i="3" aria-pressed="false"><span><b>구매결정</b><small>옵션 선택, 장바구니, 결제, 구매계약서 체결</small></span></button>
+    <button class="stage" type="button" data-i="4" aria-pressed="false"><span><b>구매 후</b><small>배송일정 확인, 매트리스 설치</small></span></button>
+    <button class="stage" type="button" data-i="5" aria-pressed="false"><span><b>사용</b><small>설치 및 조작, 리뷰작성</small></span></button>
+
+    <span class="sep">상호작용</span>
+    <span class="lane">삼분의일 온라인체험관(공식몰)</span>
+    <span class="cell empty"></span>
+    <span class="cell web" data-c="1">제품 상세페이지</span>
+    <span class="cell web" data-c="2">체험예약</span>
+    <span class="cell web" data-c="3">마이페이지 구매, 예약관리</span>
+    <span class="cell web" data-c="4">배송 추적, 반품 및 환불</span>
+    <span class="cell web" data-c="5">리뷰작성</span>
+
+    <span class="sep">가시선</span>
+    <span class="lane">체험관 구매계약 시스템</span>
+    <span class="cell empty"></span><span class="cell empty"></span><span class="cell empty"></span>
+    <span class="cell ct" data-c="3">전자 구매계약서 작성</span>
+    <span class="cell empty"></span><span class="cell empty"></span>
+
+    <span class="sep">내부 상호작용</span>
+    <span class="lane">삼분의일 어드민</span>
+    <span class="cell empty"></span>
+    <span class="cell adm" data-c="1">제품등록, 프로모션관리</span>
+    <span class="cell adm" data-c="2">체험관 예약관리</span>
+    <span class="cell adm" data-c="3">구매(배송)정보 확인</span>
+    <span class="cell adm" data-c="4">발주 및 출고</span>
+    <span class="cell adm" data-c="5">FAQ 페이지 운영</span>
+  </div>
+  </div>
+  <div class="note" aria-live="polite"><b>공식몰 개편 전에 어드민부터.</b> 매출이 늘어도 발주가 모두 수작업이었기 때문에, 일이 시작되는 어드민과 구매계약 시스템을 먼저 만들었습니다.</div>
+</div>
+<script>
+const N = [
+  '<b>인지</b> 광고와 검색으로 들어오는 단계는 이번 범위 밖이었습니다. 들어온 다음부터를 바꿨습니다.',
+  '<b>탐색</b> 고객은 공식몰 상세페이지를 보고, 어드민에서는 제품과 프로모션을 등록합니다.',
+  '<b>구매고려</b> 고객이 공식몰에서 체험을 예약하면, 어드민에서 체험관별 예약을 관리합니다.',
+  '<b>구매결정</b> 세 시스템이 모두 만나는 단계입니다. 체험관에서 매니저가 태블릿으로 전자 계약서를 쓰면 주문 정보가 어드민으로 바로 넘어갑니다.',
+  '<b>구매 후</b> 고객은 배송을 추적하고, 물류 담당자는 같은 어드민에서 발주와 출고를 처리합니다.',
+  '<b>사용</b> 고객은 리뷰를 남기고, 어드민에서는 FAQ 페이지를 운영합니다.',
+];
+const note = document.querySelector('.note'), def = note.innerHTML;
+document.querySelectorAll('.stage').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true', i = b.dataset.i;
+  document.querySelectorAll('.stage').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  document.querySelectorAll('.cell').forEach(c => c.classList.remove('hit'));
+  if (!on) { delete document.body.dataset.st; note.innerHTML = def; return; }
+  b.setAttribute('aria-pressed', 'true'); document.body.dataset.st = i;
+  document.querySelectorAll(`.cell[data-c="${i}"]`).forEach(c => c.classList.add('hit'));
+  note.innerHTML = N[i];
+}));
+</script>
+<script src="../third-ds/demo.js"></script>
+</body>
+</html>

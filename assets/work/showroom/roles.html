@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부서별 페인포인트와 어드민 요구사항</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../third-ds/demo.css">
+<style>
+:root { --violet: #5b2bd8; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.card { border-radius: 14px; overflow: hidden; background: var(--panel); display: flex; flex-direction: column; transition: opacity .25s, transform .25s, box-shadow .25s; }
+.card h3 { margin: 0; padding: 10px; text-align: center; background: var(--violet); color: #fff; font-size: 14.5px; }
+.card .in { padding: 14px 16px 16px; display: grid; gap: 10px; }
+.card .k { font-size: 12.5px; font-weight: 700; color: var(--violet); }
+.card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.pain li { font-size: 13px; line-height: 1.5; }
+.sol li { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border: 1px solid #d4d7dc; border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 600; transition: background .2s, border-color .2s, color .2s; }
+.sol li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #aab0b8; }
+body[data-f] .card { opacity: .32; }
+body[data-f] .card.hit { opacity: 1; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(23,24,27,.1); }
+body[data-f] .sol li.hit { background: var(--violet); border-color: var(--violet); color: #fff; }
+body[data-f] .sol li.hit::before { background: #fff; }
+@media (max-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar" role="group" aria-label="어드민 영역으로 보기">
+    <button class="chip" type="button" data-f="" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-f="order" aria-pressed="false">주문·발주</button>
+    <button class="chip" type="button" data-f="shop" aria-pressed="false">체험관·계약</button>
+    <button class="chip" type="button" data-f="cs" aria-pressed="false">고객 응대</button>
+    <button class="chip" type="button" data-f="mkt" aria-pressed="false">판매·마케팅</button>
+    <span class="hint">어드민 영역을 고르면 그 기능을 필요로 한 부서가 보입니다</span>
+  </div>
+  <div class="cards">
+    <section class="card"><h3>물류 담당자</h3><div class="in">
+      <span class="k">페인포인트</span>
+      <ul class="pain"><li>전체 출고 및 발주를 수작업(엑셀)으로 진행해 업무 효율이 나쁨</li><li>여러 주문의 배송·출고 상태를 일괄 변경하거나 수정하기 어려움</li><li>실시간 재고 현황을 파악하기 어려움</li></ul>
+      <span class="k">해결방안(요구사항)</span>
+      <ul class="sol"><li data-f="order">자동 출고와 발주</li><li data-f="order">배송 현황 관리</li><li data-f="order">재고 및 반품 관리</li></ul>
+    </div></section>
+    <section class="card"><h3>세일즈 매니저</h3><div class="in">
+      <span class="k">페인포인트</span>
+      <ul class="pain"><li>외부 솔루션과 체험관 방문 고객 정보를 확인하기 어려움</li><li>수기로 작성하던 구매 계약서를 관리하기 어려움</li><li>세일즈 매니저 개인의 성과를 측정하기 어려움</li></ul>
+      <span class="k">해결방안(요구사항)</span>
+      <ul class="sol"><li data-f="shop">체험관 방문 고객 확인</li><li data-f="shop">전자 구매 계약 관리</li><li data-f="order shop">구매계약 체결 시 자동 발주</li></ul>
+    </div></section>
+    <section class="card"><h3>CX 담당자</h3><div class="in">
+      <span class="k">페인포인트</span>
+      <ul class="pain"><li>배송일 지정 등의 수정이 불가능해 고객 불편</li><li>고객 문의가 들어오면 주문정보를 확인하는 데 시간이 오래 걸림</li><li>1:1 문의사항의 외부 솔루션 사용이 익숙치 않음</li></ul>
+      <span class="k">해결방안(요구사항)</span>
+      <ul class="sol"><li data-f="cs order">배송 정보 수정</li><li data-f="cs">주문 내역 확인</li><li data-f="cs">1:1 문의 관리</li></ul>
+    </div></section>
+    <section class="card"><h3>마케팅 담당자</h3><div class="in">
+      <span class="k">페인포인트</span>
+      <ul class="pain"><li>유입경로 또는 판매 데이터 분석 불가능</li><li>삼분의일만의 프로모션 진행이 어렵고 공지사항 게시·수정이 번거로움</li><li>할인 대상 제품 등의 수정이 번거로움</li></ul>
+      <span class="k">해결방안(요구사항)</span>
+      <ul class="sol"><li data-f="mkt">주문 및 판매 현황 확인</li><li data-f="mkt">유입경로 데이터 확인</li><li data-f="mkt">프로모션, 이벤트 배너 관리</li></ul>
+    </div></section>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const f = b.dataset.f;
+  document.querySelectorAll('.hit').forEach(x => x.classList.remove('hit'));
+  if (!f) { delete document.body.dataset.f; return; }
+  document.body.dataset.f = f;
+  document.querySelectorAll('.sol li').forEach(li => { if (li.dataset.f.split(' ').includes(f)) { li.classList.add('hit'); li.closest('.card').classList.add('hit'); } });
+}));
+</script>
+<script src="../third-ds/demo.js"></script>
+</body>
+</html>
