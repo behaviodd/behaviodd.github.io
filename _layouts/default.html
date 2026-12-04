@@ -25,8 +25,9 @@
         <nav class="primary-nav" aria-label="{% case locale %}{% when 'en' %}Main navigation{% when 'ja' %}メインナビゲーション{% else %}주 메뉴{% endcase %}">
           {% assign resume_url = '/resume/' %}
           {% if locale == 'en' %}{% assign resume_url = '/en/resume/' %}{% elsif locale == 'ja' %}{% assign resume_url = '/ja/resume/' %}{% endif %}
+          <a target="_self" href="{{ '/works/' | relative_url }}"{% if page.url == '/works/' %} aria-current="page"{% elsif page.collection == 'work' and page.kind != 'lab' %} aria-current="location"{% endif %} lang="en">works</a>
+          <a target="_self" href="{{ '/lab/' | relative_url }}"{% if page.url == '/lab/' %} aria-current="page"{% elsif page.kind == 'lab' %} aria-current="location"{% endif %} lang="en">lab</a>
           <a target="_self" href="{{ resume_url | relative_url }}"{% if page.layout == 'resume' %} aria-current="page"{% endif %} lang="en">resume</a>
-          <a target="_self" href="{{ '/works/' | relative_url }}"{% if page.url == '/works/' %} aria-current="page"{% elsif page.collection == 'work' %} aria-current="location"{% endif %} lang="en">works</a>
         </nav>
       </div>
     </div>
@@ -37,6 +38,7 @@
       <p class="footer-mark" lang="en">{{ site.display_name | default: site.title }}</p>
       <nav class="footer-links" aria-label="{% case locale %}{% when 'en' %}Footer navigation{% when 'ja' %}フッターメニュー{% else %}하단 메뉴{% endcase %}" lang="en">
         <a target="_self" href="{{ '/works/' | relative_url }}">works</a>
+        <a target="_self" href="{{ '/lab/' | relative_url }}">lab</a>
         <a target="_self" href="{{ resume_url | default: '/resume/' | relative_url }}">resume</a>
         <a href="{{ site.data.resume[locale].linkedin | default: site.data.resume.ko.linkedin }}">LinkedIn</a>
         <a target="_self" href="#top">top</a>

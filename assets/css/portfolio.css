@@ -443,6 +443,7 @@ pre, code, kbd, samp { font-family: var(--mono); }
 /* 소개 한 줄 + 작업 묶음 제목 */
 .intro-pitch { margin: 14px 0 0; max-width: 40em; font: 500 clamp(17px, 1.6vw, 20px)/1.5 var(--ui); letter-spacing: -0.02em; color: var(--ink); text-wrap: pretty; }
 .works-h { margin: 0 0 clamp(18px, 2.2vw, 28px); font: 700 15px/1.3 var(--ui); letter-spacing: 0; color: var(--muted); }
+.works-h a { color: inherit; } .works-h a:hover { color: var(--accent); }
 .works-sub { margin: -10px 0 clamp(20px, 2.4vw, 30px); font-size: 15px; color: var(--muted); }
 .works-group + .works-group { padding-top: clamp(8px, 1.5vw, 20px); border-top: 1px solid var(--rule); }
 .works-group + .works-group .works-h { margin-top: clamp(28px, 3.5vw, 44px); }
