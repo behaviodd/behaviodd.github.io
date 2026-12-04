@@ -305,6 +305,10 @@ html[lang="ja"] .resume-intro, html[lang="ja"] .principle p { word-break: normal
   --col: 804px;           /* 본문 = 2단. 좌우 414px(=1단+간격) 여백을 두고 가운데 정렬 */
   --wide: min(1632px, calc(100vw - 48px)); /* 넓은 그림 = 컨테이너 전체 폭 */
   --shell: 1632px;        /* 전체 = 4단 (390*4 + 24*3) */
+  /* 그림 최대 크기 기준: 가로 3단(390*3 + 24*2), 세로 화면의 80%.
+     표·인터랙티브 데모는 --wide를 그대로 쓰고, 이미지만 이 상한을 따릅니다. */
+  --figure-max-w: min(1218px, calc(100vw - 48px));
+  --figure-max-h: 80svh;
 }
 html { background: var(--paper); color: var(--ink); font: 17px/1.75 var(--ui); -webkit-font-smoothing: antialiased; }
 pre, code, kbd, samp { font-family: var(--mono); }
@@ -508,6 +512,17 @@ pre, code, kbd, samp { font-family: var(--mono); }
 /* 손으로 쓴 기존 figure 19곳도 같은 규칙을 따릅니다 */
 .wide-figure { width: var(--wide); left: auto; transform: none; margin: 2.25rem 0 2.5rem; margin-left: calc(50% - var(--wide) / 2); }
 .wide-figure figcaption { margin-inline: auto; width: min(100%, var(--col)); max-width: none; }
+
+/* 그림 최대 크기 — 넓은 단에 놓여도 이미지는 3단 폭·화면 높이 80%를 넘지 않고 가운데에 섭니다.
+   width:auto라 비율이 유지되고, 원본보다 크게 늘어나지 않습니다. */
+.prose .fig--wide img,
+.prose > p > img:only-child,
+.prose > p > a:only-child > img:only-child,
+.prose > figure:not([class]) > img,
+.wide-figure > img, .wide-figure > a > img {
+  width: auto; max-width: min(100%, var(--figure-max-w)); max-height: var(--figure-max-h); margin-inline: auto;
+}
+.prose .fig--wide > a { display: block; }
 
 /* 오른쪽 여백 주석 */
 .marginnote { margin: 2rem 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.65; color: var(--muted); }

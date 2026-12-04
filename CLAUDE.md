@@ -52,6 +52,8 @@ gh api repos/behaviodd/behaviodd.github.io/pages/builds/latest \
 | `--unit` | 390px | 카드 한 칸 |
 | `--gutter` | 24px | 칸 사이 |
 | `--wide` | `min(1632px, 100vw - 48px)` | 넓은 그림·표 |
+| `--figure-max-w` | `min(1218px, 100vw - 48px)` | **이미지 최대 가로** (3단). 넓은 단에 놓여도 이 폭을 넘지 않음 |
+| `--figure-max-h` | `80svh` | **이미지 최대 세로**. 정사각·세로로 긴 그림이 화면을 다 덮지 않게 |
 
 본문(`.prose`)과 표지(`.cover`)는 `--col` 폭으로 **가운데 정렬**입니다. `margin` 단축 속성으로 덮어쓰지 않도록 주의하세요.
 
@@ -72,6 +74,7 @@ gh api repos/behaviodd/behaviodd.github.io/pages/builds/latest \
 
 ## 이미지 원칙
 
+- **그림 최대 크기 = 가로 3단(1218px) · 세로 화면 80%.** 표(`ds-table`)·인터랙티브 데모(`ds-demo`)는 `--wide`를 그대로 쓰고, 이미지만 이 상한을 따릅니다. 스크린샷은 1218px의 2배 이상(가로 2436px+)으로 내보내면 레티나에서도 또렷합니다.
 - **원본보다 크게 표시하지 않습니다.** 1568px 그림을 1632px로 늘리면 흐려집니다. 2배 화면까지 고려하면 넓은 그림은 3264px가 필요합니다.
 - **표를 스크린샷으로 넣지 않습니다.** 진짜 HTML 표가 더 또렷하고, 복사·검색되고, 가볍습니다 (`ds-table`).
 - 평면 도형(아이콘·스와치)은 **SVG**로 만듭니다 — `assets/work/ds-thumb/*.svg` 참고.
