@@ -53,9 +53,15 @@ permalink: /digging/
   </p>
 </div>
 
-<form class="dig-form" id="digForm" onsubmit="return handleSubmit(event)">
+<div class="dig-maint" role="status">
+  <p><span class="prompt">@system:$</span> <b>maintenance</b> — discovery is paused.</p>
+  <p>Last.fm now requires a paid plan for its API, and the genre tags that power cross-genre digging came from there. Without them the K-POP filter worked but no tracks were left to recommend, so the tool is paused instead of showing wrong results.</p>
+  <p lang="ko">Last.fm API가 유료로 바뀌면서 장르를 넘나드는 추천의 근거 데이터가 사라졌습니다. 잘못된 결과를 보여 주는 대신 잠시 멈춰 두었습니다. <a href="/blog/digging/">무슨 일이 있었는지 읽기 →</a></p>
+</div>
+
+<form class="dig-form" id="digForm" onsubmit="return handleSubmit(event)" aria-disabled="true">
   <div class="dig-input-wrap">
-    <input type="text" class="dig-url-input" id="trackInput" placeholder="Spotify or Apple Music URL"
+    <input type="text" class="dig-url-input" id="trackInput" placeholder="Paused for maintenance" disabled
       autocomplete="off" />
     <button type="button" class="dig-paste-btn" id="pasteBtn" aria-label="Paste">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -65,7 +71,7 @@ permalink: /digging/
       </svg>
     </button>
   </div>
-  <button type="submit" class="dig-submit-btn" id="digBtn">Dig</button>
+  <button type="submit" class="dig-submit-btn" id="digBtn" disabled>Dig</button>
 </form>
 
 <div id="seedCard"></div>
@@ -104,6 +110,7 @@ permalink: /digging/
 
     let currentSeedTrack = null;
     let recommendedTracks = [];
+    let filterStatus = { saved: 0, lastfm: 0 };
     let spotifyIFrameAPI = null;
 
     window.onSpotifyIframeApiReady = function (IFrameAPI) {
@@ -741,18 +748,25 @@ permalink: /digging/
         return /[\uAC00-\uD7AF\u3130-\u318F]/.test(str);
       }
 
-      // Build K-POP artist blocklist from 3 tag variants (parallel, ~500 unique artists)
-      const kpopBlocklistPromise = Promise.all([
+      // K-POP artist blocklist = 사이트에 저장한 목록(Apple Music K-Pop 차트 기반) + Last.fm 태그 상위 아티스트.
+      // Last.fm은 2026년 말부터 Pro 구독 없이는 응답하지 않아, 저장 목록이 기본이고 Last.fm은 있으면 더하는 보조입니다.
+      // 둘 다 실패하면 조용히 넘어가지 않고 결과 화면에 경고를 띄웁니다(filterStatus).
+      const staticKpopPromise = fetch('/assets/data/kpop-artists.json', { cache: 'force-cache' })
+        .then(r => r.ok ? r.json() : [])
+        .catch(() => []);
+      const lastfmKpopPromise = Promise.all([
         lastfmFetch({ method: 'tag.getTopArtists', tag: 'k-pop', limit: '200' }),
         lastfmFetch({ method: 'tag.getTopArtists', tag: 'kpop', limit: '200' }),
         lastfmFetch({ method: 'tag.getTopArtists', tag: 'korean pop', limit: '200' }),
-      ]).then(results => {
+      ]).then(results => results.flatMap(d => (d?.topartists?.artist || []).map(a => a.name)))
+        .catch(() => []);
+      const kpopBlocklistPromise = Promise.all([staticKpopPromise, lastfmKpopPromise]).then(([st, lf]) => {
         const set = new Set();
-        for (const data of results) {
-          for (const a of (data?.topartists?.artist || [])) set.add(a.name.toLowerCase());
-        }
+        for (const n of st) set.add(String(n).toLowerCase());
+        for (const n of lf) set.add(String(n).toLowerCase());
+        filterStatus = { saved: st.length, lastfm: lf.length };
         return set;
-      }).catch(() => new Set());
+      });
 
       // Source C: Last.fm tag → tracks (use expanded tags for broader discovery)
       const tagTrackTasks = allDiscoveryTags.slice(0, 12).map(tag => () =>
@@ -1031,7 +1045,9 @@ permalink: /digging/
     }
 
     /* ── Main Flow ── */
+    const MAINTENANCE = true; // Last.fm API 유료화(2026.12) 이후 탐색 일시 중단
     async function handleSubmit(e) {
+      if (MAINTENANCE) { e && e.preventDefault && e.preventDefault(); return false; }
       e.preventDefault();
       const parsed = parseTrackInput($input.value);
       if (!parsed) {
@@ -1141,11 +1157,17 @@ permalink: /digging/
           '</span>';
       }
 
+      // K-POP filter status: 필터가 비면 결과를 믿을 수 없으므로 반드시 알립니다
+      const filterTotal = filterStatus.saved + filterStatus.lastfm;
+      const filterHtml = filterTotal > 0
+        ? '<div class="dig-filter-note" style="font-size:11px;color:var(--fg-faint);margin:-4px 0 10px">K-POP filter on · ' + filterTotal + ' artists blocked' + (filterStatus.lastfm ? '' : ' (saved list)') + '</div>'
+        : '<div class="dig-error" style="margin:0 0 10px">⚠ K-POP filter unavailable — results may include K-POP tracks.</div>';
+
       let html =
         '<div class="dig-results-header">' +
         '<span class="dig-results-count">' + results.length + ' Results</span>' +
         sourceHtml +
-        '</div>' +
+        '</div>' + filterHtml +
         '<div class="dig-result-list">';
 
       results.forEach((r, i) => {

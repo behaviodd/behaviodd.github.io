@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소스가 하나씩 죽을 때 결과 화면은 무엇을 말해야 하나 — K-POP Digging Club</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../third-ds/demo.css">
+<style>
+:root { --term: #0b0b0c; --tfg: #d8d8dc; --tdim: #77777d; --teal: #5cc9ca; --warn: #ff8a5b; }
+.src { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.sw { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; background: #fff; transition: background .2s, color .2s, border-color .2s; }
+.sw::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1fa774; transition: background .2s; }
+.sw[aria-pressed="false"] { color: var(--muted); background: var(--panel); text-decoration: line-through; }
+.sw[aria-pressed="false"]::before { background: #c9ccd2; }
+.sw small { font-weight: 500; color: var(--muted); }
+.sw:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.col h3 { margin: 0 0 8px; font-size: 13.5px; display: flex; gap: 8px; align-items: baseline; }
+.col h3 small { color: var(--muted); font-weight: 500; }
+.term { background: var(--term); color: var(--tfg); border-radius: 12px; padding: 14px 16px 10px; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; min-height: 268px; }
+.hd { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--teal); font-size: 11px; letter-spacing: .12em; padding-bottom: 8px; border-bottom: 1px solid #222; }
+.dots { display: inline-flex; gap: 3px; align-items: center; letter-spacing: 0; color: var(--tdim); }
+.dots i { width: 6px; height: 6px; background: var(--teal); display: inline-block; }
+.dots i.off { opacity: .25; background: var(--tdim); }
+.fl { font-size: 11px; color: var(--tdim); padding: 6px 0 2px; }
+.fl.bad { color: var(--warn); }
+.row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #1b1b1d; }
+.row b { font-weight: 500; color: var(--tfg); }
+.row span { color: var(--tdim); }
+.row.k b { color: #ffb3c7; }
+.row.k::after { content: "K-POP"; align-self: center; font-size: 10px; padding: 1px 6px; border: 1px solid #ff6f9a; color: #ff6f9a; }
+.box { margin-top: 10px; padding: 12px; border: 1px solid var(--teal); color: var(--tfg); }
+.box.w { border-color: var(--warn); }
+.box b { color: var(--teal); } .box.w b { color: var(--warn); }
+.verdict { margin-top: 8px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.verdict.bad { color: #d4380d; } .verdict.ok { color: #14805a; }
+.note { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--panel); font-size: 14px; color: var(--sub); }
+.note b { color: var(--ink); }
+@media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar" role="group" aria-label="상황 고르기">
+    <button class="chip" type="button" data-p="ok" aria-pressed="true">정상</button>
+    <button class="chip" type="button" data-p="dz" aria-pressed="false">Deezer 일부 장애</button>
+    <button class="chip" type="button" data-p="lfm" aria-pressed="false">Last.fm 유료화 (2026.12)</button>
+    <span class="hint">소스를 직접 꺼 봐도 됩니다</span>
+  </div>
+  <div class="src" role="group" aria-label="데이터 소스"></div>
+  <div class="cols">
+    <section class="col"><h3>처음 설계 <small>2026.02</small></h3><div class="term" id="old"></div><div class="verdict" id="ov"></div></section>
+    <section class="col"><h3>고친 설계 <small>2026.12</small></h3><div class="term" id="new"></div><div class="verdict" id="nv"></div></section>
+  </div>
+  <div class="note" aria-live="polite"></div>
+</div>
+<script>
+const SRC = [
+  ['lfmSim', 'Last.fm Similar', 1], ['lfmTag', 'Last.fm Tags', 1], ['dzTag', 'Deezer Tags', 0], ['lbz', 'ListenBrainz', 0],
+  ['dzRel', 'Deezer Related', 0], ['bpm', 'BPM Data', 0], ['tf', 'Track Features', 0],
+];
+const PRE = { ok: [], dz: ['dzTag', 'tf'], lfm: ['lfmSim', 'lfmTag', 'dzTag', 'bpm'] };
+const GOOD = [['Good Graces', 'Sabrina Carpenter'], ['Foolish', 'Ashanti'], ['Starboy', 'The Weeknd'], ['Blue Moon', 'Zara Larsson'], ['Boy\'s a liar', 'PinkPantheress']];
+const KPOP = [['TAKEDOWN', 'TWICE'], ['ICONIC BY MISTAKE', 'LE SSERAFIM'], ['LEMONADE', 'aespa'], ['You\'re Under Arrest', 'ILLIT'], ['JUMP', 'BLACKPINK']];
+const on = Object.fromEntries(SRC.map(s => [s[0], true]));
+const box = document.querySelector('.src');
+SRC.forEach(([k, n, l]) => {
+  const b = document.createElement('button'); b.className = 'sw'; b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-pressed', 'true');
+  b.innerHTML = n + (l ? ' <small>Last.fm</small>' : '');
+  b.addEventListener('click', () => { on[k] = !on[k]; setChip(null); render(); });
+  box.appendChild(b);
+});
+function setChip(p) { document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.p === p))); }
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  SRC.forEach(s => on[s[0]] = !PRE[c.dataset.p].includes(s[0])); setChip(c.dataset.p); render();
+}));
+const rows = (list, k) => list.map(([t, a]) => `<div class="row${k ? ' k' : ''}"><div><b>${t}</b><br><span>${a}</span></div></div>`).join('');
+function render() {
+  document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', String(on[b.dataset.k])));
+  const n = SRC.filter(s => on[s[0]]).length;
+  const dots = SRC.map(s => `<i class="${on[s[0]] ? '' : 'off'}"></i>`).join('');
+  const lfmAlive = on.lfmSim || on.lfmTag;          // 차단 목록과 장르 태그는 Last.fm에서 왔다
+  const tagPath = on.lfmTag || on.lfmSim;            // 장르를 넘어가는 후보의 출처
+  const hd = c => `<div class="hd"><span>${c} RESULTS</span><span class="dots">${dots}&nbsp;${n}/7 sources</span></div>`;
+  // 처음 설계: 차단 목록 실패 → 빈 목록으로 조용히 진행
+  let o, ov;
+  if (lfmAlive) { o = hd(30) + rows(GOOD); ov = ['ok', '✓ 결과를 믿어도 됩니다']; }
+  else { o = hd(15) + rows(KPOP, true); ov = ['bad', '✕ 소스 표시는 3/7뿐인데, 결과는 전부 K-POP']; }
+  // 고친 설계: 저장 목록으로 필터 유지, 후보가 사라지면 멈춤
+  let w, nv;
+  const fl = `<div class="fl">K-POP filter on · 524 artists blocked${lfmAlive ? '' : ' (saved list)'}</div>`;
+  if (tagPath) { w = hd(30) + fl + rows(GOOD.slice(0, 4)); nv = ['ok', '✓ 결과를 믿어도 됩니다']; }
+  else { w = hd(0) + fl + `<div class="box w"><b>@system:$ maintenance</b><br>장르 태그 출처가 사라져 추천할 곡이 남지 않았습니다. 틀린 결과 대신 멈춥니다.</div>`; nv = ['ok', '✓ 틀린 결과를 보여 주지 않습니다']; }
+  document.getElementById('old').innerHTML = o; document.getElementById('new').innerHTML = w;
+  const OV = document.getElementById('ov'), NV = document.getElementById('nv');
+  OV.className = 'verdict ' + ov[0]; OV.textContent = ov[1]; NV.className = 'verdict ' + nv[0]; NV.textContent = nv[1];
+  document.querySelector('.note').innerHTML = lfmAlive
+    ? (n < 7 ? `<b>소스 ${7 - n}개가 꺼져도</b> 두 설계 모두 버팁니다. 갈래가 여럿이라 하나쯤 죽어도 결과는 나오고, 화면은 ${n}/7로 그 사실을 알립니다.` : '<b>모든 소스가 살아 있을 때</b>는 두 설계의 차이가 보이지 않습니다.')
+    : '<b>Last.fm이 꺼지면</b> 처음 설계는 소스 표시만 줄어든 채 K-POP으로 가득한 결과를 냅니다. 차단 목록을 Last.fm에서 받아 오다 실패하면 빈 목록으로 넘어가게 짜 두었기 때문입니다. 도구의 약속을 지키는 필터는 소스 표시와 다른 급의 실패였습니다.';
+}
+render();
+</script>
+<script src="../third-ds/demo.js"></script>
+</body>
+</html>

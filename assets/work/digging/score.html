@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터가 없는 항목을 0점으로 칠 때와 비례 재정규화할 때 — K-POP Digging Club</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../third-ds/demo.css">
+<style>
+.tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; }
+.card h3 { margin: 0; font-size: 14.5px; }
+.card .sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 10px; }
+.miss { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.miss button { all: unset; cursor: pointer; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px dashed #c9ccd2; color: var(--sub); }
+.miss button[aria-pressed="true"] { border-style: solid; border-color: #d4380d; color: #d4380d; background: #fff4ef; }
+.miss button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.f { display: grid; grid-template-columns: 112px 1fr 42px; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
+.f .n { color: var(--sub); }
+.f .tr { height: 8px; border-radius: 4px; background: var(--panel); position: relative; overflow: hidden; }
+.f .v { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: #5cc9ca; transition: width .35s cubic-bezier(.2,.7,.2,1); }
+.f.gone .n { text-decoration: line-through; color: var(--muted); }
+.f.gone .tr { background: repeating-linear-gradient(45deg, #f3f4f6 0 4px, #e7e9ec 4px 8px); }
+.f .s { text-align: right; font-variant-numeric: tabular-nums; color: var(--sub); }
+.tot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.tot b { font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tot span { font-size: 12.5px; color: var(--muted); }
+.rank { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--panel); font-size: 14px; color: var(--sub); }
+.rank b { color: var(--ink); }
+.rank .win { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; margin-right: 4px; }
+@media (max-width: 640px) { .tracks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar" role="group" aria-label="빈 항목 처리 방식">
+    <button class="chip" type="button" data-m="zero" aria-pressed="false">빈 항목 = 0점</button>
+    <button class="chip" type="button" data-m="renorm" aria-pressed="true">비례 재정규화</button>
+    <span class="hint">예시 값입니다 · 후보마다 빠진 데이터를 골라 보세요</span>
+  </div>
+  <div class="tracks" id="tracks"></div>
+  <div class="rank" aria-live="polite"></div>
+</div>
+<script>
+// 배점(만점)과 두 후보의 항목별 달성률(0~1). 실제 코드의 배점표를 따르고, 달성률은 설명용 예시입니다.
+const F = [['Digging Index', 23], ['Vibe Match', 22], ['Multi-Source', 12], ['Listener', 10], ['BPM Match', 10], ['Cross-Platform', 8], ['Track Features', 15]];
+const T = [
+  { name: '잘 알려진 곡', sub: '메타데이터가 빠짐없이 정리된 곡', r: [.35, .55, .6, .6, .7, 1, .6], miss: new Set() },
+  { name: '덜 알려진 곡', sub: '오래 다시 듣는 사람이 많은 곡', r: [.9, .75, .6, .5, .8, .5, .7], miss: new Set(['BPM Match', 'Track Features']) },
+];
+let mode = 'renorm';
+const host = document.getElementById('tracks');
+function score(t) {
+  let got = 0, max = 0;
+  F.forEach(([n, w], i) => { if (t.miss.has(n)) { if (mode === 'zero') max += w; return; } got += w * t.r[i]; max += w; });
+  return { raw: got, total: max ? got / max * 100 : 0, max };
+}
+function render() {
+  host.innerHTML = T.map((t, ti) => {
+    const s = score(t), k = mode === 'renorm' && s.max ? 100 / s.max : 1;
+    return `<section class="card"><h3>${t.name}</h3><div class="sub">${t.sub}</div>
+      <div class="miss">${['BPM Match', 'Track Features'].map(n => `<button type="button" data-t="${ti}" data-n="${n}" aria-pressed="${t.miss.has(n)}">${n} 없음</button>`).join('')}</div>
+      ${F.map(([n, w], i) => { const g = t.miss.has(n); const v = g ? 0 : w * t.r[i] * k;
+        return `<div class="f${g ? ' gone' : ''}"><span class="n">${n} <small>${w}</small></span><span class="tr"><span class="v" style="width:${g ? 0 : t.r[i] * 100}%"></span></span><span class="s">${g ? (mode === 'zero' ? '0' : '제외') : v.toFixed(1)}</span></div>`; }).join('')}
+      <div class="tot"><span>${mode === 'zero' ? '빈 항목을 0점으로' : `남은 ${s.max}점 만점을 100점으로 환산`}</span><b>${s.total.toFixed(1)}</b></div></section>`;
+  }).join('');
+  host.querySelectorAll('.miss button').forEach(b => b.addEventListener('click', () => {
+    const t = T[+b.dataset.t]; t.miss.has(b.dataset.n) ? t.miss.delete(b.dataset.n) : t.miss.add(b.dataset.n); render();
+  }));
+  const [a, b] = T.map(score);
+  const win = a.total >= b.total ? 0 : 1;
+  document.querySelector('.rank').innerHTML = `<span class="win">${T[win].name}</span>이 위로 갑니다. ` + (mode === 'zero'
+    ? (T[1].miss.size ? '<b>음악이 아니라 데이터가 순위를 정합니다.</b> 덜 알려진 곡은 BPM·오디오 정보가 없다는 이유만으로 그 항목 배점을 통째로 잃습니다.' : '빠진 데이터가 없으면 두 방식의 결과가 같습니다.')
+    : '<b>빠진 항목은 계산에서 빼고</b>, 남은 항목의 배점을 100점 기준으로 다시 맞춥니다. 어떤 조합이 빠져도 이론상 최고점은 100점입니다.');
+}
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  mode = c.dataset.m; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === c))); render();
+}));
+render();
+</script>
+<script src="../third-ds/demo.js"></script>
+</body>
+</html>

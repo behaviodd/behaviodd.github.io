@@ -776,7 +776,7 @@ body.theme-dark .prose img { border-radius: 12px; }
 
 /* ── 삼분의일 디자인 시스템 글 (td-*) ── */
 .td-role { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 1.25rem 0 2rem; font-size: 15px; }
-.td-role dt { font-weight: 700; }
+.td-role dt { font-weight: 700; margin: 0; }
 .td-role dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); }
 .td-role dd.list { display: grid; gap: 8px; color: inherit; }
 .td-pct { margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: #efe9ff; color: #6d3df5; font-size: 12px; font-weight: 700; font-style: normal; }
