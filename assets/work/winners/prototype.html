@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이벤트 당첨 관리 프로토타입</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--pink:#ff4f8b;--pink-bg:#fff0f5;--pink-line:#ffc6da;--ink:#1f2124;--sub:#52525b;--mute:#a1a1aa;--line:#e4e4e7;--line2:#f0f0f2;--bg:#e9ebee;--fill:#f4f5f7;--green:#16a34a;--green-bg:#dcfce7;--red:#ef4444;--blue:#2f80ed}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{font:13px/1.5 Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.2px;color:var(--ink)}
+body{margin:0;background:var(--bg);overflow:hidden}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--pink);margin:0;cursor:pointer;vertical-align:middle}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.s{width:13px;height:13px}
+
+.shell{display:grid;grid-template-columns:56px 1fr;height:100%;min-width:960px}
+.rail{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
+.rail .logo{display:flex;align-items:center;gap:2px;color:var(--mute);font-size:10px}
+.rail .logo i{width:28px;height:28px;border-radius:7px;background:var(--pink);display:grid;place-items:center}
+.rail .logo i svg{width:16px;height:16px;fill:#fff;stroke:none}
+.rail .acct{font-size:9px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-bottom:14px}
+.rail .m{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;color:#3f3f46}
+.rail .m.on{background:var(--pink-bg);color:var(--pink)}
+.rail .m svg{width:18px;height:18px}
+
+.main{display:flex;flex-direction:column;min-width:0;height:100%}
+.top{background:#fff;padding:14px 22px 0;border-bottom:1px solid var(--line)}
+.tr{display:flex;align-items:center;gap:10px}
+.back{border:0;background:none;padding:2px;display:grid}
+.top h1{font-size:21px;font-weight:800;margin:0;letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .sp{flex:1}
+.hb{border:1px solid var(--line);background:#fff;border-radius:8px;height:38px;padding:0 14px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:13.5px}
+.hb.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.tabs{display:flex;gap:20px;margin-top:10px}
+.tabs button{border:0;background:none;padding:8px 0 9px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent;font-size:13.5px}
+.tabs button.on{color:var(--pink);border-color:var(--pink)}
+.content{flex:1;overflow:auto;padding:16px 18px 140px}
+
+.cols{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:start}
+.card{background:#fff;border-radius:12px;margin-bottom:14px}
+.card>.tw:last-child{border-radius:0 0 12px 12px}
+.ch{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line2);font-weight:800;font-size:15px}
+.ch .sp{flex:1}
+.ch small{font-size:12px;color:var(--mute);font-weight:500}
+.cb{padding:14px 16px}
+.grp .it{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 9px;border-radius:8px;margin:4px 7px;font-size:12px;cursor:pointer}
+.grp .ch+.it{margin-top:8px}
+.grp .it:last-child{margin-bottom:8px}
+.grp .it.on{background:#eef0f3}
+.grp .it.off{color:#c4c4cc}
+.grp .h{color:var(--mute);margin-right:4px}
+.cnt{font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;background:#fff;border:1px solid var(--line);flex:none}
+.cnt.full{background:var(--green-bg);border-color:var(--green-bg);color:var(--green)}
+
+.sum{display:grid;grid-template-columns:repeat(6,1fr);padding:14px 4px}
+.sum>div{padding:0 16px;border-right:1px solid var(--line2);display:flex;align-items:flex-end;gap:10px}
+.sum>div:last-child{border:0}
+.sum p{margin:0}
+.sum small{display:block;color:var(--sub);font-size:11.5px}
+.sum b{font-size:20px}
+.chipb{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:#fff}
+
+.search{display:flex;gap:8px}
+.sel,.inp{height:40px;border:1px solid var(--line);border-radius:8px;background:var(--fill);display:flex;align-items:center;padding:0 12px;color:var(--mute);font-size:12.5px}
+.sel{width:200px;justify-content:space-between;color:var(--ink)}
+.inp{width:300px}
+.btn{height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 12px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.tall{height:40px}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.gray{background:#e4e6ea;border-color:#e4e6ea}
+.btn.red{border-color:#fca5a5;color:var(--red)}
+.btn.redf{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ink{border-color:var(--ink)}
+.btn:disabled{opacity:.45}
+.btn.dark:disabled{opacity:1;background:#e4e6ea;border-color:#e4e6ea;color:#a1a1aa}
+.btn.pri:disabled{opacity:1;background:#ffd6e4;border-color:#ffd6e4}
+.btn.sm{height:28px;padding:0 9px;font-size:11.5px;border-radius:6px}
+
+.tbar{display:flex;align-items:center;gap:6px;padding:10px 14px;flex-wrap:wrap}
+.tbar .sp{flex:1}
+.meta{font-size:11.5px;color:var(--sub)}
+.tw{overflow:auto;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+th{font-size:11.5px;color:var(--sub);font-weight:700;text-align:center;padding:10px 10px;background:#fafafa;border-bottom:1px solid var(--line);border-right:1px solid var(--line2);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);white-space:nowrap;text-align:center;background:#fff}
+td.l{text-align:left}
+th:last-child,td:last-child{border-right:0}
+th.sort{color:var(--blue)}
+th .ind{border:0;background:none;color:var(--blue);padding:0 2px;font-size:10px}
+.stk{position:sticky;right:0;z-index:1;box-shadow:-1px 0 0 var(--line)}
+tr.subr td{background:#fafafa;color:var(--sub)}
+tr.dim td{color:#c4c4cc}
+tr.drag td{background:#fff7fa}
+.exp{border:0;background:none;color:var(--mute);font-size:10px;padding:2px;width:18px}
+.chip{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;background:#f4f4f5;color:#9a9aa3;border:1px solid var(--line)}
+.chip.w{background:var(--pink-bg);color:var(--pink);border-color:var(--pink-line)}
+.sbadge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px}
+.sb0{background:#e0edff;color:#2563eb}.sb1{background:#e8f0ff;color:#4f46e5}.sb2{background:#dcfce7;color:#15803d}
+.msg{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px}
+.msg.k{background:#fef3c7;color:#92400e}.msg.l{background:#dcfce7;color:#15803d}.msg.w{background:#d1fae5;color:#047857}
+.cc{display:inline-block;font-size:10px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:6px;color:var(--sub)}
+.tie{font-size:10px;color:#a16207;background:#fef9c3;border-radius:4px;padding:1px 5px;margin-left:4px}
+.ship{font-size:11px;color:#0369a1;background:#e0f2fe;border-radius:4px;padding:2px 6px}
+.raw{display:block;color:var(--mute);font-size:10.5px}
+.ban{border:0;background:none;color:#71717a;padding:2px;display:inline-grid}
+.ban.on{color:var(--red)}
+.hd{color:#71717a;cursor:grab;user-select:none;font-size:14px}
+.hd.lock{color:#d4d4d8;cursor:default}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.pager span{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:6px 14px}
+.pager b{width:30px;height:30px;border-radius:50%;background:#eef0f3;display:grid;place-items:center;font-size:12px}
+
+.opt{display:grid;grid-template-columns:104px 1fr}
+.opt>div{padding:9px 12px;border-bottom:1px solid var(--line2)}
+.opt>div:nth-last-child(-n+2){border-bottom:0}
+.opt .k{background:#fafafa;font-weight:600;font-size:12px;display:flex;align-items:center;border-right:1px solid var(--line2)}
+.dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-left:4px;vertical-align:middle}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lang div{display:flex;gap:6px;align-items:center}
+.lang b{font-size:10.5px;border:1px solid var(--line);border-radius:6px;width:58px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.lang>div>span,.qv{flex:1;height:30px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:12px;background:#fafafa}
+.qv{justify-content:space-between}
+.qbar{display:flex;gap:4px;align-items:center}
+.q{min-width:32px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff;font-weight:700;font-size:12px}
+.q.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.q:disabled{color:#d4d4d8}
+.ni{width:80px;height:30px;border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:12px;background:#fafafa}
+.ni:disabled{color:#d4d4d8}
+
+.dd{position:relative;display:inline-block}
+.ddb{height:30px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 10px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ddb:disabled{color:#d4d4d8;background:#fafafa}
+.menu{position:absolute;top:calc(100% + 4px);left:0;z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:100%}
+.menu.r{left:auto;right:0}
+.menu button{display:flex;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px;white-space:nowrap;font-size:12.5px;align-items:center;gap:8px}
+.menu button:hover{background:#f4f4f5}
+.menu .lb{font-size:11.5px;color:#64748b;font-weight:700;padding:8px 10px 4px}
+.menu hr{border:0;border-top:1px solid var(--line2);margin:6px 4px}
+.menu label{display:flex;gap:8px;align-items:center;padding:7px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.menu input[type=radio]{accent-color:var(--pink);margin:0;width:16px;height:16px}
+.menu .full{width:100%;justify-content:center;margin-top:6px;height:38px}
+.menu .del{margin-left:auto;color:var(--mute)}
+
+.ltabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.ltabs button{border:0;background:none;padding:8px 6px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;font-size:13px}
+.ltabs button.on{color:var(--ink);border-color:var(--ink);font-weight:800}
+.tool{display:flex;gap:16px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:#f7f7f8;font-size:12px;font-weight:600;color:#3f3f46}
+.tool span{display:flex;gap:5px;align-items:center}
+.tool .pk{width:11px;height:11px;border-radius:50%;background:var(--pink)}
+.tool button{border:0;background:none;font-weight:700;display:flex;gap:5px;align-items:center;margin-left:auto;padding:0;font-size:12px}
+.editor{border:1px solid var(--line);border-radius:0 0 8px 8px;padding:14px 18px;min-height:120px;white-space:pre-wrap;line-height:1.75;background:#fafafa;outline:0;font-size:12.5px}
+.editor:focus{border-color:#a1a1aa}
+.ftitle{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--fill);margin:6px 0 12px;font-size:13px}
+.lbl{font-weight:700;font-size:12.5px}
+.foot{display:flex;gap:8px;align-items:center;padding:12px 16px}
+.foot .sp{flex:1}
+.di{height:40px;width:150px;border:1px solid var(--line);border-radius:8px;background:var(--fill);display:flex;align-items:center;padding:0 12px;font-size:12.5px}
+.warn{font-size:11.5px;color:#b45309;background:#fffbeb;padding:8px 14px;border-top:1px solid var(--line2)}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:grid;place-items:center;padding:20px}
+.mdl{background:#fff;border-radius:14px;width:min(820px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden}
+.mdl.s{width:min(400px,100%)}
+.mh{display:flex;align-items:center;justify-content:center;position:relative;padding:14px 16px;font-weight:800;font-size:14px;min-height:46px}
+.mh .x,.mh .bk{position:absolute;top:10px;border:0;background:none;padding:4px;display:grid}
+.mh .x{right:12px}.mh .bk{left:12px}
+.mb{padding:4px 18px 14px;overflow:auto}
+.mb h3{font-size:16px;margin:4px 0 8px}
+.mb p.d{color:var(--sub);font-size:12px;margin:0 0 14px}
+.mf{display:flex;gap:10px;padding:14px 18px}
+.mf .btn{flex:1;height:44px;font-size:13.5px;justify-content:center}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.cg label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pv{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 auto;padding:0 0 20px;transition:width .2s}
+.pv .img{height:150px;background:linear-gradient(135deg,#ffd6e5,#d9ecff);display:grid;place-items:center;color:#71717a;font-weight:700;border-radius:10px 10px 0 0}
+.pv .msgt{padding:16px 20px;white-space:pre-wrap;font-size:12.5px;line-height:1.75;border-bottom:1px solid var(--line2)}
+.pv h4{margin:16px 20px 6px;font-size:13px}
+.pv ol{margin:0 20px;padding-left:22px;columns:3;font-weight:600;font-size:12.5px;line-height:1.9}
+.tpl{display:grid;grid-template-columns:210px 1fr;height:400px;border-top:1px solid var(--line2)}
+.tpl .ls{overflow:auto;border-right:1px solid var(--line2);padding:6px}
+.tpl .ls button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:8px;font-size:12px;line-height:1.5}
+.tpl .ls button.on{background:#eef0f3;font-weight:700}
+.tpl .pvw{overflow:auto;padding:14px 18px;white-space:pre-wrap;font-size:12px;line-height:1.7}
+
+.guide{position:fixed;left:68px;bottom:12px;width:320px;z-index:60;background:#18181b;color:#fff;border-radius:14px;padding:15px 15px 13px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.guide .gs{font-size:11px;font-weight:800;color:#fda4c4}
+.guide b{display:block;font-size:14px;margin:3px 0 6px}
+.guide p{margin:0;font-size:12px;color:#d4d4d8;line-height:1.6}
+.guide .gn{display:flex;gap:6px;margin-top:11px}
+.guide .gn button{border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700}
+.guide .gn button.pri{background:#fff;color:#18181b;border-color:#fff}
+.guide .gn button:disabled{opacity:.35}
+.guide .gn .sp{flex:1}
+.guide .dots{display:flex;gap:4px;margin-top:10px}
+.guide .dots i{height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,.18)}
+.guide .dots i.on{background:#fda4c4}
+.guide.hidden{display:none}
+.reopen{position:fixed;left:68px;bottom:12px;z-index:60;border:0;background:#18181b;color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;display:none}
+.reopen.on{display:block}
+.pulse{outline:3px solid #facc15!important;outline-offset:2px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{outline-color:rgba(250,204,21,.25)}}
+@media (prefers-reduced-motion:reduce){.pulse,.spin{animation:none}}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#2b2d31;color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:70;display:flex;gap:8px;align-items:center}
+.toast::before{content:'✓';width:16px;height:16px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-size:10px;font-weight:800}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></symbol>
+ <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.2-3.4A8 8 0 0 1 4 12z"/><path d="M9 11h6M9 14h4"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></symbol>
+ <symbol id="i-img" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 16l-5-5-8 8"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+ <symbol id="i-erase" viewBox="0 0 24 24"><path d="M8 5h12v14H8l-5-7z"/><path d="M11 9l6 6M17 9l-6 6"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+ <symbol id="i-merge" viewBox="0 0 24 24"><path d="M4 7h6l4 5-4 5H4M14 12h6M17 9l3 3-3 3"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></symbol>
+ <symbol id="i-caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" fill="currentColor"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol>
+ <symbol id="i-enter" viewBox="0 0 24 24"><path d="M19 5v7a3 3 0 0 1-3 3H6M10 11l-4 4 4 4"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
+</svg>
+
+<div class="shell">
+  <nav class="rail" aria-label="관리 메뉴">
+    <div class="logo"><i><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5z"/></svg></i>›</div>
+    <div class="acct">···</div>
+    <div class="m" title="상품"><svg class="i"><use href="#i-copy"/></svg></div>
+    <div class="m" title="주문/배송"><svg class="i"><use href="#i-truck"/></svg></div>
+    <div class="m on" title="이벤트/공지"><svg class="i"><use href="#i-bell"/></svg></div>
+    <div class="m" title="고객"><svg class="i"><use href="#i-head"/></svg></div>
+    <div class="m" title="아티스트"><svg class="i"><use href="#i-music"/></svg></div>
+    <div class="m" title="설정"><svg class="i"><use href="#i-gear"/></svg></div>
+    <div class="m" title="문의"><svg class="i"><use href="#i-chat"/></svg></div>
+    <div class="m" title="포토카드"><svg class="i"><use href="#i-card"/></svg></div>
+    <div class="m" title="글로벌"><svg class="i"><use href="#i-globe"/></svg></div>
+  </nav>
+  <div class="main">
+    <div class="top">
+      <div class="tr"><button class="back" aria-label="목록으로"><svg class="i" style="width:22px;height:22px"><use href="#i-back"/></svg></button><h1>팬사인회 응모 이벤트</h1><span class="sp"></span><span id="hact" style="display:flex;gap:8px"></span></div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="content" id="view"></div>
+  </div>
+</div>
+<div id="modal"></div>
+
+<div class="guide" id="guide"><div class="gs" id="gStep"></div><b id="gTitle"></b><p id="gBody"></p><div class="dots" id="gDots"></div><div class="gn"><button id="gHide">닫기</button><span class="sp"></span><button id="gPrev">이전</button><button class="pri" id="gNext">다음</button></div></div>
+<button class="reopen" id="reopen">가이드 보기</button>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- 데이터 (전부 가상) ----------
+const GROUPS={
+ a:{ko:'하루 대면 팬사인회',en:'HARU Fansign Event',zhs:'HARU 面对面签售会',zht:'HARU 面對面簽售會',ja:'HARU 対面サイン会',q:3,rw:'For. 하루 팬사인회 이벤트'},
+ b:{ko:'유나 대면 팬사인회',en:'YUNA Fansign Event',zhs:'YUNA 面对面签售会',zht:'YUNA 面對面簽售會',ja:'YUNA 対面サイン会',q:2,rw:'For. 유나 팬사인회 이벤트'}
+};
+const SPECIAL=['SPECIAL EVENT','관람','1:1 폴라 촬영'];
+const RAW=[
+ ['a','김하늘','하늘별','2001-03-14','KR','010-1234-5678','haneul@example.com','카카오톡','haneul_s','한국어',10,180000,'11-28 10:00:47'],
+ ['a','김 하늘','하늘별','2001-03-14','KR','０１０ー１２３４ー５６７８','haneul.k@example.com','카카오톡','haneul_s','한국어',4,72000,'11-28 10:12:03'],
+ ['a','luna park','lunaa','1999-07-02','US','+1 213 555 0101','luna@example.com','라인','luna.p','영어',14,266000,'11-28 10:05:30'],
+ ['a','이별빛','별빛','2000-12-01','KR','+82 10 2222 3333','byeol@example.com','카카오톡','byeolbit','한국어',6,108000,'11-28 10:02:11'],
+ ['a',' 이별빛 ','별빛','2000-12-01','KR','01022223333','byeol@example.com','카카오톡','byeolbit','한국어',8,144000,'11-28 10:20:40'],
+ ['a','정민지','minji','1998-05-20','KR','010-7777-8888','minji@example.com','라인','minji98','한국어',9,162000,'11-28 10:03:15'],
+ ['a','SATO YUKI','yukii','2002-09-09','JP','090-4646-1010','yuki@example.com','라인','yuki_s','일본어',9,158000,'11-28 10:01:09'],
+ ['a','최다온','daon','2003-01-30','KR','010-3030-4040','daon@example.com','카카오톡','daon03','한국어',5,90000,'11-28 10:30:00'],
+ ['b','한여름','summer','1997-08-15','KR','010-9090-1212','summer@example.com','카카오톡','yeoreum','한국어',3,54000,'11-28 10:40:10'],
+ ['b','한여름','summer','1997-08-15','KR','010 9090 1212','summer@example.com','카카오톡','yeoreum','한국어',2,36000,'11-28 11:02:00'],
+ ['b','윤가을','autumn','1996-10-10','KR','010-2468-1357','gaeul@example.com','카카오톡','gaeul_y','한국어',4,72000,'11-28 10:15:00'],
+ ['b','Chen Mei','meimei','2000-04-04','CN','+86 138 0013 8000','mei@example.com','위챗','chenmei','중국어',6,120000,'11-28 10:09:00']
+];
+const CC={KR:'82',US:'1',JP:'81',CN:'86'};
+const FMT={KR:/^(\d{2})(\d{3,4})(\d{4})$/,US:/^(\d{3})(\d{3})(\d{4})$/,JP:/^(\d{2})(\d{4})(\d{4})$/,CN:/^(\d{3})(\d{4})(\d{4})$/};
+const fw=s=>s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ').replace(/[ー－]/g,'-');
+function normPhone(cc,raw){let d=fw(raw).replace(/\D/g,'');const c=CC[cc];if(raw.trim().startsWith('+')&&d.startsWith(c))d=d.slice(c.length);if(d.startsWith('0'))d=d.slice(1);
+  return {key:c+d,disp:'+'+c+'-'+d.replace(FMT[cc],'$1-$2-$3')}}
+function normName(n){n=fw(n).trim().replace(/\s+/g,' ');return /[가-힣]/.test(n)?n.replace(/\s/g,''):n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+const ORDERS=RAW.map((r,i)=>{const [g,name,nick,birth,cc,phone,email,msg,mid,lang,qty,amt,t]=r;const ph=normPhone(cc,phone),nm=normName(name);
+  const cjk=/[가-힣]/.test(nm),fam=cjk?nm[0]:nm.split(' ')[0],giv=cjk?nm.slice(1):nm.split(' ').slice(1).join(' ');
+  const no='C26'+t.replace(/\D/g,'').slice(0,8)+String(i+1).padStart(2,'0')+'S1';
+  return {i,g,rawName:name,rawPhone:phone,name:nm,fam,giv,nick,birth,cc,ph:ph.disp,phk:ph.key,email:email.toLowerCase(),msg,mid,lang,qty,amt,t:'2026-'+t,no,oms:'E-AG'+String.fromCharCode(65+i)+'K'+(i%3+1)}});
+const won=n=>'₩'+n.toLocaleString('ko-KR');
+const mask=s=>{const a=[...s.replace(/\s/g,'')];if(a.length<=2)return a[0]+'*';if(a.length===3)return a[0]+'*'+a[2];return a[0]+a[1]+'*'.repeat(a.length-3)+a[a.length-1]};
+const ic=(id,c='')=>`<svg class="i ${c}"><use href="#i-${id}"/></svg>`;
+const msgChip=m=>`<span class="msg ${{'카카오톡':'k','라인':'l','위챗':'w'}[m]||''}">${m}</span>`;
+const phone=o=>`<span class="cc">${o.cc}</span>${o.ph}`;
+const FIELDS=[['name','응모자 이름',o=>o.name],['msg','메신저 종류',o=>o.msg],['birth','생년월일',o=>o.birth],['mid','메신저 아이디',o=>o.mid],['phone','전화번호',o=>o.phk],['email','이메일',o=>o.email]];
+const LANG5=[['ko','한국어',1],['en','영어',1],['zhs','중국어(간체)'],['zht','중국어(번체)'],['ja','일본어']];
+const LANG4=[['ko','한국어',1],['en','영어',1],['zh','중국어'],['ja','일본어']];
+
+// ---------- 상태 ----------
+const fresh=()=>({tab:'sales',menu:null,modal:null,merges:[],open:new Set(),mFields:new Set(['name','birth','phone']),mSel:new Set(),mLoading:false,
+ g:'a',chk:new Set(),cond:null,topn:'',r1:'',r2:'',type:null,stype:null,win:new Set(),sp:{},ex:new Set(),confirmed:false,
+ ag:'a',off:new Set(),alang:'ko',by:'nick',saved:{a:{rule:null,dir:1,manual:null},b:{rule:null,dir:1,manual:null}},view:null,ordTmp:null,
+ achk:new Set(),deduct:new Set(),announced:null,pvMobile:false,dl:false,pendingAnn:null,
+ mlang:'ko',mail:{ko:{t:'',b:''},en:{t:'',b:''},zhs:{t:'',b:''},zht:{t:'',b:''},ja:{t:'',b:''}},tplPick:0,grp:null,grpTmp:new Set(),sent:false,sentN:0});
+let S=fresh();
+
+function units(g){
+  const inM=new Set(S.merges.flat());
+  const us=S.merges.map(m=>m.map(n=>ORDERS.find(o=>o.no===n))).filter(os=>!g||os[0].g===g).map(os=>{
+    const p=os.slice().sort((a,b)=>b.qty-a.qty||a.t.localeCompare(b.t))[0];
+    return {key:p.no,p,orders:os,qty:os.reduce((s,o)=>s+o.qty,0),amt:os.reduce((s,o)=>s+o.amt,0),t:os.map(o=>o.t).sort()[0]}});
+  ORDERS.filter(o=>!inM.has(o.no)&&(!g||o.g===g)).forEach(o=>us.push({key:o.no,p:o,orders:[o],qty:o.qty,amt:o.amt,t:o.t}));
+  return us;
+}
+const rank=l=>l.slice().sort((a,b)=>b.qty-a.qty||b.amt-a.amt||a.t.localeCompare(b.t));
+const winOf=g=>rank(units(g)).filter(u=>S.win.has(u.key));
+function dupGroups(){
+  const inM=new Set(S.merges.flat()),m=new Map(),fs=FIELDS.filter(f=>S.mFields.has(f[0]));
+  ORDERS.filter(o=>!inM.has(o.no)).forEach(o=>{const k=o.g+'|'+fs.map(f=>f[2](o)).join('|');if(!m.has(k))m.set(k,[]);m.get(k).push(o)});
+  return [...m.values()].filter(a=>a.length>1).map(a=>a.sort((x,y)=>y.qty-x.qty||x.t.localeCompare(y.t)));
+}
+// 발표 정렬: 저장된 정렬(saved) 위에 화면 정렬(view)이 있으면 그것을 쓴다
+const RULES={nick:['스타메이커명 순',u=>u.p.nick,'nick'],name:['응모자명 순',u=>u.p.name,'name'],no:['주문 번호 순',u=>u.p.no,'no'],qty:['응모권 수량 순',u=>-u.qty,'qty'],email:['이메일 주소 순',u=>u.p.email,null],msg:['메신저명 순',u=>u.p.msg,null],random:['랜덤 정렬',u=>(u.p.i*7919)%13,null]};
+const curSort=g=>(S.view&&S.view.g===g)?S.view:S.saved[g];
+const dirty=g=>!!(S.view&&S.view.g===g);
+function orderedWinners(g){
+  const st=curSort(g);let w=winOf(g);
+  if(st.manual){const pos=k=>{const i=st.manual.indexOf(k);return i<0?999:i};return w.slice().sort((a,b)=>pos(a.key)-pos(b.key))}
+  if(st.rule){const f=RULES[st.rule][1];w=w.slice().sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='number'?x-y:String(x).localeCompare(String(y),'ko'))*st.dir})}
+  return w;
+}
+const sortLabel=g=>{const st=curSort(g);return st.manual?'당첨자 순서: 직접 정렬':st.rule?'당첨자 순서: '+RULES[st.rule][0].replace(' 순',''):'당첨자 순서'};
+
+// ---------- 가이드 ----------
+const G=[
+ {tab:'sales',title:'판매가 끝난 이벤트의 당첨자를 발표해 봅니다',body:'다섯 개 탭에서 합산부터 메일까지 진행합니다. 이름·주문번호는 모두 가상이고, 아무것도 저장하거나 발송하지 않습니다.',target:()=>null,done:()=>true},
+ {tab:'orders',title:'같은 팬의 주문을 합칩니다',body:'김하늘은 두 번째 주문에 전각 숫자로, 이별빛은 국가번호를 붙여 전화번호를 적었습니다. 응모할 때 정규화해 저장했기 때문에 기준 항목만 고르면 같은 사람으로 찾아집니다. ‘중복응모 합산하기’ → ‘응모자 검색’ → 모두 선택 → ‘중복응모 합산하기’.',
+  target:()=>S.modal==='m1'?'#mSearch':S.modal==='m2'?(S.mSel.size?'#mDo':'#mAll'):'#merge',done:()=>S.merges.length>0&&!S.modal},
+ {tab:'select',title:'하나의 기준으로 뽑습니다',body:'목록은 응모권 합계 → 구매 금액 → 구매 시각 순입니다. 노란 표시는 동률을 가른 기준입니다. (조건)에서 ‘상위’, 직접입력에 3, (선택)에서 ‘당첨자’를 고른 뒤 ‘선정하기’를 누르세요.',
+  target:()=>!S.cond?'#condBtn':!S.chk.size?'#topn':!S.type?'#typeBtn':'#pick',done:()=>winOf('a').length>=GROUPS.a.q},
+ {tab:'select',title:'소속사 검수 결과를 반영합니다',body:'소속사가 한 명을 빼 달라고 했다고 해 봅시다. 맨 오른쪽 ‘설정’ 열의 ⊘로 당첨자 한 명을 제외하면 당첨이 풀립니다. 같은 방법으로 상위 3명을 다시 선정해 빈자리를 채우고, 상단의 ‘당첨자 발표’로 확정합니다.',
+  target:()=>!S.ex.size?'tr.win .stk .ban':winOf('a').length>=GROUPS.a.q?'#confirmCta':!S.cond?'#condBtn':!S.chk.size?'#topn':!S.type?'#typeBtn':'#pick',done:()=>S.confirmed},
+ {tab:'announce',title:'발표 순서를 정하고 발표합니다',body:'‘당첨자 순서’에서 정렬을 고르거나 ≡로 행을 끌어 옮기면 ‘정렬 저장’이 켜집니다. ‘미리보기’로 이름 가운데가 가려진 명단을 확인하고, 전체 선택 후 ‘차감적용’, 마지막으로 ‘당첨자 발표’를 누르세요.',
+  target:()=>S.modal==='save'?'#saveOk':S.modal?null:!S.deduct.size?(S.achk.size?'#deduct':'#achkAll'):'#annBtn',done:()=>!!S.announced},
+ {tab:'mail',title:'5개 언어 안내 메일을 보냅니다',body:'‘템플릿’에서 지난 안내 메일을 불러오면 언어별 제목과 본문이 함께 채워집니다. 언어 탭을 바꿔 확인하고, ‘메일 발송 그룹’을 고른 뒤 ‘메일 발송’을 누르세요.',
+  target:()=>S.modal==='tpl'?'#tplUse':S.modal==='grp'?(S.grpTmp.size?'#grpOk':'#gAll'):!S.mail.ko.t?'#tplBtn':!S.grp?'#grpBtn':'#send',done:()=>S.sent},
+ {tab:'mail',title:'끝났습니다',body:'파일을 한 번도 내려받거나 다시 올리지 않고 발표와 안내까지 마쳤습니다. 받는 사람별 성공·실패는 ‘메일 발송 내역’에서 봅니다. ‘처음부터’로 다시 해 볼 수 있습니다.',target:()=>null,done:()=>true}
+];
+let gi=0,gHidden=false;
+function renderGuide(){
+  const g=G[gi];
+  $('gStep').textContent=gi===0?'가이드':gi===G.length-1?'완료':`${gi} / ${G.length-2} 단계`;
+  $('gTitle').textContent=g.title;$('gBody').textContent=g.body;
+  $('gDots').innerHTML=G.slice(1,-1).map((_,k)=>`<i class="${k<gi?'on':''}"></i>`).join('');
+  $('gPrev').disabled=gi===0;
+  $('gNext').textContent=gi===G.length-1?'처음부터':gi===0?'시작':'다음';
+  $('gNext').disabled=gi>0&&gi<G.length-1&&!g.done();
+  $('guide').classList.toggle('hidden',gHidden);$('reopen').classList.toggle('on',gHidden);
+  document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));
+  const sel=g.target();
+  if(!gHidden&&sel&&!g.done()&&S.tab===g.tab){const t=document.querySelector(sel);if(t)t.classList.add('pulse');}
+}
+function advance(){const g=G[gi];if(gi>0&&gi<G.length-1&&g.done()){gi++;if(!gHidden&&S.tab!==G[gi].tab){S.tab=G[gi].tab;S.menu=null}}}
+
+// ---------- 공통 ----------
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2000)}
+const TABS=[['sales','판매량'],['orders','주문내역'],['select','당첨자 선정'],['announce','당첨자 발표'],['mail','메일 알림']];
+const DLCOLS=['순번','응모자명(성, 이름)','스타메이커명','응모자 국가','응모자 언어','응모자 생년월일','국가번호','휴대 전화 번호','응모권 수량'];
+const HEAD={
+ sales:()=>`<button class="hb" data-demo>${ic('down')}판매량 정보</button><button class="hb pri" data-go="orders">주문내역 확인 ${ic('arrow')}</button>`,
+ orders:()=>`<button class="hb" data-demo>${ic('down')}주문내역</button><button class="hb pri" data-go="select">당첨자 선정 ${ic('arrow')}</button>`,
+ select:()=>`<button class="hb" data-demo>${ic('down')}당첨자 초안</button><button class="hb pri" id="confirmCta">당첨자 발표 ${ic('arrow')}</button>`,
+ announce:()=>`<span class="dd"><button class="hb" data-menu="dl">다운로드 ${ic('caret','s')}</button>${S.menu==='dl'?`<div class="menu r" style="width:240px">${S.dl?`${DLCOLS.map(c=>`<label><input type="checkbox" checked>${c}</label>`).join('')}<button class="btn dark full" data-demo>다운로드</button>`:`<button data-dlsub>당첨자 내역 <span style="margin-left:auto">›</span></button><button data-demo>홍보글 내역 다운로드</button><button data-demo>미응모자 내역 다운로드</button>`}</div>`:''}</span><button class="hb pri" data-go="mail">메일 알림 ${ic('arrow')}</button>`,
+ mail:()=>`<button class="hb" id="histBtn">${ic('doc')}메일 발송 내역</button>`
+};
+function render(){
+  const a=document.activeElement,aid=a&&a.id,ss=a&&a.tagName==='INPUT'&&a.type==='text'?a.selectionStart:null;
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${l}</button>`).join('');
+  $('hact').innerHTML=HEAD[S.tab]();
+  $('view').innerHTML=VIEW[S.tab]();
+  $('modal').innerHTML=S.modal?MODAL[S.modal]():'';
+  if(aid&&ss!==null){const n=$(aid);if(n&&n.tagName==='INPUT'&&!n.disabled){n.focus();try{n.setSelectionRange(ss,ss)}catch(e){}}}
+  bindDrag();
+  renderGuide();
+}
+function act(fn){fn();advance();render()}
+const groupPanel=mode=>{
+  const ks=Object.keys(GROUPS);
+  if(mode==='orders')return `<div class="card grp"><div class="ch">옵션(리워드)</div><div class="it on">전체 (${units().length})</div>${ks.map(k=>`<div class="it">${GROUPS[k].ko} (${units(k).length})</div>`).join('')}</div>`;
+  if(mode==='select')return `<div class="card grp"><div class="ch">옵션(리워드)</div>${ks.map(k=>{const n=winOf(k).length;return `<div class="it ${S.g===k?'on':''}" data-g="${k}">${GROUPS[k].ko}<span class="cnt ${n>=GROUPS[k].q?'full':''}">${n}/${GROUPS[k].q}</span></div>`}).join('')}</div>`;
+  return `<div class="card grp"><div class="ch">당첨자 그룹</div>${ks.map(k=>`<div class="it ${S.ag===k?'on':''} ${S.off.has(k)?'off':''}" data-ag="${k}"><span><span class="h">☰</span>${S.off.has(k)?'(미사용) ':''}${GROUPS[k].ko} (${winOf(k).length})</span></div>`).join('')}</div>`;
+};
+const searchCard=()=>`<div class="card"><div class="ch">검색</div><div class="cb search"><div class="sel">응모자명 ${ic('caret','s')}</div><div class="inp">검색어를 입력해주세요</div><button class="btn tall" data-demo2>${ic('search')}조회하기</button><button class="btn tall">검색 초기화</button></div></div>`;
+const pager=()=>`<div class="pager"><span>← Previous</span><span>20 / page ▾</span><b>1</b><span>Next →</span></div>`;
+
+const VIEW={
+ sales(){
+  const q=ORDERS.reduce((s,o)=>s+o.qty,0),a=ORDERS.reduce((s,o)=>s+o.amt,0),buyers=new Set(ORDERS.map(o=>o.name+o.phk)).size;
+  const rows=ORDERS.slice().sort((x,y)=>y.t.localeCompare(x.t)).map((o,i)=>`<tr><td>${i+1}</td><td>${o.no}</td><td>${o.oms}</td><td>${o.t.slice(0,16)}</td><td>주문완료</td><td>${o.name}</td><td>${phone(o)}</td><td>${GROUPS[o.g].rw}</td><td>${o.qty}</td><td>응모</td><td>${o.nick}</td><td>${o.lang}</td></tr>`).join('');
+  return `<div class="card"><div class="ch">판매량 요약 <small>2026-12-01 10:57 업데이트 ${ic('refresh','s')}</small><span class="sp"></span><span class="chipb">응모 정보: 전체</span><span class="chipb">응모 옵션: 전체</span><span class="chipb">응모자 국가: 전체</span></div>
+  <div class="sum"><div><p><small>주문 건수</small><b>${ORDERS.length}</b></p><button class="btn" data-demo2>통계 ${ic('chart','s')}</button></div><div><p><small>구매자수</small><b>${buyers}</b></p></div><div><p><small>판매량</small><b>${q}</b></p></div><div><p><small>응모</small><b>${q}</b></p></div><div><p><small>미응모</small><b>0</b></p></div><div><p><small>전체매출</small><b>${won(a)}</b></p></div></div></div>
+  ${searchCard()}
+  <div class="card"><div class="ch">판매 목록 (${ORDERS.length})</div><div class="tw"><table><tr><th>순서</th><th>주문번호</th><th>OMS/WMS 주문번호</th><th>주문일시</th><th>주문상태</th><th>주문자명</th><th>주문자 전화번호</th><th>응모한 리워드</th><th>응모권 수량</th><th>응모 여부</th><th>스타메이커명</th><th>언어</th></tr>${rows}</table></div>${pager()}</div>`;
+ },
+ orders(){
+  const list=rank(units());let rows='';
+  const cells=(o,qtyAll)=>`<td>주문완료</td><td>${o.qty}</td><td>${qtyAll}</td><td>${o.no}</td><td>${o.oms}</td><td>${GROUPS[o.g].rw}</td><td>${o.nick}</td><td>${o.name}</td><td>${o.birth}</td><td class="l">${o.email}</td><td class="l">${phone(o)}</td><td>${o.lang}</td><td>${msgChip(o.msg)}</td><td>${o.mid}</td>`;
+  list.forEach((u,i)=>{const o=u.p,multi=u.orders.length>1,op=S.open.has(u.key);
+    rows+=`<tr><td style="width:24px">${multi?`<button class="exp" data-open="${u.key}" aria-label="합산된 주문 보기">${op?'▼':'▶'}</button>`:''}</td><td><input type="checkbox" data-mchk="${u.key}" ${S.chk.has(u.key)?'checked':''}></td><td>${i+1}</td>${cells(o,u.qty)}</tr>`;
+    if(multi&&op)u.orders.filter(x=>x!==o).forEach(x=>rows+=`<tr class="subr"><td></td><td></td><td></td>${cells(x,'-')}</tr>`);});
+  const canSplit=[...S.chk].some(k=>S.merges.some(m=>m.includes(k)));
+  return `<div class="cols">${groupPanel('orders')}<div>${searchCard()}
+  <div class="card"><div class="ch">전체 주문자 정보 (${list.length})</div>
+  <div class="tbar"><span class="meta">구매자수: ${new Set(ORDERS.map(o=>o.name+o.phk)).size} &nbsp; 판매량: ${ORDERS.reduce((s,o)=>s+o.qty,0)} &nbsp; 응모: ${ORDERS.reduce((s,o)=>s+o.qty,0)}</span><span class="sp"></span>
+  <button class="btn sm" id="unmerge" ${canSplit?'':'disabled'}>합산 분리</button><button class="btn sm dark" id="merge">${ic('merge','s')}중복응모 합산하기</button></div>
+  <div class="tw"><table><tr><th></th><th></th><th>순번</th><th>주문상태</th><th>응모권 수량</th><th class="sort">응모권 합계 ▲</th><th>주문번호</th><th>OMS/WMS 주문번호</th><th>응모한 리워드</th><th>스타메이커명</th><th>응모자명(성/이름)</th><th>생년월일</th><th>이메일</th><th>국가/전화번호</th><th>언어</th><th>메신저</th><th>아이디</th></tr>${rows}</table></div>${pager()}</div></div></div>`;
+ },
+ select(){
+  const g=S.g,G0=GROUPS[g],list=rank(units(g));
+  const tie=i=>{const a=list[i],b=list[i-1];if(!b||a.qty!==b.qty)return'';return a.amt!==b.amt?'<span class="tie">동률→금액</span>':'<span class="tie">동률→시각</span>'};
+  const rows=list.map((u,i)=>{const o=u.p,w=S.win.has(u.key),x=S.ex.has(u.key),sp=S.sp[u.key];
+    return `<tr class="${w?'win':''} ${x?'dim':''}"><td><input type="checkbox" data-chk="${u.key}" ${S.chk.has(u.key)?'checked':''} ${x?'disabled':''}></td><td>${i+1}</td><td><span class="chip ${w?'w':''}">${x?'당첨제외':w?'당첨':'미당첨'}</span></td><td>${sp!=null?`<span class="sbadge sb${sp}">${SPECIAL[sp]}</span>`:''}</td><td>${o.qty}</td><td>${u.qty}${tie(i)}</td><td>${o.no}</td><td>${o.oms}</td><td>${G0.rw}</td><td>${o.nick}</td><td>${o.name}</td><td>${o.birth}</td><td class="l">${o.email}</td><td class="l">${phone(o)}</td><td>${o.lang}</td><td>${msgChip(o.msg)}</td><td>${o.mid}</td><td class="stk"><button class="ban ${x?'on':''}" data-ex="${u.key}" aria-label="${x?'제외 해제':'당첨에서 제외'}" title="${x?'제외 해제':'당첨에서 제외'}">${ic('ban')}</button></td></tr>`}).join('');
+  const condL={top:'상위',rand:'무작위',range:'범위 설정',pick:'선택'}[S.cond]||'(조건)';
+  const nInput=S.cond==='range'?`<input type="text" class="ni" id="r1" value="${S.r1}" placeholder="부터"> ~ <input type="text" class="ni" id="r2" value="${S.r2}" placeholder="까지">`:S.cond==='pick'?`<input type="text" class="ni" value="${S.chk.size||''}" placeholder="0" disabled>`:`<input type="text" class="ni" id="topn" value="${S.topn}" placeholder="직접입력" inputmode="numeric" ${S.cond==='top'||S.cond==='rand'?'':'disabled'}>`;
+  const chips=S.cond==='range'||S.cond==='pick'?'':[10,30,50,100].map(v=>`<button class="q ${S.topn===String(v)?'on':''}" data-q="${v}" ${S.cond==='top'||S.cond==='rand'?'':'disabled'}>${v}</button>`).join('');
+  const canPick=S.chk.size&&(S.type==='win'||(S.type==='sp'&&S.stype!=null));
+  return `<div class="cols">${groupPanel('select')}<div>
+  <div class="card"><div class="ch">옵션(리워드) 설정</div><div class="opt">
+   <div class="k">옵션(리워드)명</div><div class="lang"><div><b>국문<span class="dot"></span></b><span>${G0.ko}</span></div><div><b>중문(간)</b><span>${G0.zhs}</span></div><div><b>영문<span class="dot"></span></b><span>${G0.en}</span></div><div><b>중문(번)</b><span>${G0.zht}</span></div><div></div><div><b>일문</b><span>${G0.ja}</span></div></div>
+   <div class="k">당첨자 수<span class="dot"></span></div><div style="display:flex;gap:8px;align-items:center"><span class="qv" style="flex:0 0 340px">${G0.q} ${ic('enter','s')}</span><span style="flex:1"></span><button class="btn dark" data-save>저장하기</button></div></div></div>
+  ${searchCard()}
+  <div class="card"><div class="ch">전체 응모자 정보 (${list.length})<span class="sp"></span><button class="btn sm red" id="reset" ${S.win.size||S.ex.size?'':'disabled'}>전체 초기화</button></div>
+  <div class="tbar"><span class="dd"><button class="ddb" id="condBtn" data-menu="cond">${condL} ${ic('caret','s')}</button>${S.menu==='cond'?`<div class="menu" style="width:140px"><button data-cond="top">상위</button><button data-cond="rand">무작위</button><button data-cond="range">범위 설정</button><button data-cond="pick">선택</button></div>`:''}</span>
+   <span class="qbar">${nInput}${chips}<b style="padding:0 4px">명</b></span>
+   <span class="dd"><button class="ddb" id="typeBtn" data-menu="type" ${S.chk.size?'':'disabled'}>${{win:'당첨자',sp:'특별 당첨자'}[S.type]||'(선택)'} ${ic('caret','s')}</button>${S.menu==='type'?`<div class="menu" style="width:120px"><button data-type="win">당첨자</button><button data-type="sp">특별 당첨자</button></div>`:''}</span>
+   <span class="dd"><button class="ddb" id="stypeBtn" data-menu="stype" ${S.type==='sp'?'':'disabled'}>${S.stype!=null?SPECIAL[S.stype]:'(선택)'} ${ic('caret','s')}</button>${S.menu==='stype'?`<div class="menu" style="width:200px">${SPECIAL.map((n,k)=>`<button data-stype="${k}"><span class="sbadge sb${k}">${n}</span><span class="del">${ic('trash','s')}</span></button>`).join('')}<hr><button data-demo2>${ic('pen','s')}특별 당첨 관리</button></div>`:''}</span>
+   <button class="btn dark" id="pick" ${canPick?'':'disabled'}>선정하기</button><span class="sp"></span><span class="meta">정렬: 응모권 합계 → 구매 금액 → 구매 시각</span></div>
+  <div class="tw"><table><tr><th><input type="checkbox" id="chkAll" ${S.chk.size&&S.chk.size===list.filter(u=>!S.ex.has(u.key)).length?'checked':''}></th><th>순번</th><th>당첨여부</th><th>특별당첨</th><th>응모권 수량</th><th class="sort">응모권 합계 ▲</th><th>주문번호</th><th>OMS/WMS 주문번호</th><th>응모한 리워드</th><th>스타메이커명</th><th>응모자명</th><th>생년월일</th><th>이메일</th><th>국가/전화번호</th><th>언어</th><th>메신저</th><th>아이디</th><th class="stk">설정</th></tr>${rows}</table></div>${pager()}</div></div></div>`;
+ },
+ announce(){
+  const g=S.ag,G0=GROUPS[g],w=orderedWinners(g),L=S.alang,st=curSort(g),lock=!!S.announced,dt=dirty(g);
+  const ind=k=>st.rule&&RULES[st.rule][2]===k&&!st.manual?` <button class="ind" data-dir aria-label="정렬 방향 바꾸기">${st.dir>0?'▲':'▼'}</button>`:'';
+  const thc=k=>st.rule&&RULES[st.rule][2]===k&&!st.manual?'sort':'';
+  const rows=w.length?w.map((u,i)=>{const o=u.p,sp=S.sp[u.key];return `<tr data-key="${u.key}" ${lock?'':'draggable="true"'}><td><span class="hd ${lock?'lock':''}" aria-hidden="true">${lock?'═':'≡'}</span></td><td><input type="checkbox" data-achk="${u.key}" ${S.achk.has(u.key)?'checked':''}></td><td>${i+1}</td><td>${o.no}</td><td><span class="chip w">당첨</span></td><td>${sp!=null?`<span class="sbadge sb${sp}">${SPECIAL[sp]}</span>`:''}</td><td>${G0.rw}</td><td>${u.qty}</td><td>${o.name}</td><td>${o.fam}</td><td>${o.giv}</td><td>${o.nick}</td><td class="l">${S.deduct.has(u.key)?'<span class="ship">앨범 1장 제외</span>':'-'}</td></tr>`}).join(''):`<tr><td colspan="13" style="padding:46px;color:var(--mute)">당첨자 선정 탭에서 당첨자를 선정하면 여기에 나옵니다.</td></tr>`;
+  const ac=[...S.achk].filter(k=>w.some(u=>u.key===k)),hasDed=ac.some(k=>S.deduct.has(k));
+  const tmp=S.ordTmp;
+  const annBtns=S.announced==='res'?`<button class="btn tall gray" disabled>당첨자 발표 예정</button><button class="btn tall redf" id="annCancel">당첨자 발표 예약 취소</button>`:S.announced==='now'?`<button class="btn tall gray" disabled>당첨자 발표 완료</button>`:`<button class="btn tall gray" id="annBtn">당첨자 발표</button><span class="di">2026-12-05</span><span class="di" style="width:110px">18:00</span><button class="btn tall dark" id="annRes">예약 발표</button>`;
+  return `<div class="cols">${groupPanel('announce')}<div>
+  <div class="card"><div class="ch">당첨자 발표 안내 문구</div><div class="cb">
+  <div class="ltabs">${LANG4.map(([k,l,r])=>`<button data-al="${k}" class="${L===k?'on':''}">${l}${r?'<span class="dot"></span>':''}</button>`).join('')}</div>
+  ${toolbar(false)}<div class="editor" contenteditable="true" id="annEd">${ANN[L]}</div>
+  <div class="foot" style="padding:14px 0 0"><button class="btn tall" id="pvBtn">${ic('eye')}미리보기</button><span class="sp"></span>${annBtns}</div></div></div>
+  <div class="card"><div class="ch">${S.off.has(g)?'(미사용) ':''}${G0.ko} (${w.length})<span class="sp"></span><button class="btn sm red" id="offBtn">${ic('ban','s')}${S.off.has(g)?'옵션 활성화':'옵션 비활성화'}</button>${dt?'<button class="btn sm ink" id="ordCancel">정렬 변경 취소</button>':''}<button class="btn sm ${dt?'dark':'gray'}" id="ordSave" ${dt?'':'disabled'}>정렬 저장</button></div>
+  <div class="tbar">${lock?'<span class="meta">당첨자 발표가 완료되어 정렬을 변경할 수 없습니다.</span>':`<span class="dd"><button class="ddb" id="ordBtn" data-menu="ord">${sortLabel(g)} ${ic('caret','s')}</button>${S.menu==='ord'?`<div class="menu" style="width:240px"><div class="lb">정렬 대상</div><label><input type="checkbox" checked>일반 당첨</label>${SPECIAL.map(n=>`<label><input type="checkbox">특별 당첨(${n})</label>`).join('')}<hr><div class="lb">정렬 순서</div>${Object.keys(RULES).map(k=>`<label><input type="radio" name="ord" data-ordtmp="${k}" ${tmp===k?'checked':''}>${RULES[k][0]}</label>`).join('')}<button class="btn dark full" id="ordApply" ${tmp?'':'disabled'}>정렬 순서 적용</button></div>`:''}</span>`}
+  <span class="sp"></span>
+  <button class="btn sm" id="deduct" ${ac.length?'':'disabled'}>${ic('truck','s')}차감적용</button><button class="btn sm ink" id="undeduct" ${hasDed?'':'disabled'}>차감해제</button><button class="btn sm" id="resend" ${hasDed?'':'disabled'}>물류 요청사항 재전송</button>
+  <span class="dd"><button class="ddb" data-menu="by">당첨자 발표: ${S.by==='nick'?'스타메이커명':'응모자명'} ${ic('caret','s')}</button>${S.menu==='by'?`<div class="menu r"><button data-by="nick">스타메이커명</button><button data-by="name">응모자명</button></div>`:''}</span></div>
+  ${st.rule==='qty'&&!st.manual?'<div class="warn">응모권 수량 순으로 공개하면 이름이 놓인 자리에서 구매 순위를 짐작할 수 있습니다.</div>':''}
+  <div class="tw"><table><tr><th></th><th><input type="checkbox" id="achkAll" ${w.length&&ac.length===w.length?'checked':''}></th><th>순번</th><th class="${thc('no')}">주문번호${ind('no')}</th><th>당첨여부</th><th>특별 당첨</th><th>응모한 리워드</th><th class="${thc('qty')}">응모권 합계${ind('qty')}</th><th class="${thc('name')}">응모자명${ind('name')}</th><th>응모자명(성)</th><th>응모자명(이름)</th><th class="${thc('nick')}">스타메이커명${ind('nick')}</th><th>배송 요청사항</th></tr>${rows}</table></div></div></div></div>`;
+ },
+ mail(){
+  const L=S.mlang,M=S.mail[L],ks=Object.keys(GROUPS),tot=ks.reduce((s,k)=>s+winOf(k).length,0);
+  const gl=!S.grp||S.grp.size===ks.length?`전체(${tot})`:[...S.grp].map(k=>`${GROUPS[k].ko}(${winOf(k).length})`).join(', ');
+  const ready=S.mail.ko.t&&S.mail.en.t&&S.grp&&!S.sent;
+  return `<div class="card"><div class="ch">안내 메일 작성</div><div class="cb">
+  <div class="ltabs">${LANG5.map(([k,l,r])=>`<button data-ml="${k}" class="${L===k?'on':''}">${l}${r?'<span class="dot"></span>':''}</button>`).join('')}</div>
+  <div class="lbl">메일 제목</div><input type="text" class="ftitle" id="mTitle" placeholder="제목을 입력해주세요" value="${M.t.replace(/"/g,'&quot;')}">
+  ${toolbar(true)}<div class="editor" contenteditable="true" id="mBody" style="min-height:230px">${M.b}</div></div>
+  <div class="foot"><button class="ddb" style="height:40px" id="grpBtn">메일 발송 그룹: ${gl} ${ic('caret','s')}</button><span class="sp"></span><button class="btn tall gray" id="send" ${ready?'':'disabled'}>${S.sent?'발송 완료':'메일 발송'}</button><span class="di">2026-12-05</span><span class="di" style="width:110px">00:00</span><button class="btn tall pri" id="sendRes" ${ready?'':'disabled'}>예약 메일 발송</button></div></div>`;
+ }
+};
+const toolbar=tpl=>`<div class="tool"><span>Tт 크기 ▾</span><span><i class="pk"></i>색상 ▾</span><span><b>B</b> 강조</span><span>${ic('img','s')}이미지</span><span>${ic('link','s')}하이퍼링크</span><span>${ic('erase','s')}서식 지우기</span><span>${ic('search','s')}찾기</span>${tpl?`<button id="tplBtn">${ic('doc','s')}템플릿 ${ic('caret','s')}</button>`:''}</div>`;
+const ANN={
+ ko:'· Ctrl+F를 눌러 주문번호를 직접 검색하여 확인하실 수 있습니다.\n· 당첨자분께는 응모 시 적어주신 메일 주소로 개별 확인 메일이 발송될 예정입니다.\n<b>· 팬사인회 참여 순서는 당첨자 발표 순서와 다를 수 있습니다.</b>',
+ en:'· Press Ctrl+F to search for your order number.\n· Winners will receive a confirmation email at the address entered when applying.\n<b>· The fansign order may differ from the order of this list.</b>',
+ zh:'· 请按 Ctrl+F 搜索您的订单号。\n· 我们将向中奖者应募时填写的邮箱发送确认邮件。\n<b>· 签售会参与顺序可能与公布顺序不同。</b>',
+ ja:'· Ctrl+Fで注文番号を検索してご確認いただけます。\n· 当選者様には応募時のメールアドレスへ確認メールをお送りします。\n<b>· サイン会の参加順は発表順と異なる場合があります。</b>'
+};
+const TPL=[
+ {name:'[가상] 대면 팬사인회 당첨자 안내메일',kind:{ko:'대면 팬사인회',en:'Fansign Event',zhs:'面对面签售会',zht:'面對面簽售會',ja:'対面サイン会'}},
+ {name:'[가상] 1:1 영상통화 이벤트 당첨자 안내메일',kind:{ko:'1:1 영상통화',en:'1:1 Video Call',zhs:'1:1 视频通话',zht:'1:1 視訊通話',ja:'1:1 ビデオ通話'}},
+ {name:'[가상] 쇼케이스 초대 당첨자 안내메일',kind:{ko:'쇼케이스',en:'Showcase',zhs:'发布会',zht:'發表會',ja:'ショーケース'}}
+];
+function tplText(k){const t=TPL[k].kind;return {
+ ko:{t:`[메이크스타] ${t.ko} 당첨자 안내`,b:`안녕하세요. 메이크스타입니다.\n${t.ko} 이벤트에 당첨되신 것을 축하드립니다.\n\n일시: 2026년 12월 20일 (토) 오후 2시 (KST)\n장소: 서울 (상세 장소는 별도 안내)\n\n주의사항\n1. 응모 시 적어 주신 이름과 같은 신분증을 꼭 지참해 주세요. 이름이 다르면 참여하실 수 없습니다.\n2. 현장에서 사인 앨범 1장을 받으시며, 배송되는 앨범은 1장 줄어듭니다.`},
+ en:{t:`[MAKESTAR] ${t.en} Winner Notice`,b:`Hello, this is MAKESTAR.\nCongratulations on being selected for the ${t.en}.\n\nDate: Sat, Dec 20, 2026, 2 PM (KST)\nVenue: Seoul (details to follow)\n\nNotes\n1. Please bring an ID that matches the name you entered. Entry is not possible if the names differ.\n2. You will receive 1 signed album on site, so 1 album will be removed from your shipment.`},
+ zhs:{t:`[MAKESTAR] ${t.zhs} 中奖通知`,b:`您好，这里是 MAKESTAR。\n恭喜您入选${t.zhs}。\n\n时间：2026年12月20日（周六）下午2点（KST）\n地点：首尔（详细地点另行通知）\n\n注意事项\n1. 请携带与应募姓名一致的身份证件，姓名不一致将无法参加。\n2. 现场将领取1张签名专辑，配送数量将减少1张。`},
+ zht:{t:`[MAKESTAR] ${t.zht} 中獎通知`,b:`您好，這裡是 MAKESTAR。\n恭喜您入選${t.zht}。\n\n時間：2026年12月20日（週六）下午2點（KST）\n地點：首爾（詳細地點另行通知）\n\n注意事項\n1. 請攜帶與應募姓名一致的身分證件，姓名不一致將無法參加。\n2. 現場將領取1張簽名專輯，配送數量將減少1張。`},
+ ja:{t:`[MAKESTAR] ${t.ja} 当選のお知らせ`,b:`こんにちは、MAKESTARです。\n${t.ja}へのご当選おめでとうございます。\n\n日時：2026年12月20日（土）14時（KST）\n場所：ソウル（詳細は別途ご案内）\n\nご注意\n1. 応募時のお名前と一致する身分証をお持ちください。お名前が異なる場合はご参加いただけません。\n2. 現場でサイン入りアルバムを1枚お受け取りいただくため、配送数が1枚減ります。`}}}
+
+const confirmDlg=(title,desc,l,r,rid,rcls='pri',lid=null)=>`<div class="ov"><div class="mdl s"><div class="mh"><button class="x" data-close aria-label="닫기">${ic('x')}</button></div><div class="mb"><h3>${title}</h3><p class="d">${desc}</p></div><div class="mf"><button class="btn" ${lid?`id="${lid}"`:'data-close'}>${l}</button><button class="btn ${rcls}" id="${rid}">${r}</button></div></div></div>`;
+const MODAL={
+ m1:()=>`<div class="ov"><div class="mdl"><div class="mh">중복응모 응모권 합산<button class="x" data-close aria-label="닫기">${ic('x')}</button></div><div class="mb"><h3>합산 기준 항목</h3><p class="d">응모권을 합산하기 위한 기준 항목을 선택해주세요. 선택한 항목이 같은 모든 응모자가 검색됩니다.<br>두 개 이상의 항목을 반드시 선택해야합니다.</p>
+  <div class="cg">${FIELDS.map(([k,l])=>`<label><input type="checkbox" data-mf="${k}" ${S.mFields.has(k)?'checked':''}>${l}</label>`).join('')}</div></div>
+  <div class="mf"><button class="btn" data-close>취소</button><button class="btn pri" id="mSearch" ${S.mFields.size>=2&&!S.mLoading?'':'disabled'}>응모자 검색${S.mLoading?' <i class="spin"></i>':''}</button></div></div></div>`,
+ m2(){const gs=dupGroups();let rows='';
+  gs.forEach((a,k)=>a.forEach((o,j)=>rows+=`<tr><td>${j===0?'▾':'<span style="color:var(--line)">│</span>'}</td><td>${j===0?`<input type="checkbox" data-ms="${k}" ${S.mSel.has(k)?'checked':''}>`:''}</td><td>${o.qty}</td><td>${o.no}</td><td>${GROUPS[o.g].rw}</td><td>${o.nick}</td><td>${o.name}${o.rawName!==o.name?`<span class="raw">입력값 “${o.rawName}”</span>`:''}</td><td>${o.birth}</td><td class="l">${phone(o)}${o.rawPhone!==o.ph?`<span class="raw">입력값 ${o.rawPhone}</span>`:''}</td><td class="l">${o.email}</td></tr>`));
+  return `<div class="ov"><div class="mdl" style="width:min(900px,100%)"><div class="mh"><button class="bk" data-m="m1" aria-label="이전">${ic('back')}</button>중복응모 응모권 합산<button class="x" data-close aria-label="닫기">${ic('x')}</button></div><div class="mb"><h3>중복 응모 내역</h3><p class="d">선택한 항목이 동일한 경우 1회 응모로 응모권을 합산할 수 있으며, 응모권 수량이 많은 주문번호에 합산됩니다. 회색 글씨는 팬이 처음 입력한 값입니다.</p>
+  <div class="tw" style="border:1px solid var(--line);border-radius:8px"><table><tr><th></th><th><input type="checkbox" id="mAll" ${S.mSel.size===gs.length?'checked':''}></th><th>응모권 수량</th><th>주문번호</th><th>응모한 리워드</th><th>스타메이커명</th><th>응모자 이름</th><th>생년월일</th><th>전화번호</th><th>이메일</th></tr>${rows}</table></div></div>
+  <div class="mf"><button class="btn" data-close>취소</button><button class="btn pri" id="mDo" ${S.mSel.size?'':'disabled'}>중복응모 합산하기</button></div></div></div>`},
+ pv(){const disp=u=>mask(S.by==='nick'?u.p.nick:u.p.name),L=S.alang==='zh'?'zhs':S.alang;
+  return `<div class="ov"><div class="mdl"><div class="mh">당첨자 발표 미리보기<button class="x" data-close aria-label="닫기">${ic('x')}</button></div><div class="mb" style="background:#f4f4f6;padding:16px">
+  <div class="pv" style="width:${S.pvMobile?'360px':'100%'}"><div class="img">상품 대표 이미지</div><div class="msgt">${ANN[S.alang]}</div>
+  ${Object.keys(GROUPS).filter(k=>!S.off.has(k)).map(k=>{const ww=orderedWinners(k);return `<h4>${GROUPS[k][L]}</h4>${ww.length?`<ol>${ww.map(u=>`<li>${disp(u)}</li>`).join('')}</ol>`:'<p class="meta" style="margin:0 20px">아직 당첨자가 없습니다.</p>'}`}).join('')}</div></div>
+  <div class="mf" style="justify-content:space-between"><button class="btn" style="flex:none;height:36px" id="pvMob">${S.pvMobile?'PC 버전 보기':'모바일 버전 보기'}</button><button class="btn pri" style="flex:none;height:36px" data-close>닫기</button></div></div></div>`},
+ save:()=>confirmDlg('정렬을 저장해주세요','현재 화면의 정렬이 아직 저장되지 않았습니다.','취소','정렬 저장 후 확인','saveOk'),
+ cancelSort:()=>confirmDlg('정렬 변경을 취소하시겠습니까?','현재 화면의 정렬이 아직 저장되지 않았습니다. 마지막 저장 순서와 정렬 설정으로 복원됩니다. 정렬 변경을 취소하시겠습니까?','나가기','정렬 변경 취소','cancelOk','redf'),
+ leave:()=>confirmDlg('사이트에서 나가시겠습니까?','변경사항이 저장되지 않을 수 있습니다.','취소','나가기','leaveOk'),
+ tpl(){const t=tplText(S.tplPick).ko;
+  return `<div class="ov"><div class="mdl" style="width:min(860px,100%)"><div class="mh">템플릿<button class="x" data-close aria-label="닫기">${ic('x')}</button></div>
+  <div class="tpl"><div class="ls">${TPL.map((x,k)=>`<button data-tp="${k}" class="${S.tplPick===k?'on':''}">${x.name}</button>`).join('')}</div><div class="pvw"><b>${t.t}</b>\n\n${t.b}</div></div>
+  <div class="mf" style="justify-content:flex-end"><button class="btn dark" style="flex:none;height:40px" id="tplUse">템플릿 사용하기</button></div></div></div>`},
+ grp(){const ks=Object.keys(GROUPS),tot=ks.reduce((s,k)=>s+winOf(k).length,0);
+  return `<div class="ov"><div class="mdl" style="width:min(560px,100%)"><div class="mh"><button class="x" data-close aria-label="닫기">${ic('x')}</button></div><div class="mb"><h3>메일 발송 그룹 선택</h3>
+  <label style="display:flex;gap:8px;margin:12px 0"><input type="checkbox" id="gAll" ${S.grpTmp.size===ks.length?'checked':''}>전체 (${tot})</label>
+  ${ks.map(k=>`<label style="display:flex;gap:8px;margin:12px 0 12px 20px"><input type="checkbox" data-gk="${k}" ${S.grpTmp.has(k)?'checked':''}>${GROUPS[k].ko} (${winOf(k).length})</label>`).join('')}</div>
+  <div class="mf"><button class="btn" data-close>취소</button><button class="btn pri" id="grpOk" ${S.grpTmp.size?'':'disabled'}>선택하기</button></div></div></div>`},
+ hist:()=>`<div class="ov"><div class="mdl" style="width:min(640px,100%)"><div class="mh">메일 발송 내역<button class="x" data-close aria-label="닫기">${ic('x')}</button></div><div class="mb">
+  ${S.sent?`<div class="tw" style="border:1px solid var(--line);border-radius:8px"><table><tr><th>발송일시</th><th>메일 제목</th><th>받는 사람</th><th>성공</th><th>실패</th></tr><tr><td>2026-12-05 17:10</td><td class="l">${S.mail.ko.t}</td><td>${S.sentN}명</td><td>${S.sentN}</td><td>0</td></tr></table></div><p class="d" style="margin-top:10px">실패한 주소가 있으면 여기에 따로 모아 보여 줍니다.</p>`:'<p class="d" style="padding:30px;text-align:center">아직 보낸 메일이 없습니다.</p>'}</div>
+  <div class="mf"><button class="btn" data-close>닫기</button></div></div></div>`
+};
+
+// ---------- 이벤트 (위임) ----------
+const pool=()=>rank(units(S.g)).filter(u=>!S.ex.has(u.key));
+function topN(n){const l=pool();S.chk=new Set((S.cond==='rand'?l.slice().sort((a,b)=>((a.p.i*7919)%13)-((b.p.i*7919)%13)):l).slice(0,Math.max(0,n)).map(u=>u.key))}
+function rangeSel(){const a=+S.r1,b=+S.r2,l=rank(units(S.g));S.chk=new Set(a&&b&&a<=b?l.slice(a-1,b).filter(u=>!S.ex.has(u.key)).map(u=>u.key):[])}
+const tog=(set,k)=>set.has(k)?set.delete(k):set.add(k);
+function doAnnounce(kind){if(!Object.keys(GROUPS).some(k=>winOf(k).length)){toast('발표할 당첨자가 없습니다');return}S.announced=kind;S.menu=null;toast(kind==='now'?'당첨자를 발표했습니다 (데모)':'12월 5일 18:00에 발표하도록 예약했습니다 (데모)')}
+function setView(patch){const base=curSort(S.ag);S.view={g:S.ag,rule:base.rule,dir:base.dir,manual:base.manual,...patch}}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#guide,#reopen'))return;
+  const t=e.target.closest('button,[data-g],[data-ag],input[type=checkbox],input[type=radio]');
+  if(S.menu&&!e.target.closest('.dd')){S.menu=null;S.dl=false;if(!t)return render()}
+  if(!t||t.disabled)return;
+  const d=t.dataset;
+  if(d.t||d.go){const to=d.t||d.go;if(S.tab==='announce'&&to!=='announce'&&S.view){S.pendingTab=to;S.modal='leave';return render()}S.tab=to;S.menu=null;S.chk.clear();return render()}
+  if('demo' in d){S.menu=null;S.dl=false;toast('프로토타입에서는 파일을 주고받지 않습니다');return render()}
+  if('demo2' in d||'save' in d){toast('프로토타입에서는 저장하거나 조회하지 않습니다');return}
+  if('dlsub' in d){S.dl=true;return render()}
+  if(d.menu){S.menu=S.menu===d.menu?null:d.menu;S.dl=false;if(d.menu==='ord')S.ordTmp=null;return render()}
+  if('close' in d){S.modal=null;return act(()=>{})}
+  // 주문내역 — 합산
+  if(t.id==='merge'){S.modal='m1';return act(()=>{})}
+  if(d.mf){tog(S.mFields,d.mf);return render()}
+  if(t.id==='mSearch'){S.mLoading=true;render();setTimeout(()=>{S.mLoading=false;if(!dupGroups().length){S.modal=null;toast('조회 결과가 없습니다');return render()}S.modal='m2';S.mSel.clear();act(()=>{})},500);return}
+  if(d.m==='m1'){S.modal='m1';return act(()=>{})}
+  if(t.id==='mAll'){const n=dupGroups().length;S.mSel=S.mSel.size===n?new Set():new Set([...Array(n).keys()]);return act(()=>{})}
+  if(d.ms){tog(S.mSel,+d.ms);return act(()=>{})}
+  if(t.id==='mDo')return act(()=>{const gs=dupGroups();[...S.mSel].forEach(k=>S.merges.push(gs[k].map(o=>o.no)));const n=S.mSel.size;S.mSel.clear();S.modal=null;S.win.clear();S.sp={};S.chk.clear();toast(`${n}명의 중복 응모를 합산했습니다`)});
+  if(t.id==='unmerge')return act(()=>{S.merges=S.merges.filter(m=>!m.some(k=>S.chk.has(k)));S.chk.clear();S.win.clear();S.sp={};toast('합산을 분리했습니다')});
+  if(d.open){tog(S.open,d.open);return render()}
+  if(d.mchk){tog(S.chk,d.mchk);return render()}
+  // 선정
+  if(d.ex)return act(()=>{const k=d.ex;if(S.ex.has(k)){S.ex.delete(k);toast('제외를 해제했습니다')}else{S.ex.add(k);S.chk.delete(k);const was=S.win.has(k);S.win.delete(k);delete S.sp[k];toast(was?'당첨에서 제외했습니다. 제외한 응모자는 다시 선정되지 않습니다':'당첨 대상에서 제외했습니다')}});
+  if(d.g){S.g=d.g;S.chk.clear();S.cond=null;S.topn='';S.type=null;S.stype=null;return render()}
+  if(d.cond){S.cond=d.cond;S.menu=null;S.chk.clear();S.topn='';S.r1='';S.r2='';return act(()=>{})}
+  if(d.q){S.topn=d.q;topN(+d.q);return act(()=>{})}
+  if(d.type){S.type=d.type;S.stype=null;S.menu=null;return act(()=>{})}
+  if(d.stype){S.stype=+d.stype;S.menu=null;return act(()=>{})}
+  if(d.chk){tog(S.chk,d.chk);S.cond='pick';return act(()=>{})}
+  if(t.id==='chkAll'){const l=pool();S.chk=S.chk.size===l.length?new Set():new Set(l.map(u=>u.key));S.cond='pick';return act(()=>{})}
+  if(t.id==='pick')return act(()=>{const q=GROUPS[S.g].q;
+    const next=new Set([...winOf(S.g).map(u=>u.key),...S.chk]);if(next.size>q){toast(`당첨자 수(${q}명)를 넘을 수 없습니다. 인원을 줄여 주세요`);return}
+    const add=[...S.chk].filter(k=>!S.win.has(k)).length;S.chk.forEach(k=>{S.win.add(k);if(S.type==='sp')S.sp[k]=S.stype});
+    toast(S.type==='sp'?`특별 당첨자(${SPECIAL[S.stype]})로 선정했습니다`:add?`${add}명을 당첨자로 선정했습니다`:'이미 당첨자입니다');
+    S.chk.clear();S.type=null;S.stype=null;S.topn='';S.cond=null});
+  if(t.id==='reset')return act(()=>{rank(units(S.g)).forEach(u=>{S.win.delete(u.key);delete S.sp[u.key];S.ex.delete(u.key)});S.chk.clear()});
+  if(t.id==='confirmCta')return act(()=>{S.confirmed=true;S.tab='announce';S.chk.clear();toast('당첨자를 확정했습니다')});
+  // 발표
+  if(d.ag){if(S.view&&S.view.g!==d.ag){S.view=null}S.ag=d.ag;S.achk.clear();return render()}
+  if(t.id==='offBtn'){tog(S.off,S.ag);toast(S.off.has(S.ag)?'이 그룹은 발표 페이지에 노출되지 않습니다':'다시 노출합니다');return render()}
+  if(d.al){S.alang=d.al;return render()}
+  if(d.by){S.by=d.by;S.menu=null;return render()}
+  if(d.ordtmp){S.ordTmp=d.ordtmp;return render()}
+  if(t.id==='ordApply'){setView({rule:S.ordTmp,dir:1,manual:null});S.ordTmp=null;S.menu=null;toast('선택한 순서로 다시 정렬했습니다');return render()}
+  if('dir' in d){const c=curSort(S.ag);setView({dir:-c.dir});return render()}
+  if(t.id==='ordSave'){S.saved[S.ag]={rule:S.view.rule,dir:S.view.dir,manual:S.view.manual};S.view=null;toast('정렬이 저장되었습니다');return render()}
+  if(t.id==='ordCancel'){S.modal='cancelSort';return render()}
+  if(t.id==='cancelOk'){S.view=null;S.modal=null;toast('마지막 저장 순서로 되돌렸습니다');return render()}
+  if(t.id==='leaveOk'){S.view=null;S.modal=null;S.tab=S.pendingTab;S.chk.clear();return render()}
+  if(d.achk){tog(S.achk,d.achk);return act(()=>{})}
+  if(t.id==='achkAll'){const w=winOf(S.ag).map(u=>u.key);S.achk=w.length&&w.every(k=>S.achk.has(k))?new Set():new Set(w);return act(()=>{})}
+  if(t.id==='deduct')return act(()=>{S.achk.forEach(k=>S.deduct.add(k));toast('배송 요청사항에 ‘앨범 1장 제외’를 적었습니다')});
+  if(t.id==='undeduct')return act(()=>{S.achk.forEach(k=>S.deduct.delete(k));toast('차감을 해제했습니다')});
+  if(t.id==='resend'){toast('물류에 요청사항을 다시 보냈습니다 (데모)');return}
+  if(t.id==='pvBtn'){S.modal='pv';return act(()=>{})}
+  if(t.id==='pvMob'){S.pvMobile=!S.pvMobile;return render()}
+  if(t.id==='annBtn'||t.id==='annRes'){const kind=t.id==='annBtn'?'now':'res';if(S.view){S.pendingAnn=kind;S.modal='save';return render()}return act(()=>doAnnounce(kind))}
+  if(t.id==='saveOk')return act(()=>{S.saved[S.ag]={rule:S.view.rule,dir:S.view.dir,manual:S.view.manual};S.view=null;S.modal=null;doAnnounce(S.pendingAnn)});
+  if(t.id==='annCancel'){S.announced=null;toast('발표 예약을 취소했습니다');return render()}
+  // 메일
+  if(d.ml){S.mlang=d.ml;return render()}
+  if(t.id==='tplBtn'){S.modal='tpl';return act(()=>{})}
+  if(d.tp){S.tplPick=+d.tp;return render()}
+  if(t.id==='tplUse')return act(()=>{const x=tplText(S.tplPick);Object.keys(x).forEach(k=>S.mail[k]={...x[k]});S.modal=null;toast('5개 언어 제목과 본문을 채웠습니다')});
+  if(t.id==='grpBtn'){S.grpTmp=new Set(S.grp||[]);S.modal='grp';return act(()=>{})}
+  if(t.id==='gAll'){const ks=Object.keys(GROUPS);S.grpTmp=S.grpTmp.size===ks.length?new Set():new Set(ks);return act(()=>{})}
+  if(d.gk){tog(S.grpTmp,d.gk);return act(()=>{})}
+  if(t.id==='grpOk')return act(()=>{S.grp=new Set(S.grpTmp);S.modal=null});
+  if(t.id==='send'||t.id==='sendRes')return act(()=>{const n=[...S.grp].reduce((s,k)=>s+winOf(k).length,0);if(!n){toast('발송 그룹에 당첨자가 없습니다');return}S.sent=true;S.sentN=n;toast(t.id==='send'?`당첨자 ${n}명에게 보냈습니다 (데모)`:'12월 5일 00:00에 보내도록 예약했습니다 (데모)')});
+  if(t.id==='histBtn'){S.modal='hist';return render()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='topn'){S.topn=t.value.replace(/\D/g,'');topN(+S.topn||0);return act(()=>{})}
+  if(t.id==='r1'||t.id==='r2'){S[t.id]=t.value.replace(/\D/g,'');rangeSel();return act(()=>{})}
+  if(t.id==='mTitle'){S.mail[S.mlang].t=t.value;return act(()=>{})}
+  if(t.id==='mBody'){S.mail[S.mlang].b=t.innerHTML}
+});
+// 발표 표: 행 끌어서 순서 바꾸기
+let dragKey=null;
+function bindDrag(){
+  document.querySelectorAll('tr[draggable]').forEach(tr=>{
+    tr.addEventListener('dragstart',e=>{dragKey=tr.dataset.key;e.dataTransfer.effectAllowed='move';tr.classList.add('drag')});
+    tr.addEventListener('dragover',e=>{e.preventDefault()});
+    tr.addEventListener('drop',e=>{e.preventDefault();const to=tr.dataset.key;if(!dragKey||dragKey===to)return;
+      const keys=orderedWinners(S.ag).map(u=>u.key);keys.splice(keys.indexOf(dragKey),1);keys.splice(keys.indexOf(to),0,dragKey);
+      setView({manual:keys});dragKey=null;toast('순서를 바꿨습니다. ‘정렬 저장’을 눌러야 반영됩니다');render()});
+    tr.addEventListener('dragend',()=>{dragKey=null;tr.classList.remove('drag')});
+  });
+}
+$('gNext').onclick=()=>{if(gi===G.length-1){S=fresh();gi=0;return render()}gi++;S.tab=G[gi].tab;S.modal=null;S.menu=null;render()};
+$('gPrev').onclick=()=>{gi=Math.max(0,gi-1);S.tab=G[gi].tab;S.modal=null;S.menu=null;render()};
+$('gHide').onclick=()=>{gHidden=true;render()};
+$('reopen').onclick=()=>{gHidden=false;render()};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="2400" height="680" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" letter-spacing="-0.3">
+<defs><symbol id="x" viewBox="0 0 26 26"><rect x="2" y="3" width="22" height="20" rx="3" fill="#1f9d55"/><rect x="5" y="6" width="16" height="14" rx="1" fill="#fff"/><rect x="5" y="6" width="16" height="4" fill="#bfe5cd"/><path d="M5 10.5h16M5 15.2h16M10.3 6v14M15.7 6v14" stroke="#1f9d55" stroke-width="1.2"/></symbol></defs>
+<rect width="1200" height="340" fill="#fff"/>
+<rect x="31" y="36" width="168" height="52" rx="12" fill="#f4f4f6"/><text x="115.0" y="68" font-size="16" font-weight="800" fill="#18181b" text-anchor="middle">당첨자 확정</text>
+<text x="115.0" y="116" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">어드민 → 엑셀 · 메일</text>
+<rect x="31" y="134" width="168" height="104" rx="12" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/><rect x="43" y="148" width="54" height="22" rx="11" fill="#e11d48"/><text x="70" y="164" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">문제 1</text>
+<text x="45" y="196" font-size="13.5" font-weight="600" fill="#3f3f46">어드민 명단을 엑셀로</text>
+<text x="45" y="218" font-size="13.5" font-weight="600" fill="#3f3f46">옮겨 대조, 누락·중복</text>
+<line x1="201" y1="62" x2="223" y2="62" stroke="#d4d4d8" stroke-width="2" stroke-dasharray="3 3"/><rect x="202" y="52" width="20" height="20" fill="#fff"/><use href="#x" x="202" y="52" width="20" height="20"/>
+<rect x="225" y="36" width="168" height="52" rx="12" fill="#f4f4f6"/><text x="309.0" y="68" font-size="16" font-weight="800" fill="#18181b" text-anchor="middle">회차·순번 배정</text>
+<text x="309.0" y="116" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">엑셀</text>
+<rect x="225" y="134" width="168" height="104" rx="12" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/><rect x="237" y="148" width="54" height="22" rx="11" fill="#e11d48"/><text x="264" y="164" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">문제 2</text>
+<text x="239" y="196" font-size="13.5" font-weight="600" fill="#3f3f46">순번·다국어 안내를 수기로</text>
+<text x="239" y="218" font-size="13.5" font-weight="600" fill="#3f3f46">바뀌면 처음부터 다시</text>
+<line x1="395" y1="62" x2="417" y2="62" stroke="#d4d4d8" stroke-width="2" stroke-dasharray="3 3"/><rect x="396" y="52" width="20" height="20" fill="#fff"/><use href="#x" x="396" y="52" width="20" height="20"/>
+<rect x="419" y="36" width="168" height="52" rx="12" fill="#f4f4f6"/><text x="503.0" y="68" font-size="16" font-weight="800" fill="#18181b" text-anchor="middle">사전 안내</text>
+<text x="503.0" y="116" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">안내폰 · 메신저 · 메일</text>
+<rect x="419" y="134" width="168" height="104" rx="12" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/><rect x="431" y="148" width="54" height="22" rx="11" fill="#e11d48"/><text x="458" y="164" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">문제 3</text>
+<text x="433" y="196" font-size="13.5" font-weight="600" fill="#3f3f46">안내 대상을 수기 추출</text>
+<text x="433" y="218" font-size="13.5" font-weight="600" fill="#3f3f46">메일은 그룹 단위뿐</text>
+<line x1="589" y1="62" x2="611" y2="62" stroke="#d4d4d8" stroke-width="2" stroke-dasharray="3 3"/><rect x="590" y="52" width="20" height="20" fill="#fff"/><use href="#x" x="590" y="52" width="20" height="20"/>
+<rect x="613" y="36" width="168" height="52" rx="12" fill="#f4f4f6"/><text x="697.0" y="68" font-size="16" font-weight="800" fill="#18181b" text-anchor="middle">현장 입장</text>
+<text x="697.0" y="116" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">프린트 명단</text>
+<rect x="613" y="134" width="168" height="104" rx="12" fill="#fff" stroke="#e4e4e7" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="627" y="180" font-size="13.5" font-weight="600" fill="#71717a">프린트 명단에</text>
+<text x="627" y="202" font-size="13.5" font-weight="600" fill="#71717a">한 명씩 체크인</text>
+<line x1="783" y1="62" x2="805" y2="62" stroke="#d4d4d8" stroke-width="2" stroke-dasharray="3 3"/><rect x="784" y="52" width="20" height="20" fill="#fff"/><use href="#x" x="784" y="52" width="20" height="20"/>
+<rect x="807" y="36" width="168" height="52" rx="12" fill="#f4f4f6"/><text x="891.0" y="68" font-size="16" font-weight="800" fill="#18181b" text-anchor="middle">현장 진행</text>
+<text x="891.0" y="116" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">메신저 · 스톱워치</text>
+<rect x="807" y="134" width="168" height="104" rx="12" fill="#fff" stroke="#e4e4e7" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="821" y="180" font-size="13.5" font-weight="600" fill="#71717a">다음 순번 수기 호출</text>
+<text x="821" y="202" font-size="13.5" font-weight="600" fill="#71717a">진행은 카톡으로 공유</text>
+<line x1="977" y1="62" x2="999" y2="62" stroke="#d4d4d8" stroke-width="2" stroke-dasharray="3 3"/><rect x="978" y="52" width="20" height="20" fill="#fff"/><use href="#x" x="978" y="52" width="20" height="20"/>
+<rect x="1001" y="36" width="168" height="52" rx="12" fill="#f4f4f6"/><text x="1085.0" y="68" font-size="16" font-weight="800" fill="#18181b" text-anchor="middle">종료·정산</text>
+<text x="1085.0" y="116" font-size="13" font-weight="600" fill="#a1a1aa" text-anchor="middle">엑셀 · 메일</text>
+<rect x="1001" y="134" width="168" height="104" rx="12" fill="#fff" stroke="#e4e4e7" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="1015" y="180" font-size="13.5" font-weight="600" fill="#71717a">참여·노쇼 수기 집계</text>
+<text x="1015" y="202" font-size="13.5" font-weight="600" fill="#71717a">결과는 메일로 보고</text>
+<path d="M31 262 v10 H587 v-10" fill="none" stroke="#ff3d7f" stroke-width="2"/><text x="309.0" y="300" font-size="15" font-weight="800" fill="#ff3d7f" text-anchor="middle">이번 개편 — 명단이 만들어지는 곳</text>
+<path d="M613 262 v10 H1169 v-10" fill="none" stroke="#c4c4cc" stroke-width="2"/><text x="891.0" y="300" font-size="15" font-weight="700" fill="#a1a1aa" text-anchor="middle">다음 과제 — 명단이 쓰이는 곳</text>
+</svg>
