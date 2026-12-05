@@ -4,7 +4,7 @@ title: From an app that set bed temperature to one that shows how you slept last
 company: 3boon1
 period: 2022–2024.10
 role: Sole product designer · roadmap owner (1 designer, 1 planner, 2 OS developers, 2 backend developers, 1 marketer)
-order: 3
+order: 4
 card_year: "2022~2024"
 cover: /assets/work/sleepcube-cover.png
 card_video: /assets/work/sleepcube-card.webm

@@ -4,7 +4,7 @@ title: ベッドの温度を調節するアプリから、昨夜の睡眠を確�
 company: 3boon1
 period: 2022–2024.10
 role: 唯一のプロダクトデザイナー · ロードマップ策定（デザイン1名、企画1名、OS開発2名、バックエンド2名、マーケティング1名）
-order: 3
+order: 4
 card_year: "2022~2024"
 cover: /assets/work/sleepcube-cover.png
 card_video: /assets/work/sleepcube-card.webm

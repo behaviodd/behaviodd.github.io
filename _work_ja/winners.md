@@ -4,7 +4,7 @@ title: 管理画面の外で途切れていた当選者発表を、ひとつの�
 company: MAKESTAR
 period: 2025.06–2026.08
 role: デザイン・ポリシー設計（PM）— バックエンド・フロントエンド開発者各1名、QAと共に
-order: 4
+order: 3
 card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
 cover_alt: 黒い背景に置かれた3枚のカード — 名前の中央を伏せた当選者リスト、最終確認用のスプレッドシート、4言語のタブがある案内メール

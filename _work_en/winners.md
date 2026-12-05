@@ -4,7 +4,7 @@ title: Turning a winner announcement that kept breaking outside the admin into o
 company: MAKESTAR
 period: 2025.06–2026.08
 role: Design & policy planning (PM) — with one backend developer, one frontend developer, and QA
-order: 4
+order: 3
 card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
 cover_alt: Three cards on a black background — a winner list with the middle of each name masked, a spreadsheet for final confirmation, and a notification email with tabs for four languages
