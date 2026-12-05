@@ -1,0 +1,111 @@
+{%- comment -%}
+  당첨자 발표 인터랙티브 표지. 원본: assets/work/winners-cover.png (검은 바탕 카드 세 장, 2400×1600).
+  ① 발표 명단: 누르면 발표 순서가 섞입니다(이름 가운데는 계속 가림).
+  ② 응모 시트: 누르면 같은 팬의 중복 응모 두 줄이 한 줄로 합산되고 응모권 순으로 다시 정렬됩니다.
+  ③ 안내 메일: KO·EN·JA·ZH 탭으로 문구가 바뀝니다.
+  좌표·크기는 원본 이미지 기준으로 cqw(표지 폭의 1%)에 맞췄습니다.
+{%- endcomment -%}
+{%- assign wt = site.data.i18n[page.lang] | default: site.data.i18n.ko -%}
+<div class="wn-cover" role="group" aria-label="{{ page.cover_alt | escape }}">
+  <button type="button" class="wn-card wn-list" aria-label="{{ wt.wn_shuffle }}">
+    <ol class="wn-nums" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+    <span class="wn-name" style="--i:0">별<i>*</i>빛</span>
+    <span class="wn-name" style="--i:1">하<i>*</i>늘</span>
+    <span class="wn-name" style="--i:2">Lu<i>**</i>na</span>
+    <span class="wn-name" style="--i:3">민<i>*</i>지</span>
+  </button>
+
+  <button type="button" class="wn-card wn-sheet" aria-label="{{ wt.wn_merge }}" aria-pressed="false">
+    <span class="wn-head" aria-hidden="true"><span>STARMAKER</span><span>TICKETS</span></span>
+    <span class="wn-row dup" data-id="a1" style="--i:0"><span>GAOYI</span><b>3</b></span>
+    <span class="wn-row" data-id="b" style="--i:1"><span>별*빛</span><b>2</b></span>
+    <span class="wn-row dup" data-id="a2" style="--i:2"><span>GAOYI</span><b>4</b></span>
+    <span class="wn-row" data-id="c" style="--i:3"><span>민*지</span><b>1</b></span>
+    <span class="wn-chip" aria-hidden="true"><em>+</em> <span class="wn-chip-t">{{ wt.wn_chip }}</span></span>
+  </button>
+
+  <div class="wn-card wn-mail">
+    <div class="wn-tabs" role="tablist" aria-label="{{ wt.wn_lang }}">
+      <button type="button" role="tab" aria-selected="true" data-l="ko">KO</button>
+      <button type="button" role="tab" aria-selected="false" data-l="en">EN</button>
+      <button type="button" role="tab" aria-selected="false" data-l="ja">JA</button>
+      <button type="button" role="tab" aria-selected="false" data-l="zh">ZH</button>
+    </div>
+    <div class="wn-msg" aria-live="polite">
+      <strong>당첨을 축하합니다!</strong>
+      <p>현장에서는 응모한 이름과 같은 신분증을 꼭 보여 주세요.</p>
+    </div>
+    <span class="wn-cta">안내 확인하기</span>
+  </div>
+
+  <p class="wn-hint">{{ wt.wn_hint }}</p>
+</div>
+<script>
+(() => {
+  const c = document.querySelector('.wn-cover'); if (!c) return;
+
+  // ① 발표 순서 섞기
+  const names = [...c.querySelectorAll('.wn-name')];
+  let order = names.map((_, i) => i);
+  c.querySelector('.wn-list').addEventListener('click', () => {
+    let next;
+    do { next = [...order].sort(() => Math.random() - .5); } while (next.every((v, i) => v === order[i]));
+    order = next;
+    names.forEach((n, k) => n.style.setProperty('--i', order[k]));
+  });
+
+  // ② 중복 응모 합산
+  const sheet = c.querySelector('.wn-sheet');
+  const row = id => sheet.querySelector(`[data-id="${id}"]`);
+  const chip = sheet.querySelector('.wn-chip-t');
+  const labels = { off: chip.textContent, on: {{ wt.wn_chip_done | jsonify }} };
+  const place = map => Object.entries(map).forEach(([id, i]) => row(id).style.setProperty('--i', i));
+  sheet.addEventListener('click', () => {
+    const merged = sheet.getAttribute('aria-pressed') !== 'true';
+    sheet.setAttribute('aria-pressed', merged);
+    sheet.classList.toggle('merged', merged);
+    if (merged) {
+      place({ a1: 0, a2: 0, b: 1, c: 2 });
+      setTimeout(() => { row('a1').querySelector('b').textContent = '7'; row('a1').classList.add('bump'); }, 260);
+    } else {
+      row('a1').querySelector('b').textContent = '3'; row('a1').classList.remove('bump');
+      place({ a1: 0, b: 1, a2: 2, c: 3 });
+    }
+    chip.textContent = merged ? labels.on : labels.off;
+  });
+
+  // ③ 4개 언어 안내 메일
+  const copy = {
+    ko: ['당첨을 축하합니다!', '현장에서는 응모한 이름과 같은 신분증을 꼭 보여 주세요.', '안내 확인하기'],
+    en: ['Congratulations!', 'Please bring an ID that matches the name you entered.', 'View details'],
+    ja: ['当選おめでとうございます！', '応募時のお名前と同じ身分証をお持ちください。', '詳細を見る'],
+    zh: ['恭喜中奖！', '请携带与报名姓名一致的身份证件。', '查看详情']
+  };
+  const msg = c.querySelector('.wn-msg'), cta = c.querySelector('.wn-cta');
+  const tabs = [...c.querySelectorAll('.wn-tabs button')];
+  const pick = t => {
+    tabs.forEach(b => b.setAttribute('aria-selected', b === t));
+    const [h, p, b] = copy[t.dataset.l];
+    msg.classList.remove('swap'); void msg.offsetWidth; msg.classList.add('swap');
+    msg.querySelector('strong').textContent = h; msg.querySelector('p').textContent = p; cta.textContent = b;
+    msg.lang = cta.lang = t.dataset.l === 'zh' ? 'zh-CN' : t.dataset.l;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n);
+    });
+  });
+
+  // 마우스를 따라 카드가 살짝 움직임
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      c.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--mx', 0); c.style.setProperty('--my', 0); });
+  }
+})();
+</script>

@@ -790,6 +790,76 @@ body.theme-dark .prose img { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .sc-cover *, .sc-cover { transition: none !important; animation: none !important; } }
 @media (max-width: 640px) { .sc-cover .sc-hint { font-size: 11px; } }
 
+/* 당첨자 발표 인터랙티브 표지 — _includes/winners-cover.html (원본 2400×1600, 1cqw = 24px) */
+.wn-cover { --mx: 0; --my: 0; --ease: cubic-bezier(.2, .7, .2, 1); position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: #000; container-type: inline-size; isolation: isolate; user-select: none; font-family: var(--ui); color: #18181b; }
+.wn-card { all: unset; box-sizing: border-box; position: absolute; top: 20cqw; width: 24.45cqw; height: 26.65cqw; border-radius: 2.4cqw; background: #fff; overflow: hidden; transition: transform .5s var(--ease), box-shadow .25s ease; }
+.wn-list { left: 9.35cqw; transform: translate(calc(var(--mx) * 10px), calc(var(--my) * 8px)); cursor: pointer; }
+.wn-sheet { left: 37.8cqw; transform: translate(calc(var(--mx) * 16px), calc(var(--my) * 12px)); cursor: pointer; }
+.wn-mail { left: 66.2cqw; transform: translate(calc(var(--mx) * 22px), calc(var(--my) * 16px)); }
+.wn-list:hover, .wn-sheet:hover { box-shadow: 0 0 0 .5cqw rgba(255, 61, 127, .45); }
+.wn-list:focus-visible, .wn-sheet:focus-visible, .wn-tabs button:focus-visible { outline: none; box-shadow: 0 0 0 .5cqw #ff3d7f; }
+/* ① 발표 명단 */
+.wn-nums { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.wn-nums li { position: absolute; left: 2.4cqw; right: 2.4cqw; top: calc(1.95cqw + var(--n) * 5.77cqw); height: 5.77cqw; display: flex; align-items: center; font: 700 1.45cqw/1 var(--ui); color: #ff3d7f; }
+.wn-nums li::before { content: ""; position: absolute; left: 0; width: 2.9cqw; aspect-ratio: 1; border-radius: 50%; background: #ffe3ee; z-index: -1; }
+.wn-nums li { padding-left: .98cqw; z-index: 0; }
+.wn-nums li:not(:last-child) { box-shadow: inset 0 -.1cqw 0 #ececef; }
+.wn-nums li:nth-child(1) { --n: 0; } .wn-nums li:nth-child(2) { --n: 1; } .wn-nums li:nth-child(3) { --n: 2; } .wn-nums li:nth-child(4) { --n: 3; }
+.wn-name { position: absolute; left: 6.15cqw; top: calc(1.95cqw + var(--i) * 5.77cqw); height: 5.77cqw; display: flex; align-items: center; font: 700 1.95cqw/1 var(--ui); letter-spacing: -.02em; transition: top .55s var(--ease); }
+.wn-name i { font-style: normal; color: #d4d4d8; }
+/* ② 응모 시트 */
+.wn-head, .wn-row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 1fr 8.2cqw; align-items: center; }
+.wn-head { top: 0; height: 4.8cqw; background: #21a053; color: #fff; font: 700 1.05cqw/1 var(--ui); letter-spacing: .06em; }
+.wn-head span, .wn-row > * { padding: 0 1.6cqw; }
+.wn-head span + span, .wn-row b { border-left: .1cqw solid rgba(0, 0, 0, .07); text-align: right; }
+.wn-row { top: calc(4.8cqw + var(--i) * 4.25cqw); height: 4.25cqw; background: #fff; box-shadow: inset 0 -.1cqw 0 #ececef; font: 600 1.5cqw/1 var(--ui); transition: top .5s var(--ease), opacity .4s ease, background .4s ease; }
+.wn-row b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.wn-row.dup { background: #ffe9f1; }
+.wn-row[data-id="a2"] { z-index: 0; } .wn-row[data-id="a1"] { z-index: 1; }
+.wn-sheet.merged .wn-row[data-id="a2"] { opacity: 0; }
+.wn-sheet.merged .wn-row.dup { background: #e6f4ea; }
+.wn-row.bump b { animation: wn-bump .4s cubic-bezier(.2, .9, .3, 1.4); color: #188244; }
+@keyframes wn-bump { from { transform: scale(.7); } to { transform: scale(1); } }
+.wn-chip { position: absolute; left: 1.6cqw; bottom: 1.5cqw; display: inline-flex; align-items: center; gap: .4cqw; padding: .55cqw 1cqw; border-radius: 99px; border: .1cqw solid #21a053; color: #188244; font: 700 1.05cqw/1 var(--ui); }
+.wn-chip em { font-style: normal; transition: transform .4s var(--ease); }
+.wn-sheet.merged .wn-chip { background: #21a053; color: #fff; }
+.wn-sheet.merged .wn-chip em { transform: rotate(45deg); }
+/* ③ 안내 메일 */
+.wn-tabs { position: absolute; left: 2.4cqw; right: 2.4cqw; top: 2.35cqw; display: flex; gap: .7cqw; }
+.wn-tabs button { all: unset; flex: 1; height: 3.3cqw; border-radius: .9cqw; background: #f2f2f4; color: #a1a1aa; font: 800 1.4cqw/3.3cqw var(--ui); text-align: center; cursor: pointer; transition: background .2s, color .2s; }
+.wn-tabs button:hover { color: #52525b; }
+.wn-tabs button[aria-selected="true"] { background: #18181b; color: #fff; }
+.wn-msg { position: absolute; left: 2.4cqw; right: 2.4cqw; top: 7.6cqw; }
+.wn-msg strong { display: block; font: 800 1.75cqw/1.3 var(--ui); letter-spacing: -.02em; }
+.wn-msg p { margin: .9cqw 0 0; font: 500 1.2cqw/1.55 var(--ui); color: #71717a; word-break: keep-all; }
+.wn-msg:is(:lang(ja), :lang(zh-CN)) p { word-break: normal; line-break: strict; }
+.wn-msg:lang(ja) strong { font-size: 1.45cqw; }
+.wn-msg.swap { animation: wn-in .35s var(--ease); }
+@keyframes wn-in { from { opacity: 0; transform: translateY(.6cqw); } to { opacity: 1; transform: none; } }
+.wn-cta { position: absolute; left: 2.4cqw; right: 2.4cqw; bottom: 2.4cqw; height: 4.8cqw; border-radius: 1.6cqw; background: #ff3d7f; color: #fff; display: grid; place-items: center; font: 700 1.4cqw/1 var(--ui); }
+.wn-hint { position: absolute; left: 0; right: 0; bottom: 6.5cqw; margin: 0; text-align: center; font-size: 13px; color: rgba(236, 236, 240, .6); }
+.wn-hint b { color: #ff7aa8; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .wn-cover *, .wn-cover { transition: none !important; animation: none !important; } }
+@media (max-width: 640px) { .wn-hint { font-size: 11px; bottom: 5cqw; } }
+
+/* 당첨자 발표 AS-IS → TO-BE 단계 도식 — _work/winners.md */
+.prose .wn-flow-grid, .wn-flow-grid { list-style: none; margin: 0 auto; padding: 0; max-width: var(--figure-max-w); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 16px; overflow: hidden; }
+.wn-step { margin: 0; padding: 22px 18px 24px; display: flex; flex-direction: column; align-items: stretch; text-align: center; background: #f0ecfd; }
+.wn-step:nth-child(even) { background: #e3e8fb; }
+.wn-step-name { position: relative; margin: 0 0 14px; padding: 9px 12px; border-radius: 999px; background: #121316; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.wn-box { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 16px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.5; word-break: keep-all; color: #3f3f46; }
+.wn-box b { font-size: 15.5px; line-height: 1.35; color: #18181b; }
+.wn-box::before { align-self: center; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; letter-spacing: .04em; line-height: 1.5; }
+.wn-as { background: rgba(255, 255, 255, .55); }
+.wn-as::before { content: "AS-IS"; background: #e4e4e7; color: #71717a; }
+.wn-to { background: #fff; box-shadow: 0 1px 2px rgba(24, 24, 27, .06); }
+.wn-to::before { content: "TO-BE"; background: #6131f5; color: #fff; }
+.wn-arrow { margin: 0; padding: 12px 0 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 600; color: #52525b; }
+.wn-arrow::before, .wn-arrow::after { content: ""; width: 0; height: 10px; border-left: 1.5px dotted #71717a; }
+.wn-arrow::after { height: 8px; width: 8px; border: 0; border-right: 1.5px solid #71717a; border-bottom: 1.5px solid #71717a; transform: rotate(45deg); margin-top: -6px; }
+@media (max-width: 900px) { .wn-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .wn-flow-grid { grid-template-columns: 1fr; } .wn-step { padding: 18px 16px 20px; } }
+
 /* ── 삼분의일 디자인 시스템 글 (td-*) ── */
 .td-role { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 1.25rem 0 2rem; font-size: 15px; }
 .td-role dt { font-weight: 700; margin: 0; }

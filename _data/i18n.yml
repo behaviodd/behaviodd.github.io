@@ -15,6 +15,12 @@ ko:
   sc_hint: 폰의 <b>▲ ▼</b>를 눌러 침대 온도를 바꿔 보세요
   sc_down: 침대 온도 낮추기
   sc_up: 침대 온도 높이기
+  wn_hint: 카드를 눌러 <b>발표 순서</b>를 섞고, <b>중복 응모</b>를 합산하고, <b>언어</b>를 바꿔 보세요
+  wn_shuffle: 발표 순서 섞기
+  wn_merge: 중복 응모 합산하기
+  wn_chip: 중복 합산
+  wn_chip_done: 합산 완료
+  wn_lang: 안내 메일 언어
 en:
   prefix: /en
   pitch: I bring structure to global commerce and operations products with complex policies, and use AI to scale my team's design judgment.
@@ -32,6 +38,12 @@ en:
   sc_hint: Tap <b>▲ ▼</b> on the phone to change the bed temperature
   sc_down: Lower bed temperature
   sc_up: Raise bed temperature
+  wn_hint: Tap the cards to <b>shuffle</b> the order, <b>merge</b> duplicate entries and switch <b>languages</b>
+  wn_shuffle: Shuffle the announcement order
+  wn_merge: Merge duplicate entries
+  wn_chip: Merge duplicates
+  wn_chip_done: Merged
+  wn_lang: Email language
 ja:
   prefix: /ja
   pitch: ポリシーが複雑なグローバルコマース・運用プロダクトを構造化し、AIでチームのデザイン判断を広げます。
@@ -49,3 +61,9 @@ ja:
   sc_hint: スマホの <b>▲ ▼</b> を押してベッドの温度を変えてみてください
   sc_down: ベッドの温度を下げる
   sc_up: ベッドの温度を上げる
+  wn_hint: カードを押して<b>発表順</b>のシャッフル、<b>重複応募</b>の合算、<b>言語</b>の切り替えを試してみてください
+  wn_shuffle: 発表順をシャッフル
+  wn_merge: 重複応募を合算
+  wn_chip: 重複を合算
+  wn_chip_done: 合算済み
+  wn_lang: 案内メールの言語

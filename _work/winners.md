@@ -7,6 +7,7 @@ role: 프로덕트 디자이너
 order: 4
 card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
+cover_include: winners-cover.html
 cover_alt: 검은 바탕에 놓인 세 장의 카드 — 이름 가운데를 가린 당첨자 명단, 최종 컨펌용 스프레드시트, 4개 언어 탭이 있는 안내 메일
 description: 10명 이상의 이벤트 PM이 엑셀과 수작업으로 운영하던 당첨자 발표 업무를 분석해, 응모권 집계부터 소속사 검수·발표·현장 운영까지 이어지는 표준 워크플로우를 설계했습니다.
 tags: ["정책 기획", "어드민"]
@@ -60,11 +61,9 @@ tldr:
 
 세 문제는 하나로 이어져 있었습니다. 입력값이 고르지 않으니 사람이 직접 대조해야 했고, 대조하려면 명단을 엑셀로 꺼내야 했고, 밖으로 꺼낸 명단은 단계마다 손으로 다시 가공해야 했습니다. 그래서 **데이터를 먼저 고르게 만들고, 그 위에서 일이 어드민 밖으로 나가지 않게 하고, 남은 반복 작업을 줄이는** 순서로 풀기로 했습니다. 행사 당일의 입장·진행·정산도 수기 작업이 많았지만, 명단이 만들어지는 앞 단계를 바로잡으면 현장이 쓸 명단도 함께 정확해지기 때문에 이번 범위는 응모권 집계부터 발표·현장 준비까지로 정했습니다.
 
-{% include figure.html src="/assets/work/winners/diagram.png" alt="AS-IS와 TO-BE 비교. 응모권 집계·합산, 당첨자 선정, 소속사 검수·수정, 발표·현장 준비 네 단계. AS-IS는 응모 데이터 직접 정리, 가공한 명단으로 선정, 소속사 컨펌 후 명단 수정, 발표와 현장 자료 준비. TO-BE는 시스템에서 자동 합산, 집계 결과에서 선정으로, 검수와 제외 판단 유지, 발표와 현장 준비 연결." caption="네 단계마다 제품 기능으로 대체, 선정 단계로 연결, 운영 판단 유지, 반복 가공 지원으로 역할을 나눴습니다." width="wide" %}
-
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:20%"><col style="width:30%"><col style="width:18%"><col style="width:32%"></colgroup><thead><tr><th>단계</th><th>AS-IS</th><th>방향</th><th>TO-BE</th></tr></thead><tbody><tr><td><b>응모권 집계·합산</b></td><td>중복 응모 합산 등 응모 기록을 직접 가공</td><td>제품 기능으로 대체</td><td>응모자별 최종 응모권 수를 어드민에서 자동 합산</td></tr><tr><td><b>당첨자 선정</b></td><td>정리한 엑셀 시트로 선정</td><td>선정 단계로 연결</td><td>합산 결과를 선정 플로우에 그대로 연결하고 정렬</td></tr><tr><td><b>소속사 검수·수정</b></td><td>컨펌 결과를 명단에 손으로 반영</td><td>운영 판단 유지</td><td>제외 판단은 사람이, 수정 절차는 어드민과 심플당발이</td></tr><tr><td><b>발표·현장 준비</b></td><td>발표 명단과 현장 자료를 따로 가공</td><td>반복 가공 지원</td><td>마스킹·다국어 메일·물류 차감을 자동으로</td></tr></tbody></table></div>
-  <figcaption>단계별 AS-IS와 TO-BE.</figcaption>
+<figure class="wide-figure wn-flow">
+  <ol class="wn-flow-grid" aria-label="당첨자 발표 네 단계의 AS-IS와 TO-BE"><li class="wn-step"><p class="wn-step-name">응모권 집계·합산</p><div class="wn-box wn-as"><b>응모 데이터를 직접 정리</b><span>중복 응모 합산 등 선정에 사용할 응모 기록 가공</span></div><p class="wn-arrow">제품 기능으로 대체</p><div class="wn-box wn-to"><b>시스템에서 자동 합산</b><span>응모자별 최종 응모권 수를 어드민에서 확인, 자동 합산</span></div></li><li class="wn-step"><p class="wn-step-name">당첨자 선정</p><div class="wn-box wn-as"><b>가공한 명단으로 선정 진행</b><span>앞 단계에서 정리한 엑셀 시트를 바탕으로 당첨자 선정</span></div><p class="wn-arrow">선정 단계로 연결</p><div class="wn-box wn-to"><b>집계 결과에서 선정으로</b><span>합산한 응모권 정보를 선정 플로우에 연결하고 정렬</span></div></li><li class="wn-step"><p class="wn-step-name">소속사 검수·수정</p><div class="wn-box wn-as"><b>소속사 컨펌 후 명단 수정</b><span>제외 대상 등 소속사 검토 결과를 명단에 반영</span></div><p class="wn-arrow">운영 판단 유지</p><div class="wn-box wn-to"><b>검수와 제외 판단 유지</b><span>소속사 확인에 필요한 수정 절차 자동화 a.k.a. 심플당발</span></div></li><li class="wn-step"><p class="wn-step-name">발표·현장 준비</p><div class="wn-box wn-as"><b>발표와 현장 자료 준비</b><span>발표 명단과 현장 운영에 필요한 자료를 가공</span></div><p class="wn-arrow">반복 가공 지원</p><div class="wn-box wn-to"><b>발표와 현장 준비 연결</b><span>마스킹·다국어 메일·물류 차감 등 현장 운영 자료 자동화</span></div></li></ol>
+  <figcaption>네 단계마다 제품 기능으로 대체, 선정 단계로 연결, 운영 판단 유지, 반복 가공 지원으로 역할을 나눴습니다.</figcaption>
 </figure>
 
 ## 핵심 개선 1. 중복 응모 합산
@@ -73,7 +72,7 @@ tldr:
 
 응모 데이터를 시스템에서 집계·합산하도록 설계해, 담당자가 직접 정리하던 작업을 **응모자별 합산 결과를 확인하는 흐름**으로 바꿨습니다. 소속사 검수와 제외 대상 판단은 사람의 몫으로 남기고, 제품 기능과 별도 자동화 도구의 역할을 나눠 당첨자 발표부터 현장 준비까지 연결했습니다.
 
-{% include figure.html src="/assets/work/winners/merge.png" alt="AS-IS는 같은 스타메이커명 GAOYI의 응모 기록 네 줄을 엑셀에서 찾아 SUM으로 직접 합산하는 모습. TO-BE는 어드민 주문내역 탭의 중복 응모 그룹과 ‘모든 그룹 합산’ 버튼, 그리고 ‘{0}개의 중복 응모 그룹의 응모권이 합산되어 목록이 다시 정렬됩니다’ 토스트." caption="AS-IS 응모 기록을 직접 정리 → TO-BE 응모자별 합산 결과 확인." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/merge.svg" alt="AS-IS는 같은 스타메이커명 GAOYI의 응모 기록 네 줄을 엑셀에서 찾아 SUM으로 직접 합산하는 모습. TO-BE는 어드민 주문내역 탭의 중복 응모 그룹과 ‘모든 그룹 합산’ 버튼, 그리고 ‘{0}개의 중복 응모 그룹의 응모권이 합산되어 목록이 다시 정렬됩니다’ 토스트." caption="AS-IS 응모 기록을 직접 정리 → TO-BE 응모자별 합산 결과 확인." width="wide" zoom=true %}
 
 #### 데이터부터 고르게: 응모 데이터 정규화
 
@@ -120,7 +119,7 @@ tldr:
 
 정규화 규칙이 값의 형식을 맞춘다면, 문구는 처음부터 맞는 값을 적게 하는 장치입니다. 응모자 이름은 합산의 기준이면서 행사 당일 신분증과 대조할 이름이기도 합니다. 이름이 신분증과 다르면 당첨되고도 현장에 들어가지 못하기 때문에, 어드민보다 먼저 팬이 보는 응모 화면을 손봤습니다.
 
-{% include figure.html src="/assets/work/winners/writing.png" alt="AS-IS 응모자 정보 입력 화면과 Claude 톤 & 스타일 지침, TO-BE 국문·일문 응모자 정보 입력 화면과 변경점, Claude 산출 전 자가 점검 지침." caption="AS-IS 응모 화면과 TO-BE 국문·일문 응모 화면. 가운데와 오른쪽은 Claude에게 준 톤 지침과 자가 점검 지침입니다." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/writing.svg" alt="AS-IS 응모자 정보 입력 화면과 Claude 톤 & 스타일 지침, TO-BE 국문·일문 응모자 정보 입력 화면과 변경점, Claude 산출 전 자가 점검 지침." caption="AS-IS 응모 화면과 TO-BE 국문·일문 응모 화면. 가운데와 오른쪽은 Claude에게 준 톤 지침과 자가 점검 지침입니다." width="wide" zoom=true %}
 
 응모 안내 문구에서 바꾼 점은 다섯 가지입니다.
 
@@ -142,7 +141,7 @@ tldr:
 
 당첨자 선정 과정에서 동일 응모자의 중복 주문을 합산하고 엑셀 시트를 정리하는 데 많은 수작업이 필요했습니다. 여기에 신규 어드민이 웨이디엔 주문의 대량 등록 시나리오를 충분히 지원하지 못해, 운영자가 반복 입력과 순서 조정에 불편을 겪고 있었습니다. 웨이디엔 같은 외부 플랫폼의 주문은 어드민에 들어오지 않기 때문에, 새 어드민을 만들어도 이 주문으로 진행하는 이벤트는 여전히 엑셀로 처리해야 했습니다. 이를 해결하기 위해 실무에서 손이 가장 많이 가는 과정을 담은 ‘심플당발’을 Claude Code로 직접 만들었습니다.
 
-{% include figure.html src="/assets/work/winners/simple.png" alt="심플당발 진행 흐름: 이슈 발생(해외 주문 건) → 문제 정의 → 심플당발 툴 직접 제작 → 실무 적용과 기능 확장 → 배포 후 8일 소속사 전달용 시트로 활용 → 4개월 지난 시점에도 지속적 실사용. 아래에 당첨자 초안 파일 다운로드 버튼이 있는 어드민 화면과 사업팀의 감사 메시지(이름은 가림)." caption="이슈 발생부터 실무 정착까지. 오른쪽은 실제로 사용한 사업팀의 반응입니다. 이름과 프로필 사진은 가렸습니다." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/simple.svg" alt="심플당발 진행 흐름: 이슈 발생(해외 주문 건) → 문제 정의 → 심플당발 툴 직접 제작 → 실무 적용과 기능 확장 → 배포 후 8일 소속사 전달용 시트로 활용 → 4개월 지난 시점에도 지속적 실사용. 아래에 당첨자 초안 파일 다운로드 버튼이 있는 어드민 화면과 사업팀의 감사 메시지(이름은 가림)." caption="이슈 발생부터 실무 정착까지. 오른쪽은 실제로 사용한 사업팀의 반응입니다. 이름과 프로필 사진은 가렸습니다." width="wide" zoom=true %}
 
 <figure class="wide-figure ds-table">
   <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody><tr><td><b>이슈 발생</b></td><td>시스템 전환 중 운영 공백이 생겼고, 해외 대량 주문 처리와 반복 수작업이 문제가 됐습니다.</td></tr><tr><td><b>문제 정의</b></td><td>운영자가 중복 응모를 직접 합산하고, 엑셀 시트를 “또” 반복해서 정리해야 했습니다.</td></tr><tr><td><b>툴 직접 제작</b></td><td>파일 업로드 → 옵션 설정 → 응모권 합산·선정 → 결과 확인·다운로드.</td></tr><tr><td><b>실무 적용과 확장</b></td><td>자사몰·웨이디엔 주문을 지원하고, 소속사 컨펌용 시트와 발표 이미지를 제공합니다.</td></tr></tbody></table></div>
