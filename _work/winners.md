@@ -4,7 +4,7 @@ title: 당첨자 선정부터 발표까지, 엑셀 중심의 업무를 시스템
 company: 메이크스타
 period: 2025.09–2026.03, 출시 이후 유지보수
 role: 프로덕트 디자이너
-order: 3
+order: 2
 card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
 cover_include: winners-cover.html
