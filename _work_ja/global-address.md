@@ -4,7 +4,7 @@ title: グローバル配送の住所入力改善
 company: MAKESTAR
 period: 2週間スプリント
 role: ポリシー設計・デザイン
-order: 1
+order: 3
 card_year: "2026"
 cover: /assets/ai-covers/global-address.png
 show_card_description: true

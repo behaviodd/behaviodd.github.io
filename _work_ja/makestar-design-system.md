@@ -4,7 +4,7 @@ title: メーカーとLLMが一緒に使うデザインシステムとUXライ�
 company: MAKESTAR
 period: 2025–2026
 role: デザイントークン・コンポーネント・ガイド制作（デザイナー2名）
-order: 2
+order: 1
 card_year: "2025~2026"
 cover: /assets/work/makestar-ds-cover.png
 zoom_cover: true
