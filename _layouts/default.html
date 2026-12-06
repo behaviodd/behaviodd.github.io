@@ -13,6 +13,22 @@
   <link rel="alternate" hreflang="ja" href="{{ '/ja' | append: base | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ base | absolute_url }}">
   {% endif %}
+  {%- assign meta_desc = page.description | default: t.pitch | strip_html | strip_newlines | truncate: 200 %}
+  <meta name="description" content="{{ meta_desc | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{% if page.collection %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% if page.cover %}<meta property="og:image" content="{{ page.cover | absolute_url }}">{% endif %}
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | absolute_url }}">
+  {%- assign home_url = P | append: '/' %}
+  {% if page.url == home_url or page.layout == 'resume' %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"천지영","alternateName":"Cheon Jiyoung","jobTitle":"Product Designer","description":{{ t.pitch | jsonify }},"url":"{{ '/' | absolute_url }}","image":"{{ '/assets/identity/monogram.png' | absolute_url }}","sameAs":["https://www.linkedin.com/in/nvydec/"],"knowsAbout":["Product Design","Design Systems","Design Tokens","UX Writing","Policy-driven UX","Commerce UX","Admin UX","Mobile App Design","AI Prototyping","Claude Code","Codex","Figma"],"knowsLanguage":["ko","en","ja"]}</script>
+  {% elsif page.collection and page.description %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":{{ page.title | jsonify }},"description":{{ page.description | strip_newlines | jsonify }},"url":"{{ page.url | absolute_url }}","inLanguage":"{{ locale }}"{% if page.cover %},"image":"{{ page.cover | absolute_url }}"{% endif %}{% if page.tags %},"keywords":{{ page.tags | jsonify }}{% endif %}{% if page.period %},"temporalCoverage":{{ page.period | jsonify }}{% endif %}{% if page.company %},"sourceOrganization":{"@type":"Organization","name":{{ page.company | jsonify }}}{% endif %}{% if page.role %},"creditText":{{ page.role | jsonify }}{% endif %},"creator":{"@type":"Person","name":"천지영","alternateName":"Cheon Jiyoung","jobTitle":"Product Designer","url":"{{ '/' | absolute_url }}"}}</script>
+  {% endif %}
   <link rel="icon" type="image/png" href="{{ '/assets/identity/monogram.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
