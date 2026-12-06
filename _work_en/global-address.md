@@ -4,7 +4,7 @@ title: Improving Address Entry for Global Shipping
 company: MAKESTAR
 period: 2-week sprints
 role: Policy design and UI design
-order: 1
+order: 3
 card_year: "2026"
 cover: /assets/ai-covers/global-address.png
 show_card_description: true

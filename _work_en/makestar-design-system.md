@@ -4,7 +4,7 @@ title: A design system and UX writing guide shared by makers and LLMs
 company: MAKESTAR
 period: 2025–2026
 role: Design tokens, components, and guidelines (team of 2 designers)
-order: 2
+order: 1
 card_year: "2025~2026"
 cover: /assets/work/makestar-ds-cover.png
 zoom_cover: true
