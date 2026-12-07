@@ -1,19 +1,20 @@
 ---
 layout: project
-title: Turning a winner announcement that kept breaking outside the admin into one workflow
+title: Moving winner selection and announcement from spreadsheets into a system
 company: MAKESTAR
-period: 2025.06–2026.08
-role: Design & policy planning (PM) — with one backend developer, one frontend developer, and QA
+period: 2025.09–2026.03, maintenance after launch
+role: Product designer
 order: 2
 card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
+cover_include: winners-cover.html
 cover_alt: Three cards on a black background — a winner list with the middle of each name masked, a spreadsheet for final confirmation, and a notification email with tabs for four languages
-description: Winner announcements used to take 100–200 hours a month. I cut that to about 10 minutes per event by moving tallying, review, announcement, and notification out of scattered spreadsheets and emails into a single workflow in one admin menu.
-tags: ["Policy design", "Admin"]
+description: I researched how event PMs handled winner announcements with spreadsheets, messengers, and printed lists, mapped it as a user journey, and moved the work from tallying entry tickets through agency review to the announcement into an admin workflow. Each winner announcement went from 1–2 hours to under 30 minutes.
+tags: ["Policy design", "Prototyping", "LLM usage", "Workflow"]
 tldr:
-  - "Tallying entries, agency review, the announcement, and notification emails form one continuous job, yet it kept breaking off into spreadsheets and emails outside the admin."
-  - "Design & policy planning (PM). I led the project from planning through stabilization with two developers and QA."
-  - "1–2 hours per event → 10 minutes; 100–200 hours a month → about 17 hours. Spreadsheets per event: 10 → 2."
+  - "More than 10 event PMs each ran winner announcements with spreadsheets, messengers, and printed lists. Criteria differed by PM, and one announcement took 1–2 hours."
+  - "Product designer. Field research on manual work and the user journey, workflow proposal 90%; policy and UX/UI design 60%; event PM training and manual distribution 100%."
+  - "1–2 hours per announcement → under 30 minutes. Spreadsheets per event: 10 → 2. LLM prototypes cut implementation time with developers, and I built a tool for overseas (China) orders myself."
 lang: en
 ref: winners
 permalink: /en/work/winners/
@@ -22,124 +23,157 @@ permalink: /en/work/winners/
 
 ## Overview
 
-MAKESTAR fan events work like this: fans who buy an album get entry tickets, and the winners join a fan signing or a video call. When entries close, the PM adds up each person's tickets, picks the winners, gets the artist's agency to confirm, fixes the list, announces it, and emails the winners. These five tasks are one continuous job, but in the admin they were split across different menus and files.
+MAKESTAR fan events work like this: fans who buy an album receive entry tickets, and the winners among them join a fan signing or a video call. Close to 100 events run each month. When entries close, the event PM adds up tickets per person, picks the winners, gets the artist's agency to confirm, revises the list, announces it, and sends notification emails.
 
-I redesigned this flow into a single admin menu, "Event Winner Announcement." As the PM in charge of design and policy planning, I led planning, launch, testing, and stabilization from June 2025 to August 2026, working with one backend developer, one frontend developer, and QA. After launch, I turned the operations units' requests into a PRD myself and shipped another round of improvements. For external orders that never reach the admin, I built an operations tool called Simple Winner Announcement (심플당발) with Claude Code. It follows the same winner policy.
+Most of this work happened outside the admin. The PMs' tools were spreadsheet files, messengers, and printed lists. This project covered four things.
 
-## AS-IS — Finding the problems in a journey map
-
-I interviewed PMs, looked at how the logistics staff worked, and observed events on site. From that, I mapped everything a PM does from the close of entries to the end of the event in six stages. For each stage, I wrote down side by side what the PM does, what the winner goes through, the tools involved, and the problems.
-
-{% include figure.html src="/assets/work/winners/journey.svg" alt="AS-IS journey map. Spreadsheet files pass between each of six stages: confirming winners, assigning sessions and order, advance notice, on-site check-in, on-site operation, and wrap-up and settlement. Problems 1, 2, and 3 are marked on the first three stages, which are grouped as the scope of this redesign; the last three are grouped as future work." caption="A condensed version of the AS-IS journey map. The same list moved between stages as spreadsheet files." width="wide" %}
-
-With the map laid out, the problems weren't spread evenly across the six stages. The admin showed up only for exporting the list in the first stage and for email notifications. Everything that connected one stage to the next was people's hands and spreadsheet files. When I marked where the most time leaked and where mistakes happened most often, three problems stood out at the front of the flow.
-
-### Problem 1. We couldn't recognize the same fan as the same person
-
-Tickets have to be added up per person, but the system stored whatever the fan typed for each order. The same fan might enter `010-1234-5678` once, then `０１０ー１２３４ー５６７８` in full-width digits from a Japanese keyboard the next time, or add spaces to their name or a country code. To a person these are the same value; to Excel's duplicate check they're different people. PMs downloaded the list from the admin and compared rows by eye in Excel, and things got missed or duplicated along the way. With more than 10 PMs, each had their own answer to whether multiple orders counted as one person, and to who goes first when ticket counts tie.
-
-Before it was a hassle, this was a problem where fans lost out directly. Without proper tallying, a fan with more tickets could still lose. If the entrant's name didn't match their ID, a winner couldn't be verified on site and couldn't take part. And when the same fan was picked under different criteria from event to event, nothing was left to explain the difference.
-
-### Problem 2. The work happened outside the admin
-
-Tallying and selection happened in Excel, agency review over email, and on-site coordination in a messenger. Only the final list went into the admin, so nothing in the system recorded what criteria and edits had produced it.
-
-On top of that, the list kept changing after it was confirmed. An agency would name people to exclude, an artist's schedule would shift, or a member couldn't attend. Because the source of truth was a file, every change meant rebuilding the order and the multilingual notices from scratch. Versions piled up, up to 10 spreadsheets for a single event. Only the PM in charge knew which file was current and what stage the event was in.
-
-### Problem 3. Repeating the same processing every time ate up hours
-
-From one confirmed list, PMs built a public announcement list for fans, notification emails for winners, and deduction details for logistics, all by hand. They masked the middle of each name, wrote copy in four languages, and pulled recipients out separately in Excel because the admin could only send email by winner group. Requests to remove one album from shipping, because the winner would receive it on site, went to the logistics staff separately.
-
-As a result, one winner announcement took 1–2 hours. With close to 100 events a month, PMs were spending **100–200 hours a month** on winner announcements.
-
-## Root cause and scope
-
-The three problems were linked. Inconsistent input meant people had to compare records themselves (Problem 1). To compare them, they had to take the list out of the admin and into Excel (Problem 2). And once the list was outside, it had to be reworked by hand at every stage (Problem 3). So I decided to solve them in order from the front: **make the data consistent first, keep the work inside the admin on top of that data, then cut the repetitive work that remained.**
-
-That also set the scope. The last three stages, check-in, operation, and settlement, involved plenty of manual work too, but fixing them meant changing devices, on-site staff, and even video-call tools. The first three stages are where the list is created. Fixing the source there makes the list used downstream accurate as well. So I narrowed this redesign to **everything from ticket tallying through the announcement and notifications.**
+- **Field research on manual work.** I followed the actual work of PMs and logistics staff, and the event sites, and mapped the user journey from entry close to the end of the event.
+- **From field files to an admin workflow.** I moved the early steps of the journey, which had been handled in spreadsheets and messengers, into five tabs in the admin. One winner announcement went from 1–2 hours to **under 30 minutes**.
+- **LLM prototypes.** Instead of screen specifications, I built working prototypes with Claude Code and reviewed them with developers to align on policies and exceptions.
+- **An external tool compatible with the admin.** To handle overseas (China) platform orders that never reach the admin, I built a tool with an LLM that follows the same winner policy.
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:22%"><col style="width:38%"><col style="width:18%"></colgroup><thead><tr><th>Problem</th><th>Cause</th><th>Direction</th><th>Role of the admin</th></tr></thead><tbody><tr><td><b>1. Can't recognize the same fan</b></td><td>Inconsistent input; criteria vary by person</td><td>Unify stored values with normalization rules to tally automatically, and use a single selection criterion</td><td>Replace</td></tr><tr><td><b>2. Work happens outside the admin</b></td><td>The list's source of truth is a file</td><td>A five-tab workflow; apply review results in the admin too, and confirm with the top button to move to the next stage</td><td>People judge, the admin carries the flow</td></tr><tr><td><b>3. Time lost to repeated processing</b></td><td>Manual work for every output</td><td>Automatic masking and announcement-order options, automatic deduction notes, four-language email</td><td>Support repetitive work</td></tr></tbody></table></div>
-  <figcaption>Each problem with its cause, direction, and the role the admin took on.</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:56%"><col style="width:20%"></colgroup><thead><tr><th>Role</th><th>Scope</th><th>Contribution</th></tr></thead><tbody><tr><td><b>Workflow proposal</b></td><td>Field research on manual work and the user journey; defining what each step automates and what stays an operational decision</td><td>90%</td></tr><tr><td><b>Policy and UX/UI design</b></td><td>Entry data normalization, tallying, and selection policies; admin screens and entry screens</td><td>60%</td></tr><tr><td><b>Event PM training and manual distribution</b></td><td>PM training after launch; writing and distributing the operations manual</td><td>100%</td></tr></tbody></table></div>
+  <figcaption>Period 2025.09–2026.03, maintenance after launch. Carried out with one backend developer, one frontend developer, and QA.</figcaption>
 </figure>
 
-I set the goals in numbers: **about 10 minutes per winner announcement, and just one spreadsheet per event.** Cutting time meant removing the copying and reworking between stages. Cutting sheets meant the edit history had to live inside the system, not in file versions.
+## Field research: a user journey that follows the manual work
 
-## The redesign
+### Looking first at what happened outside the admin
 
-All three solutions live in one screen flow. Follow the guide in the prototype below and you can go from tallying to sending email yourself in 2–3 minutes.
+The initial assignment was a winner selection screen. But a selection screen alone would not reduce the PMs' work. The admin appeared only for exporting lists and sending emails; everything connecting one step to the next was done by hand and with files.
 
-<figure class="wide-figure ds-demo">
-  <iframe src="{{ '/assets/work/winners/prototype.html' | relative_url }}" title="Winner announcement admin prototype" loading="lazy" style="width:100%;height:760px;border:1px solid #e4e4e7;display:block;border-radius:12px;background:#ebecf0"></iframe>
-  <figcaption>A prototype built with fictional data. It follows the real admin's tab structure and policies but keeps only the features needed to explain them, and it doesn't save or send anything. (<a href="{{ '/assets/work/winners/prototype.html' | relative_url }}">Open in a new window</a>)</figcaption>
-</figure>
-
-### Solution 1. Setting normalization rules for entry data
-
-Automatic tallying only works if the information collected at entry is accurate. Finding one person's orders requires consistent identifying information, and the entrant's name is also the name checked against their ID on event day. So before touching the admin, I reworked the entry screen fans see. I split the name into family name and given name so fans using different writing systems know what to enter, and added a note right below the field asking them to write it as it appears on the ID they'll show on site.
-
-Guidance alone didn't make input consistent. So I wrote **entry data normalization rules** for each input on the commerce entry screen. They define what changes at the moment of typing, when the field loses focus, on save, and on export to a sheet. Even when customers type something wrong, the same person is stored with the same values and filtered by the same criteria.
+So I researched interview materials, the actual work of event PMs and logistics staff, and the event sites directly. I divided the period from entry close to the end of the event into six steps and noted, for each step, what the PM does, the tools used, and the problems. The table below summarizes that journey and the result of the redesign.
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:30%"><col style="width:22%"><col style="width:34%"></colgroup><thead><tr><th>Field</th><th>What the customer typed</th><th>Stored value</th><th>Rule</th></tr></thead><tbody><tr><td><b>All fields</b></td><td><code>ｋｉｍ</code> · <code>０１０</code> · <code>＠</code></td><td><code>kim</code> · <code>010</code> · <code>@</code></td><td>As the first step for all text, convert full-width letters, digits, symbols, and spaces to half-width. Hangul, kana, and kanji stay as they are</td></tr><tr><td><b>Name</b></td><td><code>␣␣kim␣</code> · <code>KIM</code> · <code>␣김␣재면␣</code></td><td><code>Kim</code> · <code>Kim</code> · <code>김재면</code></td><td>Latin names: trim spaces, then Title Case. Korean, Chinese, and Japanese names: remove all spaces</td></tr><tr><td><b>Phone</b></td><td><code>010-1234-5678</code> · <code>０１０ー１２３４ー５６７８</code></td><td><code>+821012345678</code></td><td>Keep digits only, drop the country-specific leading 0, and add the country code for E.164. Validate digit count per country</td></tr><tr><td><b>Email</b></td><td><code>␣Young@Email.COM</code> · <code>user␣@␣test.com</code></td><td><code>young@email.com</code> · <code>user@test.com</code></td><td>Remove spaces as you type; lowercase on save</td></tr><tr><td><b>Messenger ID</b></td><td><code>user</code> · <code>@@user</code> (Telegram)</td><td><code>@user</code></td><td>Separate spacing and format rules per messenger. Telegram: a single <code>@</code>; WhatsApp: digits only</td></tr><tr><td><b>Date of birth</b></td><td>Select 1995 · 3 · 8</td><td><code>1995-03-08</code></td><td>Collect by year/month/day selection, correct for leap years and days per month, and store in ISO format</td></tr></tbody></table></div>
-  <figcaption>Fields from the entry data normalization rules that serve as tallying criteria. <code>␣</code> is a space. Because values are stored and exported under the same rules, the admin's tallies and the sheet's values never diverge.</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup><thead><tr><th>Journey step</th><th>What was done in the field</th><th>After the redesign</th></tr></thead><tbody>
+  <tr><td><b>1. Confirm winners</b></td><td>Manually add up the same fan's duplicate entries in a spreadsheet, then email the sheet to the agency for confirmation</td><td>Automatic tallying in the <b>admin</b> Orders tab; select, exclude, and restore in the Winner selection tab. Only one sheet left for confirmation</td></tr>
+  <tr><td><b>2. Assign order and time slots</b></td><td>Arrange order and times by hand in a spreadsheet. When the schedule changes, rewrite the multilingual notice from scratch</td><td>Automatic name masking in the <b>admin</b> Winner announcement tab; saving the sort keeps the on-screen order and the published order the same</td></tr>
+  <tr><td><b>3. Advance notice</b></td><td>Extract recipients by hand and contact each by messenger or a notification phone. Logistics deductions passed along separately</td><td>Send in four languages from one screen in the <b>admin</b> Email notifications tab. Logistics deductions recorded automatically in the delivery request</td></tr>
+  <tr><td><b>4. On-site entry and ID check</b></td><td>Check in by hand on a printed list and compare each person with their ID</td><td>Next task. In the meantime, the entry screen now asks for the same name as on the ID</td></tr>
+  <tr><td><b>5. On-site operation</b></td><td>Check the next number by hand to call people; control time with a stopwatch</td><td>Next task</td></tr>
+  <tr><td><b>6. Wrap-up and settlement</b></td><td>Count attendance and no-shows by hand and write the agency report</td><td>Next task</td></tr>
+  </tbody></table></div>
+  <figcaption>The six-step user journey mapped from field research. This redesign moved the first three steps, where the list is created, into the admin.</figcaption>
 </figure>
 
-In the Orders tab, the PM picks which field to tally on, and orders with the same value have their tickets combined. Combined tickets roll up to the order number with more tickets, or to the earlier order if the counts are equal. Combined rows are collapsed by default and expand to show the original orders, so the PM can trace the basis for any automatic merge. In step 1 of the prototype, you can see an order entered in full-width digits merged with the same person.
+### Three problems found in the journey
 
-Alongside the tallying criteria, I turned the selection criteria into a rule. The priorities that differed by PM became a single order: **number of tickets → purchase amount → purchase time (earliest first).** The Winner Selection tab starts from a list sorted in this order, so the PM only has to set how many winners to take from the top. For each reward, it shows the number selected next to the target number and marks it with color when it's full. The yellow highlight in step 2 of the prototype shows which criterion broke a tie.
+**The same fan was not recognized as the same person.** Tickets need to be added up per person, but the system stored the values fans typed for each order. If a fan enters `010-1234-5678` once and then `０１０ー１２３４ー５６７８` in full-width digits on a Japanese keyboard, the spreadsheet's duplicate check treats them as different people. Whether to treat a fan with several orders as one person, and whom to pick first when ticket counts tie, also differed by PM.
 
-### Solution 2. Bringing work from outside the admin inside it
+**The work happened in files outside the admin.** Tallying and selection were done in spreadsheets, agency review by email, and on-site sharing by messenger. The list kept changing even after it was confirmed: the agency named people to exclude, the artist's schedule changed, or a member could not attend. Each time, the order and the multilingual notice were rebuilt from scratch, and up to 10 spreadsheets piled up for a single event. Only the PM in charge knew which file was the latest.
 
-I gathered the scattered stages into five tabs within a single event. The order **Sales → Orders → Winner Selection → Winner Announcement → Email Notification** matches the order PMs actually work in, and each tab picks up the previous tab's results as they are. There's no downloading and re-uploading files between stages, and the history of list changes stays in the admin.
+**The same processing was repeated every time.** From one confirmed list, the PM made by hand a public list with the middle characters of names masked, notification emails in four languages, and the deduction details to pass to logistics.
 
-The event list shows where each event is in this flow. It combines the sales period, visibility, whether an announcement is scheduled, and the event date to show one of: "Before sale," "On sale," "Sale ended," "Announcement scheduled," "Announced," or "Event ended." At first, we called the post-sale state "Selecting winners." But winner selection is something that starts only after sales end, so calling it "Sale ended," on the same axis as "Before sale" and "On sale," was more intuitive for PMs. During design QA, I renamed it so that seeing "Sale ended" in the list immediately tells the PM it's time to select.
+Fans were affected too. Without tallying, a fan holding more tickets could still lose. If an entrant's name did not match their ID, they could not be verified on site and could not join the event even after winning.
 
-Agency review is the one stage we chose not to automate. Who to exclude is for the agency and the PM to decide; the system can't decide it for them. Instead, I made sure that judgment didn't leak out of the admin. At any point during selection, the PM can download a "winner draft" to send to the agency, then, based on the feedback, cancel a win or exclude an entrant from winning. Excluded entrants can't be selected again but can be restored, so if the agency changes its mind, there's no need to redraw from scratch.
+### Scope: starting from the steps where the list is created
 
-I didn't add a separate confirmation screen. Winners are set the moment they're selected, and when the PM finishes review and presses the "Announce winners" button at the top, that is the confirmation. By giving the button that moves to the next stage the meaning of confirmation, only reviewed lists move on to the announcement, without adding another verification step.
+The three problems were connected. Because input values were inconsistent, people had to compare them by hand; to compare them, the list had to be exported to a spreadsheet; and once outside, the list had to be reprocessed by hand at each step. So I decided to solve them in this order: **make the data consistent first, keep the work inside the admin on top of that, and then reduce the remaining repetitive work.**
 
-### Solution 3. Cutting repetitive work to save time
+Entry, operation, and settlement on the event day also involved a lot of manual work, but fixing the early steps where the list is created also makes the list used on site accurate. I set this project's scope from tallying entry tickets through the announcement and on-site preparation.
 
-The outputs built from a confirmed list looked similar every time but varied slightly by event. So rather than fixing a single output format, I put the options PMs chose most often into the admin. For the announcement list, PMs choose whether to show the StarMaker name or the entrant's name, and either way the middle of the name is masked. They set the order by picking a sort rule or by dragging rows, and it only takes effect when they press "Save order." If they try to announce without saving, the admin asks them to save first, so the order seen on screen always matches the order published. Before announcing, they check the fan-facing view in a preview, then announce immediately or schedule it. For notice copy, writing in English fills in Chinese and Japanese too. Winner notification emails are written in four languages on one screen and sent, and failed addresses are collected separately.
 
-For events with special winners, the word "random" referred to two different tasks. **Randomness at selection decides who gets the special benefit; order at announcement decides how names already chosen are displayed.** The difference was clearest when special winners were picked by purchase quantity. Purchase quantity is the criterion for picking, but publishing the list in that order would let people guess purchase rankings from where a name appears. So special winners are assigned by choosing "Random" or "By purchase quantity" plus a headcount, and purchase quantity is used only to decide who gets the benefit.
+## From field files to an admin workflow
 
-Winners who receive a signed album on site get one of their purchased albums there, so that one copy has to come off the shipping quantity. PMs used to tell the logistics staff about this separately. Now, when a deduction is applied to a winner, **"Exclude 1 album" is written automatically into the order's shipping notes**, and the logistics staff see it in the fulfillment info they already use.
+### Automating repetitive tallying, keeping operational decisions
 
-### After launch — Turning operations units' requests into a PRD myself
+I designed the system to aggregate and tally entry data, turning the work PMs had done in spreadsheets into **a flow of checking tallied results per entrant**. Agency review and decisions on whom to exclude stayed with people, and those decisions continue inside the admin.
 
-In June 2026, a few months after launch, I met once each with the domestic and international operations units and gathered improvement requests based on real use. I organized them and wrote the PRD myself. I split the requests into must-haves and nice-to-haves, pushed those that required structural changes to the next backlog, and picked only what could be solved without touching the structure for this round of development. Through the August 2026 release, I aligned screen definitions and edge cases with the developers, went through QA, and stabilized it.
+{% include figure.html src="/assets/work/winners/merge.svg" alt="AS-IS shows four entry rows for the same Starmaker name GAOYI being found in a spreadsheet and added up manually with SUM. TO-BE shows duplicate entry groups in the admin Orders tab, a ‘Merge all groups’ button, and a toast reading ‘Tickets from {0} duplicate entry groups were merged and the list has been re-sorted.’" caption="AS-IS: cleaning up entry records by hand → TO-BE: checking tallied results per entrant." width="wide" zoom=true %}
 
-Most requests were about mismatches between the results of earlier and later stages: counting the same person as different people, or the order on screen differing from the order in the downloaded sheet. If the sheet used on site to check IDs differs from the screen, the flow we'd moved into the admin breaks again at the last step. So the yardstick for improvements was the same as before: does the next stage pick up the previous stage's results as they are?
+#### Making the data consistent first: entry data normalization
 
-## Simple Winner Announcement — Applying the same policy to orders that never reach the admin
+Automatic tallying works only when stored values are consistent. So I set **normalization rules** for each input on the entry screen. I defined what changes at the moment of input, when leaving the field, on save, and on export to a sheet, so that even if customers type incorrectly, the same person is stored with the same value and filtered by the same criteria.
 
-Orders from external platforms like Weidian don't come into the admin. Even with the new admin, events run on those orders still had to be handled in Excel. So I built Simple Winner Announcement, a work tool that selects winners under the same policy as the redesigned winner announcement and lets PMs download the sheet for the agency and the announcement image. PMs just upload the MAKESTAR store and Weidian order files they were already using. Everything from Excel upload to selection, masking, and download runs in the browser, so personal data never leaves it.
+<figure class="wide-figure ds-table">
+  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:30%"><col style="width:22%"><col style="width:34%"></colgroup><thead><tr><th>Field</th><th>Customer input</th><th>Stored value</th><th>Rule</th></tr></thead><tbody><tr><td><b>Common</b></td><td><code>ｋｉｍ</code> · <code>０１０</code> · <code>＠</code></td><td><code>kim</code> · <code>010</code> · <code>@</code></td><td>Full-width letters, digits, symbols, and spaces to half-width. Hangul, kana, and kanji unchanged</td></tr><tr><td><b>Name</b></td><td><code>␣␣kim␣</code> · <code>KIM</code> · <code>␣김␣재면␣</code></td><td><code>Kim</code> · <code>Kim</code> · <code>김재면</code></td><td>Latin names: trim spaces, then Title Case. Korean, Chinese, and Japanese names: remove spaces</td></tr><tr><td><b>Phone</b></td><td><code>010-1234-5678</code> · <code>０１０ー１２３４ー５６７８</code></td><td><code>+821012345678</code></td><td>Keep digits only and add the country code for E.164. Digit count validated per country</td></tr><tr><td><b>Email</b></td><td><code>␣Young@Email.COM</code></td><td><code>young@email.com</code></td><td>Remove spaces on input; lowercase on save</td></tr><tr><td><b>Messenger ID</b></td><td><code>@@user</code> (Telegram)</td><td><code>@user</code></td><td>A separate format per messenger. Telegram: a single <code>@</code>; WhatsApp: digits only</td></tr><tr><td><b>Date of birth</b></td><td>Select 1995 · 3 · 8</td><td><code>1995-03-08</code></td><td>Collected by selecting year, month, and day; corrected for leap years and days per month; stored in ISO format</td></tr></tbody></table></div>
+  <figcaption>Normalization rules for the fields used as tallying keys. <code>␣</code> is a space. Because values are stored and exported with the same rules, the admin's tallies and the sheet's values do not diverge.</figcaption>
+</figure>
 
-{% include figure.html src="/assets/work/winners/tool-options.png" alt="Simple Winner Announcement default settings: winner type (random or by ticket count), announcement type (masked StarMaker name or entrant name), announcement numbering, checkboxes for duplicate-entrant tallying criteria, special winner settings, and number of winners per ticket type" caption="The settings screen of Simple Winner Announcement. The same policies as the admin, turned into options. The data shown is fictional, made for illustration." width="wide" zoom=true %}
+#### One standard: tallying and selection policies
 
-I built Simple Winner Announcement entirely with Claude Code. My job wasn't writing code; it was **writing the winner policy down as a document and handing it over.** What counts as the same person, how ties are broken, how far the special-winner order is used and where it gets shuffled — I turned the criteria I'd set while designing the admin into sentences Claude could read. When I ran real order files through it, there were more cases than expected of fans splitting orders on one platform or buying from different platforms, and each time what I fixed was the policy document, not the code. Because both tools follow the same document, the same fan is selected under the same criteria no matter where the order came from.
+- When the PM chooses the tallying key fields, orders with the same values have their tickets combined. Combined tickets go to the order number with more tickets; if counts are equal, to the earlier order.
+- Tallied rows are collapsed by default and can be expanded to show the original orders, so the PM can trace the basis of any automatic merge.
+- The priority that had differed by PM became one rule: **ticket count → purchase amount → purchase time (earliest first)**. The selection tab starts from a list sorted in this order, so the PM only needs to set the number of winners from the top.
 
-{% include figure.html src="/assets/work/winners/tool-result.png" alt="Simple Winner Announcement results screen: download buttons for the confirmation sheet and the announcement sheet, checkboxes for included information, tabs per ticket type, and a winner list with masked StarMaker names and a '2 merged' label" caption="Selection results. Merged entrants are labeled '2 merged,' and the confirmation and announcement sheets can be downloaded right away." width="wide" zoom=true %}
+#### Five tabs instead of files
 
-Eight days after release, a sheet made in Simple Winner Announcement was sent to an agency for the first time. Four months later, the team is still using the tool in their daily work.
+I gathered the steps scattered across spreadsheets, email, and messengers into five tabs within a single event. The order **Sales → Orders → Winner selection → Winner announcement → Email notifications** matches the order in which PMs actually work, and each tab carries over the previous tab's result as is.
 
-<!-- Simple Winner Announcement link is confidential — do not publish -->
+Agency review was not automated, because deciding whom to exclude is for the agency and the PM. Instead, I kept that decision from leaking outside the admin. At any point during selection, the PM downloads the ‘Winner draft’ and sends it to the agency, then excludes entrants from the winners based on the feedback. Excluded entrants can be restored, so if the agency changes its decision, there is no need to draw again from the start.
+
+There is no separate screen for confirmation. When the PM finishes review and presses the ‘Winner announcement’ button at the top, that is the confirmation. Status names in the event list follow the same principle. At first, the state after sales ended was called ‘Selecting winners,’ but I changed it to ‘Sales ended’ to sit on the same axis as the preceding ‘Before sale’ and ‘On sale.’ Seeing ‘Sales ended’ in the list tells the PM right away that selection is next.
+
+#### Continuing through the announcement and on-site preparation
+
+- **Public list:** once the PM chooses whether to publish by Starmaker name or entrant name, the middle characters of names are masked automatically. The order is applied only after choosing a sort rule or dragging rows manually and pressing ‘Save order,’ so the order seen on screen and the actual published order do not diverge.
+- **Special winners** are assigned by ‘Random’ or ‘By purchase quantity.’ Even when selected by purchase quantity, publishing the list in that order would let people infer purchase rank from where a name sits, so purchase quantity is used only to decide who receives the benefit.
+- **Notification emails:** the body in four languages is written and sent from one screen, and only failed addresses are collected separately. The entry screen and notification copy were refined following the five-language UX writing guidelines. How those guidelines were made is covered separately in [UX writing guidelines an LLM applies across five languages]({{ '/en/work/makestar-ux-writing/' | relative_url }}).
+- **Logistics deduction:** when applied to a winner who receives a signed album on site, ‘Exclude 1 album’ is written automatically in the order's delivery request. Previously, the PM had to tell logistics staff separately by messenger.
+
+## Note 1. Shortening implementation time with LLM prototypes
+
+For screens with many policies and exceptions, static screen specifications alone make it hard to share the same picture with developers. How the list re-sorts when the tallying key changes, or what happens to the order when an excluded entrant is restored, only becomes clear by operating it.
+
+So while organizing the design and policies, I built a working prototype with Claude Code. Clicking through the prototype with developers, we checked policies and exception conditions, and questions that would have surfaced only during development had we exchanged documents were settled before work began. The prototype lets you try everything from tallying to sending emails in 2–3 minutes. The screen is wide, so opening it in a new window is recommended.
+
+<figure class="wide-figure ds-col">
+  <a href="{{ '/assets/work/winners/prototype.html' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/work/winners/prototype-preview.png' | relative_url }}" alt="The Sales tab of the winner announcement admin prototype, with Sales, Orders, Winner selection, Winner announcement, and Email notifications tabs, a sales list, and a usage guide at the bottom left" width="2560" height="1520" loading="lazy"></a>
+  <figcaption>A prototype built with fictional data. It follows the tab structure and policies of the actual admin but keeps only the features needed for explanation, and it does not save or send anything. <a href="{{ '/assets/work/winners/prototype.html' | relative_url }}" target="_blank" rel="noopener">Open the prototype in a new window ↗</a></figcaption>
+</figure>
+
+## Note 2. Building a tool for overseas (China) orders myself
+
+### Orders that never reach the admin
+
+The new admin handles only orders from MAKESTAR's own store. Orders from external platforms such as Weidian, which Chinese fans mainly use, do not reach the admin, so events run on those orders still had to be tallied and organized in spreadsheets. During the system transition, a surge of large overseas orders even created an operational gap.
+
+Instead of putting this gap on the development schedule, I built a tool that follows the same policy as the admin, Simple Winner Announcement (심플당발), myself with Claude Code.
+
+{% include figure.html src="/assets/work/winners/simple.svg" alt="Simple Winner Announcement flow: issue arises (overseas orders) → problem definition → building the tool myself → applying it in practice and extending features → used for agency sheets 8 days after release → still in active use 4 months later. Below, an admin screen with a winner draft file download button and a thank-you message from the business team (names masked)." caption="From the issue to adoption in daily work. On the right is the reaction from the business team that used it. Names and profile photos are masked." width="wide" zoom=true %}
+
+<figure class="wide-figure ds-table">
+  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody><tr><td><b>Issue</b></td><td>An operational gap opened during the system transition; processing large overseas orders and repetitive manual work became a problem.</td></tr><tr><td><b>Problem definition</b></td><td>Operators had to add up duplicate entries by hand and clean up spreadsheets “again” and again.</td></tr><tr><td><b>Building the tool</b></td><td>File upload → option settings → ticket tallying and selection → review and download results.</td></tr><tr><td><b>Use in practice and extension</b></td><td>Supports orders from the own store and Weidian, and provides sheets for agency confirmation and announcement images.</td></tr></tbody></table></div>
+  <figcaption>The flow of Simple Winner Announcement.</figcaption>
+</figure>
+
+### Compatible with the admin: the same policy document
+
+Simple Winner Announcement follows **the same winner policy** as the admin. My part was to turn criteria such as what counts as the same person, how to break ties, and how far the special-winner order is used into a policy document Claude can read. Running it on real order files showed more cases than expected of orders split within one platform and of the same fan buying on different platforms, and most fixes along the way were to the policy document. Because both tools follow the same document, the same fan is selected by the same criteria wherever the order came from.
+
+PMs only need to upload the own-store and Weidian order files they already use. Everything from spreadsheet upload to selection, masking, and download is processed in the browser, so personal data does not leave it.
+
+{% include figure.html src="/assets/work/winners/tool-options.png" alt="Simple Winner Announcement basic settings: winner type (random, by ticket count), announcement type (masked Starmaker name or entrant name), announcement numbering, checkboxes for duplicate entrant tallying keys, special winner settings, and number of winners per ticket" caption="The settings screen of Simple Winner Announcement. The same policies as the admin, turned into options. The data shown is fictional." width="wide" zoom=true %}
+
+Eight days after release, a sheet made with Simple Winner Announcement was delivered to an agency for the first time, and four months later it is still in use in daily work.
+
+<!-- 심플당발 링크는 대외비 — 공개하지 않음 -->
+
+## After launch: turning operations units' requests into a PRD
+
+A few months after launch, I met the domestic and overseas operations units, gathered improvement requests from their actual use, and wrote the PRD myself. I sorted requests into must-haves and nice-to-haves, deferred requests that required structural changes to the next backlog, and chose only those that could be solved without touching the structure. I aligned screen definitions and exception conditions with developers and stabilized the changes through QA. I also took on event PM training and distribution of the operations manual during this period.
+
+Most requests were about mismatches between the results of earlier and later steps, such as counting the same person as different people, or the order on screen differing from the order in the downloaded sheet. If the sheet used to check IDs on site differs from the screen, the flow moved into the admin breaks again at the last step. So the standard for improvements was again whether each step carries over the previous step's result as is.
 
 ## Results
 
-Winner announcements that took 100–200 hours a month now take **about 10 minutes per event.** With the normalization rules, the same fan is tallied as one person and there's a single selection criterion. Work that was scattered across Excel, email, and messenger now flows through five tabs, and when the list changes, it's fixed right there. Repetitive work like masking, multilingual email, and passing on deductions has become options and automatic entries.
-
-<figure class="wide-figure ds-stats" aria-label="Winner announcement before and after the redesign">
-  <div><strong>1~2h → 10m</strong><span>Time per event</span><small>By removing copying and reworking between stages</small></div>
-  <div><strong>100~200h → 17h</strong><span>Monthly time on winner announcements</span><small>About 100 events a month × 10 minutes each</small></div>
-  <div><strong>10 → 2</strong><span>Spreadsheets per event</span><small>Sheets managed by version on site</small></div>
-  <div><strong>D+8</strong><span>First real use of Simple Winner Announcement</span><small>Still in daily use 4 months later</small></div>
+<figure class="wide-figure ds-stats ds-stats--2 ds-col" aria-label="Winner announcement before and after the redesign">
+  <div><strong>1–2h → 30m</strong><span>Time per winner announcement</span><small>Under 30 minutes, by removing copying and processing between steps</small></div>
+  <div><strong>10 → 2</strong><span>Spreadsheets per event</span><small>Only sheets for agency confirmation and on-site checks remain</small></div>
+  <div><strong>6 steps</strong><span>User journey mapped from field research</span><small>First 3 steps moved into the admin</small></div>
+  <div><strong>D+8</strong><span>First real use of Simple Winner Announcement</span><small>Still used in daily work 4 months later</small></div>
 </figure>
 
-The spreadsheets managed by version on site went **from 10 to 2.** The one we kept on purpose is the **final confirmation sheet**. It's the document used to get the agency's sign-off on winners and to check IDs at the venue. Documents that get exchanged with outside parties and printed on site belong outside the admin, I decided, so instead I made sure that sheet comes out in the same order and with the same values as the screen.
+I consider the flow up to the winner announcement to be inside the system now, for three reasons.
 
-The journey map also makes clear what's still unsolved. Check-in and flow control on event day, and tallying attendance and no-shows, still rely on printed lists, messengers, and stopwatches. If this redesign moved the flow up to the announcement into the admin, the next task is carrying the same list all the way to the venue.
+- **Time.** One winner announcement went from 1–2 hours to under 30 minutes.
+- **Criteria.** The same fan is tallied with the same normalization rules, and selection criteria are now one standard rather than differing by PM. Overseas orders outside the admin follow the same policy through Simple Winner Announcement.
+- **Record.** Work that was scattered across spreadsheets, email, and messengers continues within five tabs, and when the list changes, it is fixed in place. The reduction in list versions comes from this record.
 
-What I spent the most time on in this project wasn't what to automate but what not to automate. Leaving room for human judgment where it's needed, while keeping that judgment from scattering outside the admin, was, I think, the biggest reason we were able to reduce the number of list versions.
+The spreadsheets were not cut to one because the **final confirmation sheet** used for agency confirmation and on-site ID checks was kept on purpose. Documents exchanged with outside parties and printed on site stay outside the admin, but they are output in the same order and with the same values as the screen.
+
+## Limits and next steps
+
+- The last three steps of the user journey — entry checks and operation control on the event day, and attendance and no-show counts — still rely on printed lists and messengers. If this redesign moved the flow up to the announcement into the system, the next task is to carry the same list through to the event site.
+- Simple Winner Announcement shares the policy document with the admin but is a separate tool. If an integration brings external platform orders into the admin, the two can be merged.
