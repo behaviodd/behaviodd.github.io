@@ -64,6 +64,7 @@
       </nav>
     </div>
   </footer>
+<script>/* 본문 표: 3열 이상 표의 칸에 열 제목을 data-label로 붙여 모바일 카드에서 보여 줍니다 */document.querySelectorAll('.prose table').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.trim()});if(h.length<3)return;t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(i>0&&h[i]&&!td.hasAttribute('data-label'))td.setAttribute('data-label',h[i])})})});</script>
 <script src="{{ '/assets/js/philosophy.js' | relative_url }}" defer></script>
 </body>
 </html>
