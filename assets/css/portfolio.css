@@ -908,3 +908,6 @@ html:lang(ja) body * { word-break: normal; line-break: strict; }
   .ds-table--stack.ds-table--num td + td { margin-top: 0; }
   .ds-table--stack.ds-table--num td:first-child { color: var(--muted); }
 }
+
+/* 본문 표 — 데스크톱에서도 화면 전체가 아니라 본문 단(--col) 폭에 맞춥니다 (.ds-table--stack) */
+.wide-figure.ds-table--stack { width: 100%; margin-left: 0; margin-right: 0; }
