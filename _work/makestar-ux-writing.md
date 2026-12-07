@@ -8,10 +8,16 @@ order: 1.5
 card_year: "2025~2026"
 cover: /assets/work/makestar-ux-writing-cover.png
 zoom_cover: true
-cover_alt: 배송지 입력 화면 문구를 5개 언어로 바꾸고 검수 번역과 기계 번역을 비교하는 미리보기
+cover_alt: 원어민 검수 배지가 붙은 5개 언어 표준 용어표 화면과 번역 지침 파일의 필수 절차 일부
 description: 각 언어 원어민의 검수를 거친 표준 용어표와 표현법 표를 기준으로, LLM이 국문과 영어·중국어(간체·번체)·일본어 UX 문구를 같은 기준으로 작성하도록 지침을 만들었습니다.
 tags: ["UX 라이팅", "다국어"]
 tint: blue
+# 리스트 썸네일: 언어 → 용어표 검수 → 문구 컴포넌트 세 벌이 돌아갑니다 (SVG)
+thumb_cycle:
+  - ["/assets/work/uxw-thumb/lang-1.svg", "/assets/work/uxw-thumb/lang-2.svg", "/assets/work/uxw-thumb/lang-3.svg"]
+  - ["/assets/work/uxw-thumb/term-1.svg", "/assets/work/uxw-thumb/term-2.svg", "/assets/work/uxw-thumb/term-3.svg"]
+  - ["/assets/work/uxw-thumb/copy-1.svg", "/assets/work/uxw-thumb/copy-2.svg", "/assets/work/uxw-thumb/copy-3.svg"]
+cover_alt_cycle: 한국어·영어·일본어 말풍선, 간체와 번체 차이를 강조한 용어표와 원어민 검수 표시, 토스트·입력 오류·번역 지침 문서
 tldr:
   - "같은 상황이 화면마다 다른 말투로 안내되고, 같은 특전이 언어와 화면마다 다른 이름으로 번역되었습니다. 기준 표기를 확인할 곳도 없었습니다."
   - "국문 UX 라이팅 기준을 정하고, 원어민 검수를 거친 용어표·표현법 표를 바탕으로 LLM이 5개 언어 문구를 작성하는 지침을 만들었습니다."

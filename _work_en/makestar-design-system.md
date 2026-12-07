@@ -1,6 +1,6 @@
 ---
 layout: project
-title: A design system and UX writing guide shared by makers and LLMs
+title: A design system written for both makers and LLMs
 company: MAKESTAR
 period: 2025–2026
 role: Design tokens, components, and guidelines (team of 2 designers)
@@ -9,8 +9,8 @@ card_year: "2025~2026"
 cover: /assets/work/makestar-ds-cover.png
 zoom_cover: true
 cover_alt: The Button page of the MAKESTAR design system guide and the Agent Rules Card in design.md
-description: I turned a design system that unifies commerce and admin into a design.md that LLMs can read, so teams outside design and engineering use the same standards when they build screens and copy with AI.
-tags: ["UX writing", "Design system"]
+description: I brought commerce and admin under one set of tokens and components, then split those decisions into a guide for people and a design.md for LLMs, so screens follow the same rules even where no designer is involved.
+tags: ["with LLM", "Design system"]
 tint: blue
 # List thumbnail: cycles through three sets — color tokens → states → components (SVG, stays sharp when zoomed)
 thumb_cycle:
@@ -20,282 +20,227 @@ thumb_cycle:
 cover_alt_cycle: Pink, blue, and purple color tokens; default, focused, and disabled button states; chip, input, and card components
 frame: /assets/frames/makestar-design-system.jpg
 tldr:
-  - "Mockups couldn't show what happens after a press, and screens and copy built without a designer looked different on every team."
-  - "Built design tokens, components, and usage guidelines (team of 2 designers). Put UX writing and translation guidelines for 5 languages into the same system."
-  - "Shipped 60+ semantic tokens and 151 operational terms (5 languages) company-wide through design.md. A review of the shipping address screen found and fixed 21 translation errors."
+  - "Mockups only showed what a screen looks like before it is pressed, and once teams outside design and engineering began building screens with LLMs, results could differ from person to person."
+  - "Built design tokens, components, and usage guidelines (team of 2 designers). Shipped the same decisions as a web guide for people and as design.md plus token and component specs for LLMs."
+  - "Published 60+ semantic tokens and 19 components as 6 files LLMs can read directly. The operations tool the Business Operations team built without a designer follows the same rules."
 lang: en
 ref: makestar-design-system
 permalink: /en/work/makestar-design-system/
 ---
 {% include ai-notice.html %}
 
+> Part 1 of the design system series. [Part 2]({{ '/en/work/makestar-ux-writing/' | relative_url }}) covers UX writing and translation guidelines for five languages.
+
 ## Overview
 
-MAKESTAR Design System Vol.2 brings the commerce pages where users browse and buy products (Consumer) and the admin where operators handle orders and settlements (Internal) under one set of tokens and components. The system runs across the [MAKESTAR official store](https://www.makestar.com/), from the recommendation, event, shopping, and funding pages to the cart and checkout. Two designers at the Design Center built it together. I made the design tokens and UI components, and I wrote and shipped the documentation on when and how to use each component.
+MAKESTAR Design System Vol.2 unifies the commerce pages (Consumer) and the operations admin (Internal) under one system of tokens and components. It is applied to the recommendation, event, shopping, and funding pages and the cart and checkout screens of the [MAKESTAR official store](https://www.makestar.com/). Two designers at the Design Center built it. I was responsible for designing the design tokens and UI components, and for writing and shipping the usage guidelines for each component.
 
-The standards we set in the Figma library moved into a web guide I built with an LLM, and into `design.md`, an implementation and review rulebook that both people and LLMs read. Beyond how screens look, the same system holds UX writing guidelines for button labels and messages, and translation guidelines for five languages. Every preview in this article uses the guide's token values directly, so you can click through the screens and check each state yourself.
+There are three deliverables: the Figma library designers use, the web guide implementers refer to, and `design.md` plus the token and component spec files that LLMs read. This article covers how the screen standards were defined (1–5) and how those standards were shipped in a form LLMs can apply (6–10). The previews in this article are built with the guide's token values, and each state can be operated directly.
 
 ## Problem
 
-### States a mockup can't answer
+### States not defined in mockups
 
-When a user taps "Buy Now" or "Enter," what should the screen show while it waits for a response, and should the button still be tappable? Picking a pink button in Figma and placing it didn't answer that. A mockup only shows the button before it's pressed, so whoever built it had to decide on the spot what it looked like under keyboard focus or while a request was processing.
+Mockups did not show what to display while waiting for a response after a purchase or entry button is pressed, or whether to allow repeat clicks. Because mockups only show the default state, states such as keyboard focus, processing, and disabled were decided by implementers screen by screen.
 
-### Two screens with different densities
+### Two surfaces with different information density
 
-A user picking and buying a product on their phone needs to find the one next action easily. An operator checking orders scans many rows on a desktop and compares values. The same button needed different amounts of space on the two screens, and opened windows in different ways. To handle both in one system, we first had to decide what stays the same and what gets split.
-
-### The same situation, explained differently on every screen
-
-The same payment failure or sold-out item was described with a different tone and different words on each screen. When "Processing has been completed successfully" and "Added!" sit side by side in one service, it doesn't feel like one product. And MAKESTAR users see the same screens not only in Korean but in English, Chinese (Simplified and Traditional), and Japanese, so the problem multiplies by five. Even with polished Korean copy, if words drift in translation, the same perk goes by different names on the product page and the order form, and there was nowhere to check which one was right.
+Commerce users look for a single next action on mobile, while operators compare many rows on desktop. Even the same button needs a different size and modal pattern on each, so we first had to decide which standards to share across one system and which to split by surface.
 
 ### Screens built without a designer
 
-As the whole company moved to AX (AI transformation), not just developers but people in other roles started building prototypes themselves with LLMs. If each person described a mockup to an LLM in their own way, colors, spacing, and even the number of buttons could vary from person to person. And when color and spacing values were copied into multiple documents, the documents drifted apart every time a value changed.
+After the company-wide AX transition, people outside engineering also began building prototypes with LLMs. When mockups were described in words, colors, spacing, and the number of buttons varied by author. A design system must guarantee the same result under the same conditions, but LLMs return different results to the same request, so a way to deliver rules explicitly was needed.
+
+### Values duplicated across documents
+
+When color and spacing values are copied into several documents, every value change creates inconsistencies between them. People ask for confirmation when they notice an inconsistency, but LLMs apply whatever value is written in the document, so outdated values end up on screen.
 
 ## Process
 
-To solve these four problems, I looked for decisions that kept repeating in screens and copy, turned them into standards, and put those standards in a form that people and LLMs read the same way. **Steps 1–5 cover screens, 6–7 cover copy, and 8 makes both usable where no designer is present.**
+Steps 1–5 define recurring screen decisions as standards. Steps 6–10 ship those standards so LLMs can read and apply them.
 
-### 1. Deciding what to share and what to split by surface
+### 1. Separating shared standards from surface-specific ones
 
-First, I laid out the differences between the two screens. We decided to share the cues users rely on to read the current state, and to split only the decisions tied to screen density by surface. The default button height is 48px on customer screens and 40px in internal tools. When an extra choice is needed, mobile defaults to a bottom sheet that opens from below, and desktop defaults to a dialog. Tokens, state colors, one pink CTA per screen, and the blue focus ring are shared as-is, so state reads the same way on any screen.
+The standards for reading state are shared, and only decisions about information density are split by surface. The default button height is 48px for Consumer and 40px for Internal, and when an extra choice is needed, mobile defaults to a bottom sheet and desktop defaults to a dialog. Tokens, state colors, one pink CTA per screen, and the blue focus ring apply identically to both surfaces.
 
-<figure class="wide-figure ds-demo">
+<figure class="wide-figure ds-demo ds-col">
   <iframe src="{{ '/assets/work/ds/surface.html' | relative_url }}" title="Preview comparing the Consumer and Internal surfaces" loading="lazy" style="width:100%;height:760px;border:0;display:block"></iframe>
-  <figcaption>A commerce screen and an operations screen built from the same buttons and tokens. Switch surfaces with the buttons at the top, then press "Buy Now" and "Approve Settlement" to compare how the bottom sheet and the dialog open. (<a href="{{ '/assets/work/ds/surface.html' | relative_url }}">Open in a new window</a>)</figcaption>
+  <figcaption>A commerce screen and an operations screen built from the same buttons and tokens. Switch surfaces at the top, then press "Buy Now" and "Approve Settlement" to compare the bottom sheet and dialog behavior. (<a href="{{ '/assets/work/ds/surface.html' | relative_url }}">Open in a new window</a>)</figcaption>
 </figure>
 
-### 2. Naming by purpose, not by color
+### 2. Token names based on usage
 
-So nobody has to memorize exact color values when implementing the shared standards, I put each token's purpose in its name. Tokens have three tiers: palette, semantic, and component. Components may only use semantic tokens, whose names carry foreground (`fg`), surface (`bg`), line (`border`), and state. For example, `--token-border-focused` is the border color for an element with focus. The name alone tells you where it goes, and in dark mode the same name maps to a different value.
+Tokens have three tiers: palette, semantic, and component. Components may only use semantic tokens, whose names include foreground (`fg`), surface (`bg`), line (`border`), and state. For example, `--token-border-focused` is the border color for the focused state. The name alone indicates its purpose, and in dark mode the same name maps to a different value. Implementers choose tokens by purpose, not by color value.
 
-<figure class="wide-figure">
-  <a href="{{ '/assets/work/makestar-token-names.png' | relative_url }}"><img src="{{ '/assets/work/makestar-token-names.png' | relative_url }}" alt="Token naming structure in the MAKESTAR color guide, with foreground, background, and focus border examples" loading="lazy"></a>
-  <figcaption>Color token names in the guide include their role. Brand or state is added when needed.</figcaption>
+<figure class="wide-figure ds-col">
+  <a href="{{ '/assets/work/makestar-token-names.png' | relative_url }}"><img src="{{ '/assets/work/makestar-token-names.png' | relative_url }}" alt="The token naming structure from the MAKESTAR color guide, with examples of foreground, background, and focus border" loading="lazy"></a>
+  <figcaption>Color token names are built around role, with brand and state appended where needed.</figcaption>
 </figure>
 
-### 3. The decisions that repeat after color — shape, depth, motion
+### 3. Standards for radius, shadow, motion, and loading
 
-Once the color names were set, more values kept coming up again and again: how round the corners should be, whether to add a shadow, how many milliseconds a transition should take. Small differences between mockups go unnoticed one at a time, but they add up until screens look like different products. So I set scales the same way as for color and attached **when to use it** to each step.
+After color, the values decided most often were radius, shadow, and transition duration. The differences are small on any single screen, but they accumulate and reduce consistency across screens, so scales were set the same way as for color, with usage conditions stated for each step.
 
-I cut radius down to four values and split them **by nesting**. An inner element must always be one step smaller than the one outside it. When a control (8) sits inside a container (12), the two curves fit together naturally. When the inner one is rounder, the corners look misaligned.
+Radius was reduced to four steps (4, 8, 12, 16) plus full round, with a nesting rule as the basis: an inner element must be one step smaller than the element outside it. When a control (8) sits inside a container (12), the curves fit together; in the reverse case, the corners misalign.
 
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:12%"><col style="width:36%"><col style="width:52%"></colgroup><thead><tr><th>Value</th><th>Where it's used</th><th>Why this value</th></tr></thead><tbody><tr><td><code>4</code></td><td>The smallest elements that hug content, like badges and checkboxes</td><td>They're small, so a bigger curve blurs the shape. They're often nested inside other components</td></tr><tr><td><code>8</code></td><td>Controls people interact with directly, like buttons, inputs, and tooltips</td><td>They're touched, so the corners are softened, but only enough that they aren't mistaken for containers</td></tr><tr><td><code>12</code></td><td>Mid-level containers like dropdowns, info boxes, and segments</td><td><b>One step larger than the controls inside (8)</b> so the nested curves fit</td></tr><tr><td><code>16</code></td><td>Surfaces that cover the screen, like dialogs, toasts, and panels</td><td>A large curve signals "floating" and "look here"</td></tr><tr><td><code>Full</code></td><td>Radios, toggles, avatars, chips</td><td>Handled separately from the scale above</td></tr></tbody></table></div>
-  <figcaption>Four radius steps plus full round. One rule — the inside is one step smaller than the outside — solves nesting.</figcaption>
+Shadow was defined as the last means of separating elements. The order of priority is spacing → surface tone → 1px hairline → shadow, and there are only two shadow tokens: raised surface (`raised`) and overlay (`overlay`). Shadows apply only to temporarily appearing layers such as dropdowns, tooltips, dialogs, toasts, and bottom sheets, while static containers such as cards and input fields are separated by hairlines. In dark mode, shadow opacity is increased and the surface tone is raised one step.
+
+<figure class="wide-figure ds-col">
+  <div class="ds-shots">
+    <a href="{{ '/assets/work/ds-objects/radius.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/radius.png' | relative_url }}" alt="The Radius page of the Figma object style guide, with examples and descriptions of components using 4, 8, 12, 16, and full-round radius" loading="lazy"></a>
+    <a href="{{ '/assets/work/ds-objects/shadow.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/shadow.png' | relative_url }}" alt="The Drop Shadow page of the Figma object style guide, with examples of tooltips, toasts, dropdowns, and dialogs that use shadows, and the criteria for applying them" loading="lazy"></a>
+  </div>
+  <figcaption>The Radius and Drop Shadow pages of the Figma object style guide. Click an image to open the original.</figcaption>
 </figure>
 
-**Shadows are the last resort.** I ranked the tools for separating elements as **spacing → surface tone → 1px hairline → shadow**, and shadows are only used when they mean "this surface floats above the plane." There are just two shadow tokens, raised surface (`raised`) and overlay that leaves the plane (`overlay`), and arbitrary blur, offset, or colored shadows are not allowed. So only **layers that briefly appear and close** — dropdowns, tooltips, dialogs, toasts, bottom sheets — get shadows, and static containers like cards and inputs are separated by hairlines. In dark mode, shadows disappear into the dark background, so the same tokens get higher alpha and the surface is lifted one step too.
+For motion, four easings and four duration steps were defined based on four principles: purpose, natural acceleration and deceleration, not interfering with the task, and consistency. The core rule is an asymmetry of `ease-out` for entering and `ease-in` for exiting, and `linear` is used for transitions that change only color or opacity. The default duration is 200ms; it increases in proportion to travel distance and size, and exits are set shorter.
 
-For motion, I wrote four principles first: **have a purpose, follow real-world physics, don't get in the way of the task, and use the same movement for the same meaning.** On top of that I kept only four easings and four durations. The key is an asymmetry: **`ease-out` for entering, `ease-in` for exiting.** Entering elements appear quickly and settle softly; exiting elements start slowly and leave quickly. When only color or opacity changes, `linear` is enough, and we don't use curves that bounce, stretch, or stop abruptly. The default is `200ms`; the longer the distance and the bigger the element, the longer the duration, and exits are shorter.
+Accessibility standards were set at the same time. Under `prefers-reduced-motion: reduce`, large movements, zooms, and parallax are replaced with an opacity transition or an instant change, and flashing is limited to 3 times per second or less. To avoid conveying meaning through motion alone, static cues such as text, icons, and color are always provided alongside it.
 
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:30%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr><th>Easing token</th><th>Value</th><th>Duration token</th><th>Value</th></tr></thead><tbody><tr><td><code>Easing/out</code></td><td><code>cubic-bezier(0, 0, 0.2, 1)</code></td><td><code>Duration/fast</code></td><td>100ms</td></tr><tr><td><code>Easing/in</code></td><td><code>cubic-bezier(0.4, 0, 1, 1)</code></td><td><code>Duration/normal</code></td><td><b>200ms · default</b></td></tr><tr><td><code>Easing/in-out</code></td><td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td><td><code>Duration/moderate</code></td><td>300ms</td></tr><tr><td><code>Easing/linear</code></td><td><code>linear</code></td><td><code>Duration/slow</code></td><td>400ms</td></tr></tbody></table></div>
-  <figcaption>Easings and durations live in the Figma variable collection "Motion." Components reference these tokens instead of hardcoding values.</figcaption>
+<figure class="wide-figure ds-col">
+  <div class="ds-shots ds-shots--one"><a href="{{ '/assets/work/ds-objects/motion.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/motion.png' | relative_url }}" alt="The Motion page of the Figma object style guide: four motion principles, four easing curves, and four duration steps" loading="lazy"></a></div>
+  <figcaption>Principles, easings, and durations on the Motion page. The values are registered in the Figma variable collection Motion and referenced by components.</figcaption>
 </figure>
 
-**Motion is also an accessibility issue.** Large movements, zooms, and parallax can cause motion sickness for users with vestibular disorders. So for users who turn on `prefers-reduced-motion: reduce`, we swap in a simple opacity transition or an instant change, and flashing is limited to 3 times per second or less. Above all, **motion is never the only way to convey meaning**: there's always a static cue like text, an icon, or color alongside it. The screen has to make sense even when nothing moves.
+The loading indicator is chosen based on the information available. Progress is used when the progress is known, Skeleton when the layout is known, and Spinner when neither is known; nothing is shown for tasks that finish within 0.3 seconds. Skeletons are assembled from five primitives (text, circle, rectangle, rounded rectangle, and composite) to match the real layout (Stack, Grid), which prevents layout shift after loading. Only one spinner is allowed per screen, at 16px inline, 24px for content areas, and 32px for pages.
 
-Waiting screens got the same treatment. So loading indicators wouldn't be picked by taste, I based the choice on **what we know**.
-
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:20%"><col style="width:56%"></colgroup><thead><tr><th>What we know</th><th>What to use</th><th>Notes</th></tr></thead><tbody><tr><td>The progress</td><td><b>Progress</b></td><td>—</td></tr><tr><td>The layout</td><td><b>Skeleton</b></td><td>Reuses the same layout as the real component (Stack · Grid) so content doesn't jump when loading ends</td></tr><tr><td>Neither</td><td><b>Spinner</b></td><td>Only one per screen. Sizes: inline 16 · content 24 · page 32</td></tr><tr><td>It finishes within 0.3 seconds</td><td><b class="x">Show nothing</b></td><td>—</td></tr></tbody></table></div>
-  <figcaption>Loading is decided by conditions, not taste. Skeletons are split into five primitives — text, circle, rectangle, rounded rectangle, and composite — and assembled to match the real layout.</figcaption>
+<figure class="wide-figure ds-col">
+  <div class="ds-shots">
+    <a href="{{ '/assets/work/ds-objects/skeleton.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/skeleton.png' | relative_url }}" alt="The Skeleton page of the Figma object style guide: text, circle, rectangle, rounded rectangle, and composite primitives" loading="lazy"></a>
+    <a href="{{ '/assets/work/ds-objects/spinner.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/spinner.png' | relative_url }}" alt="The Spinner page of the Figma object style guide: structure, sizes, color tokens, placement, and usage conditions" loading="lazy"></a>
+  </div>
+  <figcaption>The Skeleton and Spinner pages, defining the primitive composition and the size, placement, and usage conditions.</figcaption>
 </figure>
 
-### 4. Designing buttons through what happens after the press
+### 4. Defining button interaction states
 
-With the value system in place, I defined states one by one, starting with the most-used component: the button. When two buttons sit side by side, like "Cancel" and "Enter," only the primary action, "Enter," is filled pink. When you move to it with the keyboard, the pink stays and a blue ring is added outside, so you can see both the most important action and the one about to run. After a request is sent, a progress indicator replaces the label and the button can't be pressed again while processing. That way, review doesn't stop at whether the button matches the mockup's color; it covers what feedback the user gets after sending a request.
+States were defined starting with the most frequently used component, the button. When "Cancel" and "Enter" sit side by side, only the primary action, "Enter," is filled pink. When keyboard focus moves to it, the pink fill is kept and a blue ring is added outside, showing the primary action and the current focus at the same time. After a request is sent, a progress indicator replaces the label and repeat clicks are blocked during processing. As a result, the scope of review expanded from color matching to the feedback the user receives.
 
-<figure class="wide-figure ds-demo">
+<figure class="wide-figure ds-demo ds-col">
   <iframe src="{{ '/assets/work/ds/button.html' | relative_url }}" title="Preview of button states and tokens" loading="lazy" style="width:100%;height:520px;border:0;display:block"></iframe>
-  <figcaption>Switch Type, Style, Size, and light/dark to compare the button's six states. Click a state cell to see the tokens it uses on the right, and press "Enter" to see the processing state for yourself. (<a href="{{ '/assets/work/ds/button.html' | relative_url }}">Open in a new window</a>)</figcaption>
+  <figcaption>Six button states by Type, Style, Size, and light/dark mode. Select a state to see the tokens applied, and press "Enter" to see the processing state. (<a href="{{ '/assets/work/ds/button.html' | relative_url }}">Open in a new window</a>)</figcaption>
 </figure>
 
-### 5. Separating the visible line from the grab area in admin tables
+### 5. Separating visual elements from interaction areas in the data table
 
-A button is done after one press, but operations screens still had components people hold and manipulate continuously, like the data table. To change a column's width, an operator has to find the boundary between columns and drag it. So I set the visible line at 3px and the grabbable area at 16px separately. That keeps thick lines out of the table while removing the burden of landing the pointer exactly on a 3px line. For sorting, I treated the pointer hovering over a header and the sort direction of the data (unsorted, ascending, descending) as separate things. Cells are typed by what the user does with them: read text, select a value, type input, or view an image.
+The data table on operations screens is a component that is manipulated repeatedly. The column resize boundary was split into a 3px visible line and a 16px pointer hit area, which secures interaction accuracy without thickening the lines in the table. For sorting, the header hover state and the sort direction (unsorted, ascending, descending) are managed as separate properties, and cells are typed by purpose: reading, selecting, input, and viewing images.
 
-<figure class="wide-figure ds-demo">
+<figure class="wide-figure ds-demo ds-col">
   <iframe src="{{ '/assets/work/ds/table.html' | relative_url }}" title="Preview of data table column resizing" loading="lazy" style="width:100%;height:440px;border:0;display:block"></iframe>
-  <figcaption>Drag a column boundary to change its width, and click a header to change the sort direction. Turn on "Show grab area" to see the 16px area. The data table is still a work in progress. (<a href="{{ '/assets/work/ds/table.html' | relative_url }}">Open in a new window</a>)</figcaption>
+  <figcaption>Drag a column boundary to change its width, and click a header to change the sort direction. Turn on "Show grab area" to see the 16px interaction area. The data table is a work in progress. (<a href="{{ '/assets/work/ds/table.html' | relative_url }}">Open in a new window</a>)</figcaption>
 </figure>
 
-### 6. Holding button labels and messages to the same standard
+### 6. Separate documents for people and LLMs
 
-Once component states were defined, the copy inside them needed a standard too. Even with the same toast and dialog, "Processing has been completed successfully" and "Added!" feel like completely different products. So I wrote UX writing guidelines based on the Korean government's "Digital Government Service UI/UX Guidelines (2025)" and made the writing standards available right where people check which component to pick. The copy principles those guidelines set per component — button labels as verbs that let you predict what will happen, only one top-emphasis button per screen, link labels that let you predict the destination, and error messages that politely say what went wrong and how to fix it — lined up directly with the MAKESTAR design system's component rules.
+The web guide is designed for people to understand by viewing and interacting, so previews and style code make up much of it, and it is hard for an LLM to extract only the rules. On the other hand, writing a separate rules document for LLMs would duplicate values in yet another place.
 
-On top of that I added MAKESTAR's voice. The guidelines rest on five core values — Clear, Concise, Casual, Respect, and Emotional — and five style rules: the polite-casual haeyo register, active voice, positive phrasing, no excessive honorifics, and unpacking stacked nouns. Each rule comes with allowed exceptions. For example, irreversible decisions and important warnings use clear negative phrasing, and error situations use polite honorifics. Copy is refined in six steps — draft → apply style → weed out → check clarity → check emotion → final review — and finally checked against a 13-item checklist covering the core values, style, and principles.
+So content that requires judgment was separated from content that can be generated from source. `llms.txt` guides the order in which files are read, and token values and component specs are generated automatically from source as files. The only hand-written document is `design.md`, which holds selection criteria, prohibitions, and review criteria, minimizing the range in which hand-written documents can drift from source.
 
-I organized these standards so they're read together with each component's role. A toast that appears briefly and disappears gets one line with the key message. A dialog that must be read and decided on states the result and whether it can be undone. An input error explains how to fix it rather than why it's wrong. An empty state comes with a button that leads to the next action.
-
-That said, not every line on screen uses the haeyo register. If refund, privacy, and customs liability clauses were softened for the sake of a consistent tone, their legal meaning would blur. So I set a style per content type and **placed legal and fixed copy above the tone rules.** When a request and a legal notice share one sentence, it's split and each part follows its own rule — like "신분증을 올려 **주세요.** 훼손된 신분증은 통관이 거절될 수 **있습니다.**" ("Please upload your ID. A damaged ID may be rejected at customs.").
-
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:26%"><col style="width:26%"><col style="width:48%"></colgroup><thead><tr><th>Content type</th><th>Style</th><th>Example</th></tr></thead><tbody><tr><td>Buttons · tabs · labels</td><td>No sentence ending (noun / verb-noun form)</td><td><code>Save</code> <code>Search address</code></td></tr><tr><td>Placeholders</td><td>No sentence ending, show a real example</td><td><code>e.g., Please leave it at the door</code></td></tr><tr><td>Input hints · help text</td><td><b>Haeyo register</b></td><td>Address names can be up to 35 characters.</td></tr><tr><td>Errors · system messages</td><td><b>Haeyo register + fix action</b></td><td>Please check your phone number again.</td></tr><tr><td>Promotions · banners · push</td><td><b>Haeyo register</b> (short, restrained exclamations)</td><td>Pre-order now and the perk comes with it.</td></tr><tr><td>General order · shipping notices</td><td><b>Haeyo register</b></td><td>Changing the address may change the shipping fee.</td></tr><tr><td>Refunds · privacy · customs liability</td><td><b class="x">Keep the formal hamnida register</b></td><td>A damaged ID may be rejected at customs.</td></tr><tr><td>Terms · legal notices</td><td><b class="x">Keep the formal hamnida register</b></td><td>—</td></tr><tr><td>Fixed perk copy (listed in the table)</td><td><b class="x">Exact sentence from the table</b></td><td>Provided at random.</td></tr></tbody></table></div>
-  <figcaption>Each content type has its own style. The bottom three rows (legal notices and fixed copy) take priority over the tone rules.</figcaption>
+<figure class="wide-figure ds-table ds-col">
+  <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:46%"><col style="width:24%"></colgroup><thead><tr><th>File</th><th>Contents</th><th>How it is written</th></tr></thead><tbody><tr><td><code>llms.txt</code></td><td>Site guide for LLMs, file reading order</td><td>Auto-generated</td></tr><tr><td><code>design.md</code></td><td>Selection criteria, prohibitions and alternatives, review criteria</td><td><b>Hand-written</b></td></tr><tr><td><code>tokens.json</code> · <code>tokens.css</code></td><td>Color, typography, radius, and spacing values (light and dark)</td><td>Generated from token source</td></tr><tr><td><code>components.json</code></td><td>Component list, properties, usage examples, mapping between design and code property names</td><td>Generated from component specs</td></tr><tr><td><code>icons.json</code></td><td>List of icon names</td><td>Generated from the icon set</td></tr></tbody></table></div>
+  <figcaption>The 6 files provided to LLMs. <code>design.md</code> is the only hand-written document; the rest are regenerated whenever the source changes.</figcaption>
 </figure>
 
-Error messages got their own formula: **what happened → (why) → what to do**. "Why" can be dropped, but "what to do" never is. "The email address format is invalid" becomes "Please check your email address again. It needs both an @ and the domain after it (.com, etc.)." Instead of passing judgment on the user, the message tells them the next step.
+### 7. Stating the source of truth
+
+Even with separate files, any numbers left in `design.md` can drift from source. So the beginning of the document states the source of truth for each item and specifies that the source takes precedence when the document and source differ. Token values are owned by the token source, component properties by the component types and `components.json`, and usage rules by `design.md`.
+
+The order of priority when rules conflict was defined as well. When button values change, the document does not need to be updated, and declaring the surface (Consumer or Internal) at the start of a task determines the default size, information density, and modal pattern together.
+
+<figure class="wide-figure ds-table ds-col">
+  <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:44%"><col style="width:26%"></colgroup><thead><tr><th>Item</th><th>Source of truth</th><th>Role of design.md</th></tr></thead><tbody><tr><td>Token values (color, typography, radius, spacing)</td><td>Token source (identical to Figma Vol.2) → <code>tokens.json</code> · <code>tokens.css</code></td><td>Rules and references</td></tr><tr><td>Component API (properties, variants, events)</td><td>Component types · guide API sections · <code>components.json</code></td><td>Summary and mapping table</td></tr><tr><td>Usage rules (conditions, reasons, prohibitions)</td><td><b>design.md</b></td><td>—</td></tr></tbody></table></div>
+  <figcaption>The source-of-truth table at the top of <code>design.md</code>. When rules conflict, they apply in the order accessibility and safety → tokens and scales → Do/Don't → component API → visual preference.</figcaption>
+</figure>
+
+### 8. Always-on rules and selectively loaded sections
+
+`design.md` consists of 15 sections, including surfaces, color, spacing, typography, radius, buttons, motion, icons, and accessibility. Having the LLM read the whole document every time fills the context with rules unrelated to the current task.
+
+Accordingly, an Agent Rules Card of 7 rules was placed at the very top of the document, and the LLM loads only this part at all times. These are items that apply to every screen without exception: no reimplementation, semantic tokens only, fixed state colors, light mode first, and no gradients or redefinition of package components. The document states that the remaining sections (Setup, Components, Recipes, Surfaces, Tokens, Accessibility, Automation) are referenced only for the relevant task.
 
 <details markdown="1" open>
-<summary><b>Excerpt from the UX writing guidelines</b> — 1.5 The three-part error message formula</summary>
+<summary><b>Excerpt from design.md</b>: the always-loaded Agent Rules Card</summary>
 
 ````markdown
-## 1.5 The three-part error message formula
-
-```
-What happened  →  (Why)  →  What to do
-```
-
-**"Why" can be omitted, but "what to do" never is.**
-Don't judge the user. Tell them the next step.
-
-| ❌ Before | ✅ After |
-|---|---|
-| The email address format is invalid. | Please check your email address again. It needs both an @ and the domain after it (.com, etc.). |
-| Invalid phone number. | Please check your phone number again. Also make sure the country code is correct. |
-````
-
-</details>
-
-<figure class="wide-figure ds-demo">
-  <iframe src="{{ '/assets/work/ds/writing.html' | relative_url }}" title="Preview of the UX writing process" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
-  <figcaption>An example of revising copy for a toast, dialog, input error, and empty state through the six-step writing process. The changed copy is highlighted at each step, and the rule applied is shown on the right. (<a href="{{ '/assets/work/ds/writing.html' | relative_url }}">Open in a new window</a>)</figcaption>
-</figure>
-
-### 7. Saying the same thing in five languages
-
-MAKESTAR users see the same screens in Korean, English, Chinese (Simplified and Traditional), and Japanese. Even with a standard for Korean copy, if words drift in translation, the same perk ends up with different names on the product page and the order form. So I made translation guidelines part of the design system too.
-
-First, I gathered 151 operational terms that repeat across event and product pages, plus 61 common phrase patterns, into a glossary in five languages: Korean, English, Simplified Chinese, Traditional Chinese (Taiwan), and Japanese. Terms are grouped into common operational terms, event types, perk terms, random/quantity/contents, and policy/notice copy, and rules that apply differently in each language are written next to the term. For example, Simplified and Traditional Chinese aren't just a character swap: "winner" is 中选者 in one and 中獎者 in the other. In Japanese, サイン is handled differently on its own and when paired with a photocard (サイン入り). And the Korean suffix "-당" ("per"), which has no meaning on its own in Chinese, is translated to fit the context, as in per album (每張專輯) or per order (每個訂單).
-
-I set the tone as well. The haeyo register is a Korean-only rule and can't be translated directly, but if Korean is warm and English is stiff, the same service sounds like a different person in each language. So I **assigned each language the register that sits at the same level.** In one real case, the Korean `이런 사진은 안 돼요!` ("These photos won't work!") had been rendered in English as `Don't!`, which matched neither the information nor the length. We changed it to `Avoid these!`.
-
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:18%"><col style="width:24%"><col style="width:58%"></colgroup><thead><tr><th>Language</th><th>Matching register</th><th>Detailed rules</th></tr></thead><tbody><tr><td><b>KO</b> Korean</td><td>Haeyo register</td><td>Formal hapsyo register ✕ · casual banmal ✕</td></tr><tr><td><b>ZH-CN</b> Mainland China</td><td>Concise mainland commerce style</td><td>Overusing <code>您</code> ✕ · machine conversion between Traditional and Simplified ✕ · localize the vocabulary itself <code>搜索</code></td></tr><tr><td><b>ZH-TW</b> Taiwan</td><td>Local Taiwanese expressions</td><td>Literal use of mainland vocabulary (<code>视频</code> <code>网络</code>) ✕ · <code>搜尋</code> <code>儲存</code> <code>字元</code></td></tr><tr><td><b>JA</b> Japan</td><td>です・ます form</td><td>Buttons and labels end in a noun (<code>保存する</code> → <code>保存</code>)</td></tr><tr><td><b>EN</b> English</td><td>Concise active voice</td><td>Title Case for buttons and menus / Sentence case for messages · use common fandom terms</td></tr></tbody></table></div>
-  <figcaption>Instead of translating the haeyo register, I assigned each language a matching register. Traditional Chinese isn't machine-converted from Simplified; the vocabulary itself is replaced with local expressions.</figcaption>
-</figure>
-
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:17%"><col style="width:22%"><col style="width:21%"><col style="width:21%"><col style="width:19%"></colgroup><thead><tr><th>Korean</th><th>English</th><th>中文(简体)</th><th>中文(繁體)</th><th>日本語</th></tr></thead><tbody><tr><td>대면 팬사인회</td><td>Face-to-face Fansign</td><td>线下签名会</td><td>線下簽名會</td><td>対面ファンサイン会</td></tr><tr><td>영상통화 이벤트</td><td>Video Call</td><td><b class="hl">视频通话</b></td><td><b class="hl">視訊通話</b></td><td>ビデオ通話イベント</td></tr><tr><td>1:1 랜선 미니 팬미팅</td><td>1:1 Online Mini Fanmeeting</td><td>1:1 线上迷你粉丝见面会</td><td>1:1 線上迷你粉絲見面會</td><td>1:1 オンラインミニファンミーティング</td></tr><tr><td>온라인 하이터치</td><td>Online Hi-Touch</td><td>线上拍手会</td><td>線上拍手會</td><td>オンラインハイタッチ</td></tr><tr><td>일일점장 이벤트</td><td>ONE-DAY Manager Event</td><td>一日店长</td><td>一日店長</td><td>一日店長イベント</td></tr><tr><td>당첨자 발표</td><td>Winner Announcement</td><td><b class="hl">中选者</b>公布</td><td><b class="hl">中獎者</b>公布</td><td>当選者発表</td></tr><tr><td>응모자 정보</td><td>applicant information</td><td>应募者信息</td><td>應募者資訊</td><td>応募者情報</td></tr><tr><td>주문정보</td><td>order information</td><td>订单信息</td><td>訂單資訊</td><td>注文情報</td></tr><tr><td>연락처</td><td>phone number</td><td>联系方式</td><td>聯絡方式</td><td>電話番号</td></tr><tr><td>접지 배송</td><td>folded shipping</td><td>折叠配送</td><td>折疊配送</td><td>折りたたみ配送</td></tr><tr><td>초도한정</td><td>first edition limited</td><td>初回限定</td><td>初回限定</td><td>初回限定</td></tr><tr><td>현지시간</td><td>local time</td><td>当地时间</td><td>當地時間</td><td>現地時間</td></tr></tbody></table></div>
-  <figcaption>Fandom terms and commerce operations terms in one table. The cells highlighted in yellow are where Simplified can't simply be converted: "video call" is 视频通话 on the mainland and 視訊通話 in Taiwan, and "winner" is 中选者 / 中獎者 — entirely different words.</figcaption>
-</figure>
-
-Machine translation was used only as a first draft for screen copy. Running the shipping address screen through DeepL produced homonym errors: "예:" (e.g.) became the Japanese はい ("yes"), "호수" (unit number) in the detailed address became the English "lake" (湖), and "배송지 이름" (address name) became the Chinese 船名 ("ship name"). So for each language, we compared the reviewed translation and the machine translation side by side before finalizing. Example values like names and phone numbers were changed to formats people in each country actually use. For fields where the required information differs by country — kanji names with furigana in Japan, real names for customs in China — the labels themselves were defined differently.
-
-When we reviewed the 74 strings on the shipping address screen in five languages, there were **30 style fixes but 21 actual translation errors**. Accuracy turned out to be a bigger problem than tone.
-
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:28%"><col style="width:24%"><col style="width:26%"></colgroup><thead><tr><th>Korean</th><th>Reviewed translation</th><th>Machine translation (DeepL)</th><th>What went wrong</th></tr></thead><tbody><tr><td>배송지 이름 (address name)</td><td>地址名称 <span class=lg>Simplified</span></td><td><b class="er">船名</b></td><td>Read "배송지" (shipping address) as <b>ship (船)</b></td></tr><tr><td>배송지 (shipping address)</td><td>收货地址 <span class=lg>Simplified</span></td><td><b class="er">寄往</b></td><td>"Send to" ended up where a noun belongs</td></tr><tr><td>받는 사람 (recipient)</td><td>收件人(中文实名) <span class=lg>Simplified</span></td><td><b class="er">至</b></td><td>The label became the preposition "to"</td></tr><tr><td>예: 우리집 (e.g., Home)</td><td>例）自宅 <span class=lg>Japanese</span></td><td><b class="er">はい：我が家</b></td><td>Read "예:" (e.g.) as <b>yes (はい)</b></td></tr><tr><td>예: 우리집 (e.g., Home)</td><td>例如：我家 <span class=lg>Simplified</span></td><td><b class="er">举例说明：我的房子</b></td><td>The placeholder turned into an explanatory sentence</td></tr><tr><td>통관번호 (customs ID number)</td><td>身份证号码 <span class=lg>Simplified</span></td><td><b class="er">海关清关（ID）编号</b></td><td>Not the term actually used locally</td></tr><tr><td>원활한 통관을 위해 여권과 동일한 로마자로… (For smooth customs clearance, in the same romanization as your passport…)</td><td>为了通关，请务必输入与护照相同的罗马字…<span class=lg>Simplified</span></td><td><b class="er">您只能用韩语或英语参赛。</b></td><td>A sentence from another row was pulled in</td></tr><tr><td>예: 김원영 (e.g., a Korean name)</td><td>例如：张伟 or ZHANG WEI <span class=lg>Simplified</span></td><td><b class="er">示例：Won-Young Kim</b></td><td>The example name wasn't changed to a local format</td></tr><tr><td>예: 학동로23길 29 (e.g., a Korean street address)</td><td>例如：朝阳区建国路88号 <span class=lg>Simplified</span></td><td><b class="er">例如：鹤洞路 23 街 29 号</b></td><td>The Korean address was transliterated as is</td></tr></tbody></table></div>
-  <figcaption>Results of running the shipping address screen through DeepL. Beyond homonym errors like "배송지 이름" (address name) becoming 船名 ("ship name") and "예:" (e.g.) becoming はい ("yes"), whole sentences from other rows got pulled in, and example values weren't converted to local formats.</figcaption>
-</figure>
-
-<figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:20%"><col style="width:48%"><col style="width:32%"></colgroup><thead><tr><th>Type</th><th>Real example</th><th>Impact</th></tr></thead><tbody><tr><td>Meaning-reversing mistranslation</td><td><code>저장하기</code> (Save) → <code>节省 / 節省</code> (saving money)</td><td>The button's function doesn't come across</td></tr><tr><td>Values swapped between rows</td><td><code>背面</code> on the ID <code>앞면</code> (front) guidance, <code>正面</code> on <code>뒷면</code> (back)</td><td>Leads directly to rejected documents</td></tr><tr><td>Simplified and Traditional mixed</td><td><code>编辑</code> <code>身份证</code> in ZH-TW / <code>請</code> <code>號碼</code> in ZH-CN</td><td>Immediately noticeable to local users</td></tr><tr><td>Value copied from another row</td><td><code>收件人(中文实名)</code> in ZH for <code>받는 사람(후리가나)</code> (recipient (furigana))</td><td>The field loses its meaning</td></tr><tr><td>Wrong dropdown default</td><td><code>臺灣</code> in ZH-TW for <code>선택</code> (Select)</td><td>Looks as if a country is already selected</td></tr><tr><td>Wrong number</td><td><code>18자리</code> (18 digits) → JA <code>8桁</code></td><td>Causes input failures</td></tr><tr><td>Missing sentence</td><td>Only the second sentence of an error message (the fix action) left untranslated</td><td>Less information than the Korean</td></tr><tr><td>Same Korean registered twice</td><td><code>통관번호</code> / <code>통관 번호</code> (customs ID number) as separate keys, with different translations</td><td>Different wording shown on different screens</td></tr></tbody></table></div>
-  <figcaption>Results of reviewing 74 strings. Like 背面 ("back") attached to the ID front guidance, many errors were hard to spot but led to rejected documents.</figcaption>
-</figure>
-
-Once the types were laid out together, they pointed to one cause: **terms that weren't in the glossary got translated from scratch every time.** So instead of fixing individual errors, I listed 15 shipping, customs, and form UI terms as candidates for the glossary. The existing glossary centered on events and perks, so common commerce terms were missing.
-
-Instead of having people dig through tables every time, translation runs by **handing the whole guideline to an LLM**. Below are the two key sections from that guideline. You could say the guideline comes down to two things: glossary lookup is a **required step before translating (Non-negotiable)**, not a nice-to-have, and the output format always fills in all five languages even when only one is requested.
-
-<details markdown="1" open>
-<summary><b>Excerpt from the translation guidelines</b> — glossary lookup as a required step</summary>
-
-````markdown
-### 1. Required steps before translating (Non-negotiable)
-
-Before starting a translation, **always** check the `Standard glossary` and
-the `Common expressions table` first. If there's a match, **use the table's
-translation as is** and don't replace it with your own. Translate only items
-that aren't in the tables.
-
-**Priority** (on conflict, the higher rule wins)
-
-```
-Standard glossary
-> Common expressions table
-> Consistency with existing translations in the project
-> General translation
-```
-
-…(2 Output format · 3 Tone & style · 4 Items not to translate ·
-   5 Localization · 6 Exception handling · 7 Self-check omitted)
-````
-
-</details>
-
-
-
-<figure class="wide-figure ds-demo">
-  <iframe src="{{ '/assets/work/ds/translate.html' | relative_url }}" title="Preview of multilingual copy and the glossary" loading="lazy" style="width:100%;height:600px;border:0;display:block"></iframe>
-  <figcaption>Switch the shipping address screen's copy between five languages and compare the reviewed translation with the machine translation (DeepL). The "Operations glossary" shows the translation standard set for each term. (<a href="{{ '/assets/work/ds/translate.html' | relative_url }}">Open in a new window</a>)</figcaption>
-</figure>
-
-### 8. Giving the LLM rules instead of mockups
-
-Finally, I wrote `design.md` so these decisions could be reused where no designer is present. It's the single entry point that people and LLMs read first. At the very top is an eight-rule Agent Rules Card, and the LLM is set to always load only that. These are rules with no exceptions: don't reimplement, use semantic tokens only, fixed state colors (focus is blue), and no gradients or overrides of package components. The last rule says what to trust when values are unclear, so the token source and component types are the reference, not this document. Every prohibition comes with the alternative to use instead, and I included writing rules like using a specific verb instead of "OK" for button labels. That way, when an implementation that breaks the rules is sent back, how to fix it is answered inside the document.
-
-I also split the role of each document. Actual color and spacing values are checked in Figma and the token source, and the properties the code supports are checked in the component specs and `components.json`. `design.md` keeps only when to choose what, and the criteria for reviewing the result. So when a button's values change, nobody has to cross-check numbers copied into several documents. And once you answer the document's first question — "Is this a screen for users or for operators?" — the default size, information density, and how windows open are all decided along with it.
-
-<figure class="wide-figure ds-demo">
-  <iframe src="{{ '/assets/work/ds/designmd.html' | relative_url }}" title="Preview of a design.md review example" loading="lazy" style="width:100%;height:720px;border:0;display:block"></iframe>
-  <figcaption>An example comparing the same product card built without rules and built after reading design.md. Click an item on the right to see the code lines and screen areas that broke that rule. (<a href="{{ '/assets/work/ds/designmd.html' | relative_url }}">Open in a new window</a>)</figcaption>
-</figure>
-
-Below is only **the top part of `design.md` that the LLM always carries with it**. The other sections (Setup · Components · Recipes · Surfaces · Tokens · Accessibility · Automation) are split out to be opened only for the relevant task. To save context, the document itself tells the reader "don't read the whole document every time."
-
-<details markdown="1" open>
-<summary><b>Excerpt from design.md</b> — the always-loaded Agent Rules Card</summary>
-
-````markdown
-> ## ⚡ Agent Rules Card — always load only this (other sections only when needed)
+> ## ⚡ Agent Rules Card — always load only this (the rest when needed)
 >
 > 1. **Import, don't reimplement.** UI = a composition of package components.
->    Don't build local components that overlap DS exports.
-> 2. **Semantic tokens only.** No direct hex (`#FF4D89`) or palette (`pink-400`).
->    Use utilities for color: `bg-bg-*` / `text-fg-*` / `border-border-*`
-> 3. **Fixed state colors.** Focused=Blue · Selected fill=Pink · outline=Blue.
->    Brand1 pink solid is **1 CTA per screen**.
+>    Don't build new local components that overlap DS exports.
+> 2. **Semantic tokens only.** No direct hex or palette (`--color-*`).
+>    Color only through `--token-fg-*` · `--token-bg-*` · `--token-border-*`.
+> 3. **Fixed state colors.** Focused=Blue (`--token-border-focused`).
+>    Brand1 pink solid CTA: **1 per screen**.
 >
-> …(4 Dark mode · 5 Prohibited · 6 Radius & icons · 7 Surfaces · 8 SSOT omitted)
+> …(4 Light first · 5 Prohibited · 6 Radius & icons · 7 Surfaces omitted)
 ````
 
 </details>
+
+### 9. Rule sentences that can be judged
+
+The early rules included advisory phrasing such as "avoid where possible." People judge such phrasing from context, but LLMs can interpret it as permission for exceptions.
+
+All advisory phrasing was rewritten as pass conditions. Rules are written so they can be judged numerically, such as "exactly 1 pink CTA per screen" and "buttons on touch screens 48px or larger," and every prohibition is followed by an alternative marked with `→`. An enforcement clause at the front of the document states that violating a prohibition (✗) means rejection and that requirements (✓) are pass conditions; when a judgment is ambiguous, the stricter side applies, and only exceptions defined in the component specs are accepted. How to fix a rejected implementation can be found directly in the document.
+
+<details markdown="1" open>
+<summary><b>Excerpt from design.md</b>: required and prohibited items in the Surfaces section</summary>
+
+````markdown
+**✓ DO — required**
+- Use the default size, navigation, and modal for the surface
+  (Consumer=BottomSheet·xl, Internal=Dialog·md).
+
+**✗ DON'T — rejected if violated**
+- Desktop density on Consumer (md buttons, multiple CTAs). → xl, single CTA.
+- Mobile-only patterns on Internal (BottomSheet as the default desktop modal). → Dialog.
+````
+
+</details>
+
+<figure class="wide-figure ds-demo ds-col">
+  <iframe src="{{ '/assets/work/ds/designmd.html' | relative_url }}" title="Preview of a design.md review example" loading="lazy" style="width:100%;height:720px;border:0;display:block"></iframe>
+  <figcaption>An example comparing a product card before and after applying the design.md rules. Select an item to see the code and screen area that violated that rule. (<a href="{{ '/assets/work/ds/designmd.html' | relative_url }}">Open in a new window</a>)</figcaption>
+</figure>
+
+### 10. Verifying that the files alone are enough
+
+Before release, the 6 files were checked against one criterion: whether an LLM can apply the design system using only the site's files. The existing guide was centered on design specs, so composing screens from tokens was possible, but information needed for code implementation was missing in three places.
+
+Using the tokens required installing a package and building; some properties had different names in the documentation and the code; and component properties were scattered across the screen code of each page. To address this, `tokens.css`, usable with a single `<link>` line, was added, and only the properties with differing names were organized as a mapping table in `components.json`. The properties and usage examples of the 19 components were consolidated into a single JSON file, and both the guide pages and `components.json` reference that same file, so the page specs and the LLM specs cannot drift apart.
+
+<figure class="wide-figure ds-table ds-col">
+  <div class="scroll"><table><colgroup><col style="width:36%"><col style="width:64%"></colgroup><thead><tr><th>Missing information</th><th>Fix</th></tr></thead><tbody><tr><td>Using tokens required package installation and a build</td><td>Added <code>tokens.css</code>. A single <code>&lt;link&gt;</code> line enables <code>var(--token-*)</code> without a build; dark mode switches with <code>.dark</code> on an ancestor element</td></tr><tr><td>Property names differ between documentation and code<br><small>e.g., Tabs <code>items</code>·<code>onChange</code> ↔ <code>children</code>·<code>onValueChange</code></small></td><td>Only the properties with differing names are organized as a mapping table in <code>components.json</code></td></tr><tr><td>Component properties scattered across each page's screen code</td><td>Properties and usage examples of 19 components consolidated into one JSON file, referenced by both the guide pages and <code>components.json</code></td></tr></tbody></table></div>
+  <figcaption>The 3 gaps found by checking whether the files alone are enough, and how each was addressed.</figcaption>
+</figure>
+
+Providing the same information through an MCP server was also considered, but it requires connection and setup steps, which raised the barrier for members unfamiliar with LLMs. So the files were shipped as static files that can be read immediately by passing a URL.
 
 ## Results
 
-Here's how each of the four problems was answered. The **after-press states** missing from mockups were defined as six states per component. The **two screens with different densities** fit into one system by separating what's shared from what's split by surface. The **words that differed by screen** were tied together with a style per content type and a five-language glossary. And **where no designer is present**, `design.md` provides the standards instead.
+Interaction states missing from mockups were defined as 6 states per component, and the two surfaces with different density were integrated into one system through shared and surface-specific standards. In work without a designer, `design.md` provides the selection criteria, and the files generated from source provide the values and component specs.
 
-`design.md` and the UX writing guidelines didn't stay documents for designers and developers only. They were rolled out company-wide, so people in roles unrelated to design or engineering, like the Business Operations team and the Customer Experience team, now use the same standards when they build screens and copy with LLMs. As the whole company moved to AX, they became the shared standard that keeps each team from ending up with its own design.
+The Business Operations team built inventory allocation and shipping request operations tools with LLMs, without a designer. The screens were made without separate mockups, yet they follow the Internal surface structure of sidebar, tabs, and data table, and MAKESTAR's color and state rules.
 
-Now, even when reviewing a single button, the designer can check the intended state in Figma, the implementer can check how that state behaves in the guide, and the LLM can check the same rules and voice in `design.md` and the writing guidelines. What I left the team isn't only finished buttons and tables, but a way of deciding that lets the next person building a screen give the same answer to the same question. [MAKESTAR Design System Guide](https://makestar-ds-docs.vercel.app/) · [design.md](https://makestar-ds-docs.vercel.app/design.md)
+{% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="The customer notes screen of the inventory allocation tool built by the Business Operations team, made up of a sidebar, tabs, a search field, and a data table, with customer information blurred" caption="The customer notes screen of the operations tool the Business Operations team built without a designer. Customer information is blurred." width="text" zoom=true %}
+
+Designers check the same states and rules in Figma, implementers in the web guide, and LLMs in `design.md`. [MAKESTAR Design System Guide](https://makestar-ds-docs.vercel.app/) · [design.md](https://makestar-ds-docs.vercel.app/design.md)
 
 ## Quantitative results
 
-<figure class="wide-figure ds-stats" aria-label="Scale and review results of MAKESTAR Design System Vol.2">
-  <h4>What we built</h4>
-  <div><strong>5</strong><span>Figma foundations</span><small>Color · typography · icons · object styles · layout</small></div>
-  <div><strong>28</strong><span>Figma component pages</span><small>Data table and time picker in progress</small></div>
-  <div><strong>19</strong><span>Web guide components</span><small>Includes examples for checking states directly</small></div>
-  <div><strong>60+</strong><span>Semantic tokens</span><small>10+ color families</small></div>
-  <div><strong>151</strong><span>Multilingual operational terms</span><small>61 phrase patterns · 5 languages</small></div>
-  <div><strong>183</strong><span>Icons</span><small>1.5px outline</small></div>
-  <div><strong>8</strong><span>design.md Agent Rules Card</span><small>Rules the LLM always loads</small></div>
-  <div><strong>13</strong><span>UX writing checklist items</span><small>5 core values · 5 style · 3 principles</small></div>
-  <h4>What changed</h4>
-  <div><strong>74</strong><span>Strings reviewed in five languages</span><small>The entire shipping address screen</small></div>
-  <div><strong>21</strong><span>Translation errors found and fixed</span><small>Changed meaning or swapped values</small></div>
-  <div><strong>30</strong><span>Style fixes</span><small>Strings with tone rules applied</small></div>
-  <div><strong>15</strong><span>Glossary candidates</span><small>Missing shipping, customs, and form UI terms</small></div>
-  <figcaption>The top shows the scale of Vol.2; the bottom shows what we actually fixed while reviewing the shipping address screen in five languages.</figcaption>
+<figure class="wide-figure ds-stats ds-col" aria-label="Key figures of MAKESTAR Design System Vol.2">
+  <div><strong>19</strong><span>Web guide components</span><small>With examples for each state</small></div>
+  <div><strong>60+</strong><span>Semantic tokens</span><small>Shared names for light and dark</small></div>
+  <div><strong>6</strong><span>Files for LLMs</span><small>1 hand-written, 5 auto-generated</small></div>
+  <div><strong>7</strong><span>Always-loaded rules</span><small>Agent Rules Card</small></div>
 </figure>
 
-The Figma library holds five foundations and 28 component pages. The web guide I built with an LLM holds 19 components, 60+ semantic tokens, a 31-step type scale, and 183 icons, so anyone can find and use the same values just by reading the docs. `design.md` holds the eight rules the LLM always loads and an implementation checklist. The UX writing guidelines hold 5 core values, 5 style rules, and a 13-item checklist. The translation guidelines hold 151 operational terms and 61 phrase patterns in 5 languages. People and LLMs both review screens and copy against the same items.
+## Limitations and next steps
 
-I wrote up how I first set up the code library separately in [Building the Design System]({{ '/blog/design-system/' | relative_url }}).
+- Document-based rules depend on whether the LLM complies. Rules that can be judged mechanically, such as entering color values directly, will be moved to automated checks such as linting.
+- There is no metric for measuring rule compliance. A quantitative standard, such as counting violations, will be established.
+- The data table and time picker are in progress.
+
+The process of first building the code library is written up in [Building the Design System]({{ '/blog/design-system/' | relative_url }}) (in Korean).
 
 <script>
 addEventListener('message', e => {
