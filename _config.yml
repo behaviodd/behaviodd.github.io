@@ -22,7 +22,6 @@ exclude:
   - CLAUDE.md
   - docs/HANDOFF.md
   - docs/diagrams
-  - work-hours-calculator/
   - worker/
   - Gemfile
   - Gemfile.lock

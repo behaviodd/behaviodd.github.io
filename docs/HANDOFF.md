@@ -85,7 +85,6 @@ Last.fm API가 Pro 구독을 요구하면서(error 33) 장르 태그가 끊겼�
 | 작업기 작성 규칙 | `docs/POST_FORMAT.md` |
 | 서식 기준 글 | `markdown.md` (`/markdown/`, `sitemap: false`) |
 | Digging Club 도구 | `digging.html`, `_layouts/digging.html`, `assets/data/kpop-artists.json` |
-| 퇴근 계산기 | 소스 `work-hours-calculator/` · 배포본 `work-hours/` |
 
 ## 아직 안 끝난 것
 
@@ -182,7 +181,6 @@ gh api repos/behaviodd/behaviodd.github.io/pages/builds/latest \
   --jq '"\(.status) \(.commit[0:7]) \(.error.message // "")"'   # built 면 성공
 ```
 
-- 계산기를 수정하면 `npm run build --prefix work-hours-calculator`로 `work-hours/`를 다시 만들어 함께 커밋한다. 빌드가 오래된 해시 에셋을 교체하는 것은 정상이다.
 - `_site/`, `.bundle/`, `vendor/`, `node_modules/`는 커밋하지 않는다.
 - 로컬 빌드 성공과 공개 배포 성공은 별개다. 푸시 후 위 `gh api` 또는 저장소 Actions에서 확인한다.
 - 이 문서와 `CLAUDE.md`는 저장소에 남기되 Jekyll 사이트에서는 제외하도록 `_config.yml`에 등록돼 있다.

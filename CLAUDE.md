@@ -96,7 +96,6 @@ document.documentElement.scrollWidth > document.documentElement.clientWidth  // 
 - `:only-child`는 **텍스트 노드를 세지 않습니다.** `p > a:only-child`는 "문장 중간에 링크 하나뿐인 문단"에도 걸립니다.
 - `include.size`는 Liquid 내장이라 파라미터 이름으로 쓸 수 없습니다 (`figure.html`은 `width`를 씁니다).
 - CSS 그리드의 `auto-fill`은 빈 트랙을 만들어 **왼쪽으로 쏠려 보입니다.** 항목 수가 유동적이면 `auto-fit` + `justify-content: center`.
-- `work-hours-calculator/`는 React 소스이고, 배포본은 `/work-hours/`에 **빌드해서 커밋**해야 반영됩니다.
 - `assets/documents/*.pdf`는 `.gitignore`에 있습니다. 개인 PDF를 다시 커밋하지 마세요.
 
 더 자세한 이력과 현재 진행 상황은 `docs/HANDOFF.md`에 있습니다.
