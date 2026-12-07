@@ -8,7 +8,7 @@ sitemap: false
 {%- assign lab = visible | where: 'kind', 'lab' -%}
 # 천지영 (Cheon Jiyoung) · Product Designer
 
-> 정책이 복잡한 글로벌 커머스·운영 제품을 사용자 중심 UX로 구조화하고, AI로 팀의 디자인 판단을 확장하는 Product Designer입니다. 삼성 갤럭시 시스템 UI(현 One UI) GUI 디자인으로 시작했습니다.
+> 삼성 갤럭시 시스템 UI(현 One UI) GUI에서 출발해 스트리밍 앱, 맛집 검색 서비스, IoT 매트리스와 D2C 커머스, 글로벌 K-POP 커머스와 어드민까지 설계해 온 Product Designer입니다. 정책이 복잡한 커머스·운영 제품을 사용자 중심 UX로 구조화하고, AI로 팀의 디자인 판단을 확장합니다.
 
 이 파일은 채용 담당자와 AI 도구가 포트폴리오를 빠르게 파악하도록 정리한 요약입니다. 아래 수치는 모두 각 사례 글에 근거가 있습니다.
 
@@ -48,4 +48,4 @@ sitemap: false
 
 ## English summary
 
-Cheon Jiyoung is a Product Designer who started in GUI design for Samsung Galaxy system UI (now One UI). Most recently at Makestar, a global K-POP commerce platform serving five languages, Jiyoung cut address-error orders per event from about 400 to about 30, turned a manual winner-announcement process into a standard workflow (1–2 hours per case down to 10 minutes), and built a design system that LLMs read through design.md. Jiyoung builds working prototypes and internal tools with Claude Code and Codex, from planning to release.
+Cheon Jiyoung is a Product Designer who began with GUI design for Samsung Galaxy system UI (now One UI) and has since designed streaming apps, a restaurant search service, an IoT mattress with its D2C commerce, and global K-POP commerce and admin tools. Most recently at Makestar, a global K-POP commerce platform serving five languages, Jiyoung cut address-error orders per event from about 400 to about 30, turned a manual winner-announcement process into a standard workflow (1–2 hours per case down to 10 minutes), and built a design system that LLMs read through design.md. Jiyoung builds working prototypes and internal tools with Claude Code and Codex, from planning to release.
