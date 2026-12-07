@@ -29,7 +29,9 @@
   {% elsif page.collection and page.description %}
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":{{ page.title | jsonify }},"description":{{ page.description | strip_newlines | jsonify }},"url":"{{ page.url | absolute_url }}","inLanguage":"{{ locale }}"{% if page.cover %},"image":"{{ page.cover | absolute_url }}"{% endif %}{% if page.tags %},"keywords":{{ page.tags | jsonify }}{% endif %}{% if page.period %},"temporalCoverage":{{ page.period | jsonify }}{% endif %}{% if page.company %},"sourceOrganization":{"@type":"Organization","name":{{ page.company | jsonify }}}{% endif %}{% if page.role %},"creditText":{{ page.role | jsonify }}{% endif %},"creator":{"@type":"Person","name":"천지영","alternateName":"Cheon Jiyoung","jobTitle":"Product Designer","url":"{{ '/' | absolute_url }}"}}</script>
   {% endif %}
-  <link rel="icon" type="image/png" href="{{ '/assets/identity/monogram.png' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/identity/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/identity/favicon-32.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/identity/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
