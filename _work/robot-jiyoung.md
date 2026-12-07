@@ -34,7 +34,7 @@ tags: ["with LLM"]
 
 ## 스킬은 이렇게 생겼습니다
 
-<figure class="wide-figure ds-table">
+<figure class="wide-figure ds-table ds-table--stack">
   <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>위치</th><th>담은 것</th></tr></thead><tbody>
   <tr><td><code>SKILL.md</code></td><td>모드 고르기, 작업별로 읽을 문서, 절대 규칙 10개, 작업 순서, 하지 않는 것</td></tr>
   <tr><td><code>references/principles.md</code></td><td>판단 원칙 8개와 반드시 묻는 것 — <b>왜 그렇게 정하나</b></td></tr>
@@ -51,11 +51,11 @@ tags: ["with LLM"]
 
 동료가 로봇 지영에게 하는 요청은 크게 세 가지일 거라고 생각했습니다. 화면을 만들어 달라는 요청, Figma 없이 빨리 시안을 보고 싶다는 요청, 그리고 판단을 물어보는 요청입니다. 스킬은 맨 처음 요청을 보고 모드를 하나 고릅니다.
 
-<figure class="wide-figure ds-table">
+<figure class="wide-figure ds-table ds-table--stack">
   <div class="scroll"><table><colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup><thead><tr><th>모드</th><th>이런 요청일 때</th><th>결과</th></tr></thead><tbody>
-  <tr><td><b>결정</b></td><td>"어떻게 할까", "A안 B안", 문구·정책·UI 판단, PRD 검토</td><td>답과 근거가 된 원칙 번호, <code>[확인 필요]</code> 질문. 화면은 만들지 않습니다</td></tr>
-  <tr><td><b>프로토타입</b></td><td>Figma 파일이 없거나 "빨리", "HTML로"</td><td>화면 ID·설명·변경 기록이 들어간 HTML 한 파일</td></tr>
-  <tr><td><b>Figma</b></td><td>Figma 파일이나 URL이 있을 때</td><td>디자인 시스템 컴포넌트로 조립한 Figma 화면과 플로우차트</td></tr>
+  <tr><td><b>결정</b></td><td data-label="이런 요청일 때">"어떻게 할까", "A안 B안", 문구·정책·UI 판단, PRD 검토</td><td data-label="결과">답과 근거가 된 원칙 번호, <code>[확인 필요]</code> 질문. 화면은 만들지 않습니다</td></tr>
+  <tr><td><b>프로토타입</b></td><td data-label="이런 요청일 때">Figma 파일이 없거나 "빨리", "HTML로"</td><td data-label="결과">화면 ID·설명·변경 기록이 들어간 HTML 한 파일</td></tr>
+  <tr><td><b>Figma</b></td><td data-label="이런 요청일 때">Figma 파일이나 URL이 있을 때</td><td data-label="결과">디자인 시스템 컴포넌트로 조립한 Figma 화면과 플로우차트</td></tr>
   </tbody></table></div>
 </figure>
 
@@ -69,7 +69,7 @@ tags: ["with LLM"]
 
 "지영이라면 어떻게 결정하나"를 질문 목록으로 만들어 제가 직접 답했고 그 답을 바꾸지 않고 지침으로 담았습니다.
 
-<figure class="wide-figure ds-table">
+<figure class="wide-figure ds-table ds-table--stack ds-table--num">
   <div class="scroll"><table><colgroup><col style="width:6%"><col style="width:94%"></colgroup><thead><tr><th>#</th><th>원칙</th></tr></thead><tbody>
   <tr><td>1</td><td><b>고객 경험을 항상 우선으로 생각한다.</b></td></tr>
   <tr><td>2</td><td><b>개발 비용을 먼저 생각하지만, 개발 비용과 사용 편의의 차이가 크지 않으면 사용 편의를 반드시 우선한다.</b></td></tr>
