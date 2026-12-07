@@ -10,7 +10,7 @@ cover: /assets/work/makestar-ux-writing-cover.png
 zoom_cover: true
 cover_alt: 원어민 검수 배지가 붙은 5개 언어 표준 용어표 화면과 번역 지침 파일의 필수 절차 일부
 description: 각 언어 원어민의 검수를 거친 표준 용어표와 표현법 표를 기준으로, LLM이 국문과 영어·중국어(간체·번체)·일본어 UX 문구를 같은 기준으로 작성하도록 지침을 만들었습니다.
-tags: ["UX 라이팅", "다국어"]
+tags: ["글로벌 UX 라이팅", "다국어 서비스", "디자인 시스템"]
 tint: blue
 # 리스트 썸네일: 언어 → 용어표 검수 → 문구 컴포넌트 세 벌이 돌아갑니다 (SVG)
 thumb_cycle:

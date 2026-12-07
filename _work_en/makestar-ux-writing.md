@@ -10,7 +10,7 @@ cover: /assets/work/makestar-ux-writing-cover.png
 zoom_cover: true
 cover_alt: A five-language standard glossary screen with native-speaker review badges, and part of the required steps in the translation guideline file
 description: Using a standard glossary and phrase table reviewed by native speakers of each language, I wrote guidelines so that LLMs produce Korean, English, Chinese (Simplified and Traditional), and Japanese UX copy to the same standard.
-tags: ["UX writing", "Localization"]
+tags: ["Global UX writing", "Multilingual service", "Design system"]
 tint: blue
 # List thumbnail: cycles through three sets — languages → glossary review → copy components (SVG)
 thumb_cycle:

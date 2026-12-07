@@ -11,7 +11,7 @@ ko:
   cover_zoom: 표지 이미지 크게 보기
   date: "%Y년 %-m월 %-d일"
   lang_nav: 언어
-  activities: [with LLM, UX 라이팅, 정책 기획, 리서치, 프로토타이핑]
+  activities: [with LLM, UX 라이팅, 글로벌 UX 라이팅, 정책 기획, 리서치, 프로토타이핑]
   sc_hint: 폰의 <b>▲ ▼</b>를 눌러 침대 온도를 바꿔 보세요
   sc_down: 침대 온도 낮추기
   sc_up: 침대 온도 높이기
@@ -33,7 +33,7 @@ en:
   cover_zoom: Open full-size cover image
   date: "%b %-d, %Y"
   lang_nav: Language
-  activities: [with LLM, UX writing, Policy design, Research, Prototyping]
+  activities: [with LLM, UX writing, Global UX writing, Policy design, Research, Prototyping]
   notice: This page was translated from Korean with AI. Interactive demos and some screenshots remain in Korean.
   sc_hint: Tap <b>▲ ▼</b> on the phone to change the bed temperature
   sc_down: Lower bed temperature
@@ -56,7 +56,7 @@ ja:
   cover_zoom: 表紙画像を原寸で見る
   date: "%Y年%-m月%-d日"
   lang_nav: 言語
-  activities: [with LLM, UXライティング, ポリシー設計, リサーチ, プロトタイピング]
+  activities: [with LLM, UXライティング, グローバルUXライティング, ポリシー設計, リサーチ, プロトタイピング]
   notice: このページは韓国語の原文をAIで翻訳したものです。インタラクティブなデモと一部のスクリーンショットは韓国語のままです。
   sc_hint: スマホの <b>▲ ▼</b> を押してベッドの温度を変えてみてください
   sc_down: ベッドの温度を下げる
