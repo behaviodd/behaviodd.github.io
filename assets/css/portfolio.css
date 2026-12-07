@@ -893,21 +893,22 @@ body.theme-dark .prose img { border-radius: 12px; }
 /* 일본어는 띄어쓰기가 없어 keep-all이면 줄이 안 바뀝니다 */
 html:lang(ja) body * { word-break: normal; line-break: strict; }
 
-/* 본문 표 — 좁은 화면에서는 가로 스크롤 대신 행마다 카드로 쌓습니다 (.ds-table--stack) */
+/* 본문 표 — 모든 아티클 공통.
+   데스크톱: 화면 전체가 아니라 본문 단(--col) 폭에 맞춥니다.
+   좁은 화면(640px 이하): 가로 스크롤 대신 행마다 카드로 쌓고, 3열 이상 표는 열 제목을 라벨로 붙입니다(라벨은 default 레이아웃 스크립트가 채움). */
+.wide-figure.ds-table { width: 100%; margin-left: 0; margin-right: 0; }
 @media (max-width: 640px) {
-  .ds-table--stack .scroll { overflow: visible; }
-  .ds-table--stack table, .ds-table--stack tbody, .ds-table--stack tr, .ds-table--stack td { display: block; width: auto; min-width: 0; }
-  .ds-table--stack colgroup, .ds-table--stack thead { display: none; }
-  .ds-table--stack tr { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
-  .ds-table--stack tr + tr { margin-top: 8px; }
-  .ds-table--stack td { border: 0; padding: 0; font-size: 14px; line-height: 1.6; }
-  .ds-table--stack td + td { margin-top: 4px; }
-  .ds-table--stack td:first-child { font-weight: 700; }
-  .ds-table--stack td[data-label]::before { content: attr(data-label); display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
-  .ds-table--stack.ds-table--num tr { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; }
-  .ds-table--stack.ds-table--num td + td { margin-top: 0; }
-  .ds-table--stack.ds-table--num td:first-child { color: var(--muted); }
+  .ds-table .scroll { overflow: visible; }
+  .prose table { overflow: visible; font-size: 14px; }
+  .prose table, .prose table tbody, .prose table tr, .prose table td { display: block; width: auto; min-width: 0; }
+  .prose table colgroup, .prose table thead { display: none; }
+  .prose table tr { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; background: none; }
+  .prose table tr + tr { margin-top: 8px; }
+  .prose table td { border: 0; padding: 0; font-size: 14px; line-height: 1.6; text-align: left; }
+  .prose table td + td { margin-top: 4px; }
+  .prose table td:first-child { font-weight: 700; }
+  .prose table td[data-label]::before { content: attr(data-label); display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .prose .ds-table--num tr { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; }
+  .prose .ds-table--num td + td { margin-top: 0; }
+  .prose .ds-table--num td:first-child { color: var(--muted); }
 }
-
-/* 본문 표 — 데스크톱에서도 화면 전체가 아니라 본문 단(--col) 폭에 맞춥니다 (.ds-table--stack) */
-.wide-figure.ds-table--stack { width: 100%; margin-left: 0; margin-right: 0; }
