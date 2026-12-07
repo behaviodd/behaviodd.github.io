@@ -912,3 +912,13 @@ html:lang(ja) body * { word-break: normal; line-break: strict; }
   .prose .ds-table--num td + td { margin-top: 0; }
   .prose .ds-table--num td:first-child { color: var(--muted); }
 }
+
+/* 본문 폭 그림 — .ds-col을 붙인 표·데모·그림은 넓은 단 대신 글 단(--col)에 맞춥니다 */
+.prose .wide-figure.ds-col { width: 100%; margin-left: 0; margin-right: 0; }
+.prose .wide-figure.ds-col > img, .prose .wide-figure.ds-col > a > img { max-width: 100%; }
+/* Figma 작업 화면 썸네일 2열 */
+.ds-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ds-shots--one { grid-template-columns: 1fr; }
+.ds-shots a { display: block; }
+.ds-shots img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule); }
+@media (max-width: 640px) { .ds-shots { grid-template-columns: 1fr; } }
