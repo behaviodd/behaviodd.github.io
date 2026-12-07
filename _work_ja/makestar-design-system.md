@@ -1,6 +1,6 @@
 ---
 layout: project
-title: メーカーとLLMが一緒に使うデザインシステム
+title: つくり手とLLMが一緒に使うデザインシステム
 company: MAKESTAR
 period: 2025–2026
 role: デザイントークン・コンポーネント・ガイド制作（デザイナー2名）
