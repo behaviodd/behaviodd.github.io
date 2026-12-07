@@ -25,6 +25,11 @@ tags: ["with LLM"]
 - 지영이 없어도 더 나은 **디자인 판단**을 할 수 있도록
 - 지영이 없어도 더 나은 **제안**을 할 수 있도록
 
+<figure class="design-detail">
+  <a href="{{ '/assets/work/robot-jiyoung-first-use.webp' | relative_url }}" aria-label="동료가 로봇 지영으로 만든 문구 제안 표를 사내 메신저에 공유하고 댓글을 주고받는 장면 원본 크게 보기"><img src="{{ '/assets/work/robot-jiyoung-first-use.webp' | relative_url }}" alt="동료가 로봇 지영으로 만든 문구 제안 표를 사내 메신저에 공유하고 댓글을 주고받는 장면" loading="lazy"></a>
+  <figcaption>동료가 로봇 지영으로 처음 만든 문구 제안을 공유한 장면입니다. "확인해야 할 주체를 지정해 주는 게 명확해서 좋다"는 반응을 받았습니다. 동료 이름은 가렸습니다.</figcaption>
+</figure>
+
 ---
 
 ## 스킬은 이렇게 생겼습니다
