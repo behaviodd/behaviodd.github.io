@@ -3,30 +3,30 @@
     "intro": "삼성 갤럭시 GUI에서 출발해 스트리밍 앱, 맛집 검색 서비스, IoT 매트리스와 D2C 커머스, 글로벌 K-POP 커머스와 어드민까지 다양한 제품을 설계해 온 Product Designer입니다. 운영 정책과 기술 제약이 얽힌 문제를 직접 찾아 정의하고, 사용자 시나리오와 정책을 먼저 제안해 엔지니어와 함께 출시와 개선까지 이끕니다. 디자인 시스템과 LLM으로 개인의 판단을 팀이 함께 쓰는 기준으로 만들고, 프로토타입과 실무 도구도 직접 개발해 작은 팀에서도 기획에서 실행까지 빠르게 이어 갑니다.",
     "philosophy": [
       {
-        "title": "복잡한 문제를 실행 가능한 제품으로 구조화합니다",
+        "title": "복잡한 문제를 구현할 수 있는 제품으로 풀어냅니다",
         "paragraphs": [
-          "사용자 요구, 운영 정책, 비즈니스 목표와 기술적 제약이 충돌하는 지점을 찾아 문제의 구조를 명확하게 만듭니다. 화면을 설계하기 전에 워크플로우와 정책, 예외 상황을 정리하고 실제로 구현할 수 있는 제품 경험으로 전환합니다."
+          "사용자 요구, 운영 정책, 비즈니스 목표, 기술 제약이 서로 부딪히는 지점을 찾아 문제부터 정의합니다. 화면을 그리기 전에 워크플로우와 정책, 예외 상황을 정리해 엔지니어가 그대로 구현할 수 있는 설계로 만듭니다."
         ]
       },
       {
-        "title": "개인의 역량을 팀이 사용할 수 있는 시스템으로 확장합니다",
+        "title": "좋은 결과가 반복되도록 팀의 기준을 만듭니다",
         "paragraphs": [
-          "한 번의 좋은 결과보다 반복해서 좋은 결과를 만들 수 있는 구조를 중요하게 생각합니다.",
-          "디자인 시스템, 컴포넌트, 토큰, 가이드와 업무 워크플로우를 구축해 디자인과 개발의 일관성·확장성·유지보수성을 높입니다."
+          "삼분의일과 메이크스타에서 디자인 시스템을 만들었습니다. 토큰과 공통 컴포넌트를 정리해 디자인과 개발이 같은 기준으로 일하게 했고, 삼분의일에서는 일부 신규 기능을 별도 디자인 없이 정책 문서만으로 출시했습니다.",
+          "메이크스타에서는 이 기준을 LLM이 읽는 design.md로 옮겨, 디자인·개발 밖의 팀도 AI로 화면과 문구를 만들 때 같은 기준을 쓰게 했습니다."
         ]
       },
       {
-        "title": "다양한 직군이 더 좋은 결정을 내릴 수 있도록 돕습니다",
+        "title": "팀이 빠르게 결정하도록 선택지를 먼저 정리합니다",
         "paragraphs": [
-          "엔지니어, 운영 담당자와 설계 초기부터 협업하며 각자의 요구와 제약을 하나의 방향으로 정렬합니다.",
-          "정책과 사용자 시나리오는 제가 먼저 제안하고, 근거와 선택지를 함께 정리해 팀이 빠르게 합의하도록 이끕니다."
+          "설계 초기부터 엔지니어, 운영 담당자와 함께 일하며 각자의 요구와 제약을 한자리에서 맞춥니다.",
+          "누군가 정해 주기를 기다리지 않고, 근거와 선택지를 붙인 정책안을 먼저 내놓아 팀이 빠르게 합의하도록 합니다."
         ]
       },
       {
-        "title": "AI로 작은 팀에서도 기획부터 실행까지 끝까지 해냅니다",
+        "title": "AI로 작은 팀에서도 기획부터 실행까지 해냅니다",
         "paragraphs": [
-          "리서치, 정책 정리, UX Writing, 프로토타이핑부터 실제로 쓰이는 도구 개발까지 LLM으로 직접 해내, 제한된 시간과 인원 안에서도 기획·디자인·프로토타입을 한 사람이 끝까지 책임집니다.",
-          "당첨자 선정 도구 '심플당발'은 Claude Code로 직접 만들어 배포 8일 만에 실무에 쓰였고, 사내 리뷰 시스템은 혼자 만들어 120여 명분의 리뷰 툴 사용료를 0원으로 만들었습니다. 5개 언어 UX Writing도 톤 지침을 세워 Claude로 한 번에 만듭니다."
+          "리서치, 정책 정리, UX Writing, 프로토타입, 실무 도구 개발까지 LLM을 활용해 직접 합니다. 그래서 시간과 인원이 부족해도 기획에서 출시까지 한 사람이 책임질 수 있습니다.",
+          "당첨자 선정 도구 '심플당발'은 Claude Code로 만들어 배포 8일 만에 실무에 쓰였습니다. 사내 리뷰 시스템도 혼자 만들어 120여 명분의 리뷰 툴 사용료를 없앴습니다. 5개 언어 UX Writing은 톤 지침을 세운 뒤 Claude로 한 번에 만듭니다."
         ]
       }
     ],
@@ -243,30 +243,30 @@
     "intro": "I'm a Product Designer who began with GUI design for Samsung Galaxy and has since designed streaming apps, a restaurant search service, an IoT mattress with its D2C commerce, and global K-POP commerce and admin tools. I find and define problems where operational policies and technical constraints collide, propose user scenarios and policies up front, and work with engineers through launch and iteration. I use design systems and LLMs to turn individual judgment into standards the whole team can use, and I build prototypes and internal tools myself, so even a small team can move quickly from planning to execution.",
     "philosophy": [
       {
-        "title": "I structure complex problems into actionable products.",
+        "title": "I turn complex problems into products that can be built.",
         "paragraphs": [
-          "I identify where user needs, operational policies, business goals, and technical constraints conflict, and clarify the structure of the problem. Before designing screens, I define workflows, policies, and edge cases, turning them into product experiences that can actually be implemented."
+          "I find where user needs, operational policies, business goals, and technical constraints collide, and define the problem before anything else. Before drawing screens, I lay out workflows, policies, and edge cases so engineers can build directly from the design."
         ]
       },
       {
-        "title": "I turn individual capabilities into systems the team can use.",
+        "title": "I set team standards so good results can be repeated.",
         "paragraphs": [
-          "I value structures that produce good results repeatedly over a single good outcome.",
-          "I build design systems, components, tokens, guidelines, and workflows to improve consistency, scalability, and maintainability across design and development."
+          "I built design systems at 3boon1 and Makestar. Organizing tokens and shared components let design and development work from the same standards, and at 3boon1 some new features shipped from policy documents alone, with no separate design.",
+          "At Makestar, I moved those standards into design.md, a file LLMs can read, so teams outside design and development use the same standards when they create screens and copy with AI."
         ]
       },
       {
-        "title": "I help people across disciplines make better decisions.",
+        "title": "I lay out the options first so the team can decide quickly.",
         "paragraphs": [
-          "I collaborate with engineers and operations staff from the beginning of the design process, aligning their needs and constraints toward a shared direction.",
-          "I propose policies and user scenarios first, laying out the evidence and options so the team can reach agreement quickly."
+          "I work with engineers and operations staff from the start of the design process, reconciling everyone's needs and constraints in one place.",
+          "Rather than waiting for someone else to decide, I put forward policy proposals with the evidence and options attached, so the team can agree quickly."
         ]
       },
       {
         "title": "With AI, I carry work from planning to execution, even on a small team.",
         "paragraphs": [
-          "I use LLMs to handle research, policy work, UX writing, prototyping, and even building tools people actually use, so I can own planning, design, and prototypes end to end within limited time and headcount.",
-          "I built the winner-selection tool 'Simple Winners' with Claude Code, and it went into real use eight days after release. I also built an internal review system on my own, cutting review-tool fees for about 120 people to zero. I produce UX writing in five languages at once with Claude, guided by tone guidelines I set."
+          "I use LLMs to handle research, policy work, UX writing, prototypes, and internal tool development myself. That lets one person own the work from planning to launch, even with limited time and headcount.",
+          "I built the winner-selection tool 'Simple Winners' with Claude Code, and it went into real use eight days after release. I also built an internal review system on my own, eliminating review-tool fees for about 120 people. For UX writing in five languages, I set tone guidelines and then produce all five at once with Claude."
         ]
       }
     ],
@@ -483,30 +483,30 @@
     "intro": "Samsung GalaxyのGUIデザインから出発し、ストリーミングアプリ、グルメ検索サービス、IoTマットレスとD2Cコマース、グローバルK-POPコマースと管理画面まで、さまざまなプロダクトを設計してきたProduct Designerです。運用ポリシーと技術的制約が絡む課題を自ら見つけて定義し、ユーザーシナリオとポリシーを先に提案して、エンジニアとともにリリースと改善まで推進します。デザインシステムとLLMで個人の判断をチームが共有できる基準にし、プロトタイプや実務ツールも自ら開発して、少人数のチームでも企画から実行まで素早くつなげます。",
     "philosophy": [
       {
-        "title": "複雑な課題を、実現可能なプロダクトへと構造化します。",
+        "title": "複雑な課題を、実装できるプロダクトへと解きほぐします。",
         "paragraphs": [
-          "ユーザーニーズ、運用ポリシー、ビジネス目標、技術的制約がぶつかる点を見つけ、課題の構造を明確にします。画面を設計する前に、ワークフロー、ポリシー、例外的な状況を整理し、実装可能なプロダクト体験へとつなげます。"
+          "ユーザーニーズ、運用ポリシー、ビジネス目標、技術的制約がぶつかる点を見つけ、まず課題を定義します。画面を描く前にワークフロー、ポリシー、例外ケースを整理し、エンジニアがそのまま実装できる設計にします。"
         ]
       },
       {
-        "title": "個人の能力を、チームが活用できる仕組みへと広げます。",
+        "title": "よい成果が繰り返し生まれるよう、チームの基準をつくります。",
         "paragraphs": [
-          "一度のよい成果よりも、よい成果を繰り返し生み出せる仕組みを大切にしています。",
-          "デザインシステム、コンポーネント、トークン、ガイド、業務ワークフローを構築し、デザインと開発の一貫性・拡張性・保守性を高めます。"
+          "サンブンノイルとMAKESTARでデザインシステムを構築しました。トークンと共通コンポーネントを整え、デザインと開発が同じ基準で働けるようにしました。サンブンノイルでは、一部の新機能を個別のデザインなしにポリシー文書だけでリリースしました。",
+          "MAKESTARではこの基準をLLMが読めるdesign.mdに移し、デザイン・開発以外のチームもAIで画面や文言をつくるときに同じ基準を使えるようにしました。"
         ]
       },
       {
-        "title": "さまざまな職種が、よりよい意思決定をできるよう支援します。",
+        "title": "チームが素早く決められるよう、選択肢を先に整理します。",
         "paragraphs": [
-          "設計の初期段階からエンジニアや運用担当者と協働し、それぞれの要望と制約を一つの方向へと整えます。",
-          "ポリシーとユーザーシナリオは自分から先に提案し、根拠と選択肢をあわせて整理することで、チームが素早く合意できるよう導きます。"
+          "設計の初期段階からエンジニアや運用担当者と協働し、それぞれの要望と制約をひとつの場ですり合わせます。",
+          "誰かが決めるのを待たず、根拠と選択肢を添えたポリシー案を自分から先に出し、チームが素早く合意できるようにします。"
         ]
       },
       {
-        "title": "AIを活用し、少人数のチームでも企画から実行まで一貫して担います。",
+        "title": "AIを活用し、少人数のチームでも企画から実行まで担います。",
         "paragraphs": [
-          "リサーチ、ポリシー整理、UXライティング、プロトタイピングから、実際に使われるツールの開発までLLMで自らこなし、限られた時間と人員の中でも企画・デザイン・プロトタイプを一人で最後まで担います。",
-          "当選者選定ツール「シンプル当発」はClaude Codeで自ら開発し、リリースから8日で実務に使われました。社内レビューシステムも一人で開発し、約120名分のレビューツール利用料をゼロにしました。5言語のUXライティングも、トーンの指針を定めてClaudeで一度に作成しています。"
+          "リサーチ、ポリシー整理、UXライティング、プロトタイプ、実務ツールの開発までLLMを活用して自ら手がけます。そのため、時間や人員が限られていても、企画からリリースまで一人で責任を持てます。",
+          "当選者選定ツール「シンプル当発」はClaude Codeで開発し、リリースから8日で実務に使われました。社内レビューシステムも一人で開発し、約120名分のレビューツール利用料をなくしました。5言語のUXライティングは、トーンの指針を定めたうえでClaudeで一度に作成しています。"
         ]
       }
     ],
