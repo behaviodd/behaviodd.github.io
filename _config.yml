@@ -20,6 +20,8 @@ kramdown:
 exclude:
   - README.md
   - CLAUDE.md
+  - PRODUCT.md
+  - .impeccable
   - docs/HANDOFF.md
   - docs/diagrams
   - worker/
