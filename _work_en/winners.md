@@ -9,12 +9,12 @@ card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
 cover_include: winners-cover.html
 cover_alt: Three cards on a black background — a winner list with the middle of each name masked, a spreadsheet for final confirmation, and a notification email with tabs for four languages
-description: I researched how event PMs handled winner announcements with spreadsheets, messengers, and printed lists, mapped it as a user journey, and moved the work from tallying entry tickets through agency review to the announcement into an admin workflow. Each winner announcement went from 1–2 hours to under 30 minutes.
+description: I researched how event PMs handled winner announcements with spreadsheets, messengers, and printed lists, mapped it as a user journey, and moved the work from tallying entry tickets through agency review to the announcement into an admin workflow. Each winner announcement went from 1–2 hours to 30 minutes or less.
 tags: ["Policy design", "Prototyping", "LLM usage", "Workflow"]
 tldr:
   - "More than 10 event PMs each ran winner announcements with spreadsheets, messengers, and printed lists. Criteria differed by PM, and one announcement took 1–2 hours."
   - "Product designer. Field research on manual work and the user journey, workflow proposal 90%; policy and UX/UI design 60%; event PM training and manual distribution 100%."
-  - "1–2 hours per announcement → under 30 minutes. Spreadsheets per event: 10 → 2. LLM prototypes cut implementation time with developers, and I built a tool for overseas (China) orders myself."
+  - "1–2 hours per announcement → 30 minutes or less. Spreadsheets per event: 10 → 2. LLM prototypes cut implementation time with developers, and I built a tool for overseas (China) orders myself."
 lang: en
 ref: winners
 permalink: /en/work/winners/
@@ -28,7 +28,7 @@ MAKESTAR fan events work like this: fans who buy an album receive entry tickets,
 Most of this work happened outside the admin. The PMs' tools were spreadsheet files, messengers, and printed lists. This project covered four things.
 
 - **Field research on manual work.** I followed the actual work of PMs and logistics staff, and the event sites, and mapped the user journey from entry close to the end of the event.
-- **From field files to an admin workflow.** I moved the early steps of the journey, which had been handled in spreadsheets and messengers, into five tabs in the admin. One winner announcement went from 1–2 hours to **under 30 minutes**.
+- **From field files to an admin workflow.** I moved the early steps of the journey, which had been handled in spreadsheets and messengers, into five tabs in the admin. One winner announcement went from 1–2 hours to **30 minutes or less**.
 - **LLM prototypes.** Instead of screen specifications, I built working prototypes with Claude Code and reviewed them with developers to align on policies and exceptions.
 - **An external tool compatible with the admin.** To handle overseas (China) platform orders that never reach the admin, I built a tool with an LLM that follows the same winner policy.
 
@@ -159,7 +159,7 @@ Most requests were about mismatches between the results of earlier and later ste
 ## Results
 
 <figure class="wide-figure ds-stats ds-stats--2 ds-col" aria-label="Winner announcement before and after the redesign">
-  <div><strong>1–2h → 30m</strong><span>Time per winner announcement</span><small>Under 30 minutes, by removing copying and processing between steps</small></div>
+  <div><strong>1–2h → 30m</strong><span>Time per winner announcement</span><small>30 minutes or less, by removing copying and processing between steps</small></div>
   <div><strong>10 → 2</strong><span>Spreadsheets per event</span><small>Only sheets for agency confirmation and on-site checks remain</small></div>
   <div><strong>6 steps</strong><span>User journey mapped from field research</span><small>First 3 steps moved into the admin</small></div>
   <div><strong>D+8</strong><span>First real use of Simple Winner Announcement</span><small>Still used in daily work 4 months later</small></div>
@@ -167,7 +167,7 @@ Most requests were about mismatches between the results of earlier and later ste
 
 I consider the flow up to the winner announcement to be inside the system now, for three reasons.
 
-- **Time.** One winner announcement went from 1–2 hours to under 30 minutes.
+- **Time.** One winner announcement went from 1–2 hours to 30 minutes or less.
 - **Criteria.** The same fan is tallied with the same normalization rules, and selection criteria are now one standard rather than differing by PM. Overseas orders outside the admin follow the same policy through Simple Winner Announcement.
 - **Record.** Work that was scattered across spreadsheets, email, and messengers continues within five tabs, and when the list changes, it is fixed in place. The reduction in list versions comes from this record.
 
