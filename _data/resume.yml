@@ -51,7 +51,7 @@
               "10명 이상의 PM이 Excel과 수작업으로 각각 운영하던 당첨자 발표 프로세스를 분석하고 표준 워크플로우로 구조화",
               "인터뷰 자료, PM·물류 담당자의 실제 업무 및 이벤트 현장을 조사해 운영 정책과 예외 케이스 정의",
               "상품 구매·이벤트 응모부터 응모권 집계, 중복 응모 합산, 당첨자 선정, 소속사 검수, 제외 대상 처리, 발표 및 현장 운영까지 End-to-End 플로우 설계",
-              "단계 사이의 Excel·수작업을 제품 기능과 AI 자동화 도구로 대체해 건당 소요 시간 1~2시간 → 10분, 이벤트당 스프레드시트 10개 → 2개로 축소",
+              "단계 사이의 Excel·수작업을 제품 기능과 AI 자동화 도구로 대체해 건당 소요 시간 1~2시간 → 30분 이하, 이벤트당 스프레드시트 10개 → 2개로 축소",
               "한국·중국·일본·영어권 사용자를 고려한 다국어 UX Writing 및 글로벌 이벤트 사용자 경험 설계",
               "국가별 문자 체계 차이를 고려해 성·이름 데이터 구조화, 현장 신분 확인까지 본인 확인 정책 설계",
               "출시 후 이벤트 PM 10명 이상의 교육과 운영 매뉴얼 배포를 맡고, 운영 유닛의 개선 요청을 모아 PRD 직접 작성"
@@ -291,7 +291,7 @@
               "Analyzed winner announcement processes that more than 10 PMs managed separately in Excel and by hand, and structured them into a standard workflow.",
               "Defined operational policies and edge cases through interviews, observations of PM and logistics work, and event-site research.",
               "Designed the end-to-end flow from purchase and event entry through entry counting, duplicate entry consolidation, winner selection, agency review, exclusions, announcement, and on-site operations.",
-              "Replaced manual Excel work between steps with product features and AI automation tools, cutting time per announcement from 1–2 hours to 10 minutes and spreadsheets per event from 10 to 2.",
+              "Replaced manual Excel work between steps with product features and AI automation tools, cutting time per announcement from 1–2 hours to 30 minutes or less and spreadsheets per event from 10 to 2.",
               "Designed multilingual UX writing and global event experiences for Korean-, Chinese-, Japanese-, and English-speaking users.",
               "Structured family and given name data for different writing systems and designed identity verification policies through on-site ID checks.",
               "After launch, trained 10+ event PMs, published the operations manual, and wrote the PRD from operations teams' improvement requests."
@@ -531,7 +531,7 @@
               "10名以上のPMがExcelと手作業で個別に運用していた当選者発表プロセスを分析し、標準ワークフローとして構造化。",
               "インタビュー資料、PM・物流担当者の実務、イベント現場を調査し、運用ポリシーと例外ケースを定義。",
               "商品購入・イベント応募から、応募券集計、重複応募の合算、当選者選定、所属事務所の確認、除外処理、発表、現場運営までのEnd-to-Endフローを設計。",
-              "工程間のExcel・手作業をプロダクト機能とAI自動化ツールに置き換え、1件あたりの所要時間を1〜2時間から10分に、1イベントあたりのスプレッドシートを10個から2個に削減。",
+              "工程間のExcel・手作業をプロダクト機能とAI自動化ツールに置き換え、1件あたりの所要時間を1〜2時間から30分以下に、1イベントあたりのスプレッドシートを10個から2個に削減。",
               "韓国語・中国語・日本語・英語のユーザーを考慮した多言語UXライティングと、グローバルイベントのユーザー体験を設計。",
               "国ごとの文字体系の違いを考慮して姓・名のデータを構造化し、現場での身分確認まで含めた本人確認ポリシーを設計。",
               "リリース後、10名以上のイベントPMへの教育と運用マニュアルの配布を担当し、運用ユニットの改善要望をまとめてPRDを作成。"
