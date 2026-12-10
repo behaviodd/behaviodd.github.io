@@ -42,9 +42,11 @@ git clone https://github.com/behaviodd/behaviodd.github.io.git
 - 상단 메뉴는 **`works` · `lab` · `resume`** 세 개입니다.
 - 글은 `_work/` 한 컬렉션에 두고 front matter의 **`kind`** 로 갈립니다. `kind` 없음이면 Case Studies(`/works/`, `order` 1~6, 6편), `kind: lab`이면 AI Lab(`/lab/`, `order` 11~17, 파일 7개 중 6개 공개).
 - 목록은 `hidden != true`인 글만 싣습니다. **`_work/photobooth.md`가 `hidden: true`** 로 빠져 있고 주소(`/blog/photobooth/`)는 살아 있습니다. 다시 올리려면 이 줄을 지우세요.
-- 홈(`/`)은 파라미터 없이 `article-grid.html`을 불러 Case Studies·AI Lab 두 그룹을 소제목과 함께 다 보여 줍니다(12편). `/works/`·`/lab/`만 쓰는 게 아닙니다.
+- 홈(`/`)은 파라미터 없이 `article-grid.html`을 불러 Case Studies 6편 전부와 AI Lab 앞 3편 + '실험 N편 더 보기' 칸을 보여 줍니다(2026-12-10 변경). `/works/`·`/lab/`만 쓰는 게 아닙니다.
+- Case Studies 앞 2편(order 순)은 두 칸 폭 대표 카드(`lead`)로 설명 대신 `tldr`을 펼칩니다. 칸이 4개인 목록은 `.card-grid.is-quad`로 2열·4열만 씁니다. 그리드를 바꾸면 `article-card.html`의 `sizes` 세 벌도 같이 고치세요.
+- `/works/`·`/lab/`처럼 섹션 제목이 없는 목록에서는 카드 제목이 h2입니다(h1 → h3 건너뜀 방지).
 - `/works/`와 `/lab/`은 `{% include article-grid.html only='cases' %}` / `only='lab'`로 같은 목록 틀을 공유합니다. 파라미터를 안 주면 두 그룹이 소제목과 함께 한 페이지에 다 나옵니다.
-- 한 줄 포지셔닝 문구는 `_data/i18n.yml`의 `pitch`(works)와 `lab_sub`(lab)입니다.
+- 포지셔닝 문구는 `_data/i18n.yml`의 `pitch`(/works/ 머리), `lab_sub`(lab)입니다. 홈 소개는 2026-12-10부터 `_includes/home-intro.html`이 `claims`(주장 두 줄 + 근거 글 slug)·`proof_labels`·`resume_cta`를 읽습니다. 피치를 고칠 때는 `pitch`와 `claims`를 함께 맞추세요.
 - 케이스 스터디 6편에 상단 3줄 요약(`tldr` front matter)을 넣고 카드 설명을 성과 중심으로 고쳤습니다.
 - 옛 주소는 리다이렉트로 삽니다 — `/ai-projects/` → `/works/`, `/about/`·`/profile/` → `/resume/`.
 

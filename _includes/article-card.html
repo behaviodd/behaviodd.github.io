@@ -3,12 +3,24 @@
     기본      썸네일(틴트 선택) → 제목 → 날짜 → 회사 → 설명 → 태그
     panel     이미지 없이 컬러 패널 안에 같은 내용 (front matter의 panel: <색>)
   include 인자: item(필수) / url(필수) / eager(첫 화면이면 true)
+               lead(대표 카드: 두 칸 폭, 설명 대신 tldr) / hl(카드 제목 단계, 기본 3)
 {%- endcomment -%}
 {%- assign locale = include.item.lang | default: 'ko' -%}
 {%- assign cover = include.item.cover -%}
 {%- assign cover_ext = cover | split: '.' | last -%}
 {%- assign panel = include.item.panel -%}
-<li class="card{% if panel %} is-panel{% endif %}"{% if panel %} data-tint="{{ panel }}"{% endif %} data-reveal>
+{%- assign hl = include.hl | default: 3 -%}
+{%- if include.lead and include.item.tldr %}{% assign lead = true %}{% else %}{% assign lead = false %}{% endif -%}
+{%- if lead -%}
+{%- comment -%} 대표 카드 트랙: .card-grid.is-lead는 --lead-min(480px) 두 열이라 뷰포트 1032px에서 1열→2열 {%- endcomment -%}
+{%- assign sizes = '(min-width: 1680px) 804px, (min-width: 1032px) calc((100vw - 72px) / 2), calc(100vw - 48px)' -%}
+{%- elsif include.quad == 4 -%}
+{%- comment -%} .card-grid.is-quad: 3열 구간(1116~1479px)에서도 2열 {%- endcomment -%}
+{%- assign sizes = '(min-width: 1680px) 390px, (min-width: 1480px) calc((100vw - 120px) / 4), (min-width: 752px) calc((100vw - 72px) / 2), calc(100vw - 48px)' -%}
+{%- else -%}
+{%- assign sizes = '(min-width: 1680px) 390px, (min-width: 1480px) calc((100vw - 120px) / 4), (min-width: 1116px) calc((100vw - 96px) / 3), (min-width: 752px) calc((100vw - 72px) / 2), calc(100vw - 48px)' -%}
+{%- endif -%}
+<li class="card{% if lead %} is-lead{% endif %}{% if panel %} is-panel{% endif %}"{% if panel %} data-tint="{{ panel }}"{% endif %} data-reveal>
   <a href="{{ include.url | relative_url }}">
     {%- unless panel -%}
     {%- comment -%} thumb_cycle가 있으면 정지 이미지 대신 세 벌이 돌아가는 썸네일 {%- endcomment -%}
@@ -30,9 +42,9 @@
     <div class="card-thumb"{% if include.item.tint %} data-tint="{{ include.item.tint }}"{% endif %}>
       {%- if cover_ext == 'png' -%}
       {%- assign base = cover | replace: '.png', '' -%}
-      <img src="{{ base | append: '.800.webp' | relative_url }}" srcset="{{ base | append: '.800.webp' | relative_url }} 800w, {{ base | append: '.1600.webp' | relative_url }} 1600w" sizes="(min-width: 1680px) 390px, (min-width: 1480px) calc((100vw - 120px) / 4), (min-width: 1116px) calc((100vw - 96px) / 3), (min-width: 752px) calc((100vw - 72px) / 2), calc(100vw - 48px)" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
+      <img src="{{ base | append: '.800.webp' | relative_url }}" srcset="{{ base | append: '.800.webp' | relative_url }} 800w, {{ base | append: '.1600.webp' | relative_url }} 1600w" sizes="{{ sizes }}" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
       {%- else -%}
-      <img src="{{ cover | relative_url }}" sizes="(min-width: 1680px) 390px, (min-width: 1480px) calc((100vw - 120px) / 4), (min-width: 1116px) calc((100vw - 96px) / 3), (min-width: 752px) calc((100vw - 72px) / 2), calc(100vw - 48px)" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
+      <img src="{{ cover | relative_url }}" sizes="{{ sizes }}" width="1500" height="1000" alt="{{ include.item.cover_alt | default: include.item.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>
       {%- endif -%}
       {%- comment -%} 호버하면 교차 전환되는 두 번째 화면. 첫 호버 때 JS가 src를 채웁니다. {%- endcomment -%}
       {%- comment -%} card_video가 있으면 화면에 들어왔을 때만 내려받아 소리 없이 반복 재생합니다. 정지 이미지는 그대로 포스터 역할 {%- endcomment -%}
@@ -41,17 +53,16 @@
     </div>
     {%- endif -%}
     {%- endunless -%}
-    <h3><span class="u">{{ include.item.card_title | default: include.item.title | escape }}</span></h3>
+    <h{{ hl }}><span class="u">{{ include.item.card_title | default: include.item.title | escape }}</span></h{{ hl }}>
     {%- comment -%}
       Jekyll은 front matter에 date가 없는 컬렉션 문서에도 빌드 시각을 넣습니다.
       그래서 item.date 유무가 아니라 레이아웃으로 가릅니다 —
-      작업기(post)는 발행일, 케이스 스터디(project)는 작업 기간.
+      작업기(post)는 발행 연월(2026.12), 케이스 스터디(project)는 작업 기간(2022~2024).
     {%- endcomment -%}
-    <p class="card-date">{% if include.item.layout == 'post' %}<time datetime="{{ include.item.date | date_to_xmlschema }}">{{ include.item.date | date: site.data.i18n[locale].date }}</time>{% else %}<span class="num">{{ include.item.card_year }}</span>{% endif %}</p>
+    <p class="card-date">{% if include.item.layout == 'post' %}<time class="num" datetime="{{ include.item.date | date_to_xmlschema }}">{{ include.item.date | date: '%Y.%m' }}</time>{% else %}<span class="num">{{ include.item.card_year }}</span>{% endif %}</p>
     {%- if include.item.company %}<p class="card-by">{{ include.item.company | escape }}</p>{% endif -%}
-    {%- if include.item.description %}<p class="card-dek">{{ include.item.description | escape }}</p>{% endif -%}
-    {%- comment -%} 활동 태그(LLM·정책 기획·UX 라이팅 등)는 채운 칩으로 앞세우고, 도메인은 테두리 칩 {%- endcomment -%}
-    {%- assign activities = site.data.i18n[locale].activities -%}
-    {%- if include.item.tags %}<p class="card-tags">{% for tag in include.item.tags %}<span class="chip{% if activities contains tag %} chip--lead{% endif %}"{% if tag == 'with LLM' %} lang="en"{% endif %}>{{ tag | escape }}</span>{% endfor %}</p>{% endif -%}
+    {%- if lead %}<dl class="card-tldr">{% assign tl_k = site.data.i18n[locale].tldr %}{% for line in include.item.tldr %}<div><dt>{{ tl_k[forloop.index0] }}</dt><dd>{{ line | escape }}</dd></div>{% endfor %}</dl>
+    {%- elsif include.item.description %}<p class="card-dek">{{ include.item.description | escape }}</p>{% endif -%}
+    {%- if include.item.tags %}<p class="card-tags">{% for tag in include.item.tags %}<span class="chip"{% if tag == 'with LLM' %} lang="en"{% endif %}>{{ tag | escape }}</span>{% endfor %}</p>{% endif -%}
   </a>
 </li>

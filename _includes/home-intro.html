@@ -1,0 +1,27 @@
+{%- comment -%}
+  홈 소개. 이름은 일반 텍스트, 피치는 주장별로 한 줄씩 나누고 각 주장 아래에 그 주장을 보여 주는 글을 겁니다.
+  주장 문구·근거 글·링크 이름은 _data/i18n.yml의 claims / proof_labels (ko·en·ja).
+  근거 글은 원문 slug로 적고, 번역판에서는 ref가 같은 문서를 찾아 그 언어의 주소로 겁니다.
+{%- endcomment -%}
+{%- assign locale = page.lang | default: 'ko' -%}{%- assign t = site.data.i18n[locale] -%}
+{%- if locale == 'ko' %}{% assign source = site.work %}{% assign key = 'slug' %}{% else %}{% assign coll = 'work_' | append: locale %}{% assign source = site[coll] %}{% assign key = 'ref' %}{% endif -%}
+<header class="intro">
+  <h1><span class="intro-name" lang="en">{{ site.display_name | default: site.title }}</span><span class="intro-role" lang="en">Product Designer</span></h1>
+  <ul class="intro-claims">
+    {%- for claim in t.claims %}
+    <li>
+      <p class="intro-pitch">{{ claim.text }}</p>
+      <p class="claim-proof"><span class="visually-hidden">{{ t.proof_prefix }}: </span>
+        {%- for s in claim.proof -%}
+        {%- assign doc = source | where: key, s | first -%}
+        {%- if doc %}<a target="_self" href="{{ doc.url | relative_url }}">{{ t.proof_labels[s] }}</a>{% endif -%}
+        {%- endfor -%}
+      </p>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="intro-links">
+    <a target="_self" href="{{ t.prefix | append: '/resume/' | relative_url }}"><span class="u">{{ t.resume_cta }}</span><span class="intro-arrow" aria-hidden="true">→</span></a>
+    <a href="{{ site.data.resume[locale].linkedin | default: site.data.resume.ko.linkedin }}" lang="en"><span class="u">LinkedIn</span></a>
+  </p>
+</header>

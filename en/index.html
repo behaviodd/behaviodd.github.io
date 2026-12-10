@@ -5,12 +5,5 @@ lang: en
 permalink: /en/
 ---
 {% assign locale = page.lang | default: 'ko' %}{% assign t = site.data.i18n[locale] %}
-<header class="intro">
-  <h1>
-    <a target="_self" href="{{ t.prefix | append: '/resume/' | relative_url }}">
-      <span class="intro-name" lang="en">{{ site.display_name | default: site.title }}</span><span class="intro-role" lang="en">Product Designer</span>
-    </a>
-  </h1>
-  <p class="intro-pitch">{{ t.pitch }}</p>
-</header>
+{% include home-intro.html %}
 {% include article-grid.html %}

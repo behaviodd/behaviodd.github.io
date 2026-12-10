@@ -374,12 +374,20 @@ pre, code, kbd, samp { font-family: var(--mono); }
 
 /* 홈 소개 — 이름·포지션만. 통째로 resume 링크 */
 .intro { max-width: var(--col); padding: clamp(40px, 6vw, 76px) 0 clamp(26px, 4vw, 40px); }
-.intro h1 { margin: 0; font: 700 clamp(26px, 3.1vw, 34px)/1.2 var(--ui); letter-spacing: -0.035em; }
-.intro h1 a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: inherit; }
+.intro h1 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: 700 clamp(30px, 3.4vw, 42px)/1.15 var(--ui); letter-spacing: -0.035em; }
+/* 주장 한 줄 + 그 아래 근거 글 링크. 주장 사이는 넓게, 주장과 근거는 붙여서 묶습니다 */
+.intro-claims { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+.intro-claims .intro-pitch { margin: 0; word-break: keep-all; }
+.claim-proof { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 15px; line-height: 1.5; }
+.claim-proof a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--rule-2); text-decoration-thickness: 1px; text-underline-offset: .25em; transition: color .2s, text-decoration-color .2s; }
+.claim-proof a:hover, .claim-proof a:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
+.intro-links { margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font: 600 15px/1.4 var(--ui); }
+.intro-links a { color: var(--ink); transition: color .2s; }
+.intro-links .u { background-size: 100% 1px; } /* 링크임이 처음부터 보이게 밑줄을 깔아 둡니다 */
+.intro-links a:hover, .intro-links a:focus-visible { color: var(--accent); }
+.intro-arrow { display: inline-block; margin-left: .3em; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.intro-links a:hover .intro-arrow, .intro-links a:focus-visible .intro-arrow { transform: translateX(3px); }
 .intro-role { font: 400 15px/1.4 var(--ui); color: var(--muted); letter-spacing: -0.01em; }
-.intro-name { background-image: linear-gradient(to left, currentColor, currentColor); background-position: 0 100%; background-repeat: no-repeat; background-size: 0 2px; transition: background-size .4s cubic-bezier(.8, 0, .2, 1); }
-.intro h1 a:hover .intro-name, .intro h1 a:focus-visible .intro-name { background-size: 100% 2px; }
-.intro h1 a:hover .intro-role, .intro h1 a:focus-visible .intro-role { color: var(--ink); }
 
 /* 작업 목록 — Figma 블로그 구조. 썸네일이 위, 제목은 크고 가볍게 */
 /* 1fr 최대값이라 트랙이 줄을 꽉 채웁니다. 큰 화면(1632px)에서는 4열 390px으로 Figma 실측과 같고,
@@ -421,27 +429,47 @@ pre, code, kbd, samp { font-family: var(--mono); }
 .card-thumb[data-tint="lilac"] { background: #d9cdf3; }
 
 /* 이미지 없이 컬러 패널에 제목만 넣는 카드 (front matter의 panel: <색>).
-   그리드 칸을 꽉 채워 이미지 카드와 높이가 어긋나지 않게 합니다. */
-.card.is-panel a { height: 100%; padding: clamp(22px, 2.2vw, 30px); box-sizing: border-box; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.055); align-content: start; }
-.card.is-panel h3 { font-size: clamp(22px, 2.1vw, 30px); }
+   행 높이까지 늘이면 내용 없는 빈 면이 커져서, 내용 높이만큼만 차지하고 위에 붙입니다. */
+.card.is-panel { align-self: start; }
+.card.is-panel a { padding: clamp(22px, 2.2vw, 30px); box-sizing: border-box; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.055); align-content: start; }
+.card.is-panel :is(h2, h3) { font-size: clamp(22px, 1.8vw, 26px); }
 .card.is-panel[data-tint="blue"]  a { background: #c3d4f7; }
 .card.is-panel[data-tint="sand"]  a { background: #efe0bf; }
 .card.is-panel[data-tint="green"] a { background: #c7e4cf; }
 .card.is-panel[data-tint="pink"]  a { background: #f8cddd; }
 .card.is-panel[data-tint="lilac"] a { background: #d9cdf3; }
-/* 채운 칩(.chip--lead)은 배경이 잉크색이라 글자색을 건드리면 안 됩니다 —
-   건드렸다가 검정 위 검정(대비 1.1:1)이 됐었습니다. 테두리 칩만 진하게. */
-.card.is-panel .chip:not(.chip--lead) { border-color: rgba(0,0,0,.3); color: var(--ink-2); }
+/* 칩은 한 종류(테두리)뿐입니다. 컬러 면 위에서는 테두리와 글자를 한 단계 진하게 */
+.card.is-panel .chip { border-color: rgba(0,0,0,.3); color: var(--ink-2); }
 /* 채도 있는 면 위에서는 muted(#6b6b6b)가 4.5:1에 못 미쳐 한 단계 진하게 */
 .card.is-panel .card-dek, .card.is-panel .card-date { color: var(--ink-2); }
-.card h3 { margin: 0; font: 600 clamp(21px, 1.95vw, 28px)/1.18 var(--ui); letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.card :is(h2, h3) { margin: 0; font: 600 clamp(20px, 1.6vw, 24px)/1.25 var(--ui); letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+
+/* 칸이 4개인 목록은 3열 구간에서 2열로 — 한 칸만 다음 줄에 홀로 남지 않게. article-card.html의 sizes와 짝 */
+@media (min-width: 752px) and (max-width: 1479.98px) { .card-grid.is-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 대표 카드 — Case Studies 앞 2편. 두 칸(804px) 폭에 문제·역할·결과를 펼쳐
+   카드 설명을 대신합니다. 열이 바뀌는 지점(뷰포트 1032px)은 article-card.html의 sizes와 짝입니다. */
+.card-grid.is-lead { --lead-min: 480px; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--lead-min)), 1fr)); padding-bottom: clamp(48px, 6vw, 96px); }
+.card.is-lead .card-thumb { margin-bottom: 22px; }
+.card.is-lead :is(h2, h3) { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -0.03em; }
+.card-tldr { margin: 18px 0 0; border-top: 1px solid var(--ink); }
+.card-tldr > div { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 0 14px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.card-tldr dt { font: 700 13px/1.6 var(--ui); color: var(--muted); }
+.card-tldr dd { margin: 0; max-width: 68ch; font-size: 15px; line-height: 1.6; letter-spacing: -0.01em; color: var(--ink-2); word-break: keep-all; }
+.card-tldr > div:last-child dd { color: var(--ink); font-weight: 600; }
+html:lang(en) .card-tldr > div { grid-template-columns: 4.6em minmax(0, 1fr); }
+
+/* 홈 AI Lab의 마지막 칸 — 나머지 실험 제목을 모아 /lab/으로 보냅니다 */
+.more-card { align-self: start; }
+.more-card a { padding-top: 18px; border-top: 1px solid var(--ink); }
+.more-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.more-arrow { margin-top: 16px; font-size: 20px; line-height: 1; color: var(--ink); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.more-card a:hover .more-arrow, .more-card a:focus-visible .more-arrow { transform: translateX(4px); }
 .card-date { margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .card-by { margin: 5px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
-.card-dek { margin: 10px 0 0; font-size: 15px; line-height: 1.62; letter-spacing: -0.01em; color: var(--muted); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-dek { margin: 10px 0 0; font-size: 15px; line-height: 1.62; letter-spacing: -0.01em; color: var(--muted); word-break: keep-all; text-wrap: pretty; }
 .card-tags { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid var(--rule-2); border-radius: 100px; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-/* 활동 태그는 채워서 앞세웁니다 — LLM·정책 기획·UX 라이팅 등 */
-.chip--lead { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid var(--rule-2); border-radius: 100px; font-size: 13px; letter-spacing: -0.005em; color: var(--ink-2); white-space: nowrap; }
 
 /* 밑줄이 그어지는 hover. text-decoration은 전환이 안 되므로 Figma와 같은 방식으로
    그라디언트 배경의 너비를 늘립니다. span이 inline이라 줄마다 그어집니다. */
@@ -451,9 +479,10 @@ pre, code, kbd, samp { font-family: var(--mono); }
 
 /* 소개 한 줄 + 작업 묶음 제목 */
 .intro-pitch { margin: 14px 0 0; max-width: 40em; font: 500 clamp(17px, 1.6vw, 20px)/1.5 var(--ui); letter-spacing: -0.02em; color: var(--ink); text-wrap: pretty; }
-.works-h { margin: 0 0 clamp(18px, 2.2vw, 28px); font: 700 15px/1.3 var(--ui); letter-spacing: 0; color: var(--muted); }
+.works-h { margin: 0 0 clamp(20px, 2.4vw, 32px); font: 700 clamp(24px, 2.2vw, 30px)/1.2 var(--ui); letter-spacing: -0.03em; color: var(--ink); }
 .works-h a { color: inherit; } .works-h a:hover { color: var(--accent); }
-.works-sub { margin: -10px 0 clamp(20px, 2.4vw, 30px); font-size: 15px; color: var(--muted); }
+.works-count { margin-left: .45em; font-weight: 400; color: var(--muted); }
+.works-sub { margin: calc(-1 * clamp(12px, 1.4vw, 20px)) 0 clamp(20px, 2.4vw, 32px); font-size: 15px; color: var(--muted); }
 .works-group + .works-group { padding-top: clamp(8px, 1.5vw, 20px); border-top: 1px solid var(--rule); }
 .works-group + .works-group .works-h { margin-top: clamp(28px, 3.5vw, 44px); }
 
@@ -632,12 +661,13 @@ pre, code, kbd, samp { font-family: var(--mono); }
   .signature { font-size: 18px; }
   .mast nav { gap: 16px; }
   .card-grid { row-gap: 40px; }
-  .card h3 { font-size: 20px; }
+  .card :is(h2, h3) { font-size: 20px; }
+  .card.is-lead :is(h2, h3) { font-size: 23px; }
   .prose { font-size: 18px; line-height: 1.78; }
   .site-footer-inner { flex-direction: column; align-items: start; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mast nav a, .footer-links a, .resume-langs a, .u, .intro-name { transition: none; }
+  .mast nav a, .footer-links a, .resume-langs a, .u, .more-arrow, .intro-arrow { transition: none; }
 }
 .resume-langs a { white-space: nowrap; }
 

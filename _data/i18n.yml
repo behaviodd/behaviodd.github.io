@@ -2,7 +2,16 @@
 ko:
   prefix: ""
   pitch: 정책이 복잡한 글로벌 커머스·운영 제품을 구조화하고, AI로 팀의 디자인 판단을 확장합니다.
+  claims:
+    - text: 정책이 복잡한 글로벌 커머스·운영 제품을 구조화합니다.
+      proof: [global-address, winners]
+    - text: AI로 팀의 디자인 판단을 확장합니다.
+      proof: [robot-jiyoung, makestar-design-system]
+  proof_prefix: 근거
+  proof_labels: { global-address: 글로벌 배송의 주소 입력, winners: 당첨자 발표 시스템, robot-jiyoung: 로봇 지영, makestar-design-system: 메이크스타 디자인 시스템 }
+  resume_cta: 이력서 보기
   lab_sub: AI로 직접 만들어 본 도구와 실험. 기획부터 배포까지 혼자 진행한 작업기입니다.
+  lab_more: "실험 %n편 더 보기"
   works_list: works 목록
   lab_list: lab 목록
   home: 홈
@@ -24,7 +33,16 @@ ko:
 en:
   prefix: /en
   pitch: I bring structure to global commerce and operations products with complex policies, and use AI to scale my team's design judgment.
+  claims:
+    - text: I bring structure to global commerce and operations products with complex policies.
+      proof: [global-address, winners]
+    - text: I use AI to scale my team's design judgment.
+      proof: [robot-jiyoung, makestar-design-system]
+  proof_prefix: Evidence
+  proof_labels: { global-address: Global address entry, winners: Winner announcement workflow, robot-jiyoung: Robot Jiyoung, makestar-design-system: Makestar design system }
+  resume_cta: View résumé
   lab_sub: Tools and experiments I built with AI — each one planned, designed and shipped on my own.
+  lab_more: "%n more experiments"
   works_list: All works
   lab_list: All lab projects
   home: Home
@@ -47,7 +65,16 @@ en:
 ja:
   prefix: /ja
   pitch: ポリシーが複雑なグローバルコマース・運用プロダクトを構造化し、AIでチームのデザイン判断を広げます。
+  claims:
+    - text: ポリシーが複雑なグローバルコマース・運用プロダクトを構造化します。
+      proof: [global-address, winners]
+    - text: AIでチームのデザイン判断を広げます。
+      proof: [robot-jiyoung, makestar-design-system]
+  proof_prefix: 根拠
+  proof_labels: { global-address: グローバル住所入力, winners: 当選者発表ワークフロー, robot-jiyoung: ロボット・ジヨン, makestar-design-system: Makestar デザインシステム }
+  resume_cta: 履歴書を見る
   lab_sub: AIで自ら作ったツールと実験。企画からリリースまで一人で進めた制作記です。
+  lab_more: "ほかの実験 %n件"
   works_list: works 一覧
   lab_list: lab 一覧
   home: ホーム

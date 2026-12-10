@@ -1,14 +1,37 @@
+{%- comment -%}
+  카드 목록 (홈·/works/·/lab/ 공용)
+    only 없음(홈)   Case Studies 전체 + AI Lab 앞 3편과 '더 보기' 칸
+    only='cases'    Case Studies 전체 (/works/)
+    only='lab'      AI Lab 전체 (/lab/)
+  Case Studies의 앞 2편(order 순)은 두 칸 폭의 대표 카드로, 문제·역할·결과(tldr)를 보여 줍니다.
+  섹션 제목이 없는 목록 페이지에서는 h1 바로 아래이므로 카드 제목을 h2로 올립니다.
+{%- endcomment -%}
 {%- assign locale = page.lang | default: 'ko' -%}{%- assign t = site.data.i18n[locale] -%}
 {%- if locale == 'ko' %}{% assign source = site.work %}{% else %}{% assign coll = 'work_' | append: locale %}{% assign source = site[coll] %}{% endif -%}
 {%- assign visible = source | where_exp: 'item', 'item.hidden != true' | sort: 'order' -%}
 {%- assign cases = visible | where_exp: 'item', 'item.kind != "lab"' -%}
 {%- assign lab = visible | where: 'kind', 'lab' -%}
+{%- if include.only %}{% assign hl = 2 %}{% else %}{% assign hl = 3 %}{% endif -%}
+{%- assign lab_limit = lab.size -%}{%- unless include.only %}{% assign lab_limit = 3 %}{% endunless -%}
+{%- comment -%}
+  4칸짜리 목록은 3열이 되면 한 칸이 홀로 남으므로 2열·4열만 씁니다(.card-grid.is-quad).
+  홈 AI Lab은 앞 3편 + '더 보기' 칸이라 역시 4칸입니다.
+{%- endcomment -%}
+{%- assign rest_count = cases.size | minus: 2 -%}
+{%- if lab.size > lab_limit %}{% assign lab_cells = lab_limit | plus: 1 %}{% else %}{% assign lab_cells = lab.size %}{% endif -%}
 {%- unless include.only == 'lab' %}
 <section class="works-group" {% unless include.only %}aria-labelledby="cases-h"{% endunless %}>
-  {%- unless include.only %}<h2 class="works-h" id="cases-h" lang="en">Case Studies</h2>{% endunless %}
-  <ul class="card-grid">
-    {%- for project in cases -%}
-    {%- include article-card.html item=project url=project.url eager=forloop.first -%}
+  {%- unless include.only %}
+  <h2 class="works-h" id="cases-h" lang="en"><a target="_self" href="{{ t.prefix | append: '/works/' | relative_url }}">Case Studies<span class="works-count num">{{ cases.size }}</span></a></h2>
+  {%- endunless %}
+  <ul class="card-grid is-lead">
+    {%- for project in cases limit: 2 -%}
+    {%- include article-card.html item=project url=project.url eager=forloop.first lead=true hl=hl -%}
+    {%- endfor -%}
+  </ul>
+  <ul class="card-grid{% if rest_count == 4 %} is-quad{% endif %}">
+    {%- for project in cases offset: 2 -%}
+    {%- include article-card.html item=project url=project.url hl=hl quad=rest_count -%}
     {%- endfor -%}
   </ul>
 </section>
@@ -16,13 +39,25 @@
 {%- if lab.size > 0 and include.only != 'cases' %}
 <section class="works-group" {% unless include.only %}aria-labelledby="lab-h"{% endunless %}>
   {%- unless include.only %}
-  <h2 class="works-h" id="lab-h" lang="en"><a target="_self" href="{{ t.prefix | append: '/lab/' | relative_url }}">AI Lab</a></h2>
+  <h2 class="works-h" id="lab-h" lang="en"><a target="_self" href="{{ t.prefix | append: '/lab/' | relative_url }}">AI Lab<span class="works-count num">{{ lab.size }}</span></a></h2>
   <p class="works-sub">{{ t.lab_sub }}</p>
   {%- endunless %}
-  <ul class="card-grid">
-    {%- for project in lab -%}
-    {%- include article-card.html item=project url=project.url -%}
+  <ul class="card-grid{% if lab_cells == 4 %} is-quad{% endif %}">
+    {%- for project in lab limit: lab_limit -%}
+    {%- include article-card.html item=project url=project.url hl=hl quad=lab_cells -%}
     {%- endfor -%}
+    {%- if lab.size > lab_limit %}
+    {%- assign rest = lab.size | minus: lab_limit %}
+    <li class="card more-card">
+      <a target="_self" href="{{ t.prefix | append: '/lab/' | relative_url }}">
+        <h{{ hl }}><span class="u">{{ t.lab_more | replace: '%n', rest }}</span></h{{ hl }}>
+        <ul class="more-list">
+          {%- for project in lab offset: lab_limit %}<li>{{ project.card_title | default: project.title | escape }}</li>{% endfor -%}
+        </ul>
+        <span class="more-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    {%- endif %}
   </ul>
 </section>
 {%- endif %}
