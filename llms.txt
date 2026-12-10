@@ -24,7 +24,7 @@ sitemap: false
 ## 대표 성과
 
 - 글로벌 배송 주소 입력 개편: 이벤트당 주소 오류 주문 최대 약 400건 → 약 30건
-- 당첨자 발표 워크플로우: 건당 1~2시간 → 10분, 이벤트당 스프레드시트 10개 → 2개
+- 당첨자 발표 워크플로우: 건당 1~2시간 → 30분 이하, 이벤트당 스프레드시트 10개 → 2개
 - 메이크스타 디자인 시스템 Vol.2: 시맨틱 토큰 60여 개, 5개 언어 운영 용어 151개를 design.md로 전사 배포
 - 슬립큐브 앱(단독 디자이너): 앱스토어 평점 4.5, 누적 투자 120억 원 이상
 - 삼분의일 디자인 시스템: 일부 신규 기능을 별도 디자인 없이 컴포넌트 조합만으로 출시
@@ -48,4 +48,4 @@ sitemap: false
 
 ## English summary
 
-Cheon Jiyoung is a Product Designer who began with GUI design for Samsung Galaxy system UI (now One UI) and has since designed streaming apps, a restaurant search service, an IoT mattress with its D2C commerce, and global K-POP commerce and admin tools. Most recently at Makestar, a global K-POP commerce platform serving five languages, Jiyoung cut address-error orders per event from about 400 to about 30, turned a manual winner-announcement process into a standard workflow (1–2 hours per case down to 10 minutes), and built a design system that LLMs read through design.md. Jiyoung builds working prototypes and internal tools with Claude Code and Codex, from planning to release.
+Cheon Jiyoung is a Product Designer who began with GUI design for Samsung Galaxy system UI (now One UI) and has since designed streaming apps, a restaurant search service, an IoT mattress with its D2C commerce, and global K-POP commerce and admin tools. Most recently at Makestar, a global K-POP commerce platform serving five languages, Jiyoung cut address-error orders per event from about 400 to about 30, turned a manual winner-announcement process into a standard workflow (1–2 hours per case down to 30 minutes or less), and built a design system that LLMs read through design.md. Jiyoung builds working prototypes and internal tools with Claude Code and Codex, from planning to release.
