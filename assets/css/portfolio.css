@@ -82,7 +82,7 @@ img { display: block; max-width: 100%; height: auto; }
 .prose, .story-end { width: min(100%,720px); margin-inline: auto; }
 .prose { color: #2c2c30; font-size: 17px; line-height: 1.88; overflow-wrap: anywhere; letter-spacing: -.018em; }
 .post .prose { border-top: 1px solid var(--rule); padding-top: 25px; }
-.prose h1,.prose h2,.prose h3,.prose h4 { color: var(--ink); }
+.prose h1,.prose h2,.prose h3,.prose h4 { color: var(--ink); text-wrap: balance; }
 .prose h2,.prose h1 { font-size: clamp(25px,2.3vw,34px); letter-spacing: -.045em; margin: 1.9em 0 .68em; font-weight: 640; }
 .prose h3 { font-size: 21px; letter-spacing: -.035em; margin: 1.5em 0 .55em; }
 .prose h2:first-child,.prose > :first-child { margin-top: 0; }
@@ -100,6 +100,7 @@ img { display: block; max-width: 100%; height: auto; }
 .prose table { border-collapse: collapse; display: block; width: 100%; overflow-x: auto; margin: 24px 0; font-size: .87em; }
 .prose td,.prose th { padding: 9px 13px; text-align: left; border: 1px solid var(--rule); }
 .prose th { background: #f6f6f7; }
+.prose tbody th[scope="row"] { background: none; font-weight: 700; }
 .prose pre { background: #f5f5f7; padding: 15px; overflow: auto; line-height: 1.55; tab-size: 2; }
 .prose code { font-size: .87em; }
 .prose ul,.prose ol { padding-left: 1.4em; }
@@ -867,8 +868,8 @@ body.theme-dark .prose img { border-radius: 12px; }
 .wn-sheet.merged .wn-chip em { transform: rotate(45deg); }
 /* ③ 안내 메일 */
 .wn-tabs { position: absolute; left: 2.4cqw; right: 2.4cqw; top: 2.35cqw; display: flex; gap: .7cqw; }
-.wn-tabs button { all: unset; flex: 1; height: 3.3cqw; border-radius: .9cqw; background: #f2f2f4; color: #a1a1aa; font: 800 1.4cqw/3.3cqw var(--ui); text-align: center; cursor: pointer; transition: background .2s, color .2s; }
-.wn-tabs button:hover { color: #52525b; }
+.wn-tabs button { all: unset; flex: 1; height: 3.3cqw; border-radius: .9cqw; background: #f2f2f4; color: #63636b; font: 800 1.4cqw/3.3cqw var(--ui); text-align: center; cursor: pointer; transition: background .2s, color .2s; }
+.wn-tabs button:hover { color: #18181b; }
 .wn-tabs button[aria-selected="true"] { background: #18181b; color: #fff; }
 .wn-msg { position: absolute; left: 2.4cqw; right: 2.4cqw; top: 7.6cqw; }
 .wn-msg strong { display: block; font: 800 1.75cqw/1.3 var(--ui); letter-spacing: -.02em; }
@@ -881,7 +882,15 @@ body.theme-dark .prose img { border-radius: 12px; }
 .wn-hint { position: absolute; left: 0; right: 0; bottom: 6.5cqw; margin: 0; text-align: center; font-size: 13px; color: rgba(236, 236, 240, .6); }
 .wn-hint b { color: #ff7aa8; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .wn-cover *, .wn-cover { transition: none !important; animation: none !important; } }
-@media (max-width: 640px) { .wn-hint { font-size: 11px; bottom: 5cqw; } }
+/* 폰: 표지를 화면 폭(약 340px)으로 줄이면 카드 글자가 4~7px, 언어 탭이 15×11px이 됩니다.
+   표지를 760px로 고정하고 옆으로 밀어 보게 해서 글자를 두 배 이상, 탭을 24px 이상으로 둡니다.
+   표지 폭이 760px보다 좁아지는 지점(뷰포트 808px)부터 적용합니다. */
+@media (max-width: 807.98px) {
+  .cover--live { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .cover--live::-webkit-scrollbar { display: none; }
+  .cover--live .wn-cover { width: 760px; }
+  .wn-hint { right: auto; left: 0; width: min(100vw - 48px, 760px); padding: 0 16px; box-sizing: border-box; font-size: 12px; bottom: 4cqw; }
+}
 
 /* 당첨자 발표 AS-IS → TO-BE 단계 도식 — _work/winners.md */
 .prose .wn-flow-grid, .wn-flow-grid { list-style: none; margin: 0 auto; padding: 0; max-width: var(--figure-max-w); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 16px; overflow: hidden; }
@@ -941,7 +950,9 @@ html:lang(ja) body * { word-break: normal; line-break: strict; }
 @media (max-width: 640px) {
   .ds-table .scroll { overflow: visible; }
   .prose table { overflow: visible; font-size: 14px; }
-  .prose table, .prose table tbody, .prose table tr, .prose table td { display: block; width: auto; min-width: 0; }
+  .prose table, .prose table tbody, .prose table tr, .prose table td, .prose table th[scope="row"] { display: block; width: auto; min-width: 0; }
+  .prose table th[scope="row"] { border: 0; padding: 0; font-size: 14px; line-height: 1.6; text-align: left; }
+  .prose table th[scope="row"] + td { margin-top: 4px; }
   .prose table colgroup, .prose table thead { display: none; }
   .prose table tr { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; background: none; }
   .prose table tr + tr { margin-top: 8px; }

@@ -98,7 +98,7 @@ I drew the flow with app screens, SleepCube's state, and user actions kept separ
 
 The MVP's circular graph UI was tricky to build, and the more features we added, the harder it was to find room for them. For the launch version, which would reach far more users, I switched to composing screens from feature-specific panels. That let us respond flexibly not only in the device control area but whenever existing UI needed updating or filling in.
 
-{% include figure.html src="/assets/work/sleepcube-homes.png" alt="From left: the MVP home with a circular temperature dial, the launch version home built from feature panels, and the sleep schedule and sleep report screens" caption="From left: the MVP home (circular temperature dial), the launch version home (feature panels), and the sleep schedule and sleep report screens." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/sleepcube-homes.png" alt="From left: the MVP home with a circular temperature dial, the launch version home built from feature panels, and the sleep schedule and sleep report screens" caption="From left: the MVP home (circular temperature dial), the launch version home (feature panels), and the sleep schedule and sleep report screens." width="wide" zoom=true iw=1683 ih=817 %}
 
 ### Home screen
 

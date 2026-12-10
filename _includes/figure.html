@@ -9,12 +9,14 @@
            넘긴 인자 개수를 돌려주는 내장 속성이라 값이 숫자가 됩니다
   zoom   true면 원본을 새 탭에서 열 수 있게 감쌉니다
   src2   있으면 srcset으로 2배 해상도를 함께 제공합니다
+  iw ih  원본(1x) 픽셀 크기. 있으면 이미지가 뜨기 전에 자리를 잡아 글이 밀리지 않습니다.
+         wide는 CSS가 width:auto로 원본 폭·3단 폭·화면 80% 높이 중 작은 쪽을 쓰므로 같은 값을 미리 계산해 둡니다.
 {%- endcomment -%}
 {%- assign width = include.width -%}
 {%- unless width == 'wide' or width == 'text' or width == 'narrow' -%}{%- assign width = 'wide' -%}{%- endunless -%}
 <figure class="fig fig--{{ width }}">
   {% if include.zoom %}<a href="{{ include.src | relative_url }}" aria-label="{{ site.data.i18n[page.lang].zoom | default: site.data.i18n.ko.zoom }}">{% endif %}
-  <img src="{{ include.src | relative_url }}"{% if include.src2 %} srcset="{{ include.src | relative_url }} 1x, {{ include.src2 | relative_url }} 2x"{% endif %} alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+  <img src="{{ include.src | relative_url }}"{% if include.src2 %} srcset="{{ include.src | relative_url }} 1x, {{ include.src2 | relative_url }} 2x"{% endif %} alt="{{ include.alt | escape }}"{% if include.iw and include.ih %} width="{{ include.iw }}" height="{{ include.ih }}"{% if width == 'wide' %} style="width: min({{ include.iw }}px, 100%, var(--figure-max-w), calc(var(--figure-max-h) * {{ include.iw }} / {{ include.ih }}))"{% endif %}{% endif %} loading="lazy" decoding="async">
   {% if include.zoom %}</a>{% endif %}
   {%- if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif -%}
 </figure>

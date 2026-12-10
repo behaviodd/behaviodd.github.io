@@ -221,7 +221,7 @@ Webガイドは人が見て操作しながら理解するためのドキュメ�
 
 事業運営チームは、デザイナーなしでLLMを使って在庫割り当て・配送依頼の運用ツールを制作しました。カンプなしでつくられた画面ですが、サイドバー、タブ、データテーブルで構成されたInternalサーフェスの構造と、MAKESTARの色・状態のルールに従っています。
 
-{% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="事業運営チームがつくった在庫割り当て運用ツールの顧客特記事項画面。サイドバー、タブ、検索フィールド、データテーブルで構成され、顧客情報はぼかしで隠されている" caption="事業運営チームがデザイナーなしで制作した運用ツールの顧客特記事項画面。顧客情報はぼかし処理しています。" width="text" zoom=true %}
+{% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="事業運営チームがつくった在庫割り当て運用ツールの顧客特記事項画面。サイドバー、タブ、検索フィールド、データテーブルで構成され、顧客情報はぼかしで隠されている" caption="事業運営チームがデザイナーなしで制作した運用ツールの顧客特記事項画面。顧客情報はぼかし処理しています。" width="text" zoom=true iw=2880 ih=1800 %}
 
 デザイナーはFigma、実装者はWebガイド、LLMは`design.md`で、同じ状態とルールを確認します。[MAKESTARデザインシステムガイド](https://makestar-ds-docs.vercel.app/) · [design.md](https://makestar-ds-docs.vercel.app/design.md)
 

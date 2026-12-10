@@ -26,7 +26,7 @@ panel: sand
   <dt>상태</dt><dd><span>탐색 일시 중단 (2026.12)</span></dd>
 </dl>
 
-{% include figure.html src="/assets/images/digging/hero.jpg" alt="NewJeans Ditto를 시드로 넣은 결과. 30곡, 7개 소스 중 6개 가동, Sabrina Carpenter·Ashanti·The Weeknd 등 K-POP이 아닌 곡들" caption="잘 동작하던 때의 결과. Ditto를 넣으면 Sabrina Carpenter, Ashanti, The Weeknd처럼 K-POP이 아닌 곡이 나왔습니다." width="narrow" %}
+{% include figure.html src="/assets/images/digging/hero.jpg" alt="NewJeans Ditto를 시드로 넣은 결과. 30곡, 7개 소스 중 6개 가동, Sabrina Carpenter·Ashanti·The Weeknd 등 K-POP이 아닌 곡들" caption="잘 동작하던 때의 결과. Ditto를 넣으면 Sabrina Carpenter, Ashanti, The Weeknd처럼 K-POP이 아닌 곡이 나왔습니다." width="narrow" iw=588 ih=904 %}
 
 ## 왜 만들었나
 
@@ -44,7 +44,7 @@ panel: sand
 
 입력한 곡을 먼저 카드로 보여 줘서 "이 곡을 제대로 알아들었다"는 확인부터 주고, 그 아래에서 탐색 단계를 그대로 중계했습니다. `Finding similar tracks` → `Expanding genre map` → `Discovering similar vibes` → `Analyzing tracks`. 각 문장은 실제 코드의 단계 이름과 일대일로 맞춰, 화면의 말이 실제로 하는 일과 어긋나지 않게 했습니다.
 
-{% include figure.html src="/assets/images/digging/loading.jpg" alt="Ditto 시드 카드 아래에 Analyzing tracks... 문구와 로딩 표시가 있는 화면" caption="시드 곡을 먼저 확인시키고, 지금 어느 단계인지 문장으로 알려 줍니다." width="narrow" %}
+{% include figure.html src="/assets/images/digging/loading.jpg" alt="Ditto 시드 카드 아래에 Analyzing tracks... 문구와 로딩 표시가 있는 화면" caption="시드 곡을 먼저 확인시키고, 지금 어느 단계인지 문장으로 알려 줍니다." width="narrow" iw=1280 ih=900 %}
 
 ### 2. 좋은 추천이 무엇인지 점수로 정의하기
 
@@ -67,7 +67,7 @@ panel: sand
 
 포트폴리오를 정리하며 오랜만에 Ditto를 다시 넣어 봤습니다. 결과 15곡이 **전부 K-POP**이었습니다. TWICE, LE SSERAFIM, Red Velvet, aespa, ILLIT. 화면 위에는 `3/7 sources`만 조용히 떠 있었습니다.
 
-{% include figure.html src="/assets/images/digging/flood.jpg" alt="Ditto 결과 15곡이 TWICE, LE SSERAFIM, Red Velvet, aespa, ILLIT, FIFTY FIFTY, BLACKPINK, IVE 등 모두 K-POP이고, 오른쪽 위에 3/7 sources라고만 표시된 화면" caption="2026년 12월의 결과. 소스 표시는 줄었지만, K-POP이 섞였다는 경고는 어디에도 없었습니다." width="narrow" %}
+{% include figure.html src="/assets/images/digging/flood.jpg" alt="Ditto 결과 15곡이 TWICE, LE SSERAFIM, Red Velvet, aespa, ILLIT, FIFTY FIFTY, BLACKPINK, IVE 등 모두 K-POP이고, 오른쪽 위에 3/7 sources라고만 표시된 화면" caption="2026년 12월의 결과. 소스 표시는 줄었지만, K-POP이 섞였다는 경고는 어디에도 없었습니다." width="narrow" iw=1280 ih=1400 %}
 
 원인은 Last.fm이었습니다. Last.fm API가 이제 유료(Pro) 구독이 있어야만 응답합니다. 그런데 이 도구에서 Last.fm은 소스 일곱 개 중 하나가 아니었습니다.
 
@@ -89,7 +89,7 @@ panel: sand
 
 선택지는 셋이었습니다. Last.fm을 유료로 구독하거나, 다른 데이터로 알고리즘을 새로 짜거나, 멈추거나. 틀린 결과를 보여 주는 도구보다 멈춘 도구가 낫다고 판단해 **탐색을 일시 중단**하고, 도구 화면에 이유를 적어 두었습니다.
 
-{% include figure.html src="/assets/images/digging/paused.jpg" alt="Digging Club 입력창 위에 maintenance 안내가 있고 입력창과 Dig 버튼이 비활성화된 화면" caption="지금의 도구 화면. 틀린 결과 대신, 왜 멈췄는지를 보여 줍니다." width="narrow" %}
+{% include figure.html src="/assets/images/digging/paused.jpg" alt="Digging Club 입력창 위에 maintenance 안내가 있고 입력창과 Dig 버튼이 비활성화된 화면" caption="지금의 도구 화면. 틀린 결과 대신, 왜 멈췄는지를 보여 줍니다." width="narrow" iw=1280 ih=520 %}
 
 ## AI가 한 것 / 내가 한 것
 

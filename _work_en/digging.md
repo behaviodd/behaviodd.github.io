@@ -29,7 +29,7 @@ Give it one K-POP track you love, and this music explorer finds up to 30 songs f
   <dt>Status</dt><dd><span>Search paused (2026.12)</span></dd>
 </dl>
 
-{% include figure.html src="/assets/images/digging/hero.jpg" alt="Results with NewJeans' Ditto as the seed. 30 tracks, 6 of 7 sources running, non-K-POP songs from Sabrina Carpenter, Ashanti, The Weeknd and others" caption="Results back when it worked. Enter Ditto and you got non-K-POP songs like Sabrina Carpenter, Ashanti and The Weeknd." width="narrow" %}
+{% include figure.html src="/assets/images/digging/hero.jpg" alt="Results with NewJeans' Ditto as the seed. 30 tracks, 6 of 7 sources running, non-K-POP songs from Sabrina Carpenter, Ashanti, The Weeknd and others" caption="Results back when it worked. Enter Ditto and you got non-K-POP songs like Sabrina Carpenter, Ashanti and The Weeknd." width="narrow" iw=588 ih=904 %}
 
 ## Why I built it
 
@@ -47,7 +47,7 @@ Producing one set of results takes dozens of calls across six external APIs. It 
 
 I first show the song you entered as a card, confirming "I understood this song correctly," and below it I narrate the search steps as they happen: `Finding similar tracks` → `Expanding genre map` → `Discovering similar vibes` → `Analyzing tracks`. Each line maps one-to-one to a step name in the actual code, so what the screen says never drifts from what the tool is actually doing.
 
-{% include figure.html src="/assets/images/digging/loading.jpg" alt="Screen with the text Analyzing tracks... and a loading indicator below the Ditto seed card" caption="It confirms the seed song first, then tells you in words which step it's on." width="narrow" %}
+{% include figure.html src="/assets/images/digging/loading.jpg" alt="Screen with the text Analyzing tracks... and a loading indicator below the Ditto seed card" caption="It confirms the seed song first, then tells you in words which step it's on." width="narrow" iw=1280 ih=900 %}
 
 ### 2. Define a good recommendation with a score
 
@@ -70,7 +70,7 @@ I also added like and skip buttons to each result, so your taste is reflected fr
 
 While putting my portfolio together, I tried Ditto again after a long time. All 15 results were **K-POP**. TWICE, LE SSERAFIM, Red Velvet, aespa, ILLIT. Above them, `3/7 sources` sat quietly on the screen.
 
-{% include figure.html src="/assets/images/digging/flood.jpg" alt="Screen where all 15 Ditto results are K-POP, including TWICE, LE SSERAFIM, Red Velvet, aespa, ILLIT, FIFTY FIFTY, BLACKPINK and IVE, with only 3/7 sources shown at the top right" caption="Results in December 2026. The source count dropped, but there was no warning anywhere that K-POP had slipped in." width="narrow" %}
+{% include figure.html src="/assets/images/digging/flood.jpg" alt="Screen where all 15 Ditto results are K-POP, including TWICE, LE SSERAFIM, Red Velvet, aespa, ILLIT, FIFTY FIFTY, BLACKPINK and IVE, with only 3/7 sources shown at the top right" caption="Results in December 2026. The source count dropped, but there was no warning anywhere that K-POP had slipped in." width="narrow" iw=1280 ih=1400 %}
 
 The cause was Last.fm. The Last.fm API now responds only with a paid (Pro) subscription. And in this tool, Last.fm wasn't just one of seven sources.
 
@@ -92,7 +92,7 @@ Then Ditto's results dropped to **0 songs**. Once K-POP was filtered out, there 
 
 I had three options: pay for Last.fm, rebuild the algorithm on different data, or stop. I decided a stopped tool is better than one that shows wrong results, so I **paused search** and wrote the reason on the tool's screen.
 
-{% include figure.html src="/assets/images/digging/paused.jpg" alt="Digging Club screen with a maintenance notice above the input, and the input and Dig button disabled" caption="The tool today. Instead of wrong results, it shows why it stopped." width="narrow" %}
+{% include figure.html src="/assets/images/digging/paused.jpg" alt="Digging Club screen with a maintenance notice above the input, and the input and Dig button disabled" caption="The tool today. Instead of wrong results, it shows why it stopped." width="narrow" iw=1280 ih=520 %}
 
 ## What AI did / what I did
 

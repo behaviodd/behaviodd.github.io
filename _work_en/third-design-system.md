@@ -32,7 +32,7 @@ The 3boon1 design system is a shared design language that everyone at 3boon1 can
   <dt>Tools</dt><dd><span>Figma</span><span>Confluence</span><span>Storybook</span></dd>
 </dl>
 
-{% include figure.html src="/assets/work/third-ds/library.png" alt="The Toggle documentation page in the Figma library [ARGOS] Design Priciples, next to the Tokens Studio token panel" caption="The Figma library. Each page has a component description with light and dark examples, and tokens were managed in Tokens Studio." width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/library.png" alt="The Toggle documentation page in the Figma library [ARGOS] Design Priciples, next to the Tokens Studio token panel" caption="The Figma library. Each page has a component description with light and dark examples, and tokens were managed in Tokens Studio." width="text" zoom=true iw=2436 ih=2436 %}
 
 ## The problem
 
@@ -90,8 +90,8 @@ I grouped Semantic tokens by the UI element the color is applied to. The goal wa
 Color and icons are the basic building blocks of UI components, so I followed web accessibility standards (WCAG) from the design stage. Instead of relying on an outside library, I drew a lightweight icon set that could express every feature.
 
 <div class="td-pair">
-{% include figure.html src="/assets/work/third-ds/palette.png" alt="Color palette showing HEX, RGB, and HSL values for each gray step with WCAG contrast ratings (AA, AAA)" caption="<b>A color palette built to web accessibility standards</b> I designed it in HSL so that the color numbers expressing visual hierarchy mirror each other between light and dark mode. Engineers can tell which color to use from the number alone, without color samples or codes." width="text" zoom=true %}
-{% include figure.html src="/assets/work/third-ds/icons.png" alt="Grid and keylines for arrow, bell, and smile icons, plus part of the icon set" caption="<b>Clear, consistent icons</b> I unified size and stroke weight to create an icon set unique to 3boon1, used across all of 3boon1's design output." width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/palette.png" alt="Color palette showing HEX, RGB, and HSL values for each gray step with WCAG contrast ratings (AA, AAA)" caption="<b>A color palette built to web accessibility standards</b> I designed it in HSL so that the color numbers expressing visual hierarchy mirror each other between light and dark mode. Engineers can tell which color to use from the number alone, without color samples or codes." width="text" zoom=true iw=1676 ih=1118 %}
+{% include figure.html src="/assets/work/third-ds/icons.png" alt="Grid and keylines for arrow, bell, and smile icons, plus part of the icon set" caption="<b>Clear, consistent icons</b> I unified size and stroke weight to create an icon set unique to 3boon1, used across all of 3boon1's design output." width="text" zoom=true iw=1677 ih=1118 %}
 </div>
 
 For each step in the palette, I also showed the contrast rating for text placed on it. For example, white text on gray 40 (#5B6471) is 6.0:1, which meets AA, and white text on gray 30 (#444B55) is 8.8:1, which meets AAA. That way you know which text color works on which step the moment you pick a color.
@@ -120,7 +120,7 @@ What I cared about most when building components was communicating function and 
   <figcaption>Change the Figma properties on the left and the button and code change with them. Only properties that differ from the defaults stay in the code.</figcaption>
 </figure>
 
-{% include figure.html src="/assets/work/third-ds/components.png" alt="Collection of components: buttons, text input, radio buttons and checkboxes, toggles, date picker, lists, slider, toast, time picker, and dialog" caption="Components from buttons to dialogs, each defined with its states and property options" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/components.png" alt="Collection of components: buttons, text input, radio buttons and checkboxes, toggles, date picker, lists, slider, toast, time picker, and dialog" caption="Components from buttons to dialogs, each defined with its states and property options" width="wide" zoom=true iw=3264 ih=1301 %}
 
 ## Results
 
@@ -131,7 +131,7 @@ What I cared about most when building components was communicating function and 
 
 In the 3boon1 admin, the inbound stock request, showroom booking management, and booking detail screens were built by combining design system components, with no separate screen design.
 
-{% include figure.html src="/assets/work/third-ds/admin.jpg" alt="Overlapping 3boon1 admin screens: an inbound stock request table, a booking management calendar for the Gangnam showroom, and a booking detail (Booking) screen" caption="Admin screens built only from components and a development policy document, with no separate design" width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/admin.jpg" alt="Overlapping 3boon1 admin screens: an inbound stock request table, a booking management calendar for the Gangnam showroom, and a booking detail (Booking) screen" caption="Admin screens built only from components and a development policy document, with no separate design" width="text" zoom=true iw=3267 ih=2766 %}
 
 ## Retrospective
 
@@ -141,7 +141,7 @@ One reason I built the design system was to cut simple, repetitive work. But onc
 
 Naming hundreds of tokens and writing the guides wasn't easy. Still, a design system with a solid foundation helped us become a more efficient organization than before.
 
-{% include figure.html src="/assets/work/third-ds/docs.jpg" alt="Documentation pages for the Button, Checkbox, Toggle, Text Input, and Dialog components. Each page has a description, author, last-modified date, and light and dark examples" caption="Design system docs describing each component's use and states. Author and last-modified date kept track of the history." width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/docs.jpg" alt="Documentation pages for the Button, Checkbox, Toggle, Text Input, and Dialog components. Each page has a description, author, last-modified date, and light and dark examples" caption="Design system docs describing each component's use and states. Author and last-modified date kept track of the history." width="text" zoom=true iw=3237 ih=2883 %}
 
 <script>
 addEventListener('message', e => {

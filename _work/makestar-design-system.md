@@ -217,7 +217,7 @@ tldr:
 
 사업운영팀은 디자이너 없이 LLM으로 재고 할당·배송 요청 운영 툴을 제작했습니다. 별도 시안 없이 만든 화면이지만 사이드바, 탭, 데이터 테이블로 구성된 Internal 서피스 구조와 메이크스타의 색·상태 규칙을 따릅니다.
 
-{% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="사업운영팀이 만든 재고 할당 운영 툴의 고객 특이사항 화면. 사이드바, 탭, 검색 필드, 데이터 테이블로 구성되어 있고 고객 정보는 흐리게 가려져 있다" caption="사업운영팀이 디자이너 없이 제작한 운영 툴의 고객 특이사항 화면. 고객 정보는 블러 처리했습니다." width="text" zoom=true %}
+{% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="사업운영팀이 만든 재고 할당 운영 툴의 고객 특이사항 화면. 사이드바, 탭, 검색 필드, 데이터 테이블로 구성되어 있고 고객 정보는 흐리게 가려져 있다" caption="사업운영팀이 디자이너 없이 제작한 운영 툴의 고객 특이사항 화면. 고객 정보는 블러 처리했습니다." width="text" zoom=true iw=2880 ih=1800 %}
 
 디자이너는 Figma, 구현자는 웹 가이드, LLM은 `design.md`에서 같은 상태와 규칙을 확인합니다. [메이크스타 디자인 시스템 가이드](https://makestar-ds-docs.vercel.app/) · [design.md](https://makestar-ds-docs.vercel.app/design.md)
 

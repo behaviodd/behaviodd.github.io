@@ -221,7 +221,7 @@ Interaction states missing from mockups were defined as 6 states per component, 
 
 The Business Operations team built inventory allocation and shipping request operations tools with LLMs, without a designer. The screens were made without separate mockups, yet they follow the Internal surface structure of sidebar, tabs, and data table, and MAKESTAR's color and state rules.
 
-{% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="The customer notes screen of the inventory allocation tool built by the Business Operations team, made up of a sidebar, tabs, a search field, and a data table, with customer information blurred" caption="The customer notes screen of the operations tool the Business Operations team built without a designer. Customer information is blurred." width="text" zoom=true %}
+{% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="The customer notes screen of the inventory allocation tool built by the Business Operations team, made up of a sidebar, tabs, a search field, and a data table, with customer information blurred" caption="The customer notes screen of the operations tool the Business Operations team built without a designer. Customer information is blurred." width="text" zoom=true iw=2880 ih=1800 %}
 
 Designers check the same states and rules in Figma, implementers in the web guide, and LLMs in `design.md`. [MAKESTAR Design System Guide](https://makestar-ds-docs.vercel.app/) · [design.md](https://makestar-ds-docs.vercel.app/design.md)
 

@@ -90,9 +90,9 @@ I released the MVP in our internal Design Center channel, with instructions and 
 
 The person who builds a tool tends to feed it only the inputs it handles well. Watching people in other roles drop in their own work material showed me the range of inputs was wider than I had designed for.
 
-{% include figure.html src="/assets/images/gen-emoji/slack-post.jpg" alt="The announcement posted in an internal channel. It has an intro to the tool, three usage steps, the P1 plan through July, and six emoji made with the tool attached." caption="My announcement post. Along with how to use it, I explained up front how to enter a personal API key, because I knew the company account key had a call limit. Names and channel names are blurred." %}
+{% include figure.html src="/assets/images/gen-emoji/slack-post.jpg" alt="The announcement posted in an internal channel. It has an intro to the tool, three usage steps, the P1 plan through July, and six emoji made with the tool attached." caption="My announcement post. Along with how to use it, I explained up front how to enter a personal API key, because I knew the company account key had a call limit. Names and channel names are blurred." iw=1261 ih=952 %}
 
-{% include figure.html src="/assets/images/gen-emoji/slack-replies.jpg" alt="Four replies to the announcement. Two results are attached: a bear photo turned into a 3D bear emoji, and a partly cropped character image with the face completed." caption="The responses. The middle two are inputs I hadn't tested: a low-quality bear photo and a partly cropped character image. The last reply is about the API key being revoked the next day." width="text" %}
+{% include figure.html src="/assets/images/gen-emoji/slack-replies.jpg" alt="Four replies to the announcement. Two results are attached: a bear photo turned into a 3D bear emoji, and a partly cropped character image with the face completed." caption="The responses. The middle two are inputs I hadn't tested: a low-quality bear photo and a partly cropped character image. The last reply is about the API key being revoked the next day." width="text" iw=924 ih=1175 %}
 
 The day after launch, the API key issued under the company account was revoked. It had a call limit, so it couldn't handle several people using it at once. Including a personal-key option from the start was the only safeguard I had.
 
@@ -104,7 +104,7 @@ To get set-ready results even without a photo, the tool had to find the right re
 
 First I defined the fields each sample needs. `id` · `label` · `category` · `keywords` · `colors` are required. `shape` and `mood` are recommended.
 
-{% include figure.html src="/assets/images/gen-emoji/sheet-dataset.jpg" alt="Reference dataset sheet. 200 rows filled across nine columns: id, label, category, shape, mood, colors, keywords, src and sourcePath." caption="The first 18 rows of the reference dataset sheet. Each column becomes a search axis. The keywords include both English and Korean aliases." %}
+{% include figure.html src="/assets/images/gen-emoji/sheet-dataset.jpg" alt="Reference dataset sheet. 200 rows filled across nine columns: id, label, category, shape, mood, colors, keywords, src and sourcePath." caption="The first 18 rows of the reference dataset sheet. Each column becomes a search axis. The keywords include both English and Korean aliases." iw=1568 ih=575 %}
 
 I split search into five axes, **meaning (category) · alias (keyword) · shape · mood · color**, because people don't all search the same way. Some search "medal," some search "first place," and some can't think of the word and search "round gold thing." That's also why the keywords include Korean aliases.
 
@@ -112,7 +112,7 @@ There are 39 categories. The largest are faces 32 · gestures 13 · nature 11 ·
 
 Then I fixed the visual conditions the set has to share in a table: 17 items in six groups (lighting, color, specular, shape, framing, background). The current version is `phase3-render-standard-v6-3`.
 
-{% include figure.html src="/assets/images/gen-emoji/sheet-render-standard.jpg" alt="Rendering standard sheet. Seventeen criteria in six groups: lighting, color and surface, specular, shape and outline, framing, and background." caption="The rendering standard sheet. Instead of phrases like “leave generous padding,” I wrote numbers like value 0.82–0.92 and 86–88% of the canvas, to leave the model less room to interpret." %}
+{% include figure.html src="/assets/images/gen-emoji/sheet-render-standard.jpg" alt="Rendering standard sheet. Seventeen criteria in six groups: lighting, color and surface, specular, shape and outline, framing, and background." caption="The rendering standard sheet. Instead of phrases like “leave generous padding,” I wrote numbers like value 0.82–0.92 and 86–88% of the canvas, to leave the model less room to interpret." iw=1568 ih=545 %}
 
 Finally, I added a checklist for making each asset: secure a reference image → fill in metadata fields → pin the prompt version → generate → check against the rendering standard → check background, size and format → classify as good/hold/reject → record source and license. For the next person to continue with the same standard, I felt this procedure needed to outlast the outputs themselves.
 

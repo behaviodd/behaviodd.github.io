@@ -29,7 +29,7 @@ permalink: /ja/blog/digging/
   <dt>状態</dt><dd><span>探索を一時停止中（2026.12）</span></dd>
 </dl>
 
-{% include figure.html src="/assets/images/digging/hero.jpg" alt="NewJeansの「Ditto」をシードにした結果。30曲、7つのソースのうち6つが稼働中。Sabrina Carpenter、Ashanti、The WeekndなどK-POPではない曲" caption="うまく動いていた頃の結果。「Ditto」を入れると、Sabrina Carpenter、Ashanti、The WeekndのようなK-POPではない曲が出てきました。" width="narrow" %}
+{% include figure.html src="/assets/images/digging/hero.jpg" alt="NewJeansの「Ditto」をシードにした結果。30曲、7つのソースのうち6つが稼働中。Sabrina Carpenter、Ashanti、The WeekndなどK-POPではない曲" caption="うまく動いていた頃の結果。「Ditto」を入れると、Sabrina Carpenter、Ashanti、The WeekndのようなK-POPではない曲が出てきました。" width="narrow" iw=588 ih=904 %}
 
 ## なぜ作ったのか
 
@@ -47,7 +47,7 @@ permalink: /ja/blog/digging/
 
 まず入力された曲をカードで見せて「この曲をきちんと認識しました」という確認を先に返し、その下で探索の段階をそのまま実況しました。`Finding similar tracks` → `Expanding genre map` → `Discovering similar vibes` → `Analyzing tracks`。各文は実際のコードの段階名と1対1で対応させ、画面の言葉と実際の処理がずれないようにしました。
 
-{% include figure.html src="/assets/images/digging/loading.jpg" alt="「Ditto」のシードカードの下に、Analyzing tracks...の文言とローディング表示がある画面" caption="シード曲を先に確認してもらい、いまどの段階かを文章で伝えます。" width="narrow" %}
+{% include figure.html src="/assets/images/digging/loading.jpg" alt="「Ditto」のシードカードの下に、Analyzing tracks...の文言とローディング表示がある画面" caption="シード曲を先に確認してもらい、いまどの段階かを文章で伝えます。" width="narrow" iw=1280 ih=900 %}
 
 ### 2. 良いおすすめとは何かをスコアで定義する
 
@@ -70,7 +70,7 @@ permalink: /ja/blog/digging/
 
 ポートフォリオを整理しながら、久しぶりに「Ditto」を入れてみました。結果の15曲は**すべてK-POP**でした。TWICE、LE SSERAFIM、Red Velvet、aespa、ILLIT。画面の上には`3/7 sources`とだけ、静かに表示されていました。
 
-{% include figure.html src="/assets/images/digging/flood.jpg" alt="「Ditto」の結果15曲がTWICE、LE SSERAFIM、Red Velvet、aespa、ILLIT、FIFTY FIFTY、BLACKPINK、IVEなどすべてK-POPで、右上に3/7 sourcesとだけ表示された画面" caption="2026年12月の結果。ソース表示は減っていましたが、K-POPが混ざったという警告はどこにもありませんでした。" width="narrow" %}
+{% include figure.html src="/assets/images/digging/flood.jpg" alt="「Ditto」の結果15曲がTWICE、LE SSERAFIM、Red Velvet、aespa、ILLIT、FIFTY FIFTY、BLACKPINK、IVEなどすべてK-POPで、右上に3/7 sourcesとだけ表示された画面" caption="2026年12月の結果。ソース表示は減っていましたが、K-POPが混ざったという警告はどこにもありませんでした。" width="narrow" iw=1280 ih=1400 %}
 
 原因はLast.fmでした。Last.fm APIは、いまでは有料（Pro）サブスクリプションがないと応答しません。しかもこのツールにとってLast.fmは、7つのソースのうちの1つにとどまりませんでした。
 
@@ -92,7 +92,7 @@ permalink: /ja/blog/digging/
 
 選択肢は3つでした。Last.fmを有料で契約するか、別のデータでアルゴリズムを作り直すか、止めるか。間違った結果を見せるツールより止まったツールのほうがよいと判断し、**探索を一時停止**して、ツールの画面に理由を書いておきました。
 
-{% include figure.html src="/assets/images/digging/paused.jpg" alt="Digging Clubの入力欄の上にmaintenanceの案内があり、入力欄とDigボタンが無効化された画面" caption="現在のツール画面。間違った結果の代わりに、なぜ止めたのかを伝えています。" width="narrow" %}
+{% include figure.html src="/assets/images/digging/paused.jpg" alt="Digging Clubの入力欄の上にmaintenanceの案内があり、入力欄とDigボタンが無効化された画面" caption="現在のツール画面。間違った結果の代わりに、なぜ止めたのかを伝えています。" width="narrow" iw=1280 ih=520 %}
 
 ## AIがしたこと / 私がしたこと
 

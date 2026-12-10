@@ -32,7 +32,7 @@ permalink: /ja/work/third-design-system/
   <dt>ツール</dt><dd><span>Figma</span><span>Confluence</span><span>Storybook</span></dd>
 </dl>
 
-{% include figure.html src="/assets/work/third-ds/library.png" alt="Figmaライブラリ [ARGOS] Design PriciplesのToggleドキュメントページとTokens Studioのトークンパネル" caption="Figmaライブラリ。ページごとにコンポーネントの説明とライト・ダークの例を置き、トークンはTokens Studioで管理しました。" width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/library.png" alt="Figmaライブラリ [ARGOS] Design PriciplesのToggleドキュメントページとTokens Studioのトークンパネル" caption="Figmaライブラリ。ページごとにコンポーネントの説明とライト・ダークの例を置き、トークンはTokens Studioで管理しました。" width="text" zoom=true iw=2436 ih=2436 %}
 
 ## 課題の定義
 
@@ -90,8 +90,8 @@ Semanticトークンは、色が適用されるUI要素を基準に分類しま�
 UIコンポーネントを構成する基礎要素である色とアイコンは、設計段階からWebアクセシビリティ基準（WCAG）を守りました。アイコンは外部ライブラリに頼らず、すべての機能を表現できる軽量なセットを自分で作りました。
 
 <div class="td-pair">
-{% include figure.html src="/assets/work/third-ds/palette.png" alt="グレーの段階ごとのHEX・RGB・HSL値とWCAGコントラスト等級（AA、AAA）を表示したカラーパレット" caption="<b>Webアクセシビリティ基準に合わせたカラーパレット</b> ライト・ダークモードの視覚的な階層を表す色番号が互いに対称になるよう、HSLで設計しました。エンジニアは色見本やコードがなくても、番号だけで使う色がわかります。" width="text" zoom=true %}
-{% include figure.html src="/assets/work/third-ds/icons.png" alt="矢印、ベル、スマイルアイコンのグリッドとキーライン、アイコンセットの一部" caption="<b>明確で一貫したアイコン</b> サイズと線の太さを統一して3boon1独自のアイコンセットを作り、3boon1のデザイン成果物全般で使われました。" width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/palette.png" alt="グレーの段階ごとのHEX・RGB・HSL値とWCAGコントラスト等級（AA、AAA）を表示したカラーパレット" caption="<b>Webアクセシビリティ基準に合わせたカラーパレット</b> ライト・ダークモードの視覚的な階層を表す色番号が互いに対称になるよう、HSLで設計しました。エンジニアは色見本やコードがなくても、番号だけで使う色がわかります。" width="text" zoom=true iw=1676 ih=1118 %}
+{% include figure.html src="/assets/work/third-ds/icons.png" alt="矢印、ベル、スマイルアイコンのグリッドとキーライン、アイコンセットの一部" caption="<b>明確で一貫したアイコン</b> サイズと線の太さを統一して3boon1独自のアイコンセットを作り、3boon1のデザイン成果物全般で使われました。" width="text" zoom=true iw=1677 ih=1118 %}
 </div>
 
 パレットには、各段階にテキストを乗せたときのコントラスト等級も併記しました。たとえば、グレー40（#5B6471）の上の白文字は6.0:1でAA、グレー30（#444B55）の上の白文字は8.8:1でAAAを満たします。どの段階にどの文字色を乗せてよいかが、色を選んだ瞬間にわかるようにしました。
@@ -120,7 +120,7 @@ UIコンポーネントは、デザインシステムの核となる再利用可
   <figcaption>左のFigmaプロパティを変えると、ボタンとコードが一緒に変わります。デフォルト値と異なるプロパティだけがコードに残ります。</figcaption>
 </figure>
 
-{% include figure.html src="/assets/work/third-ds/components.png" alt="ボタン、テキスト入力、ラジオボタン・チェックボックス、トグル、日付選択、リスト、スライダー、トースト、時間選択、ダイアログのコンポーネント一覧" caption="ボタンからダイアログまで、状態とプロパティのオプションをあわせて定義したコンポーネント" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/components.png" alt="ボタン、テキスト入力、ラジオボタン・チェックボックス、トグル、日付選択、リスト、スライダー、トースト、時間選択、ダイアログのコンポーネント一覧" caption="ボタンからダイアログまで、状態とプロパティのオプションをあわせて定義したコンポーネント" width="wide" zoom=true iw=3264 ih=1301 %}
 
 ## 成果
 
@@ -131,7 +131,7 @@ UIコンポーネントは、デザインシステムの核となる再利用可
 
 3boon1管理画面の入庫リクエスト、体験館の予約管理、予約詳細の画面は、個別に画面をデザインせず、デザインシステムのコンポーネントを組み合わせて作りました。
 
-{% include figure.html src="/assets/work/third-ds/admin.jpg" alt="3boon1管理画面の入庫リクエスト表、江南体験館の予約管理カレンダー、予約詳細（Booking）画面が重なっている様子" caption="個別のデザインなしに、コンポーネントと開発ポリシー文書だけで作った管理画面" width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/admin.jpg" alt="3boon1管理画面の入庫リクエスト表、江南体験館の予約管理カレンダー、予約詳細（Booking）画面が重なっている様子" caption="個別のデザインなしに、コンポーネントと開発ポリシー文書だけで作った管理画面" width="text" zoom=true iw=3267 ih=2766 %}
 
 ## 振り返り
 
@@ -141,7 +141,7 @@ UIコンポーネントは、デザインシステムの核となる再利用可
 
 数百個のトークンに名前を付け、ガイドを書くのは簡単ではありませんでした。それでも、基礎をしっかり固めたデザインシステムのおかげで、以前より効率的な組織になることができました。
 
-{% include figure.html src="/assets/work/third-ds/docs.jpg" alt="Button、Checkbox、Toggle、Text Input、Dialogコンポーネントのドキュメントページ。各ページに説明、作成者、更新日、ライト・ダークの例があります" caption="コンポーネントごとに用途と状態を記したデザインシステム文書。作成者と最終更新日で履歴を管理しました。" width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/docs.jpg" alt="Button、Checkbox、Toggle、Text Input、Dialogコンポーネントのドキュメントページ。各ページに説明、作成者、更新日、ライト・ダークの例があります" caption="コンポーネントごとに用途と状態を記したデザインシステム文書。作成者と最終更新日で履歴を管理しました。" width="text" zoom=true iw=3237 ih=2883 %}
 
 <script>
 addEventListener('message', e => {

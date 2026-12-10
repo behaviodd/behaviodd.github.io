@@ -152,14 +152,14 @@ description: 이 사이트에서 쓸 수 있는 모든 마크다운 서식과 �
 ```liquid
 {% raw %}{% include figure.html src="/assets/work/third-system-colors.png"
                        alt="컬러 스케일" caption="캡션은 본문 폭에 맞춰 들어갑니다."
-                       width="wide" zoom=true %}{% endraw %}
+                       width="wide" zoom=true iw=1680 ih=1120 %}{% endraw %}
 ```
 
-{% include figure.html src="/assets/work/third-system-colors.png" alt="컬러 스케일" caption="width=wide(기본). 그림은 전체 폭, 캡션은 본문 폭에 맞춰 들어갑니다. zoom=true라 눌러서 원본을 볼 수 있습니다." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/third-system-colors.png" alt="컬러 스케일" caption="width=wide(기본). 그림은 전체 폭, 캡션은 본문 폭에 맞춰 들어갑니다. zoom=true라 눌러서 원본을 볼 수 있습니다." width="wide" zoom=true iw=1680 ih=1120 %}
 
-{% include figure.html src="/assets/work/winners-writing.png" alt="응모 화면 문구" caption="width=text. 본문과 같은 폭입니다." width="text" %}
+{% include figure.html src="/assets/work/winners-writing.png" alt="응모 화면 문구" caption="width=text. 본문과 같은 폭입니다." width="text" iw=1640 ih=1140 %}
 
-{% include figure.html src="/assets/images/luckydraw-maker/landing.png" alt="뽑기 첫 화면" caption="width=narrow. 한 단(390px)." width="narrow" %}
+{% include figure.html src="/assets/images/luckydraw-maker/landing.png" alt="뽑기 첫 화면" caption="width=narrow. 한 단(390px)." width="narrow" iw=780 ih=1688 %}
 
 인자는 이렇습니다.
 

@@ -52,11 +52,11 @@ tldr:
 
 **스토어 메인.** 기존 첫 화면은 프로모션 배너가 넓은 자리를 차지해, 제품을 찾으려면 화면을 한참 내려야 했습니다. 배너를 줄이고 그 아래에 카테고리 버튼을 두었습니다. 프로모션은 큰 배너 대신 제품 썸네일에 표시해 할인 대상을 탐색 중에 알 수 있게 했고, 체험관 전용 제품도 온라인에서 살 수 있게 게시했습니다.
 
-{% include figure.html src="/assets/work/showroom/store.jpg" alt="스토어 메인 As-is와 To-be. 큰 배너 대신 카테고리 버튼과 프로모션 썸네일을 둔 개편 화면과 변경점 주석" caption="스토어 메인 As-is → To-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/store.jpg" alt="스토어 메인 As-is와 To-be. 큰 배너 대신 카테고리 버튼과 프로모션 썸네일을 둔 개편 화면과 변경점 주석" caption="스토어 메인 As-is → To-be" width="wide" zoom=true iw=2595 ih=2220 %}
 
 **제품 프로필.** 제품을 찾은 다음에는 가격과 다른 구매자의 평가가 필요했습니다. 상단의 제품 썸네일을 덜어내고 제품명 곁에 가격과 리뷰 요약을 모았습니다. 리뷰 요약을 누르면 리뷰 영역으로 바로 이동해, 후기를 찾으려고 상세페이지 끝까지 내려갈 필요가 줄었습니다.
 
-{% include figure.html src="/assets/work/showroom/product.jpg" alt="제품 프로필 As-is와 To-be. 제품명 옆에 가격과 리뷰 요약을 배치한 개편 화면과 변경점 주석" caption="제품 프로필 As-is → To-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/product.jpg" alt="제품 프로필 As-is와 To-be. 제품명 옆에 가격과 리뷰 요약을 배치한 개편 화면과 변경점 주석" caption="제품 프로필 As-is → To-be" width="wide" zoom=true iw=2551 ih=2050 %}
 
 ## 체험관 세일즈 시나리오를 온라인으로
 
@@ -64,11 +64,11 @@ tldr:
 
 **옵션 선택.** 체험관에서는 옵션 이름을 몰라도 매니저의 설명을 듣고 고를 수 있었습니다. 기존 공식몰에서는 목록을 열어 이름만 보고 골라야 했습니다. 선택지를 버튼으로 펼치고 단계마다 무엇을 고르는지 설명을 붙였고, 더 알고 싶은 고객에게는 관련 글을 연결했습니다. 페이지 어디서든 리뷰나 옵션 선택으로 돌아갈 수 있게 상단에 고정 헤더를 두었습니다.
 
-{% include figure.html src="/assets/work/showroom/options.jpg" alt="옵션 선택 As-is와 To-be. 목록형 옵션을 설명이 붙은 버튼형 선택지와 고정 헤더로 바꾼 화면" caption="옵션 선택 As-is → To-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/options.jpg" alt="옵션 선택 As-is와 To-be. 목록형 옵션을 설명이 붙은 버튼형 선택지와 고정 헤더로 바꾼 화면" caption="옵션 선택 As-is → To-be" width="wide" zoom=true iw=2685 ih=2050 %}
 
 **체험 예약.** 직접 누워 보고 싶은 고객에게는 방문 전 정보가 중요했습니다. 마케팅팀과 체험관 방문 고객 데이터를 함께 보고, 예약 페이지 안에서 체험관 내부 사진과 체험 과정을 먼저 볼 수 있게 했습니다. 대표 슬로건으로 브랜드를 보여 주고, 제품 페이지의 단계별 선택 흐름도 일부 가져와 페이지 안에서 예약까지 이어지게 했습니다.
 
-{% include figure.html src="/assets/work/showroom/booking.jpg" alt="체험 예약 As-is와 To-be. 체험관 내부 사진과 슬로건을 앞세운 예약 페이지" caption="체험 예약 As-is → To-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/booking.jpg" alt="체험 예약 As-is와 To-be. 체험관 내부 사진과 슬로건을 앞세운 예약 페이지" caption="체험 예약 As-is → To-be" width="wide" zoom=true iw=2658 ih=2050 %}
 
 ## 어드민 문제 정의
 
@@ -100,7 +100,7 @@ tldr:
 
 세일즈 매니저는 어드민에서 체험관 방문 고객 정보를 확인하고, 상담이 끝나면 태블릿 PC로 구매계약서를 작성합니다. 계약이 체결되면 주문이 어드민으로 넘어가고, 물류 담당자는 같은 어드민에서 주문을 확인하고 발주합니다.
 
-{% include figure.html src="/assets/work/showroom/admin.jpg" alt="어드민 체험관 예약관리, 태블릿 구매계약서, 어드민 주문 확인과 발주 화면이 화살표로 이어진 흐름" caption="체험관 예약관리 → 구매계약 → 물류 발주. 체험관의 세일즈 매니저와 본사의 물류 담당자가 같은 어드민을 씁니다." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/admin.jpg" alt="어드민 체험관 예약관리, 태블릿 구매계약서, 어드민 주문 확인과 발주 화면이 화살표로 이어진 흐름" caption="체험관 예약관리 → 구매계약 → 물류 발주. 체험관의 세일즈 매니저와 본사의 물류 담당자가 같은 어드민을 씁니다." width="wide" zoom=true iw=3264 ih=1062 %}
 
 ## 회고 · 삼분의일의 ‘레거시’ 만들기
 
@@ -108,7 +108,7 @@ tldr:
 
 디지털 프로덕트에 대한 이해가 거의 없는 조직의 프로덕트 디자이너로서, 사내 모든 부서의 구성원과 협업하고 설득하며 삼분의일만의 백오피스와 공식몰을 만들었습니다. 세일즈 매니저, 물류 담당자처럼 IT 밖에서 일하던 사람들이 이 시스템의 첫 사용자였고, 어드민은 이들을 인터뷰해 모은 업무 순서를 바탕으로 설계했습니다.
 
-{% include figure.html src="/assets/work/showroom/retro.jpg" alt="공식몰 스토어, 리뷰, 체험관 예약, 주문 및 배송, 주문서, 슬립큐브 랜딩 등 개편한 화면 모음" caption="개편한 공식몰과 주문·배송 화면 모음" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/retro.jpg" alt="공식몰 스토어, 리뷰, 체험관 예약, 주문 및 배송, 주문서, 슬립큐브 랜딩 등 개편한 화면 모음" caption="개편한 공식몰과 주문·배송 화면 모음" width="wide" zoom=true iw=2599 ih=1778 %}
 
 공식몰 리뉴얼은 [삼분의일 디자인 시스템]({{ '/work/third-design-system/' | relative_url }})의 컴포넌트를 바탕으로 6주 만에 사용자 출시까지 마쳤습니다.
 

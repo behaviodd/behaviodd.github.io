@@ -56,11 +56,11 @@ I made it easy for customers arriving from an ad to find the product they saw an
 
 **Store main page.** The old first screen gave a lot of space to a promotion banner, so finding products meant scrolling a long way down. I shrank the banner and put category buttons right below it. Instead of a big banner, promotions appear on product thumbnails, so customers see what's on sale while browsing. We also listed showroom-only products so they could be bought online.
 
-{% include figure.html src="/assets/work/showroom/store.jpg" alt="Store main page, as-is and to-be. The redesigned screen with category buttons and promotion thumbnails instead of a large banner, with annotations on the changes" caption="Store main page, as-is → to-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/store.jpg" alt="Store main page, as-is and to-be. The redesigned screen with category buttons and promotion thumbnails instead of a large banner, with annotations on the changes" caption="Store main page, as-is → to-be" width="wide" zoom=true iw=2595 ih=2220 %}
 
 **Product profile.** Once customers found a product, they needed the price and what other buyers thought. I removed the product thumbnails at the top and grouped the price and a review summary next to the product name. Tapping the review summary jumps straight to the reviews, so customers no longer had to scroll to the end of the detail page to find them.
 
-{% include figure.html src="/assets/work/showroom/product.jpg" alt="Product profile, as-is and to-be. The redesigned screen with price and review summary next to the product name, with annotations on the changes" caption="Product profile, as-is → to-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/product.jpg" alt="Product profile, as-is and to-be. The redesigned screen with price and review summary next to the product name, with annotations on the changes" caption="Product profile, as-is → to-be" width="wide" zoom=true iw=2551 ih=2050 %}
 
 ## Bringing the showroom sales scenario online
 
@@ -68,11 +68,11 @@ Until then, 3boon1's showrooms relied on word of mouth. Apart from blog or socia
 
 **Option selection.** In the showroom, customers could choose without knowing option names, because a manager explained them. On the old official store, they had to open a list and choose by name alone. I laid out the choices as buttons, added an explanation of what's being chosen at each step, and linked related articles for customers who wanted to know more. A sticky header at the top lets customers jump back to reviews or option selection from anywhere on the page.
 
-{% include figure.html src="/assets/work/showroom/options.jpg" alt="Option selection, as-is and to-be. A list-style option picker replaced with explained button choices and a sticky header" caption="Option selection, as-is → to-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/options.jpg" alt="Option selection, as-is and to-be. A list-style option picker replaced with explained button choices and a sticky header" caption="Option selection, as-is → to-be" width="wide" zoom=true iw=2685 ih=2050 %}
 
 **Trial booking.** For customers who wanted to lie down on the mattress themselves, information before the visit mattered. I reviewed showroom visitor data with the marketing team and made the booking page show photos of the showroom and the trial process first. A signature slogan presents the brand, and I brought over part of the step-by-step selection flow from the product page so customers could go all the way to booking within the page.
 
-{% include figure.html src="/assets/work/showroom/booking.jpg" alt="Trial booking, as-is and to-be. A booking page led by photos of the showroom interior and the slogan" caption="Trial booking, as-is → to-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/booking.jpg" alt="Trial booking, as-is and to-be. A booking page led by photos of the showroom interior and the slogan" caption="Trial booking, as-is → to-be" width="wide" zoom=true iw=2658 ih=2050 %}
 
 ## Defining the admin problem
 
@@ -104,7 +104,7 @@ The 3boon1 admin is a single back office that holds official store orders, trial
 
 Sales managers check showroom visitor information in the admin and fill out the purchase contract on a tablet once the consultation is done. When the contract is signed, the order moves into the admin, and logistics staff confirm it and place the purchase order in that same admin.
 
-{% include figure.html src="/assets/work/showroom/admin.jpg" alt="A flow connected by arrows: the admin's showroom booking management, the tablet purchase contract, and the admin's order confirmation and purchase order screens" caption="Showroom booking management → purchase contract → logistics purchase order. Showroom sales managers and headquarters logistics staff use the same admin." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/admin.jpg" alt="A flow connected by arrows: the admin's showroom booking management, the tablet purchase contract, and the admin's order confirmation and purchase order screens" caption="Showroom booking management → purchase contract → logistics purchase order. Showroom sales managers and headquarters logistics staff use the same admin." width="wide" zoom=true iw=3264 ih=1062 %}
 
 ## Retrospective · Building 3boon1's “legacy”
 
@@ -114,7 +114,7 @@ As the product designer in an organization with very little understanding of dig
 
 I had only ever worked in IT. Working with people from a completely different field showed me new user perspectives and widened the range of my ideas. Going through the whole process up to a product launch, and running a commerce site, was a chance to grow a step further.
 
-{% include figure.html src="/assets/work/showroom/retro.jpg" alt="A collection of redesigned screens: official store, reviews, showroom booking, orders and shipping, order form, and the SleepCube landing page" caption="Redesigned official store and order and shipping screens" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/retro.jpg" alt="A collection of redesigned screens: official store, reviews, showroom booking, orders and shipping, order form, and the SleepCube landing page" caption="Redesigned official store and order and shipping screens" width="wide" zoom=true iw=2599 ih=1778 %}
 
 The official store redesign was built on components from the [3boon1 design system]({{ '/en/work/third-design-system/' | relative_url }}) and shipped to users in 6 weeks.
 

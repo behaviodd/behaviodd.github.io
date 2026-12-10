@@ -94,7 +94,7 @@ tldr:
 
 MVP의 원형 그래프 UI는 구현이 까다로웠고, 기능을 더할수록 자리를 찾기 어려웠습니다. 더 많은 사용자에게 제공할 출시 버전에서는 기능별 패널을 조합해 화면을 구성하는 방식으로 바꿨습니다. 덕분에 IoT 기기 조작 영역 외에도, 기존 UI를 업데이트하거나 보완해야 할 때 유연하게 대응할 수 있었습니다.
 
-{% include figure.html src="/assets/work/sleepcube-homes.png" alt="왼쪽부터 원형 온도 조절기를 사용한 MVP 홈, 기능별 패널을 조합한 출시 버전 홈, 수면 일정과 수면 리포트 화면" caption="왼쪽부터 MVP 버전 홈(원형 온도 조절기), 출시 버전 홈(기능별 패널), 수면 일정과 수면 리포트 화면입니다." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/sleepcube-homes.png" alt="왼쪽부터 원형 온도 조절기를 사용한 MVP 홈, 기능별 패널을 조합한 출시 버전 홈, 수면 일정과 수면 리포트 화면" caption="왼쪽부터 MVP 버전 홈(원형 온도 조절기), 출시 버전 홈(기능별 패널), 수면 일정과 수면 리포트 화면입니다." width="wide" zoom=true iw=1683 ih=817 %}
 
 ### 홈 화면
 

@@ -74,13 +74,13 @@ Names and emails alone weren't enough to decide who gets reviewed, who their man
 
 Employees are linked to org units **by ID**, not by name. Names change with reorgs and naming conventions, but the ID stays as the anchor that review assignments and result lookups rely on. Thanks to that anchor, publishing a cycle automatically creates self, manager, and peer review relationships, and admins only have to fix the exceptions.
 
-{% include figure.html src="/assets/images/review-mvp/reviewer.png" alt="Employee detail panel and reviewer assignment modal. The first-level reviewer is shown as the manager, assigned automatically; the second level is assigned manually." caption="The first-level reviewer comes from the org tree automatically; from the second level on, you assign them yourself only when needed. (Demo data)" width="wide" zoom=true %}
+{% include figure.html src="/assets/images/review-mvp/reviewer.png" alt="Employee detail panel and reviewer assignment modal. The first-level reviewer is shown as the manager, assigned automatically; the second level is assigned manually." caption="The first-level reviewer comes from the org tree automatically; from the second level on, you assign them yourself only when needed. (Demo data)" width="wide" zoom=true iw=2880 ih=1800 %}
 
 ### Catching mistakes before publishing
 
 Once a review is published, many people start writing at the same time, so a bad setting is hard to undo. That's why I put a **pre-flight check** in front of the publish button. Problems that would stop reviews from being created at all, like a reviewee with no reviewer, block publishing. Weekend deadlines and overlapping cycles show up as warnings.
 
-{% include figure.html src="/assets/images/review-mvp/preflight.png" alt="Pre-flight check dialog showing 1 blocker for a reviewee with no reviewer, and 3 warnings for a weekend deadline and overlapping cycles." caption="Problems that must be stopped are [Blocked]; problems to double-check are [Warning]. Reviewee names are shown right there, so you don't have to hunt for what to fix. (Demo data)" width="wide" zoom=true %}
+{% include figure.html src="/assets/images/review-mvp/preflight.png" alt="Pre-flight check dialog showing 1 blocker for a reviewee with no reviewer, and 3 warnings for a weekend deadline and overlapping cycles." caption="Problems that must be stopped are [Blocked]; problems to double-check are [Warning]. Reviewee names are shown right there, so you don't have to hunt for what to fix. (Demo data)" width="wide" zoom=true iw=2880 ih=1800 %}
 
 ### Only what you're allowed to see gets sent
 

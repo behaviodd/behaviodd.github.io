@@ -28,7 +28,7 @@ tldr:
   <dt>도구</dt><dd><span>Figma</span><span>Confluence</span><span>Storybook</span></dd>
 </dl>
 
-{% include figure.html src="/assets/work/third-ds/library.png" alt="Figma 라이브러리 [ARGOS] Design Priciples의 Toggle 문서 페이지와 Tokens Studio 토큰 패널" caption="Figma 라이브러리. 페이지마다 컴포넌트 설명과 라이트·다크 예시를 두고, 토큰은 Tokens Studio로 관리했습니다." width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/library.png" alt="Figma 라이브러리 [ARGOS] Design Priciples의 Toggle 문서 페이지와 Tokens Studio 토큰 패널" caption="Figma 라이브러리. 페이지마다 컴포넌트 설명과 라이트·다크 예시를 두고, 토큰은 Tokens Studio로 관리했습니다." width="text" zoom=true iw=2436 ih=2436 %}
 
 ## 문제 정의
 
@@ -86,8 +86,8 @@ Semantic 토큰은 색이 적용되는 UI 요소를 기준으로 분류했습니
 UI 컴포넌트를 이루는 기초 요소인 컬러와 아이콘은 설계 단계부터 웹 접근성 기준(WCAG)을 지켰습니다. 아이콘은 외부 라이브러리에 기대지 않고 모든 기능을 표현할 수 있는 가벼운 세트로 직접 만들었습니다.
 
 <div class="td-pair">
-{% include figure.html src="/assets/work/third-ds/palette.png" alt="회색 단계별 HEX·RGB·HSL 값과 WCAG 대비 등급(AA, AAA)을 표시한 컬러 팔레트" caption="<b>웹 접근성 기준에 맞춘 컬러 팔레트</b> 라이트·다크 모드의 시각적 위계를 나타내는 색 번호가 서로 대칭되도록 HSL로 설계했습니다. 개발자는 색상 샘플이나 코드 없이 번호만으로 쓸 색을 알 수 있습니다." width="text" zoom=true %}
-{% include figure.html src="/assets/work/third-ds/icons.png" alt="화살표, 종, 스마일 아이콘의 그리드와 키라인, 그리고 아이콘 세트 일부" caption="<b>명확하고 일관된 아이콘</b> 크기와 선 두께를 통일해 삼분의일만의 아이콘 세트를 만들었고, 삼분의일 디자인 산출물 전반에 쓰였습니다." width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/palette.png" alt="회색 단계별 HEX·RGB·HSL 값과 WCAG 대비 등급(AA, AAA)을 표시한 컬러 팔레트" caption="<b>웹 접근성 기준에 맞춘 컬러 팔레트</b> 라이트·다크 모드의 시각적 위계를 나타내는 색 번호가 서로 대칭되도록 HSL로 설계했습니다. 개발자는 색상 샘플이나 코드 없이 번호만으로 쓸 색을 알 수 있습니다." width="text" zoom=true iw=1676 ih=1118 %}
+{% include figure.html src="/assets/work/third-ds/icons.png" alt="화살표, 종, 스마일 아이콘의 그리드와 키라인, 그리고 아이콘 세트 일부" caption="<b>명확하고 일관된 아이콘</b> 크기와 선 두께를 통일해 삼분의일만의 아이콘 세트를 만들었고, 삼분의일 디자인 산출물 전반에 쓰였습니다." width="text" zoom=true iw=1677 ih=1118 %}
 </div>
 
 팔레트에는 단계마다 텍스트를 올렸을 때의 대비 등급을 함께 표시했습니다. 예를 들어 회색 40(#5B6471) 위의 흰 글자는 6.0:1로 AA, 회색 30(#444B55) 위의 흰 글자는 8.8:1로 AAA를 충족합니다. 어떤 단계에 어떤 글자색을 올려도 되는지 색을 고르는 순간 알 수 있게 했습니다.
@@ -116,7 +116,7 @@ UI 컴포넌트는 기능을 정의하고, 속성 옵션을 정하고, 문서로
   <figcaption>왼쪽 Figma 속성을 바꾸면 버튼과 코드가 함께 바뀝니다. 기본값과 다른 속성만 코드에 남습니다.</figcaption>
 </figure>
 
-{% include figure.html src="/assets/work/third-ds/components.png" alt="버튼, 텍스트 입력, 라디오·체크박스, 토글, 날짜 선택, 리스트, 슬라이더, 토스트, 시간 선택, 다이얼로그 컴포넌트 모음" caption="버튼부터 다이얼로그까지, 상태와 속성 옵션을 함께 정의한 컴포넌트" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/components.png" alt="버튼, 텍스트 입력, 라디오·체크박스, 토글, 날짜 선택, 리스트, 슬라이더, 토스트, 시간 선택, 다이얼로그 컴포넌트 모음" caption="버튼부터 다이얼로그까지, 상태와 속성 옵션을 함께 정의한 컴포넌트" width="wide" zoom=true iw=3264 ih=1301 %}
 
 ## 결과
 
@@ -127,7 +127,7 @@ UI 컴포넌트는 기능을 정의하고, 속성 옵션을 정하고, 문서로
 
 삼분의일 어드민의 입고 요청, 체험관 예약 관리, 예약 상세 화면은 따로 화면을 디자인하지 않고 디자인 시스템 컴포넌트를 조합해 만들었습니다.
 
-{% include figure.html src="/assets/work/third-ds/admin.jpg" alt="삼분의일 어드민의 입고요청 표, 강남체험관 예약관리 달력, 예약 상세(Booking) 화면이 겹쳐 있는 모습" caption="별도 디자인 없이 컴포넌트와 개발 정책 문서만으로 만든 어드민 화면" width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/admin.jpg" alt="삼분의일 어드민의 입고요청 표, 강남체험관 예약관리 달력, 예약 상세(Booking) 화면이 겹쳐 있는 모습" caption="별도 디자인 없이 컴포넌트와 개발 정책 문서만으로 만든 어드민 화면" width="text" zoom=true iw=3267 ih=2766 %}
 
 ## 회고
 
@@ -135,7 +135,7 @@ UI 컴포넌트는 기능을 정의하고, 속성 옵션을 정하고, 문서로
 
 디자인 시스템을 만든 첫 목적은 반복 작업을 줄이는 것이었습니다. 단계적으로 적용해 보니 디자이너와 개발자가 같은 이름으로 토큰과 컴포넌트를 부르게 되면서, 화면을 설명하고 확인하는 데 드는 대화도 함께 줄었습니다. 이 프로젝트에서 ‘디자이너의 언어’라고 부른 것이 이 공통의 이름입니다.
 
-{% include figure.html src="/assets/work/third-ds/docs.jpg" alt="Button, Checkbox, Toggle, Text Input, Dialog 컴포넌트 문서 페이지. 각 페이지에 설명, 작성자, 수정일, 라이트·다크 예시가 있습니다" caption="컴포넌트마다 쓰임과 상태를 적은 디자인 시스템 문서. 작성자와 마지막 수정일로 히스토리를 관리했습니다." width="text" zoom=true %}
+{% include figure.html src="/assets/work/third-ds/docs.jpg" alt="Button, Checkbox, Toggle, Text Input, Dialog 컴포넌트 문서 페이지. 각 페이지에 설명, 작성자, 수정일, 라이트·다크 예시가 있습니다" caption="컴포넌트마다 쓰임과 상태를 적은 디자인 시스템 문서. 작성자와 마지막 수정일로 히스토리를 관리했습니다." width="text" zoom=true iw=3237 ih=2883 %}
 
 <script>
 addEventListener('message', e => {

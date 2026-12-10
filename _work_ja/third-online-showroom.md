@@ -56,11 +56,11 @@ permalink: /ja/work/third-online-showroom/
 
 **ストアのトップ。** 以前のトップ画面はプロモーションバナーが広い面積を占め、製品を探すには画面をかなり下までスクロールする必要がありました。バナーを小さくし、その下にカテゴリボタンを置きました。プロモーションは大きなバナーではなく製品サムネイルに表示し、探している途中で割引対象が分かるようにしました。体験館限定の製品もオンラインで買えるよう掲載しました。
 
-{% include figure.html src="/assets/work/showroom/store.jpg" alt="ストアのトップのAs-isとTo-be。大きなバナーの代わりにカテゴリボタンとプロモーションのサムネイルを置いた改修画面と変更点の注釈" caption="ストアのトップ As-is → To-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/store.jpg" alt="ストアのトップのAs-isとTo-be。大きなバナーの代わりにカテゴリボタンとプロモーションのサムネイルを置いた改修画面と変更点の注釈" caption="ストアのトップ As-is → To-be" width="wide" zoom=true iw=2595 ih=2220 %}
 
 **製品プロフィール。** 製品を見つけたあとに必要なのは、価格とほかの購入者の評価でした。上部の製品サムネイルを減らし、製品名のそばに価格とレビューの要約をまとめました。レビューの要約をタップするとレビュー欄へ直接移動するので、レビューを探して詳細ページの最後までスクロールする必要が減りました。
 
-{% include figure.html src="/assets/work/showroom/product.jpg" alt="製品プロフィールのAs-isとTo-be。製品名の横に価格とレビュー要約を配置した改修画面と変更点の注釈" caption="製品プロフィール As-is → To-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/product.jpg" alt="製品プロフィールのAs-isとTo-be。製品名の横に価格とレビュー要約を配置した改修画面と変更点の注釈" caption="製品プロフィール As-is → To-be" width="wide" zoom=true iw=2551 ih=2050 %}
 
 ## 体験館のセールスシナリオをオンラインへ
 
@@ -68,11 +68,11 @@ permalink: /ja/work/third-online-showroom/
 
 **オプション選択。** 体験館では、オプション名を知らなくてもマネージャーの説明を聞いて選べました。以前の公式ストアでは、リストを開いて名前だけを見て選ぶしかありませんでした。選択肢をボタンで展開し、各ステップで何を選んでいるのかの説明を添え、もっと知りたいお客様には関連記事をリンクしました。ページのどこからでもレビューやオプション選択に戻れるよう、上部に固定ヘッダーを置きました。
 
-{% include figure.html src="/assets/work/showroom/options.jpg" alt="オプション選択のAs-isとTo-be。リスト形式のオプションを、説明付きのボタン型選択肢と固定ヘッダーに変えた画面" caption="オプション選択 As-is → To-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/options.jpg" alt="オプション選択のAs-isとTo-be。リスト形式のオプションを、説明付きのボタン型選択肢と固定ヘッダーに変えた画面" caption="オプション選択 As-is → To-be" width="wide" zoom=true iw=2685 ih=2050 %}
 
 **体験予約。** 実際に横になってみたいお客様には、来店前の情報が重要でした。マーケティングチームと体験館の来店客データを一緒に確認し、予約ページの中で体験館の内部写真と体験の流れを先に見られるようにしました。代表的なスローガンでブランドを伝え、製品ページのステップ式の選択フローも一部取り入れて、ページ内で予約まで進めるようにしました。
 
-{% include figure.html src="/assets/work/showroom/booking.jpg" alt="体験予約のAs-isとTo-be。体験館の内部写真とスローガンを前面に出した予約ページ" caption="体験予約 As-is → To-be" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/booking.jpg" alt="体験予約のAs-isとTo-be。体験館の内部写真とスローガンを前面に出した予約ページ" caption="体験予約 As-is → To-be" width="wide" zoom=true iw=2658 ih=2050 %}
 
 ## 管理画面の課題の定義
 
@@ -104,7 +104,7 @@ permalink: /ja/work/third-online-showroom/
 
 セールスマネージャーは管理画面で体験館の来店客の情報を確認し、相談が終わるとタブレットで購入契約書を作成します。契約が締結されると注文が管理画面に送られ、物流担当者は同じ管理画面で注文を確認して発注します。
 
-{% include figure.html src="/assets/work/showroom/admin.jpg" alt="管理画面の体験館予約管理、タブレットの購入契約書、管理画面の注文確認と発注画面が矢印でつながったフロー" caption="体験館予約管理 → 購入契約 → 物流発注。体験館のセールスマネージャーと本社の物流担当者が同じ管理画面を使います。" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/admin.jpg" alt="管理画面の体験館予約管理、タブレットの購入契約書、管理画面の注文確認と発注画面が矢印でつながったフロー" caption="体験館予約管理 → 購入契約 → 物流発注。体験館のセールスマネージャーと本社の物流担当者が同じ管理画面を使います。" width="wide" zoom=true iw=3264 ih=1062 %}
 
 ## 振り返り · 3boon1の「レガシー」をつくる
 
@@ -114,7 +114,7 @@ permalink: /ja/work/third-online-showroom/
 
 IT業界でしか働いてこなかった私にとって、まったく違う分野のメンバーと働く過程は、新しいユーザーの視点を知り、アイデアの幅を広げてくれました。プロダクトのリリースまでの全工程とECサイトの運営を経験し、一段階成長できた機会でした。
 
-{% include figure.html src="/assets/work/showroom/retro.jpg" alt="公式ストアのストア、レビュー、体験予約、注文・配送、注文書、SleepCubeのランディングなど改修した画面の一覧" caption="改修した公式ストアと注文・配送画面の一覧" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/showroom/retro.jpg" alt="公式ストアのストア、レビュー、体験予約、注文・配送、注文書、SleepCubeのランディングなど改修した画面の一覧" caption="改修した公式ストアと注文・配送画面の一覧" width="wide" zoom=true iw=2599 ih=1778 %}
 
 公式ストアのリニューアルは、[3boon1デザインシステム]({{ '/ja/work/third-design-system/' | relative_url }})のコンポーネントをベースに、6週間でユーザー向けのリリースまで完了しました。
 
