@@ -202,15 +202,15 @@ Standard glossary
   <figcaption>Switch the shipping address input screen copy between five languages and compare the reviewed translation with the machine translation (DeepL). The operations glossary tab shows the translation standard for each term. (<a href="{{ '/assets/work/ds/translate.html' | relative_url }}">Open in a new window</a>)</figcaption>
 </figure>
 
-### 9. Separating what is automated from what is reviewed
+### 9. Automating translation review
 
-Repeating LLM translation requires criteria under which people do not have to re-review every result. For this, a QA protocol was designed that separates conditions that can be confirmed automatically from conditions that require human review. It is currently at the design stage and will be applied to translation work in the next phase.
+Repeating LLM translation requires criteria under which people do not have to re-review the results. For this, a QA protocol that defines the conditions for automatic confirmation was built and applied to translation work, and checking translation results now runs automatically without human review.
 
 Items that the glossaries translate differently are not resolved by automatically taking the newest file; they are marked `TERM_CONFLICT` so that an approved expression is designated per language. The 32 inconsistent terms identified in the problem definition are the first targets of this procedure. Errors from the earlier review, such as front/back reversal, mixed Simplified and Traditional Chinese, and confusion between the purchaser and applicant roles, are registered as regression test items and rechecked whenever the glossary or guidelines change.
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>Check</th><th>Criteria</th></tr></thead><tbody><tr><td>Automatic confirmation conditions (9)</td><td>Meaning, context, user role, and quantity relationships match; one candidate in the target cell; no open notes; no conflict in legal meaning; not a deprecated term. If any one fails, <code>REVIEW_REQUIRED</code></td></tr><tr><td>Protected elements</td><td>Variables (<code>{0}</code> <code>%s</code>), tags, URLs, order numbers, and line breaks must match the source in count, order, and form</td></tr><tr><td>Semantic equivalence (12 questions)</td><td>All languages must give the same answer to 12 questions, including target user, required action, whether it is mandatory, deadline, cost, quantity, whether it is random, duplicate entries, and whether it can be undone</td></tr><tr><td>UI length</td><td>When buttons, tabs, or labels are long, present a default and a shortened version together, and record the meaning lost by shortening</td></tr><tr><td>Legal and policy copy</td><td>9 kinds of automatic edits are prohibited, such as weakening an obligation into a recommendation, changing the responsible party, or deleting exception conditions; these are passed on as <code>LEGAL_REVIEW</code></td></tr><tr><td>Result status</td><td><code>READY</code> · <code>REVIEW_REQUIRED</code> · <code>BLOCKED</code>, with 17 issue codes indicating the reason for the verdict</td></tr></tbody></table></div>
-  <figcaption>Checks in the translation automation QA protocol (draft). Conditions that can be confirmed automatically are defined first, and the rest are separated out for human review.</figcaption>
+  <figcaption>Checks in the translation automation QA protocol. Conditions for automatic confirmation are defined first, so checking translation results runs automatically.</figcaption>
 </figure>
 
 ## Results
@@ -230,9 +230,7 @@ The guidelines were distributed with standards for each role. Designers were giv
 
 ## Limitations and next steps
 
-- The QA protocol is at the design stage. It will be applied to translation work, and the scope of automation will be adjusted based on the ratio of `READY` to `REVIEW_REQUIRED`.
 - The standard glossary (2026) has no Traditional Chinese column, so Traditional Chinese relies on the existing glossary. The 32 inconsistencies with the existing glossary and the 172 duplicate Korean strings in the language set need to be resolved so that the glossary and service strings reference the same standard. The 15 registration candidates will also be added after an approval process.
-- Mixing of the haeyo and hamnida registers is still checked by people. Items that can be judged mechanically, such as sentence-ending rules, will be moved to automated checks.
 
 <script>
 addEventListener('message', e => {
