@@ -446,6 +446,16 @@ pre, code, kbd, samp { font-family: var(--mono); }
 
 /* 칸이 4개인 목록은 3열 구간에서 2열로 — 한 칸만 다음 줄에 홀로 남지 않게. article-card.html의 sizes와 짝 */
 @media (min-width: 752px) and (max-width: 1479.98px) { .card-grid.is-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 대표 3편: 넓은 화면 3열, 중간 폭은 첫 편이 한 줄 전체 + 2열 (sizes는 article-card.html) */
+@media (min-width: 752px) and (max-width: 1479.98px) {
+  .card-grid.is-lead-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 한 줄 전체를 쓰는 첫 편은 썸네일이 화면을 덮지 않도록 썸네일 왼쪽, 글 오른쪽 */
+  .card-grid.is-lead-3 > .card:first-child { grid-column: 1 / -1; }
+  .card-grid.is-lead-3 > .card:first-child a { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .card-grid.is-lead-3 > .card:first-child .card-thumb { grid-row: 1 / span 6; margin-bottom: 0; }
+  .card-grid.is-lead-3 > .card:first-child a > :not(.card-thumb) { grid-column: 2; }
+}
+@media (min-width: 1480px) { .card-grid.is-lead-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* 대표 카드 — Case Studies 앞 2편. 두 칸(804px) 폭에 문제·역할·결과를 펼쳐
    카드 설명을 대신합니다. 열이 바뀌는 지점(뷰포트 1032px)은 article-card.html의 sizes와 짝입니다. */

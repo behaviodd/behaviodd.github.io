@@ -17,21 +17,26 @@
   4칸짜리 목록은 3열이 되면 한 칸이 홀로 남으므로 2열·4열만 씁니다(.card-grid.is-quad).
   홈 AI Lab은 앞 3편 + '더 보기' 칸이라 역시 4칸입니다.
 {%- endcomment -%}
-{%- assign rest_count = cases.size | minus: 2 -%}
+{%- comment -%}
+  대표 카드 수: 보통 2편. 전체가 4로 나눠 3이 남으면(7·11편) 3편으로 늘려 나머지가 4의 배수가 되게 합니다.
+  대표 3편은 넓은 화면 3열, 중간 폭은 첫 편이 한 줄 전체 + 2열입니다(.is-lead-3).
+{%- endcomment -%}
+{%- assign lead_count = 2 -%}{%- assign lead_mod = cases.size | modulo: 4 -%}{%- if lead_mod == 3 %}{% assign lead_count = 3 %}{% endif -%}
+{%- assign rest_count = cases.size | minus: lead_count -%}{%- assign rest_mod = rest_count | modulo: 4 -%}
 {%- if lab.size > lab_limit %}{% assign lab_cells = lab_limit | plus: 1 %}{% else %}{% assign lab_cells = lab.size %}{% endif -%}
 {%- unless include.only == 'lab' %}
 <section class="works-group" {% unless include.only %}aria-labelledby="cases-h"{% endunless %}>
   {%- unless include.only %}
   <h2 class="works-h" id="cases-h" lang="en"><a target="_self" href="{{ t.prefix | append: '/works/' | relative_url }}">Case Studies<span class="works-count num">{{ cases.size }}</span></a></h2>
   {%- endunless %}
-  <ul class="card-grid is-lead">
-    {%- for project in cases limit: 2 -%}
-    {%- include article-card.html item=project url=project.url eager=forloop.first lead=true hl=hl -%}
+  <ul class="card-grid is-lead{% if lead_count == 3 %} is-lead-3{% endif %}">
+    {%- for project in cases limit: lead_count -%}
+    {%- include article-card.html item=project url=project.url eager=forloop.first lead=true lead_n=lead_count hl=hl -%}
     {%- endfor -%}
   </ul>
-  <ul class="card-grid{% if rest_count == 4 %} is-quad{% endif %}">
-    {%- for project in cases offset: 2 -%}
-    {%- include article-card.html item=project url=project.url hl=hl quad=rest_count -%}
+  <ul class="card-grid{% if rest_mod == 0 %} is-quad{% endif %}">
+    {%- for project in cases offset: lead_count -%}
+    {%- include article-card.html item=project url=project.url hl=hl quad=rest_mod -%}
     {%- endfor -%}
   </ul>
 </section>
@@ -42,9 +47,10 @@
   <h2 class="works-h" id="lab-h" lang="en"><a target="_self" href="{{ t.prefix | append: '/lab/' | relative_url }}">AI Lab<span class="works-count num">{{ lab.size }}</span></a></h2>
   <p class="works-sub">{{ t.lab_sub }}</p>
   {%- endunless %}
-  <ul class="card-grid{% if lab_cells == 4 %} is-quad{% endif %}">
+  <ul class="card-grid{% assign lab_mod = lab_cells | modulo: 4 %}{% if lab_mod == 0 %} is-quad{% endif %}">
     {%- for project in lab limit: lab_limit -%}
-    {%- include article-card.html item=project url=project.url hl=hl quad=lab_cells -%}
+    {%- assign lab_mod = lab_cells | modulo: 4 -%}
+    {%- include article-card.html item=project url=project.url hl=hl quad=lab_mod -%}
     {%- endfor -%}
     {%- if lab.size > lab_limit %}
     {%- assign rest = lab.size | minus: lab_limit %}

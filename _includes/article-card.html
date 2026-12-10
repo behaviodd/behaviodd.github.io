@@ -3,7 +3,8 @@
     기본      썸네일(틴트 선택) → 제목 → 날짜 → 회사 → 설명 → 태그
     panel     이미지 없이 컬러 패널 안에 같은 내용 (front matter의 panel: <색>)
   include 인자: item(필수) / url(필수) / eager(첫 화면이면 true)
-               lead(대표 카드: 두 칸 폭, 설명 대신 tldr) / hl(카드 제목 단계, 기본 3)
+               lead(대표 카드: 설명 대신 tldr) / lead_n(대표 카드 수) / hl(카드 제목 단계, 기본 3)
+               quad(목록 칸 수를 4로 나눈 나머지 — 0이면 .is-quad 트랙에 맞춘 sizes)
 {%- endcomment -%}
 {%- assign locale = include.item.lang | default: 'ko' -%}
 {%- assign cover = include.item.cover -%}
@@ -11,10 +12,13 @@
 {%- assign panel = include.item.panel -%}
 {%- assign hl = include.hl | default: 3 -%}
 {%- if include.lead and include.item.tldr %}{% assign lead = true %}{% else %}{% assign lead = false %}{% endif -%}
-{%- if lead -%}
+{%- if lead and include.lead_n == 3 -%}
+{%- comment -%} 대표 3편(.is-lead-3): 1480px 이상 3열, 752~1479px는 2열(첫 편은 한 줄을 쓰지만 썸네일은 반 폭) {%- endcomment -%}
+{%- assign sizes = '(min-width: 1680px) 528px, (min-width: 1480px) calc((100vw - 96px) / 3), (min-width: 752px) calc((100vw - 72px) / 2), calc(100vw - 48px)' -%}
+{%- elsif lead -%}
 {%- comment -%} 대표 카드 트랙: .card-grid.is-lead는 --lead-min(480px) 두 열이라 뷰포트 1032px에서 1열→2열 {%- endcomment -%}
 {%- assign sizes = '(min-width: 1680px) 804px, (min-width: 1032px) calc((100vw - 72px) / 2), calc(100vw - 48px)' -%}
-{%- elsif include.quad == 4 -%}
+{%- elsif include.quad == 0 -%}
 {%- comment -%} .card-grid.is-quad: 3열 구간(1116~1479px)에서도 2열 {%- endcomment -%}
 {%- assign sizes = '(min-width: 1680px) 390px, (min-width: 1480px) calc((100vw - 120px) / 4), (min-width: 752px) calc((100vw - 72px) / 2), calc(100vw - 48px)' -%}
 {%- else -%}
