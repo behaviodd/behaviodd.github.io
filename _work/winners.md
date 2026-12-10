@@ -30,7 +30,7 @@ tldr:
 - **어드민과 호환되는 외부 도구.** 어드민에 들어오지 않는 해외(중국) 플랫폼 주문을 처리하기 위해, 같은 당첨 정책을 따르는 도구를 LLM으로 직접 만들었습니다.
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:56%"><col style="width:20%"></colgroup><thead><tr><th>역할</th><th>내용</th><th>기여도</th></tr></thead><tbody><tr><td><b>워크플로우 제안</b></td><td>현장 수작업 조사와 사용자 여정, 단계별 자동화·운영 판단 범위 정의</td><td>90%</td></tr><tr><td><b>정책·UX/UI 설계</b></td><td>응모 데이터 정규화·합산·선정 정책, 어드민 화면과 응모 화면 설계</td><td>60%</td></tr><tr><td><b>이벤트 PM 교육·매뉴얼 배포</b></td><td>출시 후 PM 교육과 운영 매뉴얼 작성·배포</td><td>100%</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:56%"><col style="width:20%"></colgroup><thead><tr><th>역할</th><th>내용</th><th>기여도</th></tr></thead><tbody><tr><th scope="row">워크플로우 제안</th><td>현장 수작업 조사와 사용자 여정, 단계별 자동화·운영 판단 범위 정의</td><td>90%</td></tr><tr><th scope="row">정책·UX/UI 설계</th><td>응모 데이터 정규화·합산·선정 정책, 어드민 화면과 응모 화면 설계</td><td>60%</td></tr><tr><th scope="row">이벤트 PM 교육·매뉴얼 배포</th><td>출시 후 PM 교육과 운영 매뉴얼 작성·배포</td><td>100%</td></tr></tbody></table></div>
   <figcaption>기간 2025.09–2026.03, 출시 이후 유지보수. 백엔드·프론트엔드 개발자 각 1명, QA와 함께 진행했습니다.</figcaption>
 </figure>
 
@@ -44,12 +44,12 @@ tldr:
 
 <figure class="wide-figure ds-table">
   <div class="scroll"><table><colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup><thead><tr><th>여정 단계</th><th>현장에서 하던 일</th><th>개편 후</th></tr></thead><tbody>
-  <tr><td><b>1. 당첨자 확정</b></td><td>엑셀에서 같은 팬의 중복 응모를 직접 합산하고, 시트를 메일로 보내 소속사 컨펌</td><td><b>어드민</b> 주문내역 탭에서 자동 합산, 당첨자 선정 탭에서 선정·제외·복원. 컨펌용 시트 1개만 남김</td></tr>
-  <tr><td><b>2. 순번·시간 배정</b></td><td>엑셀에서 순번과 시간을 손으로 배열. 일정이 바뀌면 다국어 공지를 처음부터 다시 작성</td><td><b>어드민</b> 당첨자 발표 탭에서 이름 자동 마스킹, 정렬 저장으로 화면 순서와 공개 순서 일치</td></tr>
-  <tr><td><b>3. 사전 안내</b></td><td>안내 대상을 손으로 추출해 메신저·안내폰으로 개별 연락. 물류 차감은 따로 전달</td><td><b>어드민</b> 메일 알림 탭에서 4개 언어를 한 화면에서 발송. 물류 차감은 배송 요청사항에 자동 기록</td></tr>
-  <tr><td><b>4. 현장 입장·본인 확인</b></td><td>프린트 명단에 수기 체크인, 한 명씩 신분증과 대조</td><td>다음 과제. 대신 응모 화면에서 신분증과 같은 이름을 받도록 바꿈</td></tr>
-  <tr><td><b>5. 현장 진행</b></td><td>다음 순번을 수기로 확인해 호출, 스톱워치로 시간 통제</td><td>다음 과제</td></tr>
-  <tr><td><b>6. 종료·정산</b></td><td>참여·노쇼를 수기로 집계하고 소속사 리포트 작성</td><td>다음 과제</td></tr>
+  <tr><th scope="row">1. 당첨자 확정</th><td>엑셀에서 같은 팬의 중복 응모를 직접 합산하고, 시트를 메일로 보내 소속사 컨펌</td><td><b>어드민</b> 주문내역 탭에서 자동 합산, 당첨자 선정 탭에서 선정·제외·복원. 컨펌용 시트 1개만 남김</td></tr>
+  <tr><th scope="row">2. 순번·시간 배정</th><td>엑셀에서 순번과 시간을 손으로 배열. 일정이 바뀌면 다국어 공지를 처음부터 다시 작성</td><td><b>어드민</b> 당첨자 발표 탭에서 이름 자동 마스킹, 정렬 저장으로 화면 순서와 공개 순서 일치</td></tr>
+  <tr><th scope="row">3. 사전 안내</th><td>안내 대상을 손으로 추출해 메신저·안내폰으로 개별 연락. 물류 차감은 따로 전달</td><td><b>어드민</b> 메일 알림 탭에서 4개 언어를 한 화면에서 발송. 물류 차감은 배송 요청사항에 자동 기록</td></tr>
+  <tr><th scope="row">4. 현장 입장·본인 확인</th><td>프린트 명단에 수기 체크인, 한 명씩 신분증과 대조</td><td>다음 과제. 대신 응모 화면에서 신분증과 같은 이름을 받도록 바꿈</td></tr>
+  <tr><th scope="row">5. 현장 진행</th><td>다음 순번을 수기로 확인해 호출, 스톱워치로 시간 통제</td><td>다음 과제</td></tr>
+  <tr><th scope="row">6. 종료·정산</th><td>참여·노쇼를 수기로 집계하고 소속사 리포트 작성</td><td>다음 과제</td></tr>
   </tbody></table></div>
   <figcaption>현장 조사로 그린 여섯 단계의 사용자 여정. 명단이 만들어지는 앞 세 단계를 이번 개편에서 어드민으로 옮겼습니다.</figcaption>
 </figure>
@@ -77,14 +77,14 @@ tldr:
 
 응모 데이터를 시스템에서 집계·합산하도록 설계해, 담당자가 엑셀에서 직접 정리하던 작업을 **응모자별 합산 결과를 확인하는 흐름**으로 바꿨습니다. 소속사 검수와 제외 대상 판단은 사람의 몫으로 남기고, 그 판단이 어드민 안에서 이어지게 했습니다.
 
-{% include figure.html src="/assets/work/winners/merge.svg" alt="AS-IS는 같은 스타메이커명 GAOYI의 응모 기록 네 줄을 엑셀에서 찾아 SUM으로 직접 합산하는 모습. TO-BE는 어드민 주문내역 탭의 중복 응모 그룹과 ‘모든 그룹 합산’ 버튼, 그리고 ‘{0}개의 중복 응모 그룹의 응모권이 합산되어 목록이 다시 정렬됩니다’ 토스트." caption="AS-IS 응모 기록을 직접 정리 → TO-BE 응모자별 합산 결과 확인." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/merge.svg" alt="AS-IS는 같은 스타메이커명의 응모 기록 네 줄(스타메이커명과 응모권 수는 흐리게 가림)을 엑셀에서 찾아 SUM으로 직접 합산하는 모습. TO-BE는 어드민 주문내역 탭의 중복 응모 그룹과 ‘모든 그룹 합산’ 버튼, 그리고 ‘{0}개의 중복 응모 그룹의 응모권이 합산되어 목록이 다시 정렬됩니다’ 토스트." caption="AS-IS 응모 기록을 직접 정리 → TO-BE 응모자별 합산 결과 확인." width="wide" zoom=true iw=1710 ih=696 %}
 
 #### 데이터부터 고르게: 응모 데이터 정규화
 
 자동 합산은 저장된 값이 고를 때만 가능합니다. 그래서 응모 화면의 입력값마다 **정규화 규칙**을 세웠습니다. 입력하는 순간, 입력란을 벗어날 때, 저장할 때, 시트로 내보낼 때 각각 무엇을 바꿀지 정해 두어, 고객이 잘못 입력해도 같은 사람은 같은 값으로 저장되고 같은 기준으로 걸러지게 했습니다.
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:30%"><col style="width:22%"><col style="width:34%"></colgroup><thead><tr><th>필드</th><th>고객이 입력한 값</th><th>저장되는 값</th><th>규칙</th></tr></thead><tbody><tr><td><b>공통</b></td><td><code>ｋｉｍ</code> · <code>０１０</code> · <code>＠</code></td><td><code>kim</code> · <code>010</code> · <code>@</code></td><td>전각 영숫자·기호·공백을 반각으로. 한글·가나·한자는 그대로</td></tr><tr><td><b>이름</b></td><td><code>␣␣kim␣</code> · <code>KIM</code> · <code>␣김␣재면␣</code></td><td><code>Kim</code> · <code>Kim</code> · <code>김재면</code></td><td>영문은 공백 정리 후 Title Case, 한·중·일 이름은 공백 제거</td></tr><tr><td><b>연락처</b></td><td><code>010-1234-5678</code> · <code>０１０ー１２３４ー５６７８</code></td><td><code>+821012345678</code></td><td>숫자만 남기고 국가번호를 붙여 E.164로. 국가별 자릿수 검증</td></tr><tr><td><b>이메일</b></td><td><code>␣Young@Email.COM</code></td><td><code>young@email.com</code></td><td>입력 즉시 공백 제거, 저장할 때 소문자로</td></tr><tr><td><b>메신저 ID</b></td><td><code>@@user</code> (Telegram)</td><td><code>@user</code></td><td>메신저마다 형식을 따로. Telegram은 <code>@</code> 한 개, WhatsApp은 숫자만</td></tr><tr><td><b>생년월일</b></td><td>1995 · 3 · 8 선택</td><td><code>1995-03-08</code></td><td>년·월·일 선택으로 받고 윤년·월별 일수를 보정해 ISO 형식으로</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:30%"><col style="width:22%"><col style="width:34%"></colgroup><thead><tr><th>필드</th><th>고객이 입력한 값</th><th>저장되는 값</th><th>규칙</th></tr></thead><tbody><tr><th scope="row">공통</th><td><code>ｋｉｍ</code> · <code>０１０</code> · <code>＠</code></td><td><code>kim</code> · <code>010</code> · <code>@</code></td><td>전각 영숫자·기호·공백을 반각으로. 한글·가나·한자는 그대로</td></tr><tr><th scope="row">이름</th><td><code>␣␣kim␣</code> · <code>KIM</code> · <code>␣김␣재면␣</code></td><td><code>Kim</code> · <code>Kim</code> · <code>김재면</code></td><td>영문은 공백 정리 후 Title Case, 한·중·일 이름은 공백 제거</td></tr><tr><th scope="row">연락처</th><td><code>010-1234-5678</code> · <code>０１０ー１２３４ー５６７８</code></td><td><code>+821012345678</code></td><td>숫자만 남기고 국가번호를 붙여 E.164로. 국가별 자릿수 검증</td></tr><tr><th scope="row">이메일</th><td><code>␣Young@Email.COM</code></td><td><code>young@email.com</code></td><td>입력 즉시 공백 제거, 저장할 때 소문자로</td></tr><tr><th scope="row">메신저 ID</th><td><code>@@user</code> (Telegram)</td><td><code>@user</code></td><td>메신저마다 형식을 따로. Telegram은 <code>@</code> 한 개, WhatsApp은 숫자만</td></tr><tr><th scope="row">생년월일</th><td>1995 · 3 · 8 선택</td><td><code>1995-03-08</code></td><td>년·월·일 선택으로 받고 윤년·월별 일수를 보정해 ISO 형식으로</td></tr></tbody></table></div>
   <figcaption>합산 기준이 되는 필드의 정규화 규칙. <code>␣</code>는 공백입니다. 같은 규칙으로 저장하고 내보내기 때문에 어드민의 합산과 시트의 값이 어긋나지 않습니다.</figcaption>
 </figure>
 
@@ -128,10 +128,10 @@ tldr:
 
 이 공백을 개발 일정에 넣는 대신, 어드민과 같은 정책을 따르는 도구 ‘심플당발(심플 당첨자발표)’을 Claude Code로 직접 만들었습니다.
 
-{% include figure.html src="/assets/work/winners/simple.svg" alt="심플당발 진행 흐름: 이슈 발생(해외 주문 건) → 문제 정의 → 심플당발 툴 직접 제작 → 실무 적용과 기능 확장 → 배포 후 8일 소속사 전달용 시트로 활용 → 4개월 지난 시점에도 지속적 실사용. 아래에 당첨자 초안 파일 다운로드 버튼이 있는 어드민 화면과 사업팀의 감사 메시지(이름은 가림)." caption="이슈 발생부터 실무 정착까지. 오른쪽은 실제로 사용한 사업팀의 반응입니다. 이름과 프로필 사진은 가렸습니다." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/simple.svg" alt="심플당발 진행 흐름: 이슈 발생(해외 주문 건) → 문제 정의 → 심플당발 툴 직접 제작 → 실무 적용과 기능 확장 → 배포 후 8일 소속사 전달용 시트로 활용 → 4개월 지난 시점에도 지속적 실사용. 아래에 당첨자 초안 파일 다운로드 버튼이 있는 어드민 화면과 사업팀의 감사 메시지(이름은 가림)." caption="이슈 발생부터 실무 정착까지. 오른쪽은 실제로 사용한 사업팀의 반응입니다. 이름과 프로필 사진은 가렸습니다." width="wide" zoom=true iw=1660 ih=730 %}
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody><tr><td><b>이슈 발생</b></td><td>시스템 전환 중 운영 공백이 생겼고, 해외 대량 주문 처리와 반복 수작업이 문제가 됐습니다.</td></tr><tr><td><b>문제 정의</b></td><td>운영자가 중복 응모를 직접 합산하고, 엑셀 시트를 “또” 반복해서 정리해야 했습니다.</td></tr><tr><td><b>툴 직접 제작</b></td><td>파일 업로드 → 옵션 설정 → 응모권 합산·선정 → 결과 확인·다운로드.</td></tr><tr><td><b>실무 적용과 확장</b></td><td>자사몰·웨이디엔 주문을 지원하고, 소속사 컨펌용 시트와 발표 이미지를 제공합니다.</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody><tr><th scope="row">이슈 발생</th><td>시스템 전환 중 운영 공백이 생겼고, 해외 대량 주문 처리와 반복 수작업이 문제가 됐습니다.</td></tr><tr><th scope="row">문제 정의</th><td>운영자가 중복 응모를 직접 합산하고, 엑셀 시트를 “또” 반복해서 정리해야 했습니다.</td></tr><tr><th scope="row">툴 직접 제작</th><td>파일 업로드 → 옵션 설정 → 응모권 합산·선정 → 결과 확인·다운로드.</td></tr><tr><th scope="row">실무 적용과 확장</th><td>자사몰·웨이디엔 주문을 지원하고, 소속사 컨펌용 시트와 발표 이미지를 제공합니다.</td></tr></tbody></table></div>
   <figcaption>심플당발의 진행 흐름.</figcaption>
 </figure>
 
@@ -141,7 +141,7 @@ tldr:
 
 PM은 이미 쓰고 있던 자사몰·웨이디엔 주문 파일을 그대로 올리기만 하면 됩니다. 엑셀 업로드부터 선정, 마스킹, 다운로드까지 모두 브라우저 안에서 처리해 개인정보가 밖으로 나가지 않습니다.
 
-{% include figure.html src="/assets/work/winners/tool-options.png" alt="심플당발 기본 설정. 당첨 유형(랜덤·응모권 수량), 발표 유형(스타메이커명·응모자명 마스킹), 발표 번호, 중복 응모자 합산 기준 체크박스, 특별 당첨자 설정, 응모권별 당첨자 수" caption="심플당발의 설정 화면. 어드민과 같은 정책을 선택지로 옮겼습니다. 화면의 데이터는 가상 데이터입니다." width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/tool-options.png" alt="심플당발 기본 설정. 당첨 유형(랜덤·응모권 수량), 발표 유형(스타메이커명·응모자명 마스킹), 발표 번호, 중복 응모자 합산 기준 체크박스, 특별 당첨자 설정, 응모권별 당첨자 수" caption="심플당발의 설정 화면. 어드민과 같은 정책을 선택지로 옮겼습니다. 화면의 데이터는 가상 데이터입니다." width="wide" zoom=true iw=3120 ih=2500 %}
 
 배포 8일 뒤 심플당발에서 만든 시트가 처음 소속사에 전달됐고, 4개월이 지난 시점에도 실무에서 계속 쓰이고 있습니다.
 

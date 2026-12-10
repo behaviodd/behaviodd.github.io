@@ -33,7 +33,7 @@ MAKESTARのファンイベントは、アルバムを購入したファンが応
 - **管理画面と互換性のある外部ツール。** 管理画面に入ってこない海外（中国）プラットフォームの注文を処理するため、同じ当選ポリシーに沿うツールをLLMで自ら作りました。
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:56%"><col style="width:20%"></colgroup><thead><tr><th>役割</th><th>内容</th><th>貢献度</th></tr></thead><tbody><tr><td><b>ワークフロー提案</b></td><td>現場の手作業の調査とユーザージャーニー、段階ごとの自動化・運営判断の範囲の定義</td><td>90%</td></tr><tr><td><b>ポリシー・UX/UI設計</b></td><td>応募データの正規化・合算・選定ポリシー、管理画面と応募画面の設計</td><td>60%</td></tr><tr><td><b>イベントPMへの教育・マニュアル配布</b></td><td>リリース後のPM教育と運営マニュアルの作成・配布</td><td>100%</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:56%"><col style="width:20%"></colgroup><thead><tr><th>役割</th><th>内容</th><th>貢献度</th></tr></thead><tbody><tr><th scope="row">ワークフロー提案</th><td>現場の手作業の調査とユーザージャーニー、段階ごとの自動化・運営判断の範囲の定義</td><td>90%</td></tr><tr><th scope="row">ポリシー・UX/UI設計</th><td>応募データの正規化・合算・選定ポリシー、管理画面と応募画面の設計</td><td>60%</td></tr><tr><th scope="row">イベントPMへの教育・マニュアル配布</th><td>リリース後のPM教育と運営マニュアルの作成・配布</td><td>100%</td></tr></tbody></table></div>
   <figcaption>期間 2025.09–2026.03、リリース後も保守を担当。バックエンド・フロントエンド開発者各1名、QAと共に進めました。</figcaption>
 </figure>
 
@@ -47,12 +47,12 @@ MAKESTARのファンイベントは、アルバムを購入したファンが応
 
 <figure class="wide-figure ds-table">
   <div class="scroll"><table><colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup><thead><tr><th>ジャーニーの段階</th><th>現場で行っていた作業</th><th>改善後</th></tr></thead><tbody>
-  <tr><td><b>1. 当選者の確定</b></td><td>Excelで同じファンの重複応募を手作業で合算し、シートをメールで送って所属事務所が確認</td><td><b>管理画面</b>の注文履歴タブで自動合算、当選者選定タブで選定・除外・復元。確認用シートは1つだけに</td></tr>
-  <tr><td><b>2. 順番・時間の割り当て</b></td><td>Excelで順番と時間を手作業で並べる。日程が変わると多言語の告知を一から書き直し</td><td><b>管理画面</b>の当選者発表タブで名前を自動マスキング、並び順の保存で画面の順番と公開順を一致</td></tr>
-  <tr><td><b>3. 事前案内</b></td><td>案内対象を手作業で抽出し、メッセンジャー・案内用の電話で個別に連絡。物流の差し引きは別途伝達</td><td><b>管理画面</b>のメール通知タブで4言語を1画面から送信。物流の差し引きは配送依頼事項に自動で記録</td></tr>
-  <tr><td><b>4. 現場入場・本人確認</b></td><td>印刷したリストに手書きでチェックイン、1人ずつ身分証と照合</td><td>次の課題。その代わり、応募画面で身分証と同じ名前を入力してもらうように変更</td></tr>
-  <tr><td><b>5. 現場進行</b></td><td>次の順番を手作業で確認して呼び出し、ストップウォッチで時間を管理</td><td>次の課題</td></tr>
-  <tr><td><b>6. 終了・精算</b></td><td>参加・ノーショーを手作業で集計し、所属事務所向けのレポートを作成</td><td>次の課題</td></tr>
+  <tr><th scope="row">1. 当選者の確定</th><td>Excelで同じファンの重複応募を手作業で合算し、シートをメールで送って所属事務所が確認</td><td><b>管理画面</b>の注文履歴タブで自動合算、当選者選定タブで選定・除外・復元。確認用シートは1つだけに</td></tr>
+  <tr><th scope="row">2. 順番・時間の割り当て</th><td>Excelで順番と時間を手作業で並べる。日程が変わると多言語の告知を一から書き直し</td><td><b>管理画面</b>の当選者発表タブで名前を自動マスキング、並び順の保存で画面の順番と公開順を一致</td></tr>
+  <tr><th scope="row">3. 事前案内</th><td>案内対象を手作業で抽出し、メッセンジャー・案内用の電話で個別に連絡。物流の差し引きは別途伝達</td><td><b>管理画面</b>のメール通知タブで4言語を1画面から送信。物流の差し引きは配送依頼事項に自動で記録</td></tr>
+  <tr><th scope="row">4. 現場入場・本人確認</th><td>印刷したリストに手書きでチェックイン、1人ずつ身分証と照合</td><td>次の課題。その代わり、応募画面で身分証と同じ名前を入力してもらうように変更</td></tr>
+  <tr><th scope="row">5. 現場進行</th><td>次の順番を手作業で確認して呼び出し、ストップウォッチで時間を管理</td><td>次の課題</td></tr>
+  <tr><th scope="row">6. 終了・精算</th><td>参加・ノーショーを手作業で集計し、所属事務所向けのレポートを作成</td><td>次の課題</td></tr>
   </tbody></table></div>
   <figcaption>現場調査をもとに描いた6段階のユーザージャーニー。リストが作られる前半の3段階を、今回の改善で管理画面に移しました。</figcaption>
 </figure>
@@ -80,14 +80,14 @@ MAKESTARのファンイベントは、アルバムを購入したファンが応
 
 応募データをシステムで集計・合算するよう設計し、担当者がExcelで手作業で整理していた作業を、**応募者ごとの合算結果を確認する流れ**に変えました。所属事務所の確認と除外対象の判断は人が担う部分として残し、その判断が管理画面の中でつながるようにしました。
 
-{% include figure.html src="/assets/work/winners/merge.svg" alt="AS-ISは、同じスターメーカー名GAOYIの応募記録4行をExcelで探し、SUMで手作業で合算している様子。TO-BEは、管理画面の注文履歴タブの重複応募グループと「すべてのグループを合算」ボタン、そして「{0}件の重複応募グループの応募券が合算され、リストが並べ替えられます」というトースト。" caption="AS-IS 応募記録を手作業で整理 → TO-BE 応募者ごとの合算結果を確認。" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/merge.svg" alt="AS-ISは、同じスターメーカー名の応募記録4行（スターメーカー名と応募券数はぼかし）をExcelで探し、SUMで手作業で合算している様子。TO-BEは、管理画面の注文履歴タブの重複応募グループと「すべてのグループを合算」ボタン、そして「{0}件の重複応募グループの応募券が合算され、リストが並べ替えられます」というトースト。" caption="AS-IS 応募記録を手作業で整理 → TO-BE 応募者ごとの合算結果を確認。" width="wide" zoom=true iw=1710 ih=696 %}
 
 #### まずデータをそろえる：応募データの正規化
 
 自動合算は、保存された値がそろっているときにしか成り立ちません。そこで、応募画面の入力値ごとに**正規化ルール**を定めました。入力した瞬間、入力欄から離れたとき、保存するとき、シートに書き出すときにそれぞれ何を変換するかを決めておき、お客様が誤って入力しても、同じ人は同じ値で保存され、同じ基準で判定されるようにしました。
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:30%"><col style="width:22%"><col style="width:34%"></colgroup><thead><tr><th>フィールド</th><th>お客様が入力した値</th><th>保存される値</th><th>ルール</th></tr></thead><tbody><tr><td><b>共通</b></td><td><code>ｋｉｍ</code> · <code>０１０</code> · <code>＠</code></td><td><code>kim</code> · <code>010</code> · <code>@</code></td><td>全角の英数字・記号・空白を半角に。ハングル・かな・漢字はそのまま</td></tr><tr><td><b>名前</b></td><td><code>␣␣kim␣</code> · <code>KIM</code> · <code>␣김␣재면␣</code></td><td><code>Kim</code> · <code>Kim</code> · <code>김재면</code></td><td>英字は空白を整えたうえでTitle Case、韓・中・日の名前は空白を削除</td></tr><tr><td><b>連絡先</b></td><td><code>010-1234-5678</code> · <code>０１０ー１２３４ー５６７８</code></td><td><code>+821012345678</code></td><td>数字だけを残して国番号を付け、E.164形式に。国ごとの桁数を検証</td></tr><tr><td><b>メールアドレス</b></td><td><code>␣Young@Email.COM</code></td><td><code>young@email.com</code></td><td>入力と同時に空白を削除し、保存時に小文字に</td></tr><tr><td><b>メッセンジャーID</b></td><td><code>@@user</code> (Telegram)</td><td><code>@user</code></td><td>メッセンジャーごとに形式を分ける。Telegramは <code>@</code> を1つ、WhatsAppは数字のみ</td></tr><tr><td><b>生年月日</b></td><td>1995 · 3 · 8 を選択</td><td><code>1995-03-08</code></td><td>年・月・日の選択で受け付け、うるう年・月ごとの日数を補正してISO形式に</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:30%"><col style="width:22%"><col style="width:34%"></colgroup><thead><tr><th>フィールド</th><th>お客様が入力した値</th><th>保存される値</th><th>ルール</th></tr></thead><tbody><tr><th scope="row">共通</th><td><code>ｋｉｍ</code> · <code>０１０</code> · <code>＠</code></td><td><code>kim</code> · <code>010</code> · <code>@</code></td><td>全角の英数字・記号・空白を半角に。ハングル・かな・漢字はそのまま</td></tr><tr><th scope="row">名前</th><td><code>␣␣kim␣</code> · <code>KIM</code> · <code>␣김␣재면␣</code></td><td><code>Kim</code> · <code>Kim</code> · <code>김재면</code></td><td>英字は空白を整えたうえでTitle Case、韓・中・日の名前は空白を削除</td></tr><tr><th scope="row">連絡先</th><td><code>010-1234-5678</code> · <code>０１０ー１２３４ー５６７８</code></td><td><code>+821012345678</code></td><td>数字だけを残して国番号を付け、E.164形式に。国ごとの桁数を検証</td></tr><tr><th scope="row">メールアドレス</th><td><code>␣Young@Email.COM</code></td><td><code>young@email.com</code></td><td>入力と同時に空白を削除し、保存時に小文字に</td></tr><tr><th scope="row">メッセンジャーID</th><td><code>@@user</code> (Telegram)</td><td><code>@user</code></td><td>メッセンジャーごとに形式を分ける。Telegramは <code>@</code> を1つ、WhatsAppは数字のみ</td></tr><tr><th scope="row">生年月日</th><td>1995 · 3 · 8 を選択</td><td><code>1995-03-08</code></td><td>年・月・日の選択で受け付け、うるう年・月ごとの日数を補正してISO形式に</td></tr></tbody></table></div>
   <figcaption>合算の基準となるフィールドの正規化ルール。<code>␣</code> は空白を表します。同じルールで保存・書き出しを行うため、管理画面の合算とシートの値が食い違いません。</figcaption>
 </figure>
 
@@ -131,10 +131,10 @@ Excel・メール・メッセンジャーに散らばっていた段階を、イ
 
 この空白を開発スケジュールに組み込む代わりに、管理画面と同じポリシーに沿うツール「シンプル当選発表(심플당발)」をClaude Codeで自ら作りました。
 
-{% include figure.html src="/assets/work/winners/simple.svg" alt="シンプル当選発表の進行フロー：課題の発生（海外注文）→ 問題の定義 → シンプル当選発表ツールを自ら制作 → 実務への適用と機能拡張 → 配布から8日後に所属事務所向けシートとして活用 → 4か月が経過した時点でも継続して実際に使用。下に、当選者下書きファイルのダウンロードボタンがある管理画面と、事業チームからの感謝のメッセージ（名前は非表示）。" caption="課題の発生から実務への定着まで。右側は実際に使った事業チームの反応です。名前とプロフィール写真は伏せています。" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/simple.svg" alt="シンプル当選発表の進行フロー：課題の発生（海外注文）→ 問題の定義 → シンプル当選発表ツールを自ら制作 → 実務への適用と機能拡張 → 配布から8日後に所属事務所向けシートとして活用 → 4か月が経過した時点でも継続して実際に使用。下に、当選者下書きファイルのダウンロードボタンがある管理画面と、事業チームからの感謝のメッセージ（名前は非表示）。" caption="課題の発生から実務への定着まで。右側は実際に使った事業チームの反応です。名前とプロフィール写真は伏せています。" width="wide" zoom=true iw=1660 ih=730 %}
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody><tr><td><b>課題の発生</b></td><td>システム移行中に運営の空白が生じ、海外からの大量注文の処理と繰り返しの手作業が問題になりました。</td></tr><tr><td><b>問題の定義</b></td><td>運営担当者が重複応募を手作業で合算し、Excelシートを「また」繰り返し整理しなければなりませんでした。</td></tr><tr><td><b>ツールを自ら制作</b></td><td>ファイルのアップロード → オプション設定 → 応募券の合算・選定 → 結果の確認・ダウンロード。</td></tr><tr><td><b>実務への適用と拡張</b></td><td>自社サイト・Weidianの注文に対応し、所属事務所の確認用シートと発表用画像を提供します。</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody><tr><th scope="row">課題の発生</th><td>システム移行中に運営の空白が生じ、海外からの大量注文の処理と繰り返しの手作業が問題になりました。</td></tr><tr><th scope="row">問題の定義</th><td>運営担当者が重複応募を手作業で合算し、Excelシートを「また」繰り返し整理しなければなりませんでした。</td></tr><tr><th scope="row">ツールを自ら制作</th><td>ファイルのアップロード → オプション設定 → 応募券の合算・選定 → 結果の確認・ダウンロード。</td></tr><tr><th scope="row">実務への適用と拡張</th><td>自社サイト・Weidianの注文に対応し、所属事務所の確認用シートと発表用画像を提供します。</td></tr></tbody></table></div>
   <figcaption>シンプル当選発表の進行フロー。</figcaption>
 </figure>
 
@@ -144,7 +144,7 @@ Excel・メール・メッセンジャーに散らばっていた段階を、イ
 
 PMは、すでに使っていた自社サイト・Weidianの注文ファイルをそのままアップロードするだけです。Excelのアップロードから選定、マスキング、ダウンロードまですべてブラウザ内で処理するため、個人情報が外部に出ることはありません。
 
-{% include figure.html src="/assets/work/winners/tool-options.png" alt="シンプル当選発表の基本設定。当選タイプ（ランダム・応募券の数量）、発表タイプ（スターメーカー名・応募者名のマスキング）、発表番号、重複応募者の合算基準のチェックボックス、特別当選者の設定、応募券ごとの当選者数" caption="シンプル当選発表の設定画面。管理画面と同じポリシーを選択肢に置き換えました。画面のデータは架空のデータです。" width="wide" zoom=true %}
+{% include figure.html src="/assets/work/winners/tool-options.png" alt="シンプル当選発表の基本設定。当選タイプ（ランダム・応募券の数量）、発表タイプ（スターメーカー名・応募者名のマスキング）、発表番号、重複応募者の合算基準のチェックボックス、特別当選者の設定、応募券ごとの当選者数" caption="シンプル当選発表の設定画面。管理画面と同じポリシーを選択肢に置き換えました。画面のデータは架空のデータです。" width="wide" zoom=true iw=3120 ih=2500 %}
 
 配布から8日後にシンプル当選発表で作ったシートが初めて所属事務所に渡され、4か月が経過した時点でも実務で使われ続けています。
 
