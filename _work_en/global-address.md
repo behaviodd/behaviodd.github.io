@@ -9,12 +9,12 @@ card_year: "2026"
 cover: /assets/ai-covers/global-address.png
 show_card_description: true
 cover_alt: "Three cards on a black background — a country list of KR, CN, JP, HK, and TW with CN selected, English place names under 广东省 and 深圳市, and a 35/35 character-count bar"
-description: I cut overseas orders with address errors from up to about 400 per event to about 30. I redesigned the checkout so customers choose their country first and check the English shipping-label address themselves before they order.
+description: I cut the UPS label address-length error rate from 26.9% to 0.26% and the address re-entry rate of new users in Japan from 11.1% to 0.5%. I redesigned the checkout so customers choose their country first and check the English shipping-label address themselves before they order.
 tags: ["Policy design", "Research", "Commerce"]
 tldr:
   - "The overseas checkout let addresses get entered twice or cut off on shipping labels, so the Logistics Planning team had to fix addresses one by one right before shipping."
   - "Policy design and UI design. I found the problem through internal reports, refined the problem definition with address-entry cases from overseas commerce, then sorted 21 reports to set country-specific entry policies and user scenarios."
-  - "Max address errors per event: about 400 → about 30. Some events now have zero."
+  - "UPS label address-length errors 26.9% → 0.26% (about 44 a day → 0.4), address re-entry rate of new users in Japan 11.1% → 0.5%. Max address errors per event also fell from about 400 to about 30."
 lang: en
 ref: global-address
 permalink: /en/work/global-address/
@@ -27,7 +27,7 @@ Improving Address Entry for Global Shipping was a project to redesign the struct
 
 Address entry had been revised several times since 2025. But in 2026, the limits of a structure that relied on the Google address API became clear. Requests for short English addresses for shipping labels sometimes came back in Chinese characters, and Google address search did not load at all in mainland China. So in 2026 we decided to plan address entry again from scratch.
 
-The first revamp (September 2026) rebuilt the checkout's entry flow and the country-specific entry structure. The second revamp (November–December 2026) unified the search screens and entry rules that had differed by country. In both revamps, I was responsible for gathering requirements, case research, setting policies, checking user scenarios, and design. I worked with the PM, frontend developers, the Logistics Planning team, and the Customer Experience team. For most policies and user scenarios, I made the first decision and then got the PM's confirmation.
+The first revamp (released October 15, 2026) rebuilt the checkout's entry flow and the country-specific entry structure. The second revamp (released December 3, 2026) unified the search screens and entry rules that had differed by country. In both revamps, I was responsible for gathering requirements, case research, setting policies, checking user scenarios, and design. I worked with the PM, frontend developers, the Logistics Planning team, and the Customer Experience team. For most policies and user scenarios, I made the first decision and then got the PM's confirmation.
 
 ## Case research: who faced the same problem first
 
@@ -42,7 +42,7 @@ The address problem first came to my attention through an internal report channe
   <tr><td><b>Carrier shipping-label rules</b></td><td>Overseas carriers limit each address line to around 35 characters; anything longer is cut off or the label is rejected</td><td>Split the overflow onto the next line, or limit length at entry</td><td>Move the 35-character limit to the entry step</td></tr>
   <tr><td><b>Mainland China commerce</b></td><td>Addresses are written from largest to smallest unit, and foreign map search is unavailable</td><td>Select province → city → district step by step, then type only the detailed address</td><td>Province, city, and district selection for mainland China</td></tr>
   <tr><td><b>Japanese commerce</b></td><td>Forced full-width/half-width characters and manual address entry cause drop-off</td><td>A postal code fills in everything from prefecture down to town (町)</td><td>Japanese 7-digit postal code search</td></tr>
-  <tr><td><b>Korean overseas shipping services</b></td><td>Splitting state, city, and detailed address into separate fields is hard</td><td>Paste the whole address and it is split into fields automatically</td><td>Considered but not adopted (section 7)</td></tr>
+  <tr><td><b>Korean overseas shipping services</b></td><td>Splitting state, city, and detailed address into separate fields is hard</td><td>Paste the whole address and it is split into fields automatically</td><td>Considered but not adopted (section 8)</td></tr>
   </tbody></table></div>
   <figcaption>A summary of how services that ran overseas shipping and multilingual checkouts before us defined and solved the address-entry problem.</figcaption>
 </figure>
@@ -87,9 +87,11 @@ Errors surfaced in three places: when the customer enters the address, when an o
 
 - **Customers:** When saving or payment is blocked, they don't know which field to fix. For purchases with an event entry deadline, that becomes a missed chance.
 - **Customer Experience team:** With no way to know the cause, they ask in the report channel every time, contact the customer again for the address, and fix it on their behalf. The admin edit screen also had fields that couldn't be selected or changes that were slow to reflect.
-- **Logistics team:** Errors first surface when labels are issued the day before shipping. Boxes are put on hold, and the problem has to be solved before the carrier's pickup the next day to ship on schedule.
+- **Logistics team:** Errors first surface when labels are issued the day before shipping. Boxes are put on hold, and the problem has to be solved before the carrier's pickup the next day to ship on schedule. Fixing addresses and reissuing labels all landed on the logistics team, and event shipments were held up by this work.
 
 The last stage was the most expensive. On top of that, the logistics team handled simple address errors themselves and only posted difficult cases to the channel, so far more errors actually occurred than were reported.
+
+The more reports I read, the clearer one thing became. In the name of “global” commerce, customers in Japan, mainland China, and the US were all writing their addresses into the same fields.
 
 ### Problem statement
 
@@ -149,7 +151,7 @@ The Google address search used in the old checkout did not load in mainland Chin
 I used the five types grouped in the problem definition as the units of the solution. I set a direction for each type and split them between the first and second revamps.
 
 <figure class="wide-figure ds-table">
-  <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:48%"><col style="width:22%"></colgroup><thead><tr><th>Problem type</th><th>Solution direction</th><th>Covered in</th></tr></thead><tbody><tr><td><b>1. Blocked without knowing why</b></td><td>Show guidance and error messages directly under the relevant field</td><td><a href="#6-problems-found-in-operation-and-the-second-revamp">6 (2nd)</a></td></tr><tr><td><b>2. Country formats don't fit the screen</b></td><td>Choose the country first, and let users find the address from a starting point familiar in each country</td><td><a href="#2-a-checkout-that-asks-for-the-country-first">2</a>·<a href="#3-a-different-starting-point-for-each-country">3 (1st)</a></td></tr><tr><td><b>3. Input value differs from label value</b></td><td>Bring the English label address onto the screen, and unify the calculations in the checkout and the admin</td><td><a href="#4-bringing-the-english-address-onto-the-screen">4 (1st)</a> · <a href="#6-problems-found-in-operation-and-the-second-revamp">6 (2nd)</a></td></tr><tr><td><b>4. Carrier rules missing at entry</b></td><td>Enforce the 35-character limit at entry, and put Taiwan real-name verification guidance on the entry screen</td><td><a href="#6-problems-found-in-operation-and-the-second-revamp">6 (2nd)</a></td></tr><tr><td><b>5. Change policy and copy don't match</b></td><td>Include the path for changing addresses after ordering in the second revamp's scope</td><td><a href="#6-problems-found-in-operation-and-the-second-revamp">6 (2nd)</a></td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:48%"><col style="width:22%"></colgroup><thead><tr><th>Problem type</th><th>Solution direction</th><th>Covered in</th></tr></thead><tbody><tr><td><b>1. Blocked without knowing why</b></td><td>Show guidance and error messages directly under the relevant field</td><td><a href="#7-problems-found-in-operation-and-the-second-revamp">7 (2nd)</a></td></tr><tr><td><b>2. Country formats don't fit the screen</b></td><td>Choose the country first, and let users find the address from a starting point familiar in each country</td><td><a href="#2-a-checkout-that-asks-for-the-country-first">2</a>·<a href="#3-a-different-starting-point-for-each-country">3 (1st)</a></td></tr><tr><td><b>3. Input value differs from label value</b></td><td>Bring the English label address onto the screen, normalize the address on save, and unify the calculations in the checkout and the admin</td><td><a href="#4-bringing-the-english-address-onto-the-screen">4 (1st)</a> · <a href="#5-filtering-once-more-on-save">5 (1st)</a> · <a href="#7-problems-found-in-operation-and-the-second-revamp">7 (2nd)</a></td></tr><tr><td><b>4. Carrier rules missing at entry</b></td><td>Enforce the 35-character limit at entry, and put Taiwan real-name verification guidance on the entry screen</td><td><a href="#7-problems-found-in-operation-and-the-second-revamp">7 (2nd)</a></td></tr><tr><td><b>5. Change policy and copy don't match</b></td><td>Include the path for changing addresses after ordering in the second revamp's scope</td><td><a href="#7-problems-found-in-operation-and-the-second-revamp">7 (2nd)</a></td></tr></tbody></table></div>
   <figcaption>How, and at which step, each of the five problem types was addressed. The first revamp mainly covered the format problems customers experience directly (2 and 3), and the second revamp the problems that break out at the label and operations stages (1, 4, and 5).</figcaption>
 </figure>
 
@@ -196,6 +198,8 @@ Once the starting points were set, we needed data to fill them. Japan, Taiwan, a
 
 The starting point differs by country, but the flow stays the same everywhere: information found through search or selection is filled in automatically, and users type only what is missing. For example, in mainland China, after choosing the province, city, and district, users are guided to enter only the street, number, building, and unit in the detailed address, which removes any reason to retype the region they already selected.
 
+I also fixed the fact that field labels alone didn't say what to write or in what format. The long set of fields spread across the payment screen moved into one popup opened by the “Enter shipping address” button, and each field got an example starting with “e.g.” in the real format. Under each field, an input guide says how much belongs in that field, so customers can read what a field is for before they fill it in.
+
 <figure class="wide-figure address-compare">
   <iframe src="{{ '/assets/work/address-regions.html' | relative_url }}" title="Prototype of the shipping address entry screen by country" loading="lazy" style="width:100%;height:860px;border:0;display:block"></iframe>
   <figcaption>Switch countries with the buttons above to compare which fields change on the same shipping address screen. Dimmed fields are common to all countries, and the fields under “Only in ○○ addresses” exist only for that country. Press “After saving” to see the local and English addresses that remain on the payment screen. (<a href="{{ '/assets/work/address-regions.html' | relative_url }}">Open in a new window</a>)</figcaption>
@@ -229,13 +233,32 @@ After saving, the local address and the English label address are shown together
   <figcaption>The final shipping address, which can be compared and edited before ordering</figcaption>
 </figure>
 
-### 5. Testing with native-speaker colleagues' home addresses
+### 5. Filtering once more on save
+
+<p class="solves">Problem addressed <b>3. Input value differs from label value</b>, <b>4. Carrier rules missing at entry</b></p>
+
+The very first thing built in the first revamp was the address normalization rule. Even the same address changes length when full-width and half-width digits, differently shaped quotes and dashes, or doubled spaces get mixed in, and characters a label can't take slip through. Some customers always skip the guidance or paste an address copied from somewhere else, so on save, the address is always cleaned up in the same order.
+
+1. Convert full-width characters to half-width.
+2. Unify differently shaped apostrophes and dashes.
+3. Check for characters that can't be used on a label.
+4. Collapse consecutive spaces into one.
+
+Length is counted on the cleaned-up English, too. Putting only a length limit on the original input field could block input that would fit once cleaned up.
+
+The cleaned-up address is checked once more right before saving: that no label line goes over 35 characters, that only allowed characters remain, that every street and unit number in the original appears in the English address, and that required fields are filled. If any check fails, saving and ordering are blocked, the field to fix is pointed out right under it, and an address already saved is kept as it was. The English address the customer checked is not translated again on save, so the address the customer saw is the one that reaches the label.
+
+Address errors are now filtered three times: once at entry by examples and guides, once on save by normalization, and once before payment when the customer checks the English label address themselves. A structure where errors were first found when labels were issued became one where errors stop before they reach the admin.
+
+<figure class="wide-figure" style="max-width:1000px;margin-inline:auto"><div class="diagram-scroll">{% include diagrams/address-flow.en.svg %}</div><figcaption>Address errors that used to surface first at label issuing are now filtered three times before they reach the admin.</figcaption></figure>
+
+### 6. Testing with native-speaker colleagues' home addresses
 
 Before release, after internal team testing, I built prototypes of the entry screen for each country and asked colleagues from each region to enter their own home address. Watching them enter their addresses without getting stuck gave me confidence that following each country's own address format and entry order was the right call.
 
 Separating entry from payment added one level of depth to the screens, but the number of fields to fill in did not increase. Many of the colleagues who took part in the test said it was easy to see what they had entered and how far they had gotten.
 
-### 6. Problems found in operation and the second revamp
+### 7. Problems found in operation and the second revamp
 
 <p class="solves">Problem addressed <b>1. Not knowing why · 3. Input vs. label values · 4. Carrier rules · 5. Change policy</b></p>
 
@@ -258,7 +281,7 @@ After the first revamp, I kept watching the report and suggestion channel, this 
   <figcaption>Excerpts from the internal issue report channel. Order numbers, customer information, and actual addresses have been removed, leaving only the address structure.</figcaption>
 </figure>
 
-The admin's English conversion bug was fixed in a regular release, but the bigger problem was that the checkout and the admin calculated the same address differently. In the first revamp, the search screens and error guidance built separately for each country were also inconsistent, and addresses over 35 characters could only be shortened by the Logistics Planning team after being saved. Because the first revamp changed only newly entered addresses, long addresses saved before the revamp remained as they were. In October, 278 such addresses across two events hit the UPS character limit and their labels could not be issued, so overseas shipping for those events had to be pushed back to the next regular release date. The development team released defensive logic that splits long addresses to fit the UPS format at the step where labels are sent, which solved most of them, but 11 Japanese and Taiwanese addresses had irregular patterns and were handled manually. Automatic splitting at the label step was only a safety net for addresses already saved; new addresses needed to be created within the format from the start.
+The admin's English conversion bug was fixed in a regular release, but the bigger problem was that the checkout and the admin calculated the same address differently. In the first revamp, the search screens and error guidance built separately for each country were also inconsistent, and addresses over 35 characters could only be shortened by the Logistics Planning team after being saved. Because the first revamp changed only newly entered addresses, long addresses saved before the revamp remained as they were. On October 12, three days before the first release, 278 such addresses across two events hit the UPS character limit and their labels could not be issued, so overseas shipping for those events had to be pushed back to the October 15 regular release. The development team released defensive logic that splits long addresses to fit the UPS format at the step where labels are sent, which solved most of them, but 11 Japanese and Taiwanese addresses had irregular patterns and were handled manually. Automatic splitting at the label step was only a safety net for addresses already saved; new addresses needed to be created within the format from the start.
 
 In the second revamp, which began in November 2026, we decided to address these three issues along with the path for changing addresses after ordering. This is when we applied the carrier character-limit handling and field-level error guidance seen in the cases.
 
@@ -272,9 +295,9 @@ Situations that are hard to check with mockups alone, such as failed searches or
 - If the region list fails to load, users can type directly into the empty list instead of being asked to retry
 - Guidance and error messages always appear directly under the relevant field, and when disallowed characters are included, only the guidance message is shown instead of listing the characters
 
-The second revamp went live in the regular release in the first week of December, and nothing unusual has come up since.
+The second revamp went live in the December 3 regular release. Since then, the UPS label address-length error rate has come down to 0.26%, about 0.4 errors a day.
 
-### 7. Solutions we didn't adopt
+### 8. Solutions we didn't adopt
 
 We didn't bring over every solution from the cases. Those that didn't fit our constraints were reviewed and not adopted.
 
@@ -354,6 +377,29 @@ Users can now check and fix how their address will look on the label before they
 
 ## Quantitative results
 
+I checked the effect in three places: the error rate at the label step, the share of customers who re-entered their address, and the error count per event as felt by the Logistics Planning team.
+
+<figure class="wide-figure ds-stats ds-col" aria-label="Key metrics of the address entry improvement">
+  <div><strong>26.9% → 0.26%</strong><span>UPS label address-length error rate</span><small>From about 44 a day to 0.4</small></div>
+  <div><strong>11.1% → 0.5%</strong><span>Address re-entry rate, new users in Japan</span><small>576/5,180 to 25/4,591, p&lt;0.001</small></div>
+  <div><strong>6.8% → 3.8%</strong><span>Address re-entry rate, new users in mainland China</span><small>p&lt;0.001</small></div>
+  <div><strong>~400 → ~30</strong><span>Max address errors per event</span><small>Checked by Logistics Planning; some events now have zero</small></div>
+</figure>
+
+### Label step: address-length error rate
+
+The share of UPS labels with address-length errors was 26.9% in July to September. It stayed almost the same at 26.2% on October 1 to 14, before the revamp, then fell to 1.2% after the first release on October 15, and to 0.26% after the second release on December 3, which moved the 35-character limit to entry. Errors went from about 44 a day to 0.4.
+
+<figure class="wide-figure" style="max-width:var(--col);margin-inline:auto"><div class="diagram-scroll">{% include diagrams/address-ups.en.svg %}</div><figcaption>UPS label address-length error rate, split by release. The transition period before the revamp (October 1 to 14) was almost unchanged.</figcaption></figure>
+
+### Entry step: address re-entry rate of new users
+
+I compared the share of new users who re-entered a saved address between July to September and after the first release (October 15 to December 11). Japan fell from 11.1% (576 of 5,180) to 0.5% (25 of 4,591), and mainland China from 6.8% to 3.8%. Both differences were statistically significant (p&lt;0.001). Mainland China dropped by almost half but is still higher than Japan, which leaves it as the next place to look.
+
+<figure class="wide-figure" style="max-width:var(--col);margin-inline:auto"><div class="diagram-scroll">{% include diagrams/address-reentry.en.svg %}</div><figcaption>Share of new users who saved an address at checkout and then entered it again.</figcaption></figure>
+
+### In logistics: errors per event
+
 Before the revamp, a single event produced anywhere from fewer than 10 to more than 400 orders that needed checking because of address errors, and shipping was sometimes delayed while the Logistics Planning team shortened and fixed them one by one.
 
 <figure class="bar-chart" aria-label="Maximum address errors per event, as checked by the Logistics Planning team. Before: about 400. Recently: about 30.">
@@ -377,7 +423,7 @@ After the first revamp, address-error orders dropped from up to about 400 per ev
 
 ## Limitations and next steps
 
-- **The comparison is by count.** Total orders per event weren't tallied alongside, so the comparison uses counts checked by the Logistics Planning team rather than error rates. The second revamp was released in the first week of December, and we plan to check again by the same measure.
+- **The comparison is between periods.** Re-entry and error rates compare the periods before and after the revamp; there was no A/B test. The period after the second release is only a little over a week long, and we keep checking by the same measure.
 - **Customs information isn't part of entry yet.** Customs information carriers require, such as recipient IDs for China and M-PID for shipments to Europe, is the remaining part of the third definition from the case research (carrier rules only surface after entry).
 - **The policy for changing addresses after ordering needs to be settled.** Policy discussions are underway to align on-screen copy with actual behavior for when addresses can be changed, country changes, and shipping fee difference rules.
 - **A structure that passes addresses as three fields all the way through** will proceed together with the logistics system upgrade.
