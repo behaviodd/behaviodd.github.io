@@ -1068,3 +1068,11 @@ body.theme-dark .theme-toggle { display: none; } /* 원래 어두운 글은 전�
 :root[data-theme="dark"] .report-quotes .rq-av { background: #3d2430; color: #ff8fb4; }
 :root[data-theme="dark"] .report-quotes .rq-av2 { background: #2c2442; color: #c5bcff; }
 :root[data-theme="dark"] .report-quotes .rq-av3 { background: #1f3326; color: #7fd6ae; }
+
+/* 주소 입력 개선 — 숫자 3개 요약, 나란히 놓는 화면 캡처 */
+.ds-stats--plain{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ds-stats--plain strong{color:#18181b;white-space:nowrap}
+.ds-stats--plain small{color:var(--muted)}
+.design-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin:1.5rem 0 2rem}
+.design-pair .design-detail{width:100%;margin:0}
+@media (max-width:640px){.ds-stats--plain{grid-template-columns:1fr}.design-pair{grid-template-columns:1fr}}
