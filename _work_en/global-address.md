@@ -4,7 +4,7 @@ title: Improving Address Entry for Global Shipping
 company: MAKESTAR
 period: 2026.09–12, first and second revamps
 role: Policy design and UI design
-order: 3
+order: 2
 card_year: "2026"
 cover: /assets/ai-covers/global-address.png
 show_card_description: true

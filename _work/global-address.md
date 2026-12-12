@@ -4,7 +4,7 @@ title: 글로벌 배송의 주소 입력 개선
 company: 메이크스타
 period: 2026.09–12, 1차와 2차 개편
 role: 정책 기획, 디자인
-order: 3
+order: 2
 card_year: "2026"
 cover: /assets/ai-covers/global-address.png
 show_card_description: true

@@ -4,7 +4,7 @@ title: Moving winner selection and announcement from spreadsheets into a system
 company: MAKESTAR
 period: 2025.09–2026.03, maintenance after launch
 role: Product designer
-order: 2
+order: 3
 card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
 cover_include: winners-cover.html

@@ -4,7 +4,7 @@ title: グローバル配送の住所入力改善
 company: MAKESTAR
 period: 2026.09–12、第1次・第2次改修
 role: ポリシー設計・デザイン
-order: 3
+order: 2
 card_year: "2026"
 cover: /assets/ai-covers/global-address.png
 show_card_description: true

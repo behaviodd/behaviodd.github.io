@@ -4,7 +4,7 @@ title: 当選者の選定から発表まで、Excel中心の業務をシステ�
 company: MAKESTAR
 period: 2025.09–2026.03、リリース後も保守を担当
 role: プロダクトデザイナー
-order: 2
+order: 3
 card_year: "2025~2026"
 cover: /assets/work/winners-cover.png
 cover_include: winners-cover.html
