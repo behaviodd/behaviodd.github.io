@@ -1,15 +1,15 @@
 ---
 layout: project
-title: UX writing guidelines an LLM applies across five languages
+title: Multilingual UX writing I designed myself because I was tired of waiting my turn
 company: MAKESTAR
-period: 2025–2026
-role: UX writing and translation guidelines, glossary and phrase table curation
+period: 2026
+role: Korean and translation guidelines, glossary, and automatic review rules
 order: 1.5
-card_year: "2025~2026"
+card_year: "2026"
 cover: /assets/work/makestar-ux-writing-cover.png
 zoom_cover: true
 cover_alt: A five-language standard glossary screen with native-speaker review badges, and part of the required steps in the translation guideline file
-description: Using a standard glossary and phrase table reviewed by native speakers of each language, I wrote guidelines so that LLMs produce Korean, English, Chinese (Simplified and Traditional), and Japanese UX copy to the same standard.
+description: Even the shortest UI copy had to wait in line for translation. This is the story of a translation workflow that feeds a Korean guideline and a glossary to an LLM, so we get the multilingual copy we need right away.
 tags: ["Global UX writing", "Multilingual service", "Design system"]
 tint: blue
 # List thumbnail: cycles through three sets — languages → glossary review → copy components (SVG)
@@ -19,222 +19,215 @@ thumb_cycle:
   - ["/assets/work/uxw-thumb/copy-1.svg", "/assets/work/uxw-thumb/copy-2.svg", "/assets/work/uxw-thumb/copy-3.svg"]
 cover_alt_cycle: Korean, English, and Japanese speech bubbles; a glossary highlighting Simplified vs. Traditional Chinese differences with a native-review check; a toast, an input error, and the translation guideline file
 tldr:
-  - "The same situation was explained in a different tone on each screen, and the same perk was translated under different names across languages and screens. There was no place to check the standard wording."
-  - "Set the Korean UX writing standard and, based on a glossary and phrase table reviewed by native speakers, wrote guidelines for LLMs to produce copy in five languages."
-  - "Made 61 native-reviewed terms and 61 phrase patterns mandatory lookups in the guidelines. A review of 74 shipping address screen strings found and fixed 21 translation errors."
+  - "Each language was handled by one person alongside their main job, and Traditional Chinese had no one at all. Pushed back by urgent event translations, a single set of short UI copy could take 5 days to arrive."
+  - "I first aligned the tone of customer-facing copy with a Korean voice guideline, then built a glossary of MAKESTAR terms and fed it into translation with the guideline."
+  - "With the Korean writing guideline, translation tone, and glossary all in place, 98% of the LLM's translations had the right meaning."
 lang: en
 ref: makestar-ux-writing
 permalink: /en/work/makestar-ux-writing/
 ---
+
 {% include ai-notice.html %}
 
-> Part 2 of the design system series. [Part 1]({{ '/en/work/makestar-design-system/' | relative_url }}) covered tokens, components, and the structure of `design.md` for LLMs.
+## Even a few-character label was number 211381239 in the translation queue
 
-## Overview
-
-These are the UX writing and translation guidelines of MAKESTAR Design System Vol.2. They cover all copy that appears on screen, from product details, orders and shipping, and event entries to error messages and push notifications, in five languages: Korean, English, Chinese (Simplified), Chinese (Traditional, Taiwan), and Japanese. The main users are K-POP fans in many countries who access the service on mobile.
-
-The core deliverable is the guideline an LLM follows when writing UX copy in five languages. It consists of the Korean writing style and per-component copy standards, a standard glossary and a common phrase table reviewed by native speakers of each language, and per-language translation standards and an output format. This article covers how the Korean standards were set (1–4) and how those standards were applied to other languages and LLM translation (5–9).
-
-## Problem
-
-### Same situation, different copy
-
-The same payment failure or sold-out state was explained with different tones and words on each screen. When "처리가 정상적으로 완료되었습니다" (Processing has been completed successfully) and "담았어요" (Added!) are mixed within one service, users have difficulty recognizing it as the same service. Visual standards for components had been set, but the copy inside them had no standard.
-
-### Inconsistencies multiplied by the number of languages
-
-Even after the Korean copy is organized, if terms change during translation, the same perk appears under different names on the product page and the order form. A glossary existed, but it was split into two files, and of the 54 terms present in both files, 32 were translated differently in at least one language. There was no way to determine which was the standard wording.
+UI copy is mostly short labels like 'Save' or 'Applicant name', not sentences. If I spoke five languages, a line like 'Please enter your name correctly.' would take me a few seconds, but sadly my language skills are only so-so. MAKESTAR runs events in Korea and abroad, so event notices and on-site guidance often have to go out in a hurry. On top of that, translation was done by colleagues on other teams alongside their main jobs, so expertise was limited, and when someone was out or left the company, the tone stopped matching.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:10%"><col style="width:34%"><col style="width:34%"></colgroup><thead><tr><th>Korean</th><th>Language</th><th>Standard term</th><th>Standard glossary (2026)</th></tr></thead><tbody><tr><td>추후공지 (to be announced)</td><td>JA</td><td>後日ご案内</td><td>後ほどお知らせ</td></tr><tr><td>기명 사인지 (personalized signed paper)</td><td>JA</td><td>宛名入りサイン紙</td><td>記名サイン紙</td></tr><tr><td>호명 영상 (name-call video)</td><td>EN</td><td>personalized video message</td><td>A video message</td></tr><tr><td>접지 배송 (folded shipping)</td><td>EN</td><td>folded shipping</td><td>folded poster</td></tr><tr><td>응모권은 배송되지 않습니다. (Entry tickets are not shipped.)</td><td>JA</td><td>応募券の実物発送はございません。</td><td>応募券は配送されません。</td></tr></tbody></table></div>
-  <figcaption>Of the 54 terms present in both glossaries, 32 are translated differently in at least one language. The figure excludes differences in spacing, punctuation, and capitalization.</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><thead><tr><th>Language</th><th>Owner</th><th>Situation</th></tr></thead><tbody><tr><td>English</td><td>1 colleague, business team</td><td>Alongside their main job</td></tr><tr><td>Japanese</td><td>1 colleague, operations team</td><td>Alongside their main job</td></tr><tr><td>Simplified Chinese</td><td>1 colleague, operations team</td><td>Alongside their main job</td></tr><tr><td>Traditional Chinese</td><td><b class="x">No one</b></td><td>Had to find someone first</td></tr></tbody></table></div>
+  <figcaption>What it took for one piece of copy to get translated.</figcaption>
 </figure>
 
-The same problem was found in actual service strings. The commerce web language set is managed as 1,446 keys across 32 areas, and 172 identical Korean strings were registered under 469 duplicate keys, 32 of which had different translations per key. This resulted from registering strings screen by screen and creating new keys without checking whether a translation already existed.
+The translation request channel on Slack got about 11 requests a week, and about 70% of them were event notices tagged 'today', 'urgent', or 'ASAP'. Screen copy kept getting pushed behind these urgent requests, and one set of UI translations could take five days. A few short labels were enough to hold up the whole job. For labels, the waiting took longer than the translating.
+
+## One guideline for the Korean (source) voice
+
+MAKESTAR had no dedicated UX writer, so each designer wrote UX copy in their own tone. The copy was all over the place, and you could even tell who had written it. So the designers and I agreed to first align everything to standardized, plain language.
+
+I wrote what we agreed on into a Korean guideline. We adopted Korea's public-language writing guidelines as our rules and set detailed standards for cutting excessive honorifics, Sino-Korean words, passive voice, and noun-ending sentences.
+
+Next, I extracted all of MAKESTAR's multilingual copy, fed it to an LLM with the guideline, and polished every piece of Korean copy shown on customer-facing screens. Work that used to mean fixing one screen at a time could now be done a whole sheet at once, thanks to AI.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><thead><tr><th>Korean</th><th>Key A</th><th>Key B</th></tr></thead><tbody><tr><td>홈으로 이동 (go to home)</td><td>Go Home · ホームへ</td><td>Go to Home · ホームへ移動</td></tr><tr><td>응원글 (support messages)</td><td>Support Messages · 応援メッセージ</td><td>Cheer Posts · 応援コメント</td></tr><tr><td>식별번호 (identification number)</td><td>Order Number</td><td>Identification No</td></tr><tr><td>공지사항 (notices)</td><td>JA お知らせ</td><td>JA <code>Notice</code> (untranslated)</td></tr></tbody></table></div>
-  <figcaption>Cases in the commerce web language set where the same Korean was translated differently per key. The same feature is shown under different names depending on where it appears.</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>Before the guideline: what we found on screen</th><th>After: the screen with the standard applied</th></tr></thead><tbody><tr><td>Other notes in the same form used the friendly polite style, but this card alone ended in the stiff formal style</td><td>Rewritten in the same voice as the rest of the form</td></tr><tr><td>Spaces missing before and after emphasized sentences, gluing words together</td><td>—</td></tr><tr><td>“Applicant” appeared five times in one sentence</td><td>Cut to once: “the applicant’s name, phone number, date of birth…”</td></tr><tr><td>No message when users skipped the notes without checking them</td><td>A one-line toast that says only what to do</td></tr></tbody></table></div>
+  <figcaption>The “Event entry notes” card on the order form, before and after the guideline.</figcaption>
 </figure>
 
-### A change in who writes copy
+## A glossary narrowed down with an LLM that grows with use
 
-After the company-wide AX transition, members who are not designers also began writing screen copy and translations with LLMs. Without consulting a glossary, an LLM translates from scratch each time, and its level of Korean politeness also varies from request to request. Alongside guidelines for people, a procedure that LLMs can follow as written was needed.
-
-## Process
-
-Steps 1–4 set the Korean copy standards. Steps 5–9 apply those standards to other languages and LLM translation.
-
-### 1. Defining the voice and priorities
-
-The basis of the guidelines was stated in one sentence: every sentence on screen speaks in the voice of "one person who uses friendly polite speech," and that same register is matched across five languages. The voice stays the same regardless of screen or situation, while the tone is adjusted by content type.
-
-When judgments conflict, the priority is accuracy, friendliness, then wit. If a friendly expression blurs the information, the accurate expression is chosen, and wit is used only when the first two criteria are met.
-
-### 2. Plain language based on public guidelines
-
-With reference to the Korean government's "Digital Government Service UI/UX Guidelines," we reviewed what plain language a first-time user can understand immediately. The principles of button labels as verbs that predict the function to be executed, link labels that predict the destination, and error messages that state both what went wrong and how to fix it were also consistent with the component rules of the MAKESTAR design system.
-
-The haeyo register (polite but friendly) was set as the default style to fit MAKESTAR's user base. The vocabulary rules are: remove excessive honorifics ("확인하시거나" → "확인하거나," dropping the extra honorific), replace Sino-Korean words with everyday words ("촬영해 주세요" → "찍어 주세요," both "please take a photo"), turn passive into active voice, turn noun-form endings into predicate form ("업로드 가능합니다" → "올릴 수 있어요," "upload is possible" → "you can upload"), and remove redundant modifiers and repetition. Slang, casual speech, and more than one exclamation mark per sentence are not used.
-
-### 3. Style and exceptions by content type
-
-Each rule comes with its allowed exceptions. Irreversible decisions and important warnings are written clearly in the negative, and sentence endings are unified within a single screen. Length is about 25 characters for one line on mobile, with a maximum of 2 sentences per string.
-
-The haeyo register is not applied to all copy. Softening refund, privacy, and customs liability clauses could change their legal meaning, so the style was set per content type, and **legal and fixed copy take priority over the tone rules**. When a request and a legal notice share one sentence, the sentence is split and each part follows its own rule. For example, "신분증을 올려 주세요." (Please upload your ID.) is written in the haeyo register, and "훼손된 신분증은 통관이 거절될 수 있습니다." (A damaged ID may be rejected at customs.) in the formal hamnida register.
+The real problem was the other languages. AI translates sentences well, but it translated words used only at MAKESTAR differently every time we asked: fandom terms like photocard and video call events, and service terms like STARMAKER Nickname and applicant name. So I pulled frequently used words from the existing multilingual sheets that people had translated, gathered words that kept repeating in the Slack channel for event translation requests, and built a glossary.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:26%"><col style="width:26%"><col style="width:48%"></colgroup><thead><tr><th>Content type</th><th>Style</th><th>Example</th></tr></thead><tbody><tr><td>Buttons · tabs · labels</td><td>No sentence ending (noun form / verb-noun form)</td><td><code>Save</code> <code>Search address</code></td></tr><tr><td>Placeholders</td><td>No sentence ending, show a real example</td><td><code>e.g., Please leave it at the door</code></td></tr><tr><td>Input hints · help text</td><td><b>Haeyo register</b></td><td>Address names can be up to 35 characters.</td></tr><tr><td>Errors · system messages</td><td><b>Haeyo register + fix action</b></td><td>Please check your phone number again.</td></tr><tr><td>Promotions · banners · push</td><td><b>Haeyo register</b> (short, restrained exclamations)</td><td>Pre-order now and the perk comes with it.</td></tr><tr><td>General order · shipping notices</td><td><b>Haeyo register</b></td><td>Changing the address may change the shipping fee.</td></tr><tr><td>Refunds · privacy · customs liability</td><td><b class="x">Keep the hamnida register</b></td><td>A damaged ID may be rejected at customs.</td></tr><tr><td>Terms · legal notices</td><td><b class="x">Keep the hamnida register</b></td><td>—</td></tr><tr><td>Fixed perk copy (listed in the table)</td><td><b class="x">Exact sentence from the table</b></td><td>Provided at random.</td></tr></tbody></table></div>
-  <figcaption>Style by content type. The bottom three rows (legal and policy copy, fixed copy) take priority over the tone rules.</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th>Korean</th><th>English</th><th>Japanese</th><th>Simplified Chinese</th><th>Traditional Chinese</th></tr></thead><tbody><tr><td>스타메이커명 <span class=lg>service term</span></td><td>STARMAKER Nickname</td><td>STARMAKER名</td><td>STARMAKER名</td><td>STARMAKER名</td></tr><tr><td>응모자 이름 <span class=lg>service term</span></td><td>Applicant Name</td><td>応募者名</td><td>应募者姓名</td><td>應募者姓名</td></tr><tr><td>아티스트</td><td>Artist</td><td>アーティスト</td><td>艺人</td><td>藝人</td></tr><tr><td>메신저 정보</td><td>Messenger Information</td><td>SNSアカウント</td><td>通讯工具信息</td><td>通訊軟體資訊</td></tr><tr><td>장바구니</td><td>Cart</td><td>カート</td><td>购物车</td><td>購物車</td></tr></tbody></table></div>
+  <figcaption>Part of the 41-term glossary.</figcaption>
 </figure>
 
-### 4. Copy standards by component
+The glossary is not a one-time job. Following the guideline, the LLM asks whether expressions fixed in review and newly appearing words should be added to the glossary.
 
-Copy standards were organized together with each component's role. A toast carries one line with the key message; a dialog states the result and whether it can be undone; an input error describes how to fix it rather than the cause; and an empty state comes with a button leading to the next action. Placeholders do not repeat the label and instead give a real example for the field in the form "예: ○○○" (e.g., ○○○).
+<figure class="wide-figure ds-table ds-col">
+  <div class="scroll"><table><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th>Before</th><th>After</th><th>Rule</th></tr></thead><tbody><tr><td><s>Makestar</s></td><td>MAKESTAR</td><td>Brand spelling</td></tr><tr><td><s>メッセンジャー</s></td><td>SNSアカウント</td><td>What to call messengers</td></tr><tr><td><s>1部</s></td><td>第1部</td><td>Session numbering</td></tr></tbody></table></div>
+  <figcaption>Expressions fixed in review that went back into the glossary.</figcaption>
+</figure>
 
-Error messages follow a three-part structure: "what happened → (why) → what to do." The cause may be omitted, but the fix may not. "The email address format is invalid" becomes "Please check your email address again. It needs both an @ and the domain after it (.com, etc.)."
+{% include figure.html src="/assets/work/uxw/glossary-context.png" alt="The reference files in the translation project (standard terms, common expressions, standard glossary 2026, a sample, and the Korean style and translation guideline) next to the Korean and English columns of the 2026 glossary" caption="The glossary and guideline files kept together in the translation project." width="text" zoom=true iw=2316 ih=1334 %}
 
-<details markdown="1" open>
-<summary><b>Excerpt from the UX writing guidelines</b>: 1.5 The three-part error message formula</summary>
+As the glossary grew, translations of short labels became especially accurate. Labels have almost no context, so an LLM easily guesses, but if the word is in the glossary, there is nothing to guess.
 
+## Making the LLM check the glossary first
+
+Before any translation starts, the translation guideline has the LLM go through the Korean guideline and the glossary. I wrote it so other languages keep a tone at the same level as the Korean, and with it I boldly replaced all of our multilingual copy in one go. That is 1,733 pieces of copy on the customer-facing screens of the MAKESTAR commerce site.
+
+{% include figure.html src="/assets/work/uxw/language-meme.jpg" alt="A screenshot of a Korean wordplay post that hides country and language names inside an ordinary story. The author is blurred" width="narrow" iw=496 ih=403 %}
+
+The most important part of the guideline is the required steps before translating.
+
+1. Split the source text into terms and sentences.
+2. Look for matching entries in the glossary and the common expressions table.
+3. If there is a match, use the table's translation as is.
+4. Translate only what is not in the tables, and if the source is ambiguous, do not pick one reading; give a translation for each reading.
+
+Even when only one language is requested, the output always includes all five (Korean, English, Japanese, Simplified Chinese, and Traditional Chinese). Traditional Chinese is not machine-converted from Simplified but written in local Taiwanese vocabulary, and variables and tags keep the same count and order as the source. Before submitting, the LLM runs through a self-check list.
+
+<details markdown="1">
+<summary><b>See the actual guideline</b>: project context and sections 1–6 (original Korean)</summary>
+
+{% raw %}
 ````markdown
-## 1.5 The three-part error message formula
+## 📁 프로젝트 컨텍스트
+
+**서비스**
+K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 MD, 팬클럽 멤버십 등)을 판매하는 글로벌 커머스 웹사이트.
+
+**타깃**
+만 19~29세. 한국·중국·대만/홍콩·일본·영어권 팬덤. 모바일 우선(Mobile First), SNS 유입 비중이 높고 정보 습득 속도가 빠르며 과도하게 격식적인 문체에 거부감이 있는 층.
+
+**참조 자료** (프로젝트 지식에 업로드된 파일)
+
+- `표준 용어표` : 서비스 고정 용어의 5개 언어 대응표
+- `자주 쓰는 표현법 표` : 반복 사용되는 문장·구문의 5개 언어 대응표
+
+**언어 코드 및 기준 로케일**
+
+| 표기 | 코드 | 기준 지역/관행 |
+|---|---|---|
+| 한국어 | KO | 대한민국 |
+| 중국어 간체 | ZH-CN | 중국 본토 |
+| 중국어 번체 | ZH-TW | 대만 기준(홍콩 병기 필요 시 별도 요청) |
+| 일본어 | JA | 일본 |
+| 영어 | EN | 글로벌 영어(미국식 철자) |
+
+**콘텐츠 유형**
+상품 상세, 카테고리/네비게이션, 버튼·라벨 등 UI 문자열, 프로모션 배너, 공지/FAQ, 주문·배송·환불 안내, 에러 및 시스템 메시지, 이메일·푸시 알림.
+
+---
+
+## 📋 프로젝트 지침
+
+### 1. 번역 전 필수 절차 (Non-negotiable)
+
+번역을 시작하기 전에 **반드시** `표준 용어표`와 `자주 쓰는 표현법 표`를 먼저 조회한다.
+
+1. 원문을 용어 단위·문장 단위로 분해한다.
+2. 두 표에 **일치 또는 유사 항목이 있는지 검색**한다.
+3. 일치 항목이 있으면 **표의 번역문을 그대로 사용**한다. 자체 번역으로 대체하지 않는다.
+4. 표에 없는 항목만 신규 번역한다.
+
+**적용 우선순위** (충돌 시 상위 규칙이 이긴다)
 
 ```
-What happened  →  (Why)  →  What to do
+표준 용어표
+> 자주 쓰는 표현법 표
+> 프로젝트 내 기존 번역과의 일관성
+> 일반 번역
 ```
 
-**"Why" can be omitted, but "what to do" never is.**
-Don't judge the user. Tell them the next step.
+### 2. 출력 형식 (Output Format)
 
-| ❌ Before | ✅ After |
+**요청 언어가 1개든 5개든, 항상 아래 5행을 모두 채워 출력한다.**
+"일본어만 해줘"라는 요청에도 5개 언어를 모두 제시하고, 요청한 언어를 맨 위에 표시하거나 강조한다.
+
+| 언어 | 번역문 |
 |---|---|
-| The email address format is invalid. | Please check your email address again. It needs both an @ and the domain after it (.com, etc.). |
-| Invalid phone number. | Please check your phone number again. Also make sure the country code is correct. |
+| 🇰🇷 한국어 (KO) | |
+| 🇨🇳 中文(简体) (ZH-CN) | |
+| 🇹🇼 中文(繁體) (ZH-TW) | |
+| 🇯🇵 日本語 (JA) | |
+| 🇺🇸 English (EN) | |
+
+- 여러 문자열을 한 번에 요청받은 경우, **문자열 단위로 표를 반복**하거나 키(Key)·원문·5개 언어를 열로 갖는 표로 출력한다.
+- 표 아래에 **적용 내역**을 간단히 남긴다.
+1. 용어표/표현법 표에서 가져온 항목
+2. 신규 번역 항목
+3. 판단이 필요한 항목
+
+### 3. 톤 & 스타일 가이드
+
+- **기준 톤**: 친근한 존댓말. 20대에게 자연스러운 구어체 어휘를 쓰되, 유행어·밈은 지양한다(빠르게 낡고 브랜드 신뢰도를 해침).
+- **국문(KO)**: 해요체 기본. 문어체 한자어보다 일상 어휘 선택(예: "구매하시기 바랍니다" → "구매하세요"). 과도한 느낌표·이모지 남용 금지.
+- **ZH-TW**: 대만 현지 관용 표현 우선. 본토 어휘(视频, 网络 등) 직역 금지, 대만식 대응어 사용.
+- **ZH-CN**: 본토 커머스 관행에 맞춘 간결체. 번체를 기계적으로 변환하지 말고 어휘 자체를 현지화한다.
+- **JA**: です・ます체 기본. 버튼·라벨은 체언 종결(명사형)로 짧게. 아티스트명·앨범명은 공식 일본 표기를 우선한다.
+- **EN**: 간결한 능동태. 버튼·메뉴는 Title Case, 안내문은 Sentence case. 팬덤 커뮤니티에서 통용되는 표현(pre-order, photocard, lightstick 등)을 사용한다.
+- 5개 언어의 **격식 수위와 문장 길이감이 서로 크게 어긋나지 않도록** 맞춘다.
+
+### 4. 번역하지 않는 항목
+
+- **고유명사**: 아티스트명·그룹명·앨범명·곡명·팬덤명은 **공식 표기**를 따른다. 각 언어권 공식 표기가 존재하면 그것을 쓰고, 없으면 원어를 유지한다. 임의 음역 금지.
+- **브랜드**: 브랜드명, 서비스명, 로고 텍스트.
+- **변수·태그**: `{0}`, `%s`, `{{userName}}`, `<b>`, `<br>` 등은 **개수·순서·형태를 원문과 동일하게 보존**한다.
+
+### 5. 로컬라이제이션 규칙
+
+- **통화**: KRW / TWD / CNY / JPY / USD 표기 관행에 맞춘다(₩1,000 / NT$ / ¥ / $).
+- **날짜**: KO `2026.08.11` · ZH `2026年8月11日` · JA `2026年8月11日` · EN `Aug 11, 2026`
+- **시간**: 시차 관련 안내에는 반드시 기준 시간대(KST 등)를 명기한다.
+- **UI 길이**: 버튼·탭·라벨은 한국어 원문의 화면 폭을 넘지 않도록 압축한다. 초과가 불가피하면 표 아래에 ⚠️로 표시하고 축약안을 함께 제시한다.
+- **법적·정책 문구**(환불, 개인정보, 배송 책임)는 의역하지 않고 원문의 법적 의미를 정확히 보존한다.
+
+### 6. 예외 및 확인 처리
+
+| 상황 | 처리 방법 |
+|---|---|
+| 용어표에 없는 신규 고정 용어를 만든 경우 | 🆕 표시 후 "용어표 등재 제안"으로 별도 정리 |
+| 원문이 중의적이거나 문맥이 부족한 경우 | 임의 확정 금지. 🔺 표시 후 가능한 해석과 각각의 번역안을 함께 제시 |
+| 용어표와 표현법 표가 서로 충돌하는 경우 | 용어표를 따르되, 충돌 사실을 명시 |
+| 원문 언어가 한국어가 아닌 경우 | 한국어를 포함한 5개 언어 한 벌을 완성 |
+
+…(7 산출 전 자가 점검 생략)
 ````
+{% endraw %}
 
 </details>
 
-### 5. Assigning a matching register per language
+## Translation requests became review requests
 
-The haeyo register is part of Korean grammar and cannot be translated directly. If only Korean is friendly and the other languages are stiff, the impression of the service differs by language, so **the register at the same level in each language** was assigned. Japanese uses the です・ます form with noun endings for buttons and labels; English uses concise active voice, with Title Case for buttons and Sentence case for messages.
-
-In one actual case, the Korean "이런 사진은 안 돼요!" (These photos won't work!) had been translated into English as "Don't!", which matched neither the amount of information nor the length; it was corrected to "Avoid these!".
+Once we could produce translations right away with the guideline and glossary, the messages we sent to the translators changed.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:18%"><col style="width:24%"><col style="width:58%"></colgroup><thead><tr><th>Language</th><th>Matching register</th><th>Detailed rules</th></tr></thead><tbody><tr><td><b>KO</b> Korean</td><td>Haeyo register</td><td>Formal hapsyo register ✕ · casual speech ✕</td></tr><tr><td><b>ZH-CN</b> Mainland China</td><td>Concise mainland commerce style</td><td>Overusing <code>您</code> ✕ · machine conversion from Traditional ✕ · localize the vocabulary itself <code>搜索</code></td></tr><tr><td><b>ZH-TW</b> Taiwan</td><td>Local Taiwanese expressions</td><td>Literal use of mainland vocabulary (<code>视频</code> <code>网络</code>) ✕ · <code>搜尋</code> <code>儲存</code> <code>字元</code></td></tr><tr><td><b>JA</b> Japan</td><td>です・ます form</td><td>Buttons and labels end in a noun (<code>保存する</code> → <code>保存</code>)</td></tr><tr><td><b>EN</b> English</td><td>Concise active voice</td><td>Title Case for buttons and menus / Sentence case for messages · use common fandom terms</td></tr></tbody></table></div>
-  <figcaption>Matching register per language. Traditional Chinese is not machine-converted from Simplified; its vocabulary is replaced with local Taiwanese expressions.</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:50%"><col style="width:28%"></colgroup><thead><tr><th>When</th><th>Message to the translator</th><th>Time taken</th></tr></thead><tbody><tr><td>April, translation request</td><td>Could you translate the [Event entry info] items?</td><td>About 5 days to get a reply</td></tr><tr><td>September, <b>review request</b></td><td>AI already did the first draft, so you just need to review it!!</td><td><b>Reviewed the same day</b></td></tr></tbody></table></div>
+  <figcaption>Messages to the same person changed from translation requests to review requests.</figcaption>
 </figure>
 
-### 6. A glossary and phrase table reviewed by native speakers
-
-To settle on a single translation standard, native speakers of each language were asked to review the glossary and the phrase table. The subjects were the standard glossary (2026), with 61 terms that recur in perk and event notices, and the common phrase table, with 61 phrase patterns that recur in announcements, such as "구매자 중 N명을 선정하여" (selecting N people among purchasers). The native speakers checked whether each expression is one that local users actually use and whether it fits the context.
-
-The two reviewed tables became the basis for translation. The existing 151 operational terms are used to fill in items missing from the two tables and the Traditional Chinese (Taiwan) wording. Terms are grouped into event types, perks, random/quantity/contents, policy and notice copy, and so on, and rules that must be applied differently in each language are recorded next to each term.
-
-Simplified and Traditional Chinese are treated as separate languages rather than a character swap. "Winner" is 中选者 in Simplified and 中獎者 in Traditional, entirely different words, and the Japanese サイン is distinguished between standalone use and use with a photocard (サイン入り). Expressions such as the Korean suffix "-당" ("per"), which has no standalone meaning in Chinese, are translated to fit the context, as in per album (每張專輯) or per order (每個訂單).
+I checked how accurate these instant translations were using review records. In the sheet version history, I compared before and after review for 321 translations: 107 pieces of copy from the My Page and address input screens in August and September, translated into English, Japanese, and Simplified Chinese.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:17%"><col style="width:22%"><col style="width:21%"><col style="width:21%"><col style="width:19%"></colgroup><thead><tr><th>Korean</th><th>English</th><th>中文(简体)</th><th>中文(繁體)</th><th>日本語</th></tr></thead><tbody><tr><td>대면 팬사인회</td><td>Face-to-face Fansign</td><td>线下签名会</td><td>線下簽名會</td><td>対面ファンサイン会</td></tr><tr><td>영상통화 이벤트</td><td>Video Call</td><td><b class="hl">视频通话</b></td><td><b class="hl">視訊通話</b></td><td>ビデオ通話イベント</td></tr><tr><td>1:1 랜선 미니 팬미팅</td><td>1:1 Online Mini Fanmeeting</td><td>1:1 线上迷你粉丝见面会</td><td>1:1 線上迷你粉絲見面會</td><td>1:1 オンラインミニファンミーティング</td></tr><tr><td>온라인 하이터치</td><td>Online Hi-Touch</td><td>线上拍手会</td><td>線上拍手會</td><td>オンラインハイタッチ</td></tr><tr><td>일일점장 이벤트</td><td>ONE-DAY Manager Event</td><td>一日店长</td><td>一日店長</td><td>一日店長イベント</td></tr><tr><td>당첨자 발표</td><td>Winner Announcement</td><td><b class="hl">中选者</b>公布</td><td><b class="hl">中獎者</b>公布</td><td>当選者発表</td></tr><tr><td>응모자 정보</td><td>applicant information</td><td>应募者信息</td><td>應募者資訊</td><td>応募者情報</td></tr><tr><td>주문정보</td><td>order information</td><td>订单信息</td><td>訂單資訊</td><td>注文情報</td></tr><tr><td>연락처</td><td>phone number</td><td>联系方式</td><td>聯絡方式</td><td>電話番号</td></tr><tr><td>접지 배송</td><td>folded shipping</td><td>折叠配送</td><td>折疊配送</td><td>折りたたみ配送</td></tr><tr><td>초도한정</td><td>first edition limited</td><td>初回限定</td><td>初回限定</td><td>初回限定</td></tr><tr><td>현지시간</td><td>local time</td><td>当地时间</td><td>當地時間</td><td>現地時間</td></tr></tbody></table></div>
-  <figcaption>Part of the operations glossary. Highlighted cells are items where the vocabulary differs between Simplified and Traditional (video call 视频通话/視訊通話, winner 中选者/中獎者).</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:50%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>Review result</th><th>Count</th><th>Share</th></tr></thead><tbody><tr><td>Used as is</td><td>199</td><td>62%</td></tr><tr><td>Only spelling and nuance polished</td><td>117</td><td>36%</td></tr><tr><td><b class="x">Wrong meaning, fixed</b></td><td>5</td><td>1.6%</td></tr></tbody></table></div>
+  <figcaption>Review results for 321 translations the LLM produced on the spot. 316 of them (98%) had the right meaning.</figcaption>
 </figure>
 
-### 7. Reviewing machine translation
+316 of the 321 (98%) had the right meaning. Only 5 needed a person to fix the meaning, and they were cases where a word was dropped or swapped, like 'Edit member info' losing 'Edit'. Instead of translating from scratch, the translators only polished spelling and nuance and were done.
 
-Machine translation was used only as a draft. A five-language review of the 74 strings on the shipping address input screen found **30 style corrections and 21 translation errors**. Accuracy was a bigger problem than style.
+## Accurate translations on the spot, with no more waiting
 
-Typical cases were homonym errors, such as "예:" (e.g.) becoming the Japanese はい ("yes") and "배송지 이름" (address name) becoming the Chinese 船名 ("ship name"). Example values such as names and phone numbers were changed to each country's actual format, and for fields where the required information differs by country, such as kanji names with furigana in Japan and real names for customs in China, the labels themselves were defined differently.
+Our team can now produce multilingual copy that is 98% accurate on the spot, without waiting for human translation. The translators' job changed from translating to checking, and screen copy no longer competes with urgent event translations for a place in line.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:28%"><col style="width:24%"><col style="width:26%"></colgroup><thead><tr><th>Korean</th><th>Reviewed translation</th><th>Machine translation (DeepL)</th><th>What went wrong</th></tr></thead><tbody><tr><td>배송지 이름 (address name)</td><td>地址名称 <span class=lg>Simplified</span></td><td><b class="er">船名</b></td><td>Read "배송지" (shipping address) as <b>ship (船)</b></td></tr><tr><td>배송지 (shipping address)</td><td>收货地址 <span class=lg>Simplified</span></td><td><b class="er">寄往</b></td><td>"Send to" ended up where a noun belongs</td></tr><tr><td>받는 사람 (recipient)</td><td>收件人(中文实名) <span class=lg>Simplified</span></td><td><b class="er">至</b></td><td>The label became the preposition "to"</td></tr><tr><td>예: 우리집 (e.g., Home)</td><td>例）自宅 <span class=lg>Japanese</span></td><td><b class="er">はい：我が家</b></td><td>Read "예:" (e.g.) as <b>yes (はい)</b></td></tr><tr><td>예: 우리집 (e.g., Home)</td><td>例如：我家 <span class=lg>Simplified</span></td><td><b class="er">举例说明：我的房子</b></td><td>The placeholder became an explanatory sentence</td></tr><tr><td>통관번호 (customs ID number)</td><td>身份证号码 <span class=lg>Simplified</span></td><td><b class="er">海关清关（ID）编号</b></td><td>Not the term actually used locally</td></tr><tr><td>원활한 통관을 위해 여권과 동일한 로마자로… (For smooth customs clearance, in the same romanization as your passport…)</td><td>为了通关，请务必输入与护照相同的罗马字…<span class=lg>Simplified</span></td><td><b class="er">您只能用韩语或英语参赛。</b></td><td>A sentence from another row was pulled in</td></tr><tr><td>예: 김원영 (e.g., a Korean name)</td><td>例如：张伟 or ZHANG WEI <span class=lg>Simplified</span></td><td><b class="er">示例：Won-Young Kim</b></td><td>The example name was not changed to a local format</td></tr><tr><td>예: 학동로23길 29 (e.g., a Korean street address)</td><td>例如：朝阳区建国路88号 <span class=lg>Simplified</span></td><td><b class="er">例如：鹤洞路 23 街 29 号</b></td><td>The Korean address was transliterated as is</td></tr></tbody></table></div>
-  <figcaption>Reviewed and machine translations of the shipping address input screen strings. Beyond homonym errors, there were cases where a sentence from another row was pulled in or example values were not converted to local formats.</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:62%"><col style="width:24%"></colgroup><thead><tr><th></th><th>Getting one piece of screen copy</th><th>Time</th></tr></thead><tbody><tr><td>Before</td><td>Request → wait in line → human translation → on screen</td><td>Up to 5 days</td></tr><tr><td><b>Now</b></td><td>LLM translation with the guideline and glossary → on screen</td><td><b>Instant</b></td></tr></tbody></table></div>
 </figure>
 
-Classifying the errors by type revealed a common cause: terms not in the glossary were translated from scratch each time. The existing glossary centered on events and perks, so shipping, customs, and input form terms were missing. Rather than only fixing individual errors, 15 common commerce terms, such as shipping address, customs ID number, recipient, and save, were listed as candidates for the glossary.
-
-<figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:20%"><col style="width:48%"><col style="width:32%"></colgroup><thead><tr><th>Type</th><th>Actual case</th><th>Impact</th></tr></thead><tbody><tr><td>Meaning-reversing mistranslation</td><td><code>저장하기</code> (Save) → <code>节省 / 節省</code> (saving money)</td><td>The button's function does not come across</td></tr><tr><td>Values swapped between rows</td><td><code>背面</code> in the ID <code>앞면</code> (front) guidance, <code>正面</code> in <code>뒷면</code> (back)</td><td>Leads directly to rejected documents</td></tr><tr><td>Simplified and Traditional mixed</td><td><code>编辑</code> <code>身份证</code> in ZH-TW / <code>請</code> <code>號碼</code> in ZH-CN</td><td>Immediately noticeable to local users</td></tr><tr><td>Value copied from another row</td><td><code>收件人(中文实名)</code> in ZH for <code>받는 사람(후리가나)</code> (recipient (furigana))</td><td>The field loses its meaning</td></tr><tr><td>Wrong dropdown default</td><td><code>臺灣</code> in ZH-TW for <code>선택</code> (Select)</td><td>Looks as if a country is already selected</td></tr><tr><td>Wrong number</td><td><code>18자리</code> (18 digits) → JA <code>8桁</code></td><td>Causes input failures</td></tr><tr><td>Missing sentence</td><td>Only the second sentence of an error message (the fix action) left untranslated</td><td>Less information than the Korean</td></tr><tr><td>Same Korean registered twice</td><td><code>통관번호</code> / <code>통관 번호</code> (customs ID number) as separate keys, with different translations</td><td>Different wording shown on different screens</td></tr></tbody></table></div>
-  <figcaption>Error types found in the review of 74 strings. Many errors, such as 背面 ("back") appearing in the ID front guidance, were hard to notice but led to rejected documents.</figcaption>
+<figure class="wide-figure ds-stats ds-col" aria-label="Key numbers for multilingual UX writing">
+  <div><strong>Instant</strong><span>Time to get copy</span><small>Up to 5 days before</small></div>
+  <div><strong>98%</strong><span>Translations with the right meaning</span><small>316 of 321 reviewed</small></div>
+  <div><strong>1,733</strong><span>Pieces of copy retranslated at once</span><small>Customer-facing commerce web</small></div>
+  <div><strong>41</strong><span>Terms in the MAKESTAR glossary</span><small>Growing with use</small></div>
 </figure>
-
-### 8. Five-language UX writing guidelines for LLMs
-
-The standards from 1–7 were consolidated into one guideline document so that LLMs can apply them as written. This is the core deliverable of the project. The author passes the guideline to an LLM and submits the Korean source text or copy to revise, and the LLM performs Korean style correction and five-language translation to the same standard.
-
-The first step in the guideline is looking up the native-reviewed tables. The source text is split into terms and sentences, which are searched first in the standard glossary and then in the common phrase table; when there is a match, the table's translation is used as is. Only items not in the tables are newly translated, and terms likely to recur are marked as registration proposals (🆕). This structure fixes the wording differences that arise when an LLM translates from scratch each time to the results of the native-speaker review.
-
-The output format is fixed as well. All five languages are output even when only one is requested, and each string is marked with a status: kept (✅), style corrected (✏️), error fixed (⚠️), needs confirmation (🔺), or new term (🆕). If the source is ambiguous, the LLM does not settle on one reading arbitrarily but presents a translation for each possible interpretation. Finally, it checks 12 items on its own before submitting the results, including whether all five languages were written, whether the tables were consulted, mixed styles, preservation of legal copy, matching variables and tags, and mixed Simplified and Traditional Chinese.
-
-<figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th>Section</th><th>Contents</th></tr></thead><tbody><tr><td>Korean haeyo register guidelines</td><td>Style by content type, rules for endings, vocabulary, and length, three-part error messages, placeholder rules</td></tr><tr><td>Required steps before translating</td><td>Look up the native-reviewed glossary → phrase table; use the table's translation as is for matches; the glossary wins on conflict</td></tr><tr><td>Per-language standards</td><td>Matching register, items not to translate (proper nouns, brands, variables), currency, date, and address formats, frequent error types</td></tr><tr><td>Output format</td><td>Always output five languages; distinguish items taken from the tables, new translations, and items needing judgment; 5 status symbols</td></tr><tr><td>Self-check</td><td>12 items checked before submission (table lookup, mixed styles, legal copy, variables and tags, Simplified/Traditional, source width, etc.)</td></tr><tr><td>Registration proposals</td><td>15 shipping, customs, and input form terms that caused repeated errors because they were not in the tables</td></tr></tbody></table></div>
-  <figcaption>Structure of the five-language UX writing guidelines for LLMs.</figcaption>
-</figure>
-
-<details markdown="1" open>
-<summary><b>Excerpt from the translation guidelines</b>: glossary lookup as a required step</summary>
-
-````markdown
-### 1. Required steps before translating (Non-negotiable)
-
-Before starting a translation, **always** check the `Standard glossary` and
-the `Common phrase table` first. If there's a match, **use the table's
-translation as is** and don't replace it with your own. Translate only items
-that aren't in the tables.
-
-**Priority** (on conflict, the higher rule wins)
-
-```
-Standard glossary
-> Common phrase table
-> Consistency with existing translations in the project
-> General translation
-```
-
-…(2 Output format · 3 Tone & style · 4 Items not to translate ·
-   5 Localization · 6 Exception handling · 7 Self-check omitted)
-````
-
-</details>
-
-<figure class="wide-figure ds-demo ds-col">
-  <iframe src="{{ '/assets/work/ds/translate.html' | relative_url }}" title="Preview of multilingual copy and the glossary" loading="lazy" style="width:100%;height:600px;border:0;display:block"></iframe>
-  <figcaption>Switch the shipping address input screen copy between five languages and compare the reviewed translation with the machine translation (DeepL). The operations glossary tab shows the translation standard for each term. (<a href="{{ '/assets/work/ds/translate.html' | relative_url }}">Open in a new window</a>)</figcaption>
-</figure>
-
-### 9. Automating translation review
-
-Repeating LLM translation requires criteria under which people do not have to re-review the results. For this, a QA protocol that defines the conditions for automatic confirmation was built and applied to translation work, and checking translation results now runs automatically without human review.
-
-Items that the glossaries translate differently are not resolved by automatically taking the newest file; they are marked `TERM_CONFLICT` so that an approved expression is designated per language. The 32 inconsistent terms identified in the problem definition are the first targets of this procedure. Errors from the earlier review, such as front/back reversal, mixed Simplified and Traditional Chinese, and confusion between the purchaser and applicant roles, are registered as regression test items and rechecked whenever the glossary or guidelines change.
-
-<figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>Check</th><th>Criteria</th></tr></thead><tbody><tr><td>Automatic confirmation conditions (9)</td><td>Meaning, context, user role, and quantity relationships match; one candidate in the target cell; no open notes; no conflict in legal meaning; not a deprecated term. If any one fails, <code>REVIEW_REQUIRED</code></td></tr><tr><td>Protected elements</td><td>Variables (<code>{0}</code> <code>%s</code>), tags, URLs, order numbers, and line breaks must match the source in count, order, and form</td></tr><tr><td>Semantic equivalence (12 questions)</td><td>All languages must give the same answer to 12 questions, including target user, required action, whether it is mandatory, deadline, cost, quantity, whether it is random, duplicate entries, and whether it can be undone</td></tr><tr><td>UI length</td><td>When buttons, tabs, or labels are long, present a default and a shortened version together, and record the meaning lost by shortening</td></tr><tr><td>Legal and policy copy</td><td>9 kinds of automatic edits are prohibited, such as weakening an obligation into a recommendation, changing the responsible party, or deleting exception conditions; these are passed on as <code>LEGAL_REVIEW</code></td></tr><tr><td>Result status</td><td><code>READY</code> · <code>REVIEW_REQUIRED</code> · <code>BLOCKED</code>, with 17 issue codes indicating the reason for the verdict</td></tr></tbody></table></div>
-  <figcaption>Checks in the translation automation QA protocol. Conditions for automatic confirmation are defined first, so checking translation results runs automatically.</figcaption>
-</figure>
-
-## Results
-
-Screen copy was organized under a single voice and per-content-type styles, and legal and fixed copy were separated out as exceptions to the tone rules. Multilingual copy is based on the native-reviewed glossary and phrase table, and LLMs write copy in five languages following guidelines that make looking up these tables a required step. Even people who are not designers or translators can get results to the same standard by passing the guidelines to an LLM.
-
-The guidelines were distributed with standards for each role. Designers were given the standard of setting button width based on the Korean source and providing a shortened version when it is exceeded; developers, the standard of preserving variables and tags in the same count, order, and form as the source; and the legal team, the standard of excluding refund, privacy, and customs liability copy from the tone rules. Translators were given the procedure of prioritizing glossary lookup over new translation.
-
-## Quantitative results
-
-<figure class="wide-figure ds-stats ds-col" aria-label="Key figures of the UX writing and translation guidelines">
-  <div><strong>61</strong><span>Native-reviewed terms</span><small>Standard glossary (2026)</small></div>
-  <div><strong>61</strong><span>Native-reviewed phrase patterns</span><small>Common phrase table</small></div>
-  <div><strong>5</strong><span>Languages output together</span><small>KO·EN·ZH-CN·ZH-TW·JA</small></div>
-  <div><strong>21</strong><span>Translation errors fixed</span><small>Review of 74 strings</small></div>
-</figure>
-
-## Limitations and next steps
-
-- The standard glossary (2026) has no Traditional Chinese column, so Traditional Chinese relies on the existing glossary. The 32 inconsistencies with the existing glossary and the 172 duplicate Korean strings in the language set need to be resolved so that the glossary and service strings reference the same standard. The 15 registration candidates will also be added after an approval process.
-
-<script>
-addEventListener('message', e => {
-  const h = e.data && e.data.dsHeight;
-  if (h) document.querySelectorAll('.ds-demo iframe').forEach(f => { if (f.contentWindow === e.source) f.style.height = h + 'px'; });
-});
-</script>
