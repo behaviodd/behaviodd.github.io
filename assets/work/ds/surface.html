@@ -68,12 +68,12 @@ tr[aria-selected=true] td{background:var(--token-bg-accent-brand1-subtlest)}
 <body data-demo="surface">
 <div class="wrap">
   <div class="controls">
-    <div class="seg" id="sf"><button data-v="consumer" aria-pressed="true">Consumer · 커머스 화면</button><button data-v="internal" aria-pressed="false">Internal · 운영 화면</button></div>
+    <div class="seg" id="sf"><button data-v="consumer" aria-pressed="false">Consumer · 커머스 화면</button><button data-v="internal" aria-pressed="true">Internal · 운영 화면</button></div>
   </div>
   <div class="stage">
     <div class="canvas">
       <!-- Consumer -->
-      <div class="phone ds" id="consumer">
+      <div class="phone ds" id="consumer" hidden>
         <div class="topnav"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>쇼핑</b></div>
         <div class="c-scroll">
           <div class="ev">
@@ -102,7 +102,7 @@ tr[aria-selected=true] td{background:var(--token-bg-accent-brand1-subtlest)}
         </div>
       </div>
       <!-- Internal -->
-      <div class="desk ds" id="internal" hidden>
+      <div class="desk ds" id="internal">
         <nav class="side" aria-label="운영 메뉴"><div class="logo">운영 어드민</div><a href="#">주문</a><a href="#" aria-current="page">정산</a><a href="#">이벤트</a><a href="#">상품</a></nav>
         <div class="main">
           <div class="mh"><b>정산 대기</b><button class="btn lg outline t-default" id="iReject"><span class="lbl">정산 반려</span></button><button class="btn lg" id="iOpen"><span class="lbl">정산 승인</span></button></div>
@@ -154,7 +154,7 @@ const copy={consumer:['CONSUMER','사용자는 휴대폰에서 한 가지 행동
 function setS(v){$('#consumer').hidden=v!=='consumer';$('#internal').hidden=v!=='internal';
  const [k,h,d]=copy[v];$('#k').textContent=k;$('#h').textContent=h;$('#d').textContent=d;
  document.querySelectorAll('.cmp [data-s]').forEach(td=>td.classList.toggle('on',td.dataset.s===v));}
-seg($('#sf'),setS);setS('consumer');
+seg($('#sf'),setS);setS('internal');
 function layer(l,open){l.classList.toggle('open',open);l.style.pointerEvents=open?'auto':'none';}
 function busy(b,ms,done){b.classList.add('is-loading');b.setAttribute('aria-busy','true');b.disabled=false;b.onclick=null;
  const lock=e=>{e.preventDefault();e.stopImmediatePropagation()};b.addEventListener('click',lock,true);
