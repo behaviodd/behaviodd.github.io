@@ -50,7 +50,7 @@ In a product organization where designers and developers seem fated to fight and
 
 ### 1. Separating shared standards from surface-specific ones
 
-Most people in the company work in admin screens, so I first fixed the admin structure (layout) to a single type. (At that point, commerce screens were still a sanctuary only designers could change.) The world kept moving, and eventually business teams could try things on their own, like customer-facing event pages and promotions. So for customer-facing products, I loosened layout freedom to some extent but fixed the guidelines for components and panels, so every page still carries MAKESTAR's design philosophy.
+Most people in the company work in admin screens, so I first fixed the admin structure (layout) to a single type. (At that point, commerce screens were still a sanctuary only designers could change.) Then business teams could try things on their own, like customer-facing event pages and promotions. So for customer-facing products, I loosened layout freedom to some extent but fixed the guidelines for components and panels, so every page still carries MAKESTAR's design philosophy.
 
 Beyond that, three rules became shared standards.
 
@@ -75,7 +75,7 @@ Design tokens have two layers, palette and semantic, and components are only all
 
 ### 3. Standards for padding and spacing, corners, motion, and loading
 
-After color, the values we use most are padding and spacing. On a single screen the differences look small, but once inconsistent spacing adds up, a single 1px shift breaks consistency. So, as with color tokens, I set a scale first and turned the usage conditions for each step into token values.
+After color, the values we use most are padding and spacing. On a single screen the differences look small, but when spacing that differs by 1px piles up across screens, consistency breaks down. So, as with color tokens, I set a scale first and turned the usage conditions for each step into token values.
 
 <figure class="wide-figure ds-col">
   <div class="ds-shots">
@@ -192,7 +192,7 @@ I also considered serving the same information through an MCP server, but the co
 
 ## Results
 
-Interaction states missing from mockups are now defined as 6 states per component, and the two surfaces with different density share one system, split into shared and surface-specific standards. In work without a designer, `design.md` provides the selection criteria, and files generated from the source provide values and component specs.
+The current design system has 19 components and 215 semantic tokens. Interaction states missing from mockups are now defined as 6 states per component, and the two surfaces with different density share one system, split into shared and surface-specific standards. In work without a designer, `design.md` provides the selection criteria, and files generated from the source provide values and component specs.
 
 {% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="The customer notes screen of the inventory allocation tool built by the Business Operations team, made up of a sidebar, tabs, a search field, and a data table, with customer information blurred" caption="The customer notes screen of the operations tool the Business Operations team built without a designer." width="text" zoom=true iw=2880 ih=1800 %}
 

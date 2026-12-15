@@ -100,7 +100,7 @@ The first revamp (released October 15) rebuilt the entry flow and the country-sp
 
 ### Nobody asked for this
 
-Words like “address” and “shipping address” kept showing up in the internal report channel, and from June 2026 they never stopped. Reports piled up as Jira tickets, so I gathered tickets by keyword and read them one by one. With follow-up threads there were about 30, and after merging those with the same cause, 21 remained.
+Words like “address” and “shipping address” kept showing up in the internal report channel, and from June 2026 they never stopped. I gathered the reports by keyword and read them one by one. With follow-up threads there were about 30, and after merging those with the same cause, 21 remained.
 
 <details>
 <summary>Evidence: see the 21 collected reports (newest first)</summary>
@@ -118,6 +118,8 @@ The most frequent problem was customers entering the same address twice and exce
 </figure>
 
 The same error cost different people different things depending on who found it and when. Customers didn't know which field to fix, and for purchases with an event entry deadline, that meant a missed chance. The Customer Experience team didn't know the cause, so they asked in the channel every time, contacted customers again, and fixed addresses on their behalf. The logistics team paid the most. Errors first surfaced when labels were issued the day before shipping, so boxes went on hold and the problem had to be solved before the carrier's pickup the next day.
+
+The address validation logs pointed the same way. Of 38,285 people who went through validation, 1,008 (2.6%) never passed, and 92% of them were in mainland China. In mainland China, 73% of failures came from district and county names that didn't match the validation data. Right before shipping, 1,636 overseas orders whose names and addresses weren't in English also got stuck because the WMS couldn't issue their labels.
 
 ### Addresses cut off on the label
 
@@ -161,7 +163,7 @@ When a machine cuts from behind, it doesn't know where to break. Even the Logist
 
 ### 2. A different starting point for each country, not one search box
 
-Every service that ships abroad runs into address entry, so before narrowing the reports down to symptoms of our own product, I looked at those who had faced it first: address components from global commerce platforms and payment services, overseas checkout usability research, carrier label rules, and checkouts from Chinese and Japanese commerce. Most kept each country's address format as data and changed the order and labels of fields when a country was chosen. So I moved the country to the front and separated entry from payment, leaving only an “Enter shipping address” button on the payment screen.
+Every service that ships abroad runs into address entry, so before narrowing the reports down to symptoms of our own product, I looked at services that had faced the same problem first: address components from global commerce platforms and payment services, overseas checkout usability research, carrier label rules, and checkouts from Chinese and Japanese commerce. Most kept each country's address format as data and changed the order and labels of fields when a country was chosen. So I moved the country to the front and separated entry from payment, leaving only an “Enter shipping address” button on the payment screen.
 
 The most common solution in the cases was to let users search and pick an address, then fill in the rest. But the assumption that search would load everywhere didn't hold for us. Instead, I decided to use what users think of first when writing an address in each country as the starting point, and as someone used only to Korean addresses, I couldn't decide that by guessing. I asked colleagues from each region, one by one, “what do you enter first when typing an address,” and opened checkouts from shopping sites widely used in their region, such as Amazon or Taobao, together to see which form felt familiar.
 
@@ -173,6 +175,8 @@ The most common solution in the cases was to let users search and pick an addres
 Once the starting points were set, we needed data to fill them. Japan, Taiwan, and Hong Kong had government-published address data, but mainland China had no official data and the volume was huge, so we chose the most reliable open-source dataset. Getting permission for public data APIs took a long time, so we downloaded the data into a DB and served it through the MAKESTAR API.
 
 The starting points differ, but the flow stays the same: what is found gets filled in automatically, and users type only what is missing. In mainland China, after choosing the province, city, and district, users are guided to enter only the street, number, building, and unit in the detailed address, which removes any reason to retype the region. Each field also has a real-format example starting with “e.g.” and a guide saying what goes in that field.
+
+For Japan, a postal code alone is enough to finish the address. When Japan is chosen, the postal code field turns into a “Find address by postal code” search, and entering the 7 digits and picking a result fills in everything from the prefecture down to the town (町). The fields that will be filled are locked in advance with a faded example, so nobody types the region again, and the romanized text that will print on the label appears right under each field so it can be checked before saving. The only field users type in is a single one for the block number, building name, and room, and its example follows the order in which addresses are written in Japan.
 
 <figure class="wide-figure address-compare">
   <iframe src="{{ '/assets/work/address-regions.html' | relative_url }}" title="Prototype of the shipping address entry screen by country" loading="lazy" style="width:100%;height:860px;border:0;display:block"></iframe>
