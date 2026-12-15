@@ -75,7 +75,7 @@ Design tokens have two layers, palette and semantic, and components are only all
 
 ### 3. Standards for padding and spacing, corners, motion, and loading
 
-After color, the values we use most are padding and spacing. On a single screen the differences look small, but when spacing that differs by 1px piles up across screens, consistency breaks down. So, as with color tokens, I set a scale first and turned the usage conditions for each step into token values.
+After color, the values we use most are padding and spacing. Even if spacing is off by just 1px, consistency breaks down once several screens come together. So, as with color tokens, I set a scale first and turned the usage conditions for each step into token values.
 
 <figure class="wide-figure ds-col">
   <div class="ds-shots">
