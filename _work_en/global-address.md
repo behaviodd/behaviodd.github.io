@@ -9,64 +9,86 @@ card_year: "2026"
 cover: /assets/ai-covers/global-address.png
 show_card_description: true
 cover_alt: "Three cards on a black background — a country list of KR, CN, JP, HK, and TW with CN selected, English place names under 广东省 and 深圳市, and a 35/35 character-count bar"
-description: I replaced the single overseas address form, which every country shared, with forms built for each country and region, cutting the address re-entry rate of new users in Japan from 11.1% to 0.5% and UPS label address errors from 26.9% to 0.26%.
+description: How I replaced the one overseas address form every country shared with a different form for each country, cutting address re-entry among new users in Japan from 11.1% to 0.5% and UPS label address-length errors from 26.9% to 0.26%.
 tags: ["Policy design", "Research", "Commerce"]
 tldr:
-  - "“Address” and “shipping” kept coming up in our internal issue channel, and every case ended with the logistics planning team reissuing labels by hand. The cause was not customer mistakes but a screen that took every country through one form."
-  - "I moved the long address form out of the checkout page into a popup opened by a button, and designed a different starting point for mainland China, Taiwan, Hong Kong, and Japan. In Japan, one postal code finishes the entry."
-  - "Address re-entry rate of new users in Japan 11.1% → 0.5%, mainland China 6.8% → 3.8%, UPS label address-length errors 26.9% → 0.26%."
+  - "Endless address reports in the internal issue channel. The cause: a checkout that made customers write a region they had already picked, and an English label address customers never saw."
+  - "A shipping address popup that starts with the country. A different starting point for each country. The local address and the English label address side by side."
+  - "Address re-entry among new users in Japan 11.1% → 0.5%. UPS label address-length errors 26.9% → 0.26%."
 lang: en
 ref: global-address
 permalink: /en/work/global-address/
 ---
 {% include ai-notice.html %}
 
-<figure class="wide-figure ds-stats ds-stats--plain ds-col" aria-label="Key metrics after the revamp">
-  <div><strong>0.5%</strong><span>Address re-entry rate of new users in Japan</span><small>11.1% before</small></div>
-  <div><strong>3.8%</strong><span>Address re-entry rate of new users in mainland China</span><small>6.8% before</small></div>
-  <div><strong>0.26%</strong><span>UPS label address-length errors</span><small>26.9% before</small></div>
+When an overseas fan buys an album on the MAKESTAR official store, the last step is the shipping address. Because of this one screen, the logistics planning team fixed hundreds of labels by hand after every event. From September to December 2026, I redesigned this address entry from scratch.
+
+I handled policy design, UX design, and UI design, with an 80% contribution. I worked with two designers, frontend and backend developers, the logistics planning team, and the customer care team. The first revamp shipped on October 15 and the second on December 3.
+
+## Nobody asked me to
+
+Two words showed up in our internal issue channel far more than others: “address” and “shipping.” Nobody had assigned this to me. But every thread ended the same way. The logistics planning team reissued the label by hand and the thread closed.
+
+It kept nagging at me. So I gathered about 30 address reports and follow-up threads posted since February. Merging those with the same cause left 21, and they fell into five types.
+
+<figure class="wide-figure ds-table ds-col">
+  <div class="scroll"><table><colgroup><col style="width:62%"><col style="width:38%"></colgroup><thead><tr><th>Report type</th><th>Where it shows up</th></tr></thead><tbody><tr><td>Saving fails, but you can't tell which field is wrong</td><td>Checkout, customers</td></tr><tr><td>Every country's address format goes into one template</td><td>Checkout, customers</td></tr><tr><td>The address on screen differs from the English label address</td><td>Shipping, logistics planning team</td></tr><tr><td>Carrier rules (length, PO boxes, ID verification) are missing at entry</td><td>Shipping, logistics planning team</td></tr><tr><td>The address change policy and the screen copy don't match</td><td>Customer inquiries, customer care team</td></tr></tbody></table></div>
+  <figcaption>Types of the 21 address reports collected since February 2026.</figcaption>
 </figure>
 
-## Overview
+Customers only run into the first two. The other three blew up behind the scenes without customers knowing.
 
-This project redesigned the screen where overseas customers enter their shipping address on the MAKESTAR official store. From Seoul to Tokyo, Shanghai, Taipei, and Hong Kong, customers who write addresses in very different ways were all filling in the same form.
+## Errors that surface the day before shipping
 
-- **Period:** September to December 2026. The first revamp shipped on October 15 and the second on December 3.
-- **Role:** Policy design, UX design, and UI design, with an 80% contribution.
-- **Team:** Two designers, frontend and backend developers, the logistics planning team, and the customer care team
+Overseas carriers accept English addresses of up to 35 characters per line. Anything longer gets cut mid-word on the label. From July to September, 2,777 of 10,336 UPS orders (26.9%) went over that limit. That's 44 a day on average.
 
-## Problem: the hot keyword in the issue channel
+You can't see this error at checkout. It first shows up the day before shipping, when labels are printed. The logistics planning team held the boxes. Before the next day's pickup they checked each address against the original and cut it down to 35 characters. It was at least 10 orders per event and sometimes over 400. Two events in Malaysia in June produced 195 and 353 on their own. One day 1,636 orders came in with names and addresses that weren't in English, and label issuing in the WMS stopped.
 
-### It started with two words that kept coming back
+I also opened the address validation logs. Of 38,285 users who went through validation, 1,008 (2.6%) never passed. 92% of them were in mainland China.
 
-“Address” and “shipping” kept showing up in our internal issue and suggestion channel. Nobody had assigned it to me, but I searched for reports with those keywords, read them one by one, and sorted them myself. After merging reports with the same cause, 21 remained, and they all ended the same way: the logistics planning team reissuing a shipping label by hand.
+## The culprit was the checkout
 
-### Errors only surfaced right before shipping
+I opened the failed addresses one by one. Most addresses over 35 characters looked the same. The province, city, and district already picked in the search were written again in the detailed address.
 
-A wrong address caused no trouble at checkout. The problem appeared just before shipping. At one point, 1,636 overseas orders came in with names and addresses that were not in English, and the WMS could not issue their labels.
+At first I thought customers had made mistakes. When I opened the checkout again, I saw they had no choice. The screen didn't show how much of the address the search had already filled in. So customers wrote everything from the top, just in case. Mainland China had it worse. Google address search doesn't open there, so people had to put place names into English themselves. 73% of validation failures in mainland China were district or county names that didn't match.
 
-### How big the problem was
+The strangest part was who saw what. Customers know their own address best, yet they couldn't see the English address printed on the label. The logistics staff who fixed that English address didn't know the original. The address broke at checkout, but the cost was paid at shipping. So I decided to fix the entry step instead of patching addresses in logistics.
 
-The address validation logs showed that of 38,285 users who went through validation, 2.6%, or 1,008 people, never passed. 92% of them were in mainland China.
+## Shanghai starts with the province, Tokyo with the postal code
 
-Labels carried a cost too. Overseas carriers accept addresses only in English, with up to 35 characters per line. From July to September, 2,777 of 10,336 orders sent with UPS (26.9%) went over that limit and failed at label issuance. That was one in four UPS labels, or 44 a day on average.
+Every country writes addresses in its own order. Take the postal code. China puts it last, Japan puts it first, and Hong Kong doesn't use one. Yet our checkout showed the same street search box and the same state, city, and postal code fields whichever country you picked.
 
-### The cause was the screen, not the customer
+I only know Korean addresses well. I couldn't guess the order of someone else's address. So I asked colleagues from our five biggest order regions, one at a time.
 
-The failed addresses had something in common. Some went over 35 characters in English because the customer wrote the region they had already chosen into the detailed address field again. And 73% of the failures in mainland China came from district and county names that did not match. Customers did not get their own addresses wrong. The screen was making them write the same thing twice. In the end, the cause was the screen we had built.
+“What do you write first in an address?”
 
-## Cause: how our top three markets enter addresses
+Then we opened the checkouts of local stores like Amazon and Taobao together. These are the starting points we settled on.
 
-I started by looking at how people enter addresses in mainland China, Japan, and Taiwan, our three biggest markets by revenue. We were searching mainland China addresses, where errors were most frequent, through the Google address API. The research showed that mainland China, Hong Kong, and Taiwan use completely different address systems, and that in Japan it is common to enter the postal code first and have the rest filled in. I found four problems.
+<figure class="wide-figure ds-table ds-col">
+  <div class="scroll"><table><colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup><thead><tr><th>Region</th><th>Where the address search starts</th><th>What the customer types</th></tr></thead><tbody><tr><td>Korea</td><td>Street name search</td><td>Detailed address</td></tr><tr><td>Mainland China</td><td>Pick province → city → district</td><td>Road, number, and unit</td></tr><tr><td>Hong Kong</td><td>Building name search</td><td>Floor and unit</td></tr><tr><td>Taiwan</td><td>Pick city/county and district, postal code fills in</td><td>Detailed address (with English)</td></tr><tr><td>Japan</td><td>7-digit postal code search</td><td>Block number, building name, and unit</td></tr></tbody></table></div>
+  <figcaption>Starting points for the five regions with the most orders.</figcaption>
+</figure>
 
-1. **The address section was too long.** The checkout page asked for too much at once, so the scroll was long, and countries with different address systems all used the same form. Customers needed a separate step that made it clear they were now entering an address.
-2. **The Google API does not open in mainland China.** Even with a VPN, the address data was out of date. We needed something that worked in China without a VPN or accelerator.
-3. **The structure made people enter addresses twice.** When a search returned nothing, customers tapped “Add address,” typed it in, and then had to pick the same district again in the region selector. This is where duplicated addresses came from.
-4. **The postal code sits in a different place in each country.** China puts it last, Japan puts it first, and Hong Kong does not use one at all. We needed address databases or APIs published officially by each country or region.
+There is one rule. Fill in whatever we found and let customers type only the gaps. Nobody has to write a region they already picked.
 
-## Solution 1: address entry opened by a button
+We also sourced address data separately for each country. Mainland China has no official data, so we chose the most reliable open-source set. For Taiwan, Hong Kong, and Japan, we loaded government address data into the MAKESTAR database and served it through an API. Customers in China now search for their address without a VPN.
 
-I replaced the long address form on the checkout page with a single popup opened by a “Enter shipping address” button. Before, customers filled in the fields one by one inside the order form, and the entered address stayed spread out on the page. Now the button takes them into an address step, and each field comes with an example in the real format, starting with “e.g.,” and an input guide.
+<figure class="wide-figure address-compare">
+  <iframe src="{{ '/assets/work/address-regions.html' | relative_url }}" title="Prototype of the shipping address entry screen by country" loading="lazy" style="width:100%;height:860px;border:0;display:block"></iframe>
+  <figcaption>Switch countries with the buttons above to compare which fields change on the same shipping address screen. Dimmed fields are common to all countries, and the fields under “Only in ○○ addresses” exist only for that country. Press “After saving” to see the local and English addresses that remain on the payment screen. (<a href="{{ '/assets/work/address-regions.html' | relative_url }}">Open in a new window</a>)</figcaption>
+</figure>
+<script>
+addEventListener('message', e => {
+  const h = e.data && e.data.addressCompareHeight;
+  if (h) document.querySelectorAll('.address-compare iframe').forEach(f => { if (f.contentWindow === e.source) f.style.height = h + 'px'; });
+});
+</script>
+
+## Taking address entry out of payment
+
+The old checkout laid everything out on one payment screen. The scroll was long and the address fields were buried in the middle. And to show a country-specific form, the country had to be decided first.
+
+So I moved address entry into a popup opened by an “Enter shipping address” button. The popup starts with choosing the country. Each field has an example in the real format, starting with “e.g.” The screen got one level deeper, but the number of fields didn't grow.
 
 <figure class="wide-figure flow-slider">
   <div class="fs-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-step="0"><span>1</span>Enter address</button><button type="button" role="tab" aria-selected="false" data-step="1"><span>2</span>Choose country</button><button type="button" role="tab" aria-selected="false" data-step="2"><span>3</span>Enter details</button><button type="button" role="tab" aria-selected="false" data-step="3"><span>4</span>Save and check</button></div>
@@ -131,28 +153,11 @@ document.querySelectorAll('.flow-slider').forEach(f => {
 });
 </script>
 
-## Solution 2: a different form for each country and region
+## Showing customers the label address
 
-Once inside, the form changes with the chosen country or region. Being used only to Korean addresses, I could not guess the starting points, so I asked colleagues from each region one by one and opened popular local shopping sites' checkouts with them to decide the order of entry.
+I considered generating English addresses with machine translation. But the same kanji in a Japanese place name can be read in different ways, so I couldn't trust translation. Instead, I brought the English address onto the screen.
 
-- **Mainland China:** Choose province, city, and district in order, and the English place name appears right below. The detailed address field takes only the road, number, and room.
-- **Taiwan:** Choose a city or county and a district, and the postal code fills in automatically. The detailed address is shown in English alongside.
-- **Hong Kong:** Search for a building name and the area and road are set together. Customers enter only the floor and unit.
-
-Mainland China has no official address data and the volume is huge, so we picked the most reliable open-source data set. For Taiwan, Hong Kong, and Japan, we downloaded government address data into the MAKESTAR database and served it through our own API. That is how customers in China can now find their address without the Google API.
-
-<figure class="wide-figure address-compare">
-  <iframe src="{{ '/assets/work/address-regions.html' | relative_url }}" title="Prototype of the shipping address entry screen by country" loading="lazy" style="width:100%;height:860px;border:0;display:block"></iframe>
-  <figcaption>Switch countries with the buttons above to compare which fields change on the same shipping address screen. Dimmed fields are common to all countries, and the fields under “Only in ○○ addresses” exist only for that country. Press “After saving” to see the local and English addresses that remain on the payment screen. (<a href="{{ '/assets/work/address-regions.html' | relative_url }}">Open in a new window</a>)</figcaption>
-</figure>
-<script>
-addEventListener('message', e => {
-  const h = e.data && e.data.addressCompareHeight;
-  if (h) document.querySelectorAll('.address-compare iframe').forEach(f => { if (f.contentWindow === e.source) f.style.height = h + 'px'; });
-});
-</script>
-
-Before payment, the local-language address the customer entered is shown next to the English address that will actually be used for overseas shipping. Customers can compare the address that will be printed on the label and fix it right there if something is wrong.
+Pick a place name and its English form appears right below. After saving, the local address and the English label address appear side by side. Customers who spot a mistake fix it right there, before paying. The person who knows the original now sees the English too.
 
 <div class="design-pair">
 <figure class="design-detail">
@@ -165,9 +170,11 @@ Before payment, the local-language address the customer entered is shown next to
 </figure>
 </div>
 
-## Solution 3: one postal code for Japan
+In the second revamp, I moved the 35-character limit into the entry step. The error message sits right under the field that caused it. This is also when we made the checkout and the admin build the label address the same way.
 
-For Japan, one postal code fills in the rest of the address. Customers tap the entry button in the empty shipping info, and choosing Japan switches the form to the Japanese address format. They enter the 7-digit postal code, pick an address from the results, and everything from the prefecture down to the town (町) is filled in. The finished checkout shows the recipient, phone number, and address at a glance.
+## Japan: seven digits and done
+
+Japanese customers are used to entering the postal code first. Choosing Japan switches the form to the Japanese address format, with “Find address by postal code” inside the postal code field. Pick an address from the results, and everything from the prefecture down to the town (町) fills in, with romaji.
 
 <figure class="wide-figure">
 <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 16px">
@@ -181,12 +188,7 @@ For Japan, one postal code fills in the rest of the address. Customers tap the e
   <figcaption>The six steps of entering a Japanese shipping address.</figcaption>
 </figure>
 
-I built four details into the screen so that a single postal code finishes the entry.
-
-1. **A postal code field you tap to search.** “Find address by postal code” sits inside the field, so entry starts with a search instead of typing.
-2. **Locked fields that preview what will be filled.** Prefecture, city, and town are locked with dimmed examples, so customers do not write the region again.
-3. **Romaji right under each field.** Customers can check the English spelling that will be printed on the label while they type, before they save.
-4. **Only one field to type.** Block number, building name, and room go into a single field, and the example follows the order Japanese people write addresses in.
+Filled fields are locked. Under each field is the romaji that will print on the label, so customers can check it as they type. The only field they fill in themselves is one for the block number, building name, and unit.
 
 <div class="design-pair">
 <figure class="design-detail">
@@ -199,17 +201,22 @@ I built four details into the screen so that a single postal code finishes the e
 </figure>
 </div>
 
-## Results
+## Checking the numbers
 
-After the first revamp, the share of new users in Japan who entered their address again fell from 11.1% to 0.5%, a 95% drop. This is the share of users entering a shipping address for the first time who corrected it and validated it again on the same day, comparing July to September with October 15 to December 11. Over the same period, mainland China went from 6.8% to 3.8%, and the difference was statistically significant in both regions (p&lt;0.001).
+After the first revamp, the share of new users in Japan who re-entered their address dropped from 11.1% to 0.5%. Mainland China went from 6.8% to 3.8%. This is the share of users who corrected their address and validated it again on the day they first entered a shipping address. I compared July to September with October 15 to December 11, and both regions came in at p&lt;0.001.
 
 <figure class="wide-figure" style="max-width:var(--col);margin-inline:auto"><div class="diagram-scroll">{% include diagrams/address-reentry.en.svg %}</div><figcaption>Share of new users who saved an address at checkout and then entered it again. Based on address validation logs, new users only.</figcaption></figure>
 
-UPS label address-length errors went from 26.9% to 1.2% after the first release, and to 0.26% after the second release moved the 35-character limit into the entry step. About 44 errors a day dropped to 0.4.
+UPS label address-length errors fell from 26.9% to 1.2% after the first release and to 0.26% after the second. From October 1 to 14, when only the validation had changed, the rate stayed at 26.2%. Changing the validation didn't reduce the errors. Changing the entry screen did. About 44 errors a day became about 0.4.
 
 <figure class="wide-figure" style="max-width:var(--col);margin-inline:auto"><div class="diagram-scroll">{% include diagrams/address-ups.en.svg %}</div><figcaption>UPS label request records counted per order, split by release.</figcaption></figure>
 
-## What comes next
+I went back to the logistics planning team too. Address-error orders, once as many as 400 per event, dropped to around 30. Some events now have none at all. Before release, I asked colleagues from each region to enter their own home address in the prototype. Everyone got through without getting stuck.
 
-- **Re-entry in mainland China:** It nearly halved, but at 3.8% it is still higher than Japan.
-- **Customs information:** Information carriers need for customs, such as the recipient's ID in China, should also be collected at the entry step, just like the address.
+## What I took away
+
+**Where an error shows up isn't where it starts.** The errors that blew up on labels started at checkout. I found the cause only by tracing back from where the cost was paid.
+
+**The fastest way to learn what you don't know is to ask someone who does.** Five colleagues answered “What do you write first?” and their answers became the design.
+
+**Show the hidden information and customers fix it themselves.** The English label address used to be for logistics only. Once it was on the screen, the people who know the address best started checking it.
