@@ -1,6 +1,6 @@
 ---
 layout: project
-title: 번역 대기 없이 쓰는 다국어 UX 라이팅 지침과 용어집
+title: 내 순서를 기다리기 싫어 직접 설계한 다국어 UX 라이팅
 company: 메이크스타
 period: 2026
 role: 한국어와 번역 지침, 용어집, 자동 검수 조건 설계
