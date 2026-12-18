@@ -1,5 +1,5 @@
 ---
-title: Building an in-house performance review system
+title: "In-house review system"
 date: 2026-08-07
 layout: post
 series_tag: with LLM
@@ -18,11 +18,11 @@ permalink: /en/blog/review-mvp/
 ---
 {% include ai-notice.html %}
 
-> Vibe coding series · Part 3 of 7
+> Vibe coding series, part 3 of 7
 
-MAKESTAR ran its performance reviews on Flex and Lemonbase. Both services **charge per employee**. We have 120-some people, and reviews run for a few weeks each quarter or half, but the fees go out every month for every head.
+MAKESTAR ran its performance reviews on Flex and Lemonbase. Both services charge per employee. We have 120-some people, and reviews run for only a few weeks each quarter or half, but the fees went out every month for every person.
 
-So I decided to build our own review tool. I did the planning and design, and AI (Claude Code) wrote the code from start to finish. Today everything from publishing a review cycle to writing reviews and sharing results runs on our in-house system, and **review fees that scaled with headcount are now ₩0.**
+So I built our own review tool. I did the planning and design, and Claude Code wrote the code. Today everything from publishing a review cycle to writing reviews and sharing results runs on our in-house system, and the review fees that scaled with headcount are now ₩0.
 
 <div class="rv-stats">
   <div><strong>120-some</strong><span>Employees who write reviews</span></div>
@@ -30,79 +30,62 @@ So I decided to build our own review tool. I did the planning and design, and AI
   <div><strong>₩0</strong><span>Review fees after building our own</span></div>
 </div>
 
----
+## A cost that grew with headcount
 
-## A cost that grew with every head
+Per-seat pricing is a small burden when the team is small. As the company grows, the cost grows with it, and it does not drop in months when nobody writes reviews. The features we actually used were building review forms, pairing reviewees with reviewers, collecting reviews and sharing results. We paid the same fee for features we did not use.
 
-Per-seat pricing doesn't hurt much when the team is small. But as the company grows, so does the cost, and it doesn't drop in months when nobody is writing reviews. The features we actually used were a fixed set: building review forms, pairing reviewees with reviewers, collecting reviews, and sharing results. We were paying the same per-seat fee for everything else, too.
-
-Move the headcount and per-seat fee below to see how the same structure adds up over a year.
+Change the headcount and per-seat fee below to compare the fees that add up over a year.
 
 <figure class="wide-figure ds-demo">
   <iframe src="{{ '/assets/work/review-mvp/cost.html' | relative_url }}" title="12-month cumulative fees: per-seat pricing vs. running our own" loading="lazy" style="width:100%;height:380px;border:0;display:block"></iframe>
-  <figcaption>Monthly per-seat fees vary by service and plan, so they're set as assumptions. Only fees that scale with headcount are compared.</figcaption>
+  <figcaption>Monthly per-seat fees vary by service and plan, so they are set as assumptions. Only fees that scale with headcount are compared.</figcaption>
 </figure>
 
----
+## Scoping by the order of use
 
-## Rebuilding only the features we use
+Copying every feature of a review service would trade the subscription for a large development cost. So before looking at feature lists, I looked at the order in which HR and employees actually use the tool. The flow common to several services was templates, publishing a cycle, writing reviews, tracking progress and sharing results. I set the first scope to this flow and left out the extra features that differ from service to service.
 
-### I scoped by order of use, not by feature list
-
-Copying a review SaaS feature by feature would just turn subscription fees into development costs. So instead of feature names, I first looked at **the order in which HR and employees actually use the tool.** The flow common to several services was template → publish cycle → write reviews → track progress → share results. I made just that flow the first scope and dropped the extras that differed from service to service.
-
-### I kept running costs independent of headcount, too
-
-The first version used Google Sheets as the database and Apps Script as the API. That let us validate the real review flow with no server costs, and HR could check and fix data right in a familiar spreadsheet. As users grew and concurrent edits and data relationships got hard to manage, I moved storage to managed Postgres. I ran both side by side for a while so every step could be rolled back, and kept login on our company Google accounts.
-
-At no stage do costs grow with headcount. If we add 10 people, there's nothing more to pay.
-
----
+The first version used Google Sheets as the database and Apps Script as the API. This let us test the real review flow without server costs, and HR could check and fix data directly in a familiar spreadsheet. As more people used it, concurrent edits and data relationships became hard to manage, so I moved storage to managed Postgres. For a while the two ran side by side so each step could be rolled back, and login kept using our company Google accounts. At no stage does the cost grow with headcount.
 
 ## How one review cycle runs
 
-I didn't just get rid of subscription fees. I also designed it to cut the manual work people did each time a review cycle ran. Click through the steps.
+Along with the subscription, I also cut the manual work of running one review cycle. Click the steps below to see the screens.
 
 <figure class="wide-figure ds-demo">
   <iframe src="{{ '/assets/work/review-mvp/tour.html' | relative_url }}" title="Review cycle steps and screens" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
   <figcaption>All names and emails on screen are demo data. No real HR data is included.</figcaption>
 </figure>
 
-### I built people management before reviews
+### Starting with people management
 
-Names and emails alone weren't enough to decide who gets reviewed, who their manager is, and whom to ask for peer reviews. So I built people management before the review features. Each employee is linked to their org unit, manager, employment status, and permissions, and org units are managed as a tree.
+To decide who is reviewed, who their manager is and whom to ask for peer reviews, names and emails were not enough. So I built people management before the review features. Each employee is linked to their team, manager, employment status and permissions, and teams are managed as a tree.
 
-Employees are linked to org units **by ID**, not by name. Names change with reorgs and naming conventions, but the ID stays as the anchor that review assignments and result lookups rely on. Thanks to that anchor, publishing a cycle automatically creates self, manager, and peer review relationships, and admins only have to fix the exceptions.
+Employees are linked to teams by ID, not by team name, because names change with reorganizations or naming conventions. When a cycle is published, self, manager and peer review relationships are created automatically, and admins only fix the exceptions.
 
-{% include figure.html src="/assets/images/review-mvp/reviewer.png" alt="Employee detail panel and reviewer assignment modal. The first-level reviewer is shown as the manager, assigned automatically; the second level is assigned manually." caption="The first-level reviewer comes from the org tree automatically; from the second level on, you assign them yourself only when needed. (Demo data)" width="wide" zoom=true iw=2880 ih=1800 %}
+{% include figure.html src="/assets/images/review-mvp/reviewer.png" alt="Employee detail panel and reviewer assignment modal. The first-level reviewer is the manager, assigned automatically, and the second level is assigned manually." caption="The first-level reviewer comes from the org tree automatically. From the second level on, you assign reviewers only when needed. (Demo data)" width="wide" zoom=true iw=2880 ih=1800 %}
 
-### Catching mistakes before publishing
+### Checks before publishing
 
-Once a review is published, many people start writing at the same time, so a bad setting is hard to undo. That's why I put a **pre-flight check** in front of the publish button. Problems that would stop reviews from being created at all, like a reviewee with no reviewer, block publishing. Weekend deadlines and overlapping cycles show up as warnings.
+Once a review is published, many people start writing at the same time, so a wrong setting is hard to undo. I put a pre-flight check in front of the publish button. Problems that stop a review from being created, such as a reviewee with no reviewer, block publishing. Weekend deadlines and overlapping cycles show as warnings.
 
-{% include figure.html src="/assets/images/review-mvp/preflight.png" alt="Pre-flight check dialog showing 1 blocker for a reviewee with no reviewer, and 3 warnings for a weekend deadline and overlapping cycles." caption="Problems that must be stopped are [Blocked]; problems to double-check are [Warning]. Reviewee names are shown right there, so you don't have to hunt for what to fix. (Demo data)" width="wide" zoom=true iw=2880 ih=1800 %}
+{% include figure.html src="/assets/images/review-mvp/preflight.png" alt="Pre-flight check dialog showing 1 blocker for a reviewee with no reviewer, and 3 warnings for a weekend deadline and overlapping cycles." caption="Problems that must be stopped are [Blocked], and problems to check are [Warning]. Reviewee names are shown right there, so you do not have to search for what to fix. (Demo data)" width="wide" zoom=true iw=2880 ih=1800 %}
 
-### Only what you're allowed to see gets sent
+### Permissions on the server
 
-HR data loses trust the moment the wrong person sees it. Access control that the external services had handled was now our responsibility. So I made **the server, not the screen, decide who can see what.** The server verifies identity, then filters responses row by row, and every admin change is kept in an audit log.
+HR data must not be visible to people who are not allowed to see it. Access control that the outside services used to handle was now our responsibility. The server decides who can see what. It verifies identity, filters the response row by row, and records every admin change in an audit log.
 
 <figure class="wide-figure">
 <div class="diagram-scroll">{% include diagrams/review-structure.en.svg %}</div>
 <figcaption>Conceptual structure of the in-house review system. Access decisions happen on the server, and every admin change is recorded. Actual components and detailed structure are omitted for security.</figcaption>
 </figure>
 
----
-
 ## Results
 
-**Review fees: ₩0.** The per-seat fee we paid every month for 120-some people is gone. Even as headcount grows, this cost won't come back.
+The per-seat review fees paid every month for 120-some people are now ₩0. This cost does not come back as headcount grows.
 
-**Rules on our own terms.** Things we used to bend to fit an external service's settings, like reviewer levels, private questions, and reflecting reorgs, we now change right away to match our own standards.
+Rules that used to be limited by the outside services' settings, such as reviewer levels, private questions and reflecting reorganizations, can now be changed right away by our own standards. Review relationships are created from the org chart, and the pre-flight check replaces checks that people used to do by hand.
 
-**Less hands-on work for HR.** Review relationships are generated from the org chart, and the pre-publish check and operations center take over checks people used to do by hand.
-
-This is a case where a tool one designer built with AI replaced a recurring company cost. The AI wrote the code, but I had to decide what to build and what to leave out, what rules define review relationships, and where to cut off access.
-
+Claude Code wrote the code, but I decided what to build and what to leave out, how review relationships are set, and where access is blocked.
 
 <script>
 addEventListener('message', e => {

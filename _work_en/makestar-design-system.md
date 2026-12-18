@@ -2,7 +2,7 @@
 layout: project
 title: A design system shared by designers, developers, and LLMs
 company: MAKESTAR
-period: 2025–2026
+period: 2025~2026
 role: Design tokens, components, and guidelines (team of 2 designers)
 order: 1
 card_year: "2025~2026"
@@ -20,9 +20,9 @@ thumb_cycle:
 cover_alt_cycle: Pink, blue, and purple color tokens; default, focused, and disabled button states; chip, input, and card components
 frame: /assets/frames/makestar-design-system.jpg
 tldr:
-  - "A company-wide AX order from the top. Internal tools pouring out of vibe coding, and agents that don't know the design system drawing screens to their own taste."
+  - "Vibe-coded internal tools that multiplied after the company-wide AX shift. Screens that agents unaware of the design system each built differently."
   - "Tokens, components, and guides for designers and developers. A design.md for agents. 2 designers, my share 70%."
-  - "19 components and 215 semantic tokens. MAKESTAR's design, even on operations tools built without a designer."
+  - "19 components and 215 semantic tokens. The MAKESTAR design system, applied even to operations tools built without a designer."
 lang: en
 ref: makestar-design-system
 permalink: /en/work/makestar-design-system/
@@ -32,27 +32,27 @@ permalink: /en/work/makestar-design-system/
 
 MAKESTAR Design System Vol.2 ties commerce and the operations admin together with one set of tokens and components. Every screen is built on it, from product detail pages on the [MAKESTAR official store](https://www.makestar.com/) to checkout, My Page, and the operations admin.
 
-The system used to have two kinds of readers: designers and developers. Now it has a third. Everyone's AI agents.
+At first, designers and developers read this system. Now everyone's AI agents read it too.
 
-## The day everyone started vibe coding
+## Why internal tools multiplied
 
-One day an AX wave hit the company. A new AX team appeared, and an AI Thursday study group met every week. Before long, work tools built through vibe coding were sprouting up all over the company.
+When the company started its AX shift, a new AX team was formed and an AI Thursday study group met every week. After that, several teams started building work tools through vibe coding.
 
-That was good news. Except for the screens. Figma mockups disappeared, and each person's agent drew screens to its own taste. Some people didn't know we had a design system. Others knew and didn't think it mattered much.
+These tools were built without Figma mockups, and each person's agent made screens in a different style. Some people didn't know we had a design system. Others knew and didn't think it mattered much.
 
-MAKESTAR has 4 product designers. Two of us do most of the design system work. Two people can't review every tool in the company one by one. The rules had to reach people even where no designer was in the room.
+MAKESTAR has 4 product designers. Two of us do most of the design system work. Two people could not review every tool in the company one by one. We needed a way for the rules to hold without a designer reviewing.
 
-## The homework we already had
+## Developer implementation and design QA
 
-There was an unsolved problem even before agents. A design system built by developers almost never passed design QA on the first try. This was worst for things that are hard to explain in words or in documents, like motion speed or the shape of a skeleton.
+There was a problem even before we used agents. Design system components built by developers rarely passed design QA on the first try. This was especially true for things hard to explain in documents, like motion speed or the shape of a skeleton.
 
-If rules are hard to hand over to people, handing them to agents is harder. So I organized the rules in two directions. A guide people can look at and play with. And documents an LLM can read and use to judge.
+Rules that were hard to hand over to people also had to be handed to agents. I organized the rules in two forms: a guide people can look at and click through, and documents an LLM can read and use to judge.
 
-## Admin and commerce, two sets of rules
+## Rules for admin and commerce
 
-Most of what people in the company build is admin screens. So I locked the admin layout to a single type.
+Most of what people in the company build is admin screens. I locked the admin layout to a single type.
 
-Commerce screens used to be designers-only territory. Then business teams got the ability to build event pages and promotions on their own. For customer-facing screens I allowed some layout freedom and locked the guidelines for components and panels instead.
+Commerce screens used to be designers-only territory. Then business teams got the ability to build event pages and promotions on their own. For customer-facing screens I left the layout somewhat free and locked the guidelines for components and panels.
 
 Both kinds of screens follow three lines.
 
@@ -68,16 +68,16 @@ Both kinds of screens follow three lines.
 
 Tokens have two layers, palette and semantic, and components may use only semantic tokens. Semantic tokens center on text color (`fg`), background (`bg`), and line (`border`), and extend to surface, blanket, and shadow.
 
-`--token-border-focused` is the border color for the focused state. You know where it goes just by reading the name. That helps people, but it matters even more for agents. Agents choose a token by its name, not by its color.
+`--token-border-focused` is the border color for the focused state. You can tell where it goes just by reading the name. Agents choose a token by its name, not its color value, so this rule was especially needed.
 
 <figure class="wide-figure ds-col">
   <a href="{{ '/assets/work/makestar-token-names.png' | relative_url }}"><img src="{{ '/assets/work/makestar-token-names.png' | relative_url }}" alt="The token naming structure from the MAKESTAR color guide, with examples of foreground, background, and focus border" loading="lazy"></a>
   <figcaption>Color token names are built around role, with brand and state appended where needed.</figcaption>
 </figure>
 
-## When 1px adds up
+## Spacing, radius and shadows
 
-After color, the values we use most are padding and spacing. Spacing that is off by 1px here and there shows quickly once you line up a few screens. So, as with color, I set a scale first and turned the conditions for each step into tokens. Corner radius comes in 4, 8, 12, 16, and full round. Shadows go only on floating elements like tooltips, toasts, dropdowns, and dialogs.
+After color, the values we use most are padding and spacing. Spacing that is off by 1px here and there stands out once you line up a few screens. As with color, I set a scale first and turned the conditions for each step into tokens. Corner radius comes in 4, 8, 12, 16, and full round. Shadows go only on floating elements like tooltips, toasts, dropdowns, and dialogs.
 
 <figure class="wide-figure ds-col">
   <div class="ds-shots">
@@ -87,9 +87,9 @@ After color, the values we use most are padding and spacing. Spacing that is off
   <figcaption>The Radius and Drop Shadow pages of the Figma object style guide. Click an image to open the original.</figcaption>
 </figure>
 
-## Things words can't explain
+## Motion and loading
 
-Motion gave me the most trouble. "A bit smoother" means something different to everyone. So I pinned it down with numbers.
+Motion was the hardest to define. "A bit smoother" means something different to everyone. I defined motion with numbers.
 
 There are 4 easings and 4 duration steps. The default is 200ms. Entering uses `ease-out`, exiting uses `ease-in`, and changes to color or opacity alone use `linear`. Longer distances and larger elements get more time. Exits are shorter than entrances.
 
@@ -110,18 +110,18 @@ The loading indicator depends on what you know. If you know the progress, use Pr
   <figcaption>The Skeleton and Spinner pages, defining the primitive composition and the size, placement, and usage conditions.</figcaption>
 </figure>
 
-## Starting with the most-pressed button
+## Button states
 
-I defined component states starting with the button, the one we use most. When `Cancel` and `Enter` sit side by side, only the primary action, `Enter`, is filled pink. When keyboard focus lands on it, the pink stays and a blue ring goes around the outside. You see what the primary action is and where you are, both at once.
+I defined component states starting with the button, the one we use most. When `Cancel` and `Enter` sit side by side, only the primary action, `Enter`, is filled pink. When keyboard focus lands on it, the pink stays and a blue ring appears around the outside. This shows the primary action and the current focus position together.
 
 <figure class="wide-figure ds-demo ds-col">
   <iframe src="{{ '/assets/work/ds/button.html' | relative_url }}" title="Preview of button states and tokens" loading="lazy" style="width:100%;height:520px;border:0;display:block"></iframe>
   <figcaption>Six button states by Type, Style, Size, and light/dark mode. Select a state to see the tokens applied, and press "Enter" to see the processing state. (<a href="{{ '/assets/work/ds/button.html' | relative_url }}">Open in a new window</a>)</figcaption>
 </figure>
 
-## The table people touch all day
+## Data tables
 
-The thing people handle longest in operations screens is the data table. I split the column resize boundary into a 3px visible line and a 16px area the pointer can grab. You can grab it precisely without making the table lines heavier. Sorting tracks header hover and sort direction separately. Cells are split by purpose: reading, selecting, input, and checking images.
+The component used most in operations screens is the data table. I split the column resize boundary into a 3px visible line and a 16px area the pointer can grab. You can grab the boundary precisely without making the table lines heavier. Sorting tracks header hover and sort direction separately. Cells are split by purpose: reading, selecting, input, and checking images.
 
 <figure class="wide-figure ds-demo ds-col">
   <iframe src="{{ '/assets/work/ds/table.html' | relative_url }}" title="Preview of data table column resizing" loading="lazy" style="width:100%;height:440px;border:0;display:block"></iframe>
@@ -135,24 +135,24 @@ The web guide is made for people to look at and click around in. It is mostly pr
 So I split the documents. People write what needs judgment. Anything that can be built from the source is generated automatically. The only hand-written document is `design.md`. It holds selection criteria, prohibitions, and review criteria. Token values and component specs are regenerated as files whenever the source changes.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:46%"><col style="width:24%"></colgroup><thead><tr><th>File</th><th>Contents</th><th>How it is written</th></tr></thead><tbody><tr><td><code>llms.txt</code></td><td>Site guide for LLMs, file reading order</td><td>Auto-generated</td></tr><tr><td><code>design.md</code></td><td>Selection criteria, prohibitions and alternatives, review criteria</td><td><b>Hand-written</b></td></tr><tr><td><code>tokens.json</code> · <code>tokens.css</code></td><td>Color, typography, radius, and spacing values</td><td>Generated from token source</td></tr><tr><td><code>components.json</code></td><td>Component list, properties, usage examples, mapping between design and code property names</td><td>Generated from component specs</td></tr><tr><td><code>icons.json</code></td><td>List of icon names</td><td>Generated from the icon set</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:46%"><col style="width:24%"></colgroup><thead><tr><th>File</th><th>Contents</th><th>How it is written</th></tr></thead><tbody><tr><td><code>llms.txt</code></td><td>Site guide for LLMs, file reading order</td><td>Auto-generated</td></tr><tr><td><code>design.md</code></td><td>Selection criteria, prohibitions and alternatives, review criteria</td><td>Hand-written</td></tr><tr><td><code>tokens.json</code>, <code>tokens.css</code></td><td>Color, typography, radius, and spacing values</td><td>Generated from token source</td></tr><tr><td><code>components.json</code></td><td>Component list, properties, usage examples, mapping between design and code property names</td><td>Generated from component specs</td></tr><tr><td><code>icons.json</code></td><td>List of icon names</td><td>Generated from the icon set</td></tr></tbody></table></div>
   <figcaption>The 6 files provided to LLMs. <code>design.md</code> is the only hand-written document; the rest are regenerated whenever the source changes.</figcaption>
 </figure>
 
-Even with separate files, values written into `design.md` could drift from the source. So the top of `llms.txt` lists where each item's source lives, and says flatly that the source wins when the two disagree.
+Even with separate files, values written into `design.md` could drift from the source. The top of `llms.txt` lists where each item's source lives and states that the source wins when the two disagree.
 
-I also looked at serving all this through an MCP server. Connecting and configuring it was a high bar for people new to LLMs. So I shipped static files that an agent can read as soon as you hand it a URL.
+I also looked at serving all this through an MCP server. But connecting and configuring it was hard for people new to LLMs. I shipped static files that an agent can read as soon as you hand it a URL.
 
-## 2 billion tokens
+## 7 rules read every time
 
-`design.md` has 15 sections: surfaces, color, spacing, typography, radius, buttons, motion, icons, accessibility, and more. If an agent reads all of it every time, it also reads rules that have nothing to do with the task, and that eats a terrifying amount of tokens. One day I looked and found 2 billion tokens piled up.
+`design.md` has 15 sections: surfaces, color, spacing, typography, radius, buttons, motion, icons, accessibility, and more. If an agent reads all of it every time, it also reads rules unrelated to the task and uses many tokens. When I checked usage, 2 billion tokens had piled up.
 
 {% include figure.html src="/assets/work/ds/token-cost-chat.png" alt="A message in the company messenger: Wow! Cheaper than designer tokens!" width="narrow" iw=580 ih=108 %}
 
 So I put an Agent Rules Card with 7 rules at the very top of the document, and agents always read only that. These rules apply to every screen with no exceptions: no reimplementation, semantic tokens only, fixed state colors, light mode first, and no gradients or overriding package components. The other sections load only when needed.
 
 <details markdown="1" open>
-<summary><b>Excerpt from design.md</b>: the always-loaded Agent Rules Card</summary>
+<summary>Excerpt from design.md: the Agent Rules Card read every time</summary>
 
 ````markdown
 > ## ⚡ Agent Rules Card — always load only this (the rest when needed)
@@ -169,14 +169,14 @@ So I put an Agent Rules Card with 7 rules at the very top of the document, and a
 
 </details>
 
-## "Where possible" is a permission slip
+## Rules that can be judged
 
-My first rules had phrases like "avoid where possible" mixed in. People read the context and decide. An LLM reads it as permission to make an exception.
+My first rules had phrases like "avoid where possible" mixed in. People judge by context, but the LLM took such phrases as permission to make an exception.
 
-So I turned every soft recommendation into a pass condition. I wrote rules that can be judged by numbers, like "exactly 1 pink CTA per screen" and "buttons on touch screens at least 48px". Every prohibition gets an alternative after `→`. Break a prohibition (✗) and it is rejected. Meet a requirement (✓) and it passes. When a call is unclear, the stricter reading wins. Only values written in the component specs count as exceptions.
+I turned every soft recommendation into a pass condition. I wrote rules that can be judged by numbers, like "exactly 1 pink CTA per screen" and "buttons on touch screens at least 48px". Every prohibition gets an alternative after `→`. Break a prohibition (✗) and it is rejected. Meet a requirement (✓) and it passes. When a call is unclear, the stricter reading wins. Only values written in the component specs count as exceptions.
 
 <details markdown="1" open>
-<summary><b>Excerpt from design.md</b>: required and prohibited items in the Surfaces section</summary>
+<summary>Excerpt from design.md: required and prohibited items in the Surfaces section</summary>
 
 ````markdown
 **✓ DO — required**
@@ -194,7 +194,7 @@ So I turned every soft recommendation into a pass condition. I wrote rules that 
   <iframe src="{{ '/assets/work/ds/designmd.html' | relative_url }}" title="Preview of a design.md review example" loading="lazy" style="width:100%;height:720px;border:0;display:block"></iframe>
 </figure>
 
-## Screens made without a designer
+## Results
 
 The design system now has 19 components and 215 semantic tokens. Interaction states that mockups never covered are defined as 6 states per component. Admin and commerce have different densities, and they live in one system through shared rules plus rules for each surface.
 
@@ -202,11 +202,11 @@ Below is an operations tool the Business Operations team built without a designe
 
 {% include figure.html src="/assets/work/makestar-ds-ops-tool.png" alt="The customer notes screen of the inventory allocation tool built by the Business Operations team, made up of a sidebar, tabs, a search field, and a data table, with customer information blurred" caption="The customer notes screen of the operations tool the Business Operations team built without a designer." width="text" zoom=true iw=2880 ih=1800 %}
 
-Designers see the rules in Figma, developers in the web guide, and agents in `design.md`. They are the same rules. [MAKESTAR Design System guide](https://makestar-ds-docs.vercel.app/) · [design.md](https://makestar-ds-docs.vercel.app/design.md)
+Designers see the rules in Figma, developers in the web guide, and agents in `design.md`. They are the same rules. [MAKESTAR Design System guide](https://makestar-ds-docs.vercel.app/), [design.md](https://makestar-ds-docs.vercel.app/design.md)
 
-Token names that say what they are for made a bigger difference for agents than for people. I also split the rules by when they are read. An agent reads only the 7 rules at the top every time and opens the rest when needed. That saves tokens without dropping the rules that must hold.
+Token names state their purpose, so agents can choose a token by its name alone. The rules an agent reads every time are cut to the 7 at the top, and the rest are read only when needed. The rules that must hold are always read, and token usage goes down.
 
-I took out words like “where possible” too. They sound kind to people, but agents used them as a loophole. So every rule in design.md is written so you can tell whether it was followed.
+I removed every phrase like "where possible". The rules in design.md are written so you can judge whether each one was followed.
 
 The story of building the first code library is in [Building the Design System]({{ '/blog/design-system/' | relative_url }}) (in Korean).
 

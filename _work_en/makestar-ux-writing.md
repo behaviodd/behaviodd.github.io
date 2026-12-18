@@ -9,7 +9,7 @@ card_year: "2026"
 cover: /assets/work/makestar-ux-writing-cover.png
 zoom_cover: true
 cover_alt: A five-language standard glossary screen with native-speaker review badges, and part of the required steps in the translation guideline file
-description: Even one short piece of UI copy had to wait its turn for translation. This is how I fed a Korean guideline and a glossary to an LLM so we could pull the multilingual copy we need right away.
+description: Even one short piece of UI copy had to wait its turn for translation. I fed a Korean voice guideline, a glossary and a translation guideline to an LLM, so we now make the multilingual copy we need right away and the translators only review it.
 tags: ["Global UX writing", "Multilingual service", "Design system"]
 tint: blue
 # List thumbnail: cycles through three sets — languages → glossary review → copy components (SVG)
@@ -29,48 +29,48 @@ permalink: /en/work/makestar-ux-writing/
 
 {% include ai-notice.html %}
 
-Most UI copy is short. Labels like 'Save' and 'Applicant name' make up half a screen. If I spoke five languages, these would take me a few seconds. Sadly my language skills are only so-so. So I waited my turn in the translation queue for one short label. Sometimes for five days.
+Most UI copy is short. Labels like 'Save' and 'Applicant name' make up half of the copy on a screen. Even these short labels had to wait their turn for translation, sometimes for five days.
 
-I didn't want to wait anymore, so I built a way to pull translations myself. I wrote a Korean voice guideline, a glossary, and a translation guideline, and fed them to an LLM. Now I pull the multilingual copy I need on the spot, and the translators only review it.
+I wrote a Korean voice guideline, a glossary and a translation guideline, and fed them to an LLM. Now we make the multilingual copy we need right away, and the translators only review it.
 
-## Five days for one label
+## Up to five days for one label
 
 At MAKESTAR, colleagues on other teams handled translation on top of their main jobs. There was one person per language, and no one for Traditional Chinese.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><thead><tr><th>Language</th><th>Owner</th><th>Situation</th></tr></thead><tbody><tr><td>English</td><td>1 colleague, business team</td><td>Alongside their main job</td></tr><tr><td>Japanese</td><td>1 colleague, operations team</td><td>Alongside their main job</td></tr><tr><td>Simplified Chinese</td><td>1 colleague, operations team</td><td>Alongside their main job</td></tr><tr><td>Traditional Chinese</td><td><b class="x">No one</b></td><td>Had to find someone first</td></tr></tbody></table></div>
-  <figcaption>What it took for one piece of copy to get translated.</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><thead><tr><th>Language</th><th>Owner</th><th>Situation</th></tr></thead><tbody><tr><td>English</td><td>1 colleague, business team</td><td>Alongside their main job</td></tr><tr><td>Japanese</td><td>1 colleague, operations team</td><td>Alongside their main job</td></tr><tr><td>Simplified Chinese</td><td>1 colleague, operations team</td><td>Alongside their main job</td></tr><tr><td>Traditional Chinese</td><td><b class="x">No one</b></td><td>Had to find someone for every request</td></tr></tbody></table></div>
+  <figcaption>Translators by language.</figcaption>
 </figure>
 
-MAKESTAR runs events in Korea and abroad. Event notices tied to on-site operations are always urgent. The Slack channel for translation requests got about 11 requests a week, and about 70% of them were tagged 'today', 'urgent', or 'ASAP'.
+MAKESTAR runs events in Korea and abroad, and most event notices tied to on-site operations need urgent translation. The Slack channel for translation requests got about 11 requests a week, and about 70% of them were tagged 'today', 'urgent', or 'ASAP'.
 
-Screen copy stood at the very back of that line. Every urgent event translation pushed it back again. When a translator was out or changed, the tone changed too. For a handful of labels, the waiting took far longer than the translating.
+Screen copy translation had the lowest priority. Every urgent event translation pushed it back again. When a translator was out or changed, the tone changed too. For a handful of labels, the waiting took far longer than the translating.
 
-## Korean first
+## Unifying the Korean source first
 
-Something needed fixing before translation. The Korean source itself. MAKESTAR had no dedicated UX writer, so each designer wrote copy in their own voice. Polite and formal endings were mixed within a single form, and you could even tell the writer's personality. A messy source makes for messy translations.
+Before translation, the Korean source had to be cleaned up. MAKESTAR had no dedicated UX writer, so each designer wrote copy in their own voice. Polite and formal endings were mixed within a single form. When the source voice differs, the translated voice differs too.
 
-First, the designers and I agreed to align everything to standardized, plain language. We took Korea's public-language writing guidelines as the base and added detailed rules for cutting excessive honorifics, Sino-Korean words, passive voice, and noun-ending sentences.
+First, the designers and I agreed to align everything to plain, standard language. We took Korea's public-language writing guidelines as the base and added detailed rules for cutting excessive honorifics, Sino-Korean words, passive voice, and noun-ending sentences.
 
-Then I extracted all of MAKESTAR's multilingual strings and fed them to an LLM with the guideline. Work that once meant fixing one screen at a time got done a whole sheet at once.
+Then I extracted all of MAKESTAR's multilingual strings and fed them to an LLM with the guideline. Instead of fixing one screen at a time, we changed a whole sheet at once.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>Before the guideline: what we found on screen</th><th>After: the screen with the standard applied</th></tr></thead><tbody><tr><td>Other notes in the same form used the friendly polite style, but this card alone ended in the stiff formal style</td><td>Rewritten in the same voice as the rest of the form</td></tr><tr><td>Spaces missing before and after emphasized sentences, gluing words together</td><td>—</td></tr><tr><td>“Applicant” appeared five times in one sentence</td><td>Cut to once: “the applicant’s name, phone number, date of birth…”</td></tr><tr><td>No message when users skipped the notes without checking them</td><td>A one-line toast that says only what to do</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>Before the guideline: what we found on screen</th><th>After: the screen with the standard applied</th></tr></thead><tbody><tr><td>Other notes in the same form used the friendly polite style, and this card alone ended in the stiff formal style</td><td>Rewritten in the same voice as the rest of the form</td></tr><tr><td>Spaces missing before and after emphasized sentences, gluing words together</td><td>—</td></tr><tr><td>“Applicant” appeared five times in one sentence</td><td>Cut to once: “the applicant’s name, phone number, date of birth…”</td></tr><tr><td>No message when users skipped the notes without checking them</td><td>A one-line toast that says only what to do</td></tr></tbody></table></div>
   <figcaption>The “Event entry notes” card on the order form, before and after the guideline.</figcaption>
 </figure>
 
-## MAKESTAR decides MAKESTAR's words
+## The MAKESTAR glossary
 
-LLMs translate sentences well. The trouble was words used only at MAKESTAR. Fandom terms like photocard and video call events, and service terms like STARMAKER Nickname and applicant name, came out differently every time I asked.
+LLMs translated ordinary sentences well. The trouble was words used only at MAKESTAR. Fandom terms like photocard and video call events, and service terms like STARMAKER Nickname and applicant name, came out differently every time I asked.
 
-So I made a glossary. I pulled frequent words from the existing multilingual sheets that people had translated. I also picked out words that kept coming up in the event translation request channel. That came to 41 terms.
+I built the glossary by pulling frequent words from the existing multilingual sheets that people had translated. I also picked out words that kept coming up in the event translation request channel. That came to 41 terms.
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th>Korean</th><th>English</th><th>Japanese</th><th>Simplified Chinese</th><th>Traditional Chinese</th></tr></thead><tbody><tr><td>스타메이커명 <span class=lg>service term</span></td><td>STARMAKER Nickname</td><td>STARMAKER名</td><td>STARMAKER名</td><td>STARMAKER名</td></tr><tr><td>응모자 이름 <span class=lg>service term</span></td><td>Applicant Name</td><td>応募者名</td><td>应募者姓名</td><td>應募者姓名</td></tr><tr><td>아티스트</td><td>Artist</td><td>アーティスト</td><td>艺人</td><td>藝人</td></tr><tr><td>메신저 정보</td><td>Messenger Information</td><td>SNSアカウント</td><td>通讯工具信息</td><td>通訊軟體資訊</td></tr><tr><td>장바구니</td><td>Cart</td><td>カート</td><td>购物车</td><td>購物車</td></tr></tbody></table></div>
   <figcaption>Part of the 41-term glossary.</figcaption>
 </figure>
 
-The glossary grows with use. Expressions fixed in review and new words go into the glossary after a check.
+Expressions fixed in review and new words are added to the glossary after a check.
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th>Before</th><th>After</th><th>Rule</th></tr></thead><tbody><tr><td><s>Makestar</s></td><td>MAKESTAR</td><td>Brand spelling</td></tr><tr><td><s>メッセンジャー</s></td><td>SNSアカウント</td><td>What to call messengers</td></tr><tr><td><s>1部</s></td><td>第1部</td><td>Session numbering</td></tr></tbody></table></div>
@@ -79,11 +79,11 @@ The glossary grows with use. Expressions fixed in review and new words go into t
 
 {% include figure.html src="/assets/work/uxw/glossary-context.png" alt="The reference files in the translation project (standard terms, common expressions, standard glossary 2026, a sample, and the Korean style and translation guideline) next to the Korean and English columns of the 2026 glossary" caption="The glossary and guideline files kept together in the translation project." width="text" zoom=true iw=2316 ih=1334 %}
 
-Short labels gained the most. Labels have almost no context, so an LLM tends to guess. If the word is in the glossary, there is nothing to guess.
+Short labels needed the glossary most. Labels have almost no context, so an LLM tends to guess. Words in the glossary use their set translation as is.
 
-## Giving the LLM an order of steps
+## A guideline that checks the glossary before translating
 
-The heart of the translation guideline is what happens before translating. The LLM doesn't translate right away. It checks the glossary first.
+The translation guideline sets the steps before translation starts. The LLM doesn't translate right away. It checks the glossary first.
 
 1. Split the source into terms and sentences.
 2. Look for matching entries in the glossary and the common expressions table.
@@ -97,7 +97,7 @@ Even when only one language is requested, it always outputs all five (Korean, En
 With this guideline I retranslated 1,733 strings on the customer-facing screens of the MAKESTAR commerce site in one go.
 
 <details markdown="1">
-<summary><b>See the actual guideline</b>: project context and sections 1–6 (original Korean)</summary>
+<summary>See the actual guideline: project context and sections 1-6 (original Korean)</summary>
 
 {% raw %}
 ````markdown
@@ -207,39 +207,39 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
 
 </details>
 
-## Translation requests became review requests
+## From translation requests to review requests
 
-Once I could pull translations right away with the guideline and glossary, my messages to the translators changed.
+After I started making translations right away with the guideline and glossary, my messages to the translators changed.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:50%"><col style="width:28%"></colgroup><thead><tr><th>When</th><th>Message to the translator</th><th>Time taken</th></tr></thead><tbody><tr><td>April, translation request</td><td>Could you translate the [Event entry info] items?</td><td>About 5 days to get a reply</td></tr><tr><td>September, <b>review request</b></td><td>AI already did the first draft, so you just need to review it!!</td><td><b>Reviewed the same day</b></td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:50%"><col style="width:28%"></colgroup><thead><tr><th>When</th><th>Message to the translator</th><th>Time taken</th></tr></thead><tbody><tr><td>April, translation request</td><td>Could you translate the [Event entry info] items?</td><td>About 5 days to get a reply</td></tr><tr><td>September, review request</td><td>AI already did the first draft, so you just need to review it!!</td><td>Reviewed the same day</td></tr></tbody></table></div>
   <figcaption>Messages to the same person changed from translation requests to review requests.</figcaption>
 </figure>
 
-In April it took five days to get a reply. In September the same person finished the review the day I asked.
+In April it took 5 days to get a reply. In September the same person finished the review the day I asked.
 
-## 98% were right as is
+## Results
 
-I checked how accurate the instant translations were using review records. The sample was 321 translations: 107 strings from the My Page and address input screens in August and September, pulled into English, Japanese, and Simplified Chinese. I compared before and after review in the sheet's version history.
+I checked how accurate the LLM translations were using review records. The sample was 321 translations: 107 strings from the My Page and address input screens in August and September, produced in English, Japanese, and Simplified Chinese. I compared before and after review in the sheet's version history.
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:50%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>Review result</th><th>Count</th><th>Share</th></tr></thead><tbody><tr><td>Used as is</td><td>199</td><td>62%</td></tr><tr><td>Only spelling and nuance polished</td><td>117</td><td>36%</td></tr><tr><td><b class="x">Wrong meaning, fixed</b></td><td>5</td><td>1.6%</td></tr></tbody></table></div>
-  <figcaption>Review results for 321 translations the LLM produced on the spot. 316 of them (98%) had the right meaning.</figcaption>
+  <figcaption>Review results for 321 LLM translations. 316 of them (98%) had the right meaning.</figcaption>
 </figure>
 
 316 of the 321 (98%) had the right meaning. The 5 that needed fixing had a word dropped or swapped, like 'Edit member info' losing 'Edit'. For the rest, the translators only polished spelling and nuance.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:62%"><col style="width:24%"></colgroup><thead><tr><th></th><th>Getting one piece of screen copy</th><th>Time</th></tr></thead><tbody><tr><td>Before</td><td>Request → wait in line → human translation → on screen</td><td>Up to 5 days</td></tr><tr><td><b>Now</b></td><td>LLM translation with the guideline and glossary → on screen</td><td><b>Instant</b></td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:62%"><col style="width:24%"></colgroup><thead><tr><th></th><th>Getting one piece of screen copy</th><th>Time</th></tr></thead><tbody><tr><td>Before</td><td>Request → wait in line → human translation → on screen</td><td>Up to 5 days</td></tr><tr><td>Now</td><td>LLM translation with the guideline and glossary → on screen</td><td>Instant</td></tr></tbody></table></div>
 </figure>
 
 <figure class="wide-figure ds-stats ds-col" aria-label="Key numbers for multilingual UX writing">
   <div><strong>Instant</strong><span>Time to get copy</span><small>Up to 5 days before</small></div>
   <div><strong>98%</strong><span>Translations with the right meaning</span><small>316 of 321 reviewed</small></div>
   <div><strong>1,733</strong><span>Strings retranslated at once</span><small>Customer-facing commerce web</small></div>
-  <div><strong>41</strong><span>Terms in the MAKESTAR glossary</span><small>Growing with use</small></div>
+  <div><strong>41</strong><span>Terms in the MAKESTAR glossary</span><small>Added with every review</small></div>
 </figure>
 
-If I hadn't aligned the Korean voice first, the LLM would have turned a messy source into messy translations. The order of steps mattered too. Checking the glossary first meant far fewer guesses on short labels.
+The work went in this order: unifying the Korean voice, the glossary, then the translation guideline. I aligned the source voice first, and MAKESTAR's own terms use their set translations.
 
-The people in charge now review instead of translate. Screen copy no longer waits behind urgent event translations.
+The translators now review instead of translate. Screen copy no longer waits for event translations. We make it right away.
