@@ -26,7 +26,7 @@ tldr:
 
 UI 문구는 대부분 짧습니다. ‘저장하기’, ‘응모자 이름’ 같은 레이블이 화면 문구의 절반입니다. 이런 짧은 레이블도 번역을 받으려면 순서를 기다려야 했고, 길게는 5일이 걸렸습니다.
 
-그래서 한국어 말투 지침과 용어집, 번역 지침을 만들어 LLM에 넣었습니다. 지금은 필요한 다국어 문구를 바로 만들어 쓰고 번역 담당자는 검수만 합니다.
+한국어 말투 지침과 용어집, 번역 지침을 만들어 LLM에 넣었습니다. 지금은 필요한 다국어 문구를 바로 만들어 쓰고 번역 담당자는 검수만 합니다.
 
 ## 레이블 하나에 길게는 5일
 
@@ -58,7 +58,7 @@ UI 문구는 대부분 짧습니다. ‘저장하기’, ‘응모자 이름’ 
 
 LLM은 일반 문장은 잘 번역했습니다. 문제는 메이크스타에서만 쓰는 단어였습니다. 포토카드나 영통 같은 팬덤 용어, 스타메이커명이나 응모자 이름 같은 서비스 고유 용어를 요청할 때마다 다르게 번역했습니다.
 
-그래서 용어집을 만들었습니다. 사람이 번역해 온 기존 다국어 시트에서 자주 나오는 단어를 뽑았습니다. 이벤트 번역 요청 채널에서 반복되는 단어도 추렸습니다. 그렇게 모은 용어가 41개입니다.
+용어집은 사람이 번역해 온 기존 다국어 시트에서 자주 나오는 단어를 뽑아 만들었습니다. 이벤트 번역 요청 채널에서 반복되는 단어도 추렸습니다. 그렇게 모은 용어가 41개입니다.
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th>국문</th><th>영어</th><th>일본어</th><th>중국어 간체</th><th>중국어 번체</th></tr></thead><tbody><tr><td>스타메이커명 <span class=lg>고유 용어</span></td><td>STARMAKER Nickname</td><td>STARMAKER名</td><td>STARMAKER名</td><td>STARMAKER名</td></tr><tr><td>응모자 이름 <span class=lg>고유 용어</span></td><td>Applicant Name</td><td>応募者名</td><td>应募者姓名</td><td>應募者姓名</td></tr><tr><td>아티스트</td><td>Artist</td><td>アーティスト</td><td>艺人</td><td>藝人</td></tr><tr><td>메신저 정보</td><td>Messenger Information</td><td>SNSアカウント</td><td>通讯工具信息</td><td>通訊軟體資訊</td></tr><tr><td>장바구니</td><td>Cart</td><td>カート</td><td>购物车</td><td>購物車</td></tr></tbody></table></div>

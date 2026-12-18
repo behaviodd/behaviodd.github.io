@@ -2,7 +2,7 @@
 layout: project
 title: 팬데믹 시대, 매트리스 체험관의 상담을 온라인으로 옮기기
 company: 삼분의일
-period: 2020–2024
+period: 2020~2024
 role: UX/UI 디자인 (디자인 1명, 프론트엔드 1명, 백엔드 1명, 마케팅 2명)
 order: 6
 card_year: "2020~2024"
@@ -44,21 +44,21 @@ tldr:
 
 기존 스토어 메인은 프로모션 배너가 화면을 크게 차지해 제품을 찾으려면 한참 내려야 했습니다. 배너를 줄이고 그 아래에 카테고리 버튼을 두었습니다. 프로모션은 제품 썸네일에 표시해 할인 대상을 탐색 중에 알 수 있게 했고, 체험관 전용 제품도 온라인에서 살 수 있게 올렸습니다.
 
-{% include figure.html src="/assets/work/showroom/store.jpg" alt="스토어 메인 As-is와 To-be. 큰 배너 대신 카테고리 버튼과 프로모션 썸네일을 둔 개편 화면과 변경점 주석" caption="스토어 메인 As-is → To-be" width="wide" zoom=true iw=2595 ih=2220 %}
+{% include figure.html src="/assets/work/showroom/store.jpg" alt="스토어 메인 As-is와 To-be. 큰 배너 대신 카테고리 버튼과 프로모션 썸네일을 둔 개편 화면과 변경점 주석" caption="스토어 메인 As-is와 To-be" width="wide" zoom=true iw=2595 ih=2220 %}
 
 제품을 찾은 다음에는 가격과 다른 구매자의 평가를 확인하게 됩니다. 상단의 제품 썸네일을 줄이고 제품명 옆에 가격과 리뷰 요약을 모았습니다. 리뷰 요약을 누르면 리뷰 영역으로 바로 이동합니다.
 
-{% include figure.html src="/assets/work/showroom/product.jpg" alt="제품 프로필 As-is와 To-be. 제품명 옆에 가격과 리뷰 요약을 배치한 개편 화면과 변경점 주석" caption="제품 프로필 As-is → To-be" width="wide" zoom=true iw=2551 ih=2050 %}
+{% include figure.html src="/assets/work/showroom/product.jpg" alt="제품 프로필 As-is와 To-be. 제품명 옆에 가격과 리뷰 요약을 배치한 개편 화면과 변경점 주석" caption="제품 프로필 As-is와 To-be" width="wide" zoom=true iw=2551 ih=2050 %}
 
 ## 체험관의 설명을 공식몰로
 
 체험관에서는 옵션 이름을 몰라도 세일즈 매니저의 설명을 듣고 고를 수 있었습니다. 기존 공식몰에서는 목록을 열어 이름만 보고 골라야 했습니다. 선택지를 버튼으로 펼치고 단계마다 무엇을 고르는지 설명을 붙였습니다. 설명 문구는 세일즈 매니저가 직접 말하는 듯한 말투로 썼고, 더 알고 싶은 고객에게는 관련 글을 연결했습니다. 페이지 어디서든 리뷰나 옵션 선택으로 돌아갈 수 있게 상단에 고정 헤더를 두었습니다.
 
-{% include figure.html src="/assets/work/showroom/options.jpg" alt="옵션 선택 As-is와 To-be. 목록형 옵션을 설명이 붙은 버튼형 선택지와 고정 헤더로 바꾼 화면" caption="옵션 선택 As-is → To-be" width="wide" zoom=true iw=2685 ih=2050 %}
+{% include figure.html src="/assets/work/showroom/options.jpg" alt="옵션 선택 As-is와 To-be. 목록형 옵션을 설명이 붙은 버튼형 선택지와 고정 헤더로 바꾼 화면" caption="옵션 선택 As-is와 To-be" width="wide" zoom=true iw=2685 ih=2050 %}
 
 체험관은 그동안 입소문에 기대고 있어서 블로그나 SNS 후기 말고는 내부나 체험 과정을 미리 볼 방법이 없었습니다. 마케팅팀과 체험관 방문 고객 데이터를 함께 보고, 예약 페이지에서 체험관 내부 사진과 체험 과정을 먼저 볼 수 있게 했습니다. 제품 페이지의 단계별 선택 흐름도 일부 가져와 페이지 안에서 예약까지 이어지게 했습니다.
 
-{% include figure.html src="/assets/work/showroom/booking.jpg" alt="체험 예약 As-is와 To-be. 체험관 내부 사진과 슬로건을 앞세운 예약 페이지" caption="체험 예약 As-is → To-be" width="wide" zoom=true iw=2658 ih=2050 %}
+{% include figure.html src="/assets/work/showroom/booking.jpg" alt="체험 예약 As-is와 To-be. 체험관 내부 사진과 슬로건을 앞세운 예약 페이지" caption="체험 예약 As-is와 To-be" width="wide" zoom=true iw=2658 ih=2050 %}
 
 ## 공식몰보다 먼저 만든 어드민
 
@@ -84,7 +84,7 @@ tldr:
 
 세일즈 매니저는 어드민에서 체험관 방문 고객 정보를 확인하고, 상담이 끝나면 태블릿으로 구매계약서를 작성합니다. 계약이 체결되면 주문이 어드민으로 넘어가고, 물류 담당자는 같은 어드민에서 주문을 확인하고 발주합니다.
 
-{% include figure.html src="/assets/work/showroom/admin.jpg" alt="어드민 체험관 예약관리, 태블릿 구매계약서, 어드민 주문 확인과 발주 화면이 화살표로 이어진 흐름" caption="체험관 예약관리 → 구매계약 → 물류 발주. 체험관의 세일즈 매니저와 본사의 물류 담당자가 같은 어드민을 씁니다." width="wide" zoom=true iw=3264 ih=1062 %}
+{% include figure.html src="/assets/work/showroom/admin.jpg" alt="어드민 체험관 예약관리, 태블릿 구매계약서, 어드민 주문 확인과 발주 화면이 화살표로 이어진 흐름" caption="체험관 예약관리에서 구매계약과 물류 발주로 이어지는 흐름. 체험관의 세일즈 매니저와 본사의 물류 담당자가 같은 어드민을 씁니다." width="wide" zoom=true iw=3264 ih=1062 %}
 
 ## 결과
 
