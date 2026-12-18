@@ -68,7 +68,7 @@ Both kinds of screens follow three lines.
 
 Tokens have two layers, palette and semantic, and components may use only semantic tokens. Semantic tokens center on text color (`fg`), background (`bg`), and line (`border`), and extend to surface, blanket, and shadow.
 
-`--token-border-focused` is the border color for the focused state. You know where it goes just by reading the name. That helps people, but it matters even more for agents. Agents don't pick colors by looking at them. They pick by reading names.
+`--token-border-focused` is the border color for the focused state. You know where it goes just by reading the name. That helps people, but it matters even more for agents. Agents choose a token by its name, not by its color.
 
 <figure class="wide-figure ds-col">
   <a href="{{ '/assets/work/makestar-token-names.png' | relative_url }}"><img src="{{ '/assets/work/makestar-token-names.png' | relative_url }}" alt="The token naming structure from the MAKESTAR color guide, with examples of foreground, background, and focus border" loading="lazy"></a>
@@ -204,13 +204,9 @@ Below is an operations tool the Business Operations team built without a designe
 
 Designers see the rules in Figma, developers in the web guide, and agents in `design.md`. They are the same rules. [MAKESTAR Design System guide](https://makestar-ds-docs.vercel.app/) · [design.md](https://makestar-ds-docs.vercel.app/design.md)
 
-## What I took away
+Token names that say what they are for made a bigger difference for agents than for people. I also split the rules by when they are read. An agent reads only the 7 rules at the top every time and opens the rest when needed. That saves tokens without dropping the rules that must hold.
 
-**Agents read names.** Token names that say what they are for made a bigger difference for agents than for people.
-
-**Split what is always read from what is read on demand.** The only thing an agent reads every time is the 7 rules at the top. It saves tokens, and the rules that must hold never get skipped.
-
-**A recommendation is not a rule.** "Where possible" is kind to people. For agents it was a loophole. Rules get followed when they can be judged.
+I took out words like “where possible” too. They sound kind to people, but agents used them as a loophole. So every rule in design.md is written so you can tell whether it was followed.
 
 The story of building the first code library is in [Building the Design System]({{ '/blog/design-system/' | relative_url }}) (in Korean).
 

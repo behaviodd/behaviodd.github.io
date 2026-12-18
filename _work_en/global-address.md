@@ -213,10 +213,6 @@ UPS label address-length errors fell from 26.9% to 1.2% after the first release 
 
 I went back to the logistics planning team too. Address-error orders, once as many as 400 per event, dropped to around 30. Some events now have none at all. Before release, I asked colleagues from each region to enter their own home address in the prototype. Everyone got through without getting stuck.
 
-## What I took away
+The errors that blew up on shipping labels started at checkout. If I hadn't traced them back from logistics, where the cost was paid, the checkout form would still look fine.
 
-**Where an error shows up isn't where it starts.** The errors that blew up on labels started at checkout. I found the cause only by tracing back from where the cost was paid.
-
-**The fastest way to learn what you don't know is to ask someone who does.** Five colleagues answered “What do you write first?” and their answers became the design.
-
-**Show the hidden information and customers fix it themselves.** The English label address used to be for logistics only. Once it was on the screen, the people who know the address best started checking it.
+The design started from five colleagues' answers to “What do you write first?” The English label address used to be for logistics only. Once we put it on the screen before payment, the customers who know the address best started checking it themselves.

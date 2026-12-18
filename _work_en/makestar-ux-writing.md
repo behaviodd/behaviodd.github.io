@@ -70,7 +70,7 @@ So I made a glossary. I pulled frequent words from the existing multilingual she
   <figcaption>Part of the 41-term glossary.</figcaption>
 </figure>
 
-The glossary grows with use. When review fixes an expression or a new word shows up, the LLM asks whether to add it to the glossary.
+The glossary grows with use. Expressions fixed in review and new words go into the glossary after a check.
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th>Before</th><th>After</th><th>Rule</th></tr></thead><tbody><tr><td><s>Makestar</s></td><td>MAKESTAR</td><td>Brand spelling</td></tr><tr><td><s>メッセンジャー</s></td><td>SNSアカウント</td><td>What to call messengers</td></tr><tr><td><s>1部</s></td><td>第1部</td><td>Session numbering</td></tr></tbody></table></div>
@@ -240,10 +240,6 @@ I checked how accurate the instant translations were using review records. The s
   <div><strong>41</strong><span>Terms in the MAKESTAR glossary</span><small>Growing with use</small></div>
 </figure>
 
-## What stayed with me
+If I hadn't aligned the Korean voice first, the LLM would have turned a messy source into messy translations. The order of steps mattered too. Checking the glossary first meant far fewer guesses on short labels.
 
-**Translation quality starts with the source.** If I hadn't aligned the Korean voice first, the LLM would have translated a messy source into messy translations.
-
-**An LLM does better with an order of steps than with answers.** Telling it to check the glossary first is what stopped it from guessing at short labels.
-
-**People's work changes instead of going away.** The translators went from translating to checking. Screen copy no longer fights urgent event translations for a place in line.
+The people in charge now review instead of translate. Screen copy no longer waits behind urgent event translations.
