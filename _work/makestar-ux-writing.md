@@ -17,7 +17,7 @@ thumb_cycle:
   - ["/assets/work/uxw-thumb/lang-1.svg", "/assets/work/uxw-thumb/lang-2.svg", "/assets/work/uxw-thumb/lang-3.svg"]
   - ["/assets/work/uxw-thumb/term-1.svg", "/assets/work/uxw-thumb/term-2.svg", "/assets/work/uxw-thumb/term-3.svg"]
   - ["/assets/work/uxw-thumb/copy-1.svg", "/assets/work/uxw-thumb/copy-2.svg", "/assets/work/uxw-thumb/copy-3.svg"]
-cover_alt_cycle: 한국어·영어·일본어 말풍선, 간체와 번체 차이를 강조한 용어표와 원어민 검수 표시, 토스트·입력 오류·번역 지침 문서
+cover_alt_cycle: 한국어, 영어, 일본어 말풍선, 간체와 번체 차이를 강조한 용어표와 원어민 검수 표시, 토스트, 입력 오류, 번역 지침 문서
 tldr:
   - "언어마다 한 명씩 본업과 병행하던 번역. 번체는 담당자 없음. 긴급 이벤트 번역에 밀려 UI 문구 한 벌에 길게는 5일."
   - "한국어 말투 지침으로 원문부터 통일. 메이크스타 용어 41개를 담은 용어집과 번역 지침을 LLM에 함께 입력."
@@ -65,7 +65,7 @@ LLM은 문장은 잘 번역합니다. 문제는 메이크스타에서만 쓰는 
   <figcaption>용어집 41개 중 일부.</figcaption>
 </figure>
 
-용어집은 쓸수록 늘어납니다. 검수에서 고친 표현이나 새로 나온 단어가 있으면 LLM이 용어집에 추가할지 묻게 했습니다.
+용어집은 쓸수록 늘어납니다. 검수에서 고친 표현과 새로 나온 단어는 확인을 거쳐 용어집에 더합니다.
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th>고치기 전</th><th>고친 후</th><th>기준</th></tr></thead><tbody><tr><td><s>Makestar</s></td><td>MAKESTAR</td><td>브랜드 표기</td></tr><tr><td><s>メッセンジャー</s></td><td>SNSアカウント</td><td>메신저를 부르는 말</td></tr><tr><td><s>1部</s></td><td>第1部</td><td>회차 표기</td></tr></tbody></table></div>
@@ -235,10 +235,6 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
   <div><strong>41</strong><span>메이크스타 용어집</span><small>쓸수록 늘어남</small></div>
 </figure>
 
-## 해 보고 남은 것
+한국어 말투를 먼저 맞추지 않았다면 LLM은 제각각인 원문을 제각각 번역했을 겁니다. 용어집부터 찾게 한 순서도 컸습니다. 그 덕에 짧은 레이블을 추측으로 번역하는 일이 줄었습니다.
 
-**번역 품질은 원문에서 시작합니다.** 한국어 말투를 먼저 맞추지 않았다면 LLM은 제각각인 원문을 제각각 번역했을 겁니다.
-
-**LLM에게는 답보다 순서를 주는 게 낫습니다.** 용어집부터 찾으라는 순서 덕분에 LLM이 짧은 레이블을 추측으로 번역하지 않게 되었습니다.
-
-**사람의 일은 없어지지 않고 바뀝니다.** 담당자는 번역하는 사람에서 확인하는 사람이 되었습니다. 화면 문구는 더 이상 긴급한 이벤트 번역과 순서를 다투지 않습니다.
+담당자는 이제 번역 대신 검수를 맡습니다. 화면 문구도 더 이상 긴급한 이벤트 번역과 순서를 다투지 않습니다.

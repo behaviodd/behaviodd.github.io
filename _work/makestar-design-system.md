@@ -3,7 +3,7 @@ layout: project
 title: 디자이너와 개발자, LLM이 함께 쓰는 디자인 시스템
 company: 메이크스타
 period: 2025–2026
-role: 디자인 토큰·컴포넌트·가이드 제작 (디자이너 2명)
+role: 디자인 토큰과 컴포넌트, 가이드 제작 (디자이너 2명)
 order: 1
 card_year: "2025~2026"
 cover: /assets/work/makestar-ds-cover.png
@@ -17,11 +17,11 @@ thumb_cycle:
   - ["/assets/work/ds-thumb/color-1.svg", "/assets/work/ds-thumb/color-2.svg", "/assets/work/ds-thumb/color-3.svg"]
   - ["/assets/work/ds-thumb/state-1.svg", "/assets/work/ds-thumb/state-2.svg", "/assets/work/ds-thumb/state-3.svg"]
   - ["/assets/work/ds-thumb/shape-1.svg", "/assets/work/ds-thumb/shape-2.svg", "/assets/work/ds-thumb/shape-3.svg"]
-cover_alt_cycle: 분홍·파랑·보라 색상 토큰, 버튼의 기본·포커스·비활성 상태, 칩·입력·카드 컴포넌트
+cover_alt_cycle: 분홍, 파랑, 보라 색상 토큰, 버튼의 기본, 포커스, 비활성 상태와 칩, 입력, 카드 컴포넌트
 frame: /assets/frames/makestar-design-system.jpg
 tldr:
   - "전사에 떨어진 AX 불호령. 바이브 코딩으로 쏟아지는 사내 툴과 디자인 시스템을 모르는 에이전트가 각자 취향대로 그리는 화면."
-  - "디자이너와 개발자를 위한 토큰·컴포넌트·가이드. 에이전트를 위한 design.md. 디자이너 2명, 기여도 70%."
+  - "디자이너와 개발자를 위한 토큰과 컴포넌트, 가이드. 에이전트를 위한 design.md. 디자이너 2명, 기여도 70%."
   - "컴포넌트 19종과 시맨틱 토큰 215개. 디자이너 없이 만든 운영 툴에도 입혀진 메이크스타의 디자인."
 ---
 
@@ -63,10 +63,10 @@ tldr:
 
 토큰은 팔레트와 시맨틱 두 층으로 나눴고 컴포넌트에는 시맨틱 토큰만 쓰게 했습니다. 시맨틱 토큰은 글자색(`fg`)과 배경(`bg`), 선(`border`)을 중심으로 surface와 blanket, shadow로 이어집니다.
 
-`--token-border-focused`는 포커스 상태의 테두리 색입니다. 이름만 읽어도 어디에 쓰는지 압니다. 사람에게도 편하지만 에이전트에게 특히 중요합니다. 에이전트는 색을 보고 고르지 않습니다. 이름을 읽고 고릅니다.
+`--token-border-focused`는 포커스 상태의 테두리 색입니다. 이름만 읽어도 어디에 쓰는지 압니다. 사람에게도 편하지만 에이전트에게 특히 중요합니다. 에이전트는 색 대신 이름을 읽고 토큰을 고르기 때문입니다.
 
 <figure class="wide-figure ds-col">
-  <a href="{{ '/assets/work/makestar-token-names.png' | relative_url }}"><img src="{{ '/assets/work/makestar-token-names.png' | relative_url }}" alt="메이크스타 컬러 가이드의 토큰 이름 구조와 전경·배경·포커스 테두리 예시" loading="lazy"></a>
+  <a href="{{ '/assets/work/makestar-token-names.png' | relative_url }}"><img src="{{ '/assets/work/makestar-token-names.png' | relative_url }}" alt="메이크스타 컬러 가이드의 토큰 이름 구조와 전경, 배경, 포커스 테두리 예시" loading="lazy"></a>
   <figcaption>색상 토큰 이름은 역할을 기준으로 구성하고, 필요한 경우 브랜드와 상태를 덧붙입니다.</figcaption>
 </figure>
 
@@ -76,10 +76,10 @@ tldr:
 
 <figure class="wide-figure ds-col">
   <div class="ds-shots">
-    <a href="{{ '/assets/work/ds-objects/radius.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/radius.png' | relative_url }}" alt="Figma 오브젝트 스타일 가이드의 Radius 페이지. 4·8·12·16과 원형 반경을 쓰는 컴포넌트 예시와 설명" loading="lazy"></a>
-    <a href="{{ '/assets/work/ds-objects/shadow.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/shadow.png' | relative_url }}" alt="Figma 오브젝트 스타일 가이드의 Drop Shadow 페이지. 그림자를 쓰는 툴팁·토스트·드롭다운·다이얼로그 예시와 적용 기준" loading="lazy"></a>
+    <a href="{{ '/assets/work/ds-objects/radius.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/radius.png' | relative_url }}" alt="Figma 오브젝트 스타일 가이드의 Radius 페이지. 4, 8, 12, 16과 원형 반경을 쓰는 컴포넌트 예시와 설명" loading="lazy"></a>
+    <a href="{{ '/assets/work/ds-objects/shadow.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/shadow.png' | relative_url }}" alt="Figma 오브젝트 스타일 가이드의 Drop Shadow 페이지. 그림자를 쓰는 툴팁, 토스트, 드롭다운, 다이얼로그 예시와 적용 기준" loading="lazy"></a>
   </div>
-  <figcaption>Figma 오브젝트 스타일 가이드의 Radius·Drop Shadow 페이지. 이미지를 누르면 원본이 열립니다.</figcaption>
+  <figcaption>Figma 오브젝트 스타일 가이드의 Radius와 Drop Shadow 페이지. 이미지를 누르면 원본이 열립니다.</figcaption>
 </figure>
 
 ## 말로 설명이 안 되는 것들
@@ -92,17 +92,17 @@ tldr:
 
 <figure class="wide-figure ds-col">
   <div class="ds-shots ds-shots--one"><a href="{{ '/assets/work/ds-objects/motion.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/motion.png' | relative_url }}" alt="Figma 오브젝트 스타일 가이드의 Motion 페이지. 모션 원칙 4가지, 이징 곡선 4종, 지속 시간 4단계" loading="lazy"></a></div>
-  <figcaption>Motion 페이지의 원칙·이징·지속 시간. 값은 Figma 변수 컬렉션 Motion에 등록해 컴포넌트가 참조합니다.</figcaption>
+  <figcaption>Motion 페이지의 원칙과 이징, 지속 시간. 값은 Figma 변수 컬렉션 Motion에 등록해 컴포넌트가 참조합니다.</figcaption>
 </figure>
 
 로딩 표시는 아는 정보에 따라 고릅니다. 진행률을 알면 Progress, 레이아웃을 알면 Skeleton, 둘 다 모르면 Spinner입니다. 0.3초 안에 끝나는 작업에는 아무것도 보여 주지 않습니다.
 
 <figure class="wide-figure ds-col">
   <div class="ds-shots">
-    <a href="{{ '/assets/work/ds-objects/skeleton.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/skeleton.png' | relative_url }}" alt="Figma 오브젝트 스타일 가이드의 Skeleton 페이지. 텍스트·원형·사각·둥근 사각·조합 프리미티브" loading="lazy"></a>
+    <a href="{{ '/assets/work/ds-objects/skeleton.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/skeleton.png' | relative_url }}" alt="Figma 오브젝트 스타일 가이드의 Skeleton 페이지. 텍스트, 원형, 사각, 둥근 사각, 조합 프리미티브" loading="lazy"></a>
     <a href="{{ '/assets/work/ds-objects/spinner.png' | relative_url }}"><img src="{{ '/assets/work/ds-objects/spinner.png' | relative_url }}" alt="Figma 오브젝트 스타일 가이드의 Spinner 페이지. 구조, 크기, 색상 토큰, 배치, 사용 조건" loading="lazy"></a>
   </div>
-  <figcaption>Skeleton·Spinner 페이지. 프리미티브 구성과 크기·배치·사용 조건을 정의했습니다.</figcaption>
+  <figcaption>Skeleton과 Spinner 페이지. 프리미티브 구성과 크기, 배치, 사용 조건을 정의했습니다.</figcaption>
 </figure>
 
 ## 가장 많이 누르는 버튼부터
@@ -130,7 +130,7 @@ tldr:
 그래서 문서를 나눴습니다. 판단이 필요한 내용은 사람이 쓰고 소스에서 만들 수 있는 내용은 자동으로 만듭니다. 손으로 쓰는 문서는 `design.md` 하나뿐입니다. 선택 기준과 금지 사항, 검수 기준이 들어 있습니다. 토큰 값과 컴포넌트 명세는 소스가 바뀌면 파일도 다시 만들어집니다.
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:46%"><col style="width:24%"></colgroup><thead><tr><th>파일</th><th>내용</th><th>작성 방식</th></tr></thead><tbody><tr><td><code>llms.txt</code></td><td>LLM용 사이트 안내, 파일 열람 순서</td><td>자동 생성</td></tr><tr><td><code>design.md</code></td><td>선택 기준, 금지 사항과 대체 방법, 검수 기준</td><td><b>직접 작성</b></td></tr><tr><td><code>tokens.json</code> · <code>tokens.css</code></td><td>컬러, 타이포그래피, 반경, 간격 값</td><td>토큰 소스에서 생성</td></tr><tr><td><code>components.json</code></td><td>컴포넌트 목록, 속성, 사용 예시, 디자인·코드 속성명 대응</td><td>컴포넌트 명세에서 생성</td></tr><tr><td><code>icons.json</code></td><td>아이콘 이름 목록</td><td>아이콘 세트에서 생성</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:30%"><col style="width:46%"><col style="width:24%"></colgroup><thead><tr><th>파일</th><th>내용</th><th>작성 방식</th></tr></thead><tbody><tr><td><code>llms.txt</code></td><td>LLM용 사이트 안내, 파일 열람 순서</td><td>자동 생성</td></tr><tr><td><code>design.md</code></td><td>선택 기준, 금지 사항과 대체 방법, 검수 기준</td><td><b>직접 작성</b></td></tr><tr><td><code>tokens.json</code> · <code>tokens.css</code></td><td>컬러, 타이포그래피, 반경, 간격 값</td><td>토큰 소스에서 생성</td></tr><tr><td><code>components.json</code></td><td>컴포넌트 목록, 속성, 사용 예시, 디자인과 코드의 속성명 대응</td><td>컴포넌트 명세에서 생성</td></tr><tr><td><code>icons.json</code></td><td>아이콘 이름 목록</td><td>아이콘 세트에서 생성</td></tr></tbody></table></div>
   <figcaption>LLM에 제공하는 파일 6종. 직접 작성하는 문서는 <code>design.md</code> 하나이며, 나머지는 소스가 바뀌면 함께 재생성됩니다.</figcaption>
 </figure>
 
@@ -199,13 +199,9 @@ MCP 서버로 제공하는 방법도 검토했습니다. 연결하고 설정하�
 
 디자이너는 Figma에서, 개발자는 웹 가이드에서, 에이전트는 `design.md`에서 같은 규칙을 봅니다. [메이크스타 디자인 시스템 가이드](https://makestar-ds-docs.vercel.app/) · [design.md](https://makestar-ds-docs.vercel.app/design.md)
 
-## 해 보고 남은 것
+쓰임새가 적힌 토큰 이름은 사람보다 에이전트에게 더 큰 차이를 만들었습니다. 규칙도 읽는 때를 나눴습니다. 에이전트가 매번 읽는 건 맨 앞의 규칙 7개뿐이고 나머지는 필요할 때만 엽니다. 토큰을 아끼면서도 꼭 지켜야 할 규칙은 빠지지 않습니다.
 
-**에이전트는 이름을 읽습니다.** 쓰임새가 적힌 토큰 이름은 사람보다 에이전트에게 더 큰 차이를 만들었습니다.
-
-**늘 읽을 것과 필요할 때 읽을 것을 나눕니다.** 에이전트가 매번 읽는 건 맨 앞의 규칙 7개뿐입니다. 토큰을 아끼면서도 꼭 지켜야 할 규칙은 빠지지 않습니다.
-
-**권하는 말은 규칙이 아닙니다.** 사람에게는 친절한 ‘되도록’이 에이전트에게는 빠져나갈 구멍이었습니다. 판정할 수 있게 써야 지켜집니다.
+‘되도록’ 같은 말도 걷어 냈습니다. 사람에게는 친절한 표현이 에이전트에게는 빠져나갈 구멍이었습니다. 그래서 design.md의 규칙은 지켰는지 판정할 수 있는 문장으로 썼습니다.
 
 코드 라이브러리를 처음 만든 이야기는 [Design System 구축기]({{ '/blog/design-system/' | relative_url }})에 따로 썼습니다.
 
