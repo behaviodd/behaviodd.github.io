@@ -9,7 +9,7 @@ card_year: "2026"
 cover: /assets/work/makestar-ux-writing-cover.png
 zoom_cover: true
 cover_alt: ネイティブ検収バッジが付いた5言語の標準用語表の画面と、翻訳ガイドラインファイルの必須手順の一部
-description: 短いUI文言ひとつでも翻訳の順番を待つ必要がありました。韓国語のガイドラインと用語集をLLMに入れ、必要な多言語の文言をすぐに出して使えるようにした話です。
+description: 短いUI文言ひとつでも翻訳の順番を待つ必要がありました。韓国語の口調ガイドラインと用語集、翻訳ガイドラインをLLMに入れ、必要な多言語の文言をすぐにつくり、担当者は検収だけをする形に変えました。
 tags: ["グローバルUXライティング", "多言語サービス", "デザインシステム"]
 tint: blue
 # 一覧サムネイル：言語 → 用語表の検収 → 文言コンポーネントの3セットが切り替わります（SVG）
@@ -29,48 +29,48 @@ permalink: /ja/work/makestar-ux-writing/
 
 {% include ai-notice.html %}
 
-UIの文言はほとんどが短いものです。「保存する」「応募者名」のようなラベルが画面の半分を占めます。私が5か国語を話せる人だったら、こういうものは数秒で終わったはずです。残念ながら私の語学力はちょっと微妙でした。だからこの短いラベルひとつのために翻訳の順番を待ちました。長いときは5日も。
+UIの文言はほとんどが短いものです。「保存する」「応募者名」のようなラベルが画面の文言の半分を占めます。こうした短いラベルでも、翻訳を受け取るには順番を待つ必要があり、長いときは5日かかりました。
 
-待ちたくなかったので、翻訳をすぐに出して使える方法を自分でつくりました。韓国語の口調ガイドラインと用語集、翻訳ガイドラインをつくってLLMに入れました。今は必要な多言語の文言をその場で出し、担当者は検収だけをしています。
+韓国語の口調ガイドラインと用語集、翻訳ガイドラインをつくってLLMに入れました。今は必要な多言語の文言をすぐにつくって使い、翻訳の担当者は検収だけをしています。
 
-## ラベルひとつに5日
+## ラベルひとつに長いと5日
 
 MAKESTARの翻訳は、ほかのチームの同僚が本業と兼務していました。1言語に1人ずつで、中国語の繁体字には担当者がいませんでした。
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><thead><tr><th>言語</th><th>担当</th><th>状況</th></tr></thead><tbody><tr><td>英語</td><td>事業チームの同僚1名</td><td>本業と兼務</td></tr><tr><td>日本語</td><td>運営チームの同僚1名</td><td>本業と兼務</td></tr><tr><td>中国語（簡体字）</td><td>運営チームの同僚1名</td><td>本業と兼務</td></tr><tr><td>中国語（繁体字）</td><td><b class="x">担当者なし</b></td><td>頼める人探しから</td></tr></tbody></table></div>
-  <figcaption>ひとつの文言が翻訳されて出ていくまで。</figcaption>
+  <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><thead><tr><th>言語</th><th>担当</th><th>状況</th></tr></thead><tbody><tr><td>英語</td><td>事業チームの同僚1名</td><td>本業と兼務</td></tr><tr><td>日本語</td><td>運営チームの同僚1名</td><td>本業と兼務</td></tr><tr><td>中国語（簡体字）</td><td>運営チームの同僚1名</td><td>本業と兼務</td></tr><tr><td>中国語（繁体字）</td><td><b class="x">担当者なし</b></td><td>依頼のたびに担当者を探す必要がある</td></tr></tbody></table></div>
+  <figcaption>言語別の翻訳担当者。</figcaption>
 </figure>
 
-MAKESTARは国内外でイベントを開催しています。現場とつながったイベントのお知らせはいつも急ぎです。Slackの翻訳依頼チャンネルには週に約11件の依頼が届き、そのうち約70%に「今日」「緊急」「ASAP」が付いていました。
+MAKESTARは国内外でイベントを開催しており、現場とつながったイベントのお知らせはほとんどが急ぎの翻訳になります。Slackの翻訳依頼チャンネルには週に約11件の依頼が届き、そのうち約70%に「今日」「緊急」「ASAP」が付いていました。
 
-画面の文言はこの列のいちばん後ろに並びました。急ぎのイベント翻訳が入るたびに後回しになりました。担当者が休んだり替わったりすると、翻訳のトーンも変わりました。ラベルいくつかは、翻訳する時間より待つ時間のほうがずっと長かったのです。
+画面の文言の翻訳は優先順位がいちばん低いものでした。急ぎのイベント翻訳が入るたびに後回しになりました。担当者が休んだり替わったりすると、翻訳のトーンも変わりました。ラベルいくつかは、翻訳する時間より待つ時間のほうがずっと長かったのです。
 
-## まずは韓国語から
+## 韓国語の原文から統一
 
-翻訳より先に直すものがありました。原文の韓国語です。MAKESTARには専任のUXライターがおらず、デザイナーがそれぞれの口調で文言を書いていました。同じフォームの中でもやわらかい丁寧語とかしこまった文体が混ざり、書いた人の性格までにじみ出ていました。原文がばらばらなら、翻訳もばらばらになります。
+翻訳より先に、原文の韓国語を整える必要がありました。MAKESTARには専任のUXライターがおらず、デザイナーがそれぞれの口調で文言を書いていました。同じフォームの中でもやわらかい丁寧語とかしこまった文体が混ざっていました。原文の口調が違えば、翻訳の口調も変わります。
 
-まずデザイナーたちと、標準的でわかりやすい言葉にそろえることで合意しました。韓国の「公共言語の書き方の指針」を基準にし、過剰な敬語、漢字語、受け身、名詞止めを減らす細かなルールを加えました。
+まずデザイナーたちと、わかりやすい標準語の口調にそろえることで合意しました。韓国の「公共言語の書き方の指針」を基準にし、過剰な敬語、漢字語、受け身、名詞止めを減らす細かなルールを加えました。
 
-次にMAKESTARの多言語の文言をすべて抜き出し、ガイドラインと一緒にLLMに入れました。以前なら画面ごとにひとつずつ直していた作業を、シート単位で一度に変えました。
+次にMAKESTARの多言語の文言をすべて抜き出し、ガイドラインと一緒にLLMに入れました。画面ごとにひとつずつ直すのではなく、シート単位で一度に変えました。
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>ガイドライン前：画面で見つけたこと</th><th>ガイドライン後：基準を適用した画面</th></tr></thead><tbody><tr><td>同じフォームのほかの案内はやわらかい丁寧語なのに、このカードだけ硬い文体で終わっていた</td><td>フォーム内のほかの案内と同じ口調にそろえた</td></tr><tr><td>強調した文の前後の分かち書きが抜け、単語がくっついていた</td><td>—</td></tr><tr><td>1文に「応募者」が5回出てくる</td><td>「応募者の名前、電話番号、生年月日…」の1回にまとめた</td></tr><tr><td>注意事項を確認せずに進んでも案内がない</td><td>何をすればいいかだけを1行のトーストで知らせる</td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>ガイドライン前：画面で見つけたこと</th><th>ガイドライン後：基準を適用した画面</th></tr></thead><tbody><tr><td>同じフォームのほかの案内はやわらかい丁寧語で、このカードだけ硬い文体で終わっていた</td><td>フォーム内のほかの案内と同じ口調にそろえた</td></tr><tr><td>強調した文の前後の分かち書きが抜け、単語がくっついていた</td><td>—</td></tr><tr><td>1文に「応募者」が5回出てくる</td><td>「応募者の名前、電話番号、生年月日…」の1回にまとめた</td></tr><tr><td>注意事項を確認せずに進んでも案内がない</td><td>何をすればいいかだけを1行のトーストで知らせる</td></tr></tbody></table></div>
   <figcaption>注文画面の「イベント応募の注意事項」カード、ガイドラインの前と後。</figcaption>
 </figure>
 
-## MAKESTARの言葉はMAKESTARが決める
+## MAKESTARの用語集
 
-LLMは文章の翻訳が得意です。問題はMAKESTARでしか使わない言葉でした。フォトカードやヨントン（ビデオ通話イベント）のようなファンダム用語、STARMAKER名や応募者名のようなサービス固有の用語は、依頼するたびに違う訳になりました。
+LLMは一般的な文章の翻訳は得意でした。問題はMAKESTARでしか使わない言葉でした。フォトカードやヨントン（ビデオ通話イベント）のようなファンダム用語、STARMAKER名や応募者名のようなサービス固有の用語は、依頼するたびに違う訳になりました。
 
-そこで用語集をつくりました。人が翻訳してきた既存の多言語シートから、よく出てくる言葉を抜き出しました。イベント翻訳の依頼チャンネルで繰り返し出てくる言葉も拾いました。そうして集めた用語が41語です。
+用語集は、人が翻訳してきた既存の多言語シートからよく出てくる言葉を抜き出してつくりました。イベント翻訳の依頼チャンネルで繰り返し出てくる言葉も拾いました。そうして集めた用語が41語です。
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:24%"><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th>韓国語</th><th>英語</th><th>日本語</th><th>中国語（簡体字）</th><th>中国語（繁体字）</th></tr></thead><tbody><tr><td>스타메이커명 <span class=lg>サービス固有の用語</span></td><td>STARMAKER Nickname</td><td>STARMAKER名</td><td>STARMAKER名</td><td>STARMAKER名</td></tr><tr><td>응모자 이름 <span class=lg>サービス固有の用語</span></td><td>Applicant Name</td><td>応募者名</td><td>应募者姓名</td><td>應募者姓名</td></tr><tr><td>아티스트</td><td>Artist</td><td>アーティスト</td><td>艺人</td><td>藝人</td></tr><tr><td>메신저 정보</td><td>Messenger Information</td><td>SNSアカウント</td><td>通讯工具信息</td><td>通訊軟體資訊</td></tr><tr><td>장바구니</td><td>Cart</td><td>カート</td><td>购物车</td><td>購物車</td></tr></tbody></table></div>
   <figcaption>用語集41語の一部。</figcaption>
 </figure>
 
-用語集は使うほど増えていきます。検収で直した表現や新しく出てきた言葉は、確認を経て用語集に加えます。
+検収で直した表現や新しく出てきた言葉は、確認を経て用語集に追加します。
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th>修正前</th><th>修正後</th><th>基準</th></tr></thead><tbody><tr><td><s>Makestar</s></td><td>MAKESTAR</td><td>ブランド表記</td></tr><tr><td><s>メッセンジャー</s></td><td>SNSアカウント</td><td>メッセンジャーの呼び方</td></tr><tr><td><s>1部</s></td><td>第1部</td><td>回数の表記</td></tr></tbody></table></div>
@@ -79,11 +79,11 @@ LLMは文章の翻訳が得意です。問題はMAKESTARでしか使わない言
 
 {% include figure.html src="/assets/work/uxw/glossary-context.png" alt="翻訳プロジェクトに入れた参照ファイルの一覧（標準用語、よく使う表現、標準用語表2026、サンプル、韓国語の文体と翻訳のガイドライン）と、標準用語表2026の韓国語と英語の対応画面" caption="翻訳プロジェクトに一緒に入れておいた用語集とガイドラインのファイル。" width="text" zoom=true iw=2316 ih=1334 %}
 
-いちばん効果が大きかったのは短いラベルです。ラベルは文脈がほとんどないので、LLMが推測で訳しがちです。用語集にあれば推測する必要がありません。
+用語集が特に必要だったのは短いラベルです。ラベルは文脈がほとんどないので、LLMが推測で訳しがちです。用語集にある言葉は、決まった訳をそのまま使います。
 
-## LLMに順番を決めてあげる
+## 翻訳の前にまず用語集を探させるガイドライン
 
-翻訳ガイドラインの肝は、翻訳を始める前の順番です。LLMがすぐに訳さず、まず用語集を探すようにしました。
+翻訳ガイドラインでは、翻訳を始める前の順番を決めました。LLMがすぐに訳さず、まず用語集を探すようにしました。
 
 1. 原文を用語単位と文単位に分ける。
 2. 用語集とよく使う表現の表から一致する項目を探す。
@@ -97,7 +97,7 @@ LLMは文章の翻訳が得意です。問題はMAKESTARでしか使わない言
 このガイドラインで、MAKESTARのコマースサイトのユーザー画面にある多言語の文言1,733件を一度に訳し直しました。
 
 <details markdown="1">
-<summary><b>実際のガイドラインを見る</b>：プロジェクトのコンテキストと第1〜6条（韓国語の原文）</summary>
+<summary>実際のガイドラインを見る：プロジェクトのコンテキストと第1〜6条（韓国語の原文）</summary>
 
 {% raw %}
 ````markdown
@@ -207,39 +207,39 @@ K-Pop 아티스트 관련 상품(앨범, 공식 굿즈, 포토카드, 콘서트 
 
 </details>
 
-## 翻訳依頼が検収依頼に
+## 翻訳依頼から検収依頼へ
 
-ガイドラインと用語集で翻訳をすぐに出せるようになると、担当者に送るメッセージが変わりました。
+ガイドラインと用語集で翻訳をすぐにつくり始めてから、担当者に送るメッセージが変わりました。
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:50%"><col style="width:28%"></colgroup><thead><tr><th>時期</th><th>担当者に送ったメッセージ</th><th>かかった時間</th></tr></thead><tbody><tr><td>4月、翻訳依頼</td><td>［イベント応募情報］の項目の翻訳をお願いします</td><td>返事まで約5日</td></tr><tr><td>9月、<b>検収依頼</b></td><td>AIで下訳してあるので、チェックだけお願いします！！</td><td><b>依頼当日に検収完了</b></td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:22%"><col style="width:50%"><col style="width:28%"></colgroup><thead><tr><th>時期</th><th>担当者に送ったメッセージ</th><th>かかった時間</th></tr></thead><tbody><tr><td>4月、翻訳依頼</td><td>［イベント応募情報］の項目の翻訳をお願いします</td><td>返事まで約5日</td></tr><tr><td>9月、検収依頼</td><td>AIで下訳してあるので、チェックだけお願いします！！</td><td>依頼当日に検収完了</td></tr></tbody></table></div>
   <figcaption>同じ担当者へのメッセージが、翻訳依頼から検収依頼に変わりました。</figcaption>
 </figure>
 
 4月は返事をもらうまでに5日かかりました。9月は同じ担当者が依頼したその日に検収を終えました。
 
-## 98%はそのまま正しかった
+## 結果
 
-すぐに出した翻訳がどれだけ正しいかは、検収の記録で確かめました。8〜9月のマイページと住所入力画面の文言107件を、英語、日本語、中国語（簡体字）で出した321件です。シートの版履歴で検収の前と後を比べました。
+LLMの翻訳がどれだけ正確かは、検収の記録で確かめました。8〜9月のマイページと住所入力画面の文言107件を、英語、日本語、中国語（簡体字）で出した321件です。シートの版履歴で検収の前と後を比べました。
 
 <figure class="wide-figure ds-table ds-col">
   <div class="scroll"><table><colgroup><col style="width:50%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>検収結果</th><th>件数</th><th>割合</th></tr></thead><tbody><tr><td>そのまま使用</td><td>199</td><td>62%</td></tr><tr><td>表記とニュアンスだけ調整</td><td>117</td><td>36%</td></tr><tr><td><b class="x">意味が違い修正</b></td><td>5</td><td>1.6%</td></tr></tbody></table></div>
-  <figcaption>LLMがその場で出した翻訳321件の検収結果。意味が正しかった翻訳は316件（98%）です。</figcaption>
+  <figcaption>LLM翻訳321件の検収結果。意味が正しかった翻訳は316件（98%）です。</figcaption>
 </figure>
 
 321件中316件（98%）は意味が正確でした。意味を直した5件は、「会員情報の修正」から「修正」が抜けたように、単語が抜けたり入れ替わったりしたものでした。残りは担当者が表記とニュアンスを整えただけです。
 
 <figure class="wide-figure ds-table ds-col">
-  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:62%"><col style="width:24%"></colgroup><thead><tr><th></th><th>画面の文言をひとつ受け取るまで</th><th>かかる時間</th></tr></thead><tbody><tr><td>以前</td><td>翻訳依頼 → 順番待ち → 人による翻訳 → 画面に反映</td><td>長いと5日</td></tr><tr><td><b>現在</b></td><td>ガイドラインと用語集を入れたLLM翻訳 → 画面に反映</td><td><b>即時</b></td></tr></tbody></table></div>
+  <div class="scroll"><table><colgroup><col style="width:14%"><col style="width:62%"><col style="width:24%"></colgroup><thead><tr><th></th><th>画面の文言をひとつ受け取るまで</th><th>かかる時間</th></tr></thead><tbody><tr><td>以前</td><td>翻訳依頼 → 順番待ち → 人による翻訳 → 画面に反映</td><td>長いと5日</td></tr><tr><td>現在</td><td>ガイドラインと用語集を入れたLLM翻訳 → 画面に反映</td><td>即時</td></tr></tbody></table></div>
 </figure>
 
 <figure class="wide-figure ds-stats ds-col" aria-label="多言語UXライティングの主な指標">
   <div><strong>即時</strong><span>文言を受け取るまでの時間</span><small>以前は長いと5日</small></div>
   <div><strong>98%</strong><span>意味が正しい翻訳</span><small>検収した321件中316件</small></div>
   <div><strong>1,733</strong><span>一度に翻訳し直した文言</span><small>コマースWebのユーザー画面</small></div>
-  <div><strong>41</strong><span>MAKESTAR用語集</span><small>使うほど増える</small></div>
+  <div><strong>41</strong><span>MAKESTAR用語集</span><small>検収のたびに追加</small></div>
 </figure>
 
-韓国語の口調を先にそろえていなければ、LLMはばらばらの原文をばらばらに訳していたはずです。まず用語集を探す順番も効きました。そのおかげで、短いラベルを推測で訳すことが減りました。
+作業の順番は、韓国語の口調の統一、用語集、翻訳ガイドラインでした。原文の口調を先にそろえ、MAKESTAR固有の用語は決まった訳を使うようにしました。
 
-担当者はいま、翻訳ではなく検収を担っています。画面の文言が急ぎのイベント翻訳と順番を争うこともなくなりました。
+翻訳の担当者はいま、翻訳ではなく検収を担っています。画面の文言はイベント翻訳の順番を待たず、すぐにつくって使います。
