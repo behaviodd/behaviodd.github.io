@@ -1,9 +1,10 @@
 ---
-title: 사내 리뷰 시스템 작업기
+title: "사내 리뷰 시스템"
 date: 2026-08-07
 layout: post
 series_tag: with LLM
 permalink: /blog/review-mvp/
+card_title: "사내 리뷰 시스템"
 cover: /assets/work/review-mvp-cover.png
 cover_alt: 리뷰 사용료 월 0원, 1인당 과금에 취소선, 120여 명 구성원 아바타
 order: 12

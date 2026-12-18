@@ -1,9 +1,10 @@
 ---
-title: 한 문장 칭찬 작업기
+title: "한 문장 칭찬"
 date: 2026-11-05
 layout: post
 series_tag: with LLM
 permalink: /blog/praise-mvp/
+card_title: "한 문장 칭찬"
 show_card_description: true
 description: 앤팀 자컨을 보고 친구들끼리 놀려고 만든 익명 칭찬 서비스가, 아무말 한마디로 친구와 같은 글을 읽는 ‘교환독서’까지 커진 이야기입니다.
 cover: /assets/ai-covers/praise-mvp.png

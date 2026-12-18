@@ -1,9 +1,10 @@
 ---
-title: K-POP을 빼고 추천하는 음악 탐색기와 멈춘 필터
+title: "K-POP Digging Club"
 date: 2026-02-19
 layout: post
 series_tag: with LLM
 permalink: /blog/digging/
+card_title: "K-POP Digging Club"
 cover: /assets/ai-covers/digging.png
 cover_alt: 뉴진스 Ditto에서 찾은 해외 음악 두 곡이 보이는 검색 결과
 order: 15

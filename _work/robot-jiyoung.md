@@ -1,9 +1,10 @@
 ---
-title: 동료와 작별하며 남긴 레거시, 로봇 지영
+title: "로봇 지영"
 date: 2026-12-04
 layout: post
 series_tag: with LLM
 permalink: /blog/robot-jiyoung/
+card_title: "로봇 지영"
 show_card_description: true
 description: 지영이 없어도 동료들이 화면을 만들고, 더 나은 판단과 제안을 할 수 있도록 지영처럼 생각하고 판단하는 Claude 스킬. 원칙과 결정 사례, 화면 규칙, 문구 지침을 어떻게 남겼는지 소개합니다.
 cover: /assets/ai-covers/robot-jiyoung.png
