@@ -202,7 +202,7 @@ Filled fields are locked. Under each field is the romaji that will print on the 
 
 After the first revamp, the share of new users in Japan who re-entered their address dropped from 11.1% to 0.5%. Mainland China went from 6.8% to 3.8%. This is the share of users who corrected their address and validated it again on the day they first entered a shipping address. I compared July to September with October 15 to December 11, and both regions came in at p&lt;0.001.
 
-The metric I first meant to track was the address validation failure rate. After the first release, the log showed 0%. I checked with our data analyst and learned that the log had stopped recording once the entry flow changed. So I treated going back to fix an address after entering it as a sign the address was wrong, and used the re-entry rate as the metric.
+The metric I first meant to track was the address validation failure rate. But from October 1 the log showed zero failures. I checked with our data analyst and learned that the validation method had changed, so this log could no longer measure failure. Next I looked at the share of users who validated twice or more in a day, but it included repeated requests with the same address. So I used the re-entry rate, which counts only users who changed the address and validated again. The effect on logistics was checked separately with UPS label errors.
 
 <figure class="wide-figure" style="max-width:var(--col);margin-inline:auto"><div class="diagram-scroll">{% include diagrams/address-reentry.en.svg %}</div><figcaption>Share of new users who saved an address at checkout and then entered it again. Based on address validation logs, new users only.</figcaption></figure>
 
