@@ -200,7 +200,7 @@ Filled fields are locked. Under each field is the romaji that will print on the 
 
 ## Results
 
-After the first revamp, the share of new users in Japan who re-entered their address dropped from 11.1% to 0.5%. Mainland China went from 6.8% to 3.8%. This is the share of users who corrected their address and validated it again on the day they first entered a shipping address. I compared July to September with October 15 to December 11, and both regions came in at p&lt;0.001.
+After the first revamp, far fewer people had to fix their address. Among new users in Japan, those who corrected their address at least once on the day they first entered it went from 11 in 100 to fewer than 1 in 100 (11.1% → 0.5%). In mainland China it went from 7 in 100 to 4 in 100 (6.8% → 3.8%). I compared the three months before the revamp (July to September) with the two months after (October 15 to December 11), and the difference is too large to be chance.
 
 The metric I first meant to track was the address validation failure rate. But from October 1 the log showed zero failures. I checked with our data analyst and learned that the validation method had changed, so this log could no longer measure failure. Next I looked at the share of users who validated twice or more in a day, but it included repeated requests with the same address. So I used the re-entry rate, which counts only users who changed the address and validated again. The effect on logistics was checked separately with UPS label errors.
 
