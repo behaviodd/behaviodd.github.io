@@ -68,7 +68,7 @@ I could not set another country's address order by guessing. So I asked colleagu
 
 The more customers typed freely, the more errors there were. So we show official address data and let customers choose from it. Information found by the search is filled in automatically, and customers type only what is left. Nobody has to write a region they already picked.
 
-We also sourced address data separately for each country. Mainland China has no official data, so we chose from open-source data. For Taiwan, Hong Kong and Japan, we loaded government address data into the MAKESTAR database and served it through an API. Customers in China now search for their address without a VPN.
+We also sourced address data separately for each country. Mainland China has no official data, so we chose from open-source data. For Taiwan and Hong Kong, we loaded government address data into the MAKESTAR database and served it through an API. For Japan, we used the official address API provided by Japan Post. Customers in China now search for their address without a VPN.
 
 <figure class="wide-figure address-compare">
   <iframe src="{{ '/assets/work/address-regions.html' | relative_url }}" title="Prototype of the shipping address entry screen by country" loading="lazy" style="width:100%;height:860px;border:0;display:block"></iframe>

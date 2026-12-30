@@ -67,7 +67,7 @@ permalink: /ja/work/global-address/
 
 お客様が自由に書く部分が多いほどエラーが増えていました。そこで公的な住所情報を見せて、お客様に選んでもらうことにしました。検索で見つかった情報は自動で埋め、残りの部分だけをお客様が書きます。選んだ地域をもう一度書く必要はありません。
 
-住所データも国ごとに用意しました。中国本土には公式データがないので、オープンソースのデータの中から選びました。台湾、香港、日本は政府が公開している住所データをMAKESTARのDBに取り込み、APIで提供しました。中国のお客様も、今はVPNなしで住所を検索できます。
+住所データも国ごとに用意しました。中国本土には公式データがないので、オープンソースのデータの中から選びました。台湾と香港は政府が公開している住所データをMAKESTARのDBに取り込み、APIで提供しました。日本は日本郵便が提供する公式の住所APIを使いました。中国のお客様も、今はVPNなしで住所を検索できます。
 
 <figure class="wide-figure address-compare">
   <iframe src="{{ '/assets/work/address-regions.html' | relative_url }}" title="国別の配送先入力画面のプロトタイプ" loading="lazy" style="width:100%;height:860px;border:0;display:block"></iframe>
