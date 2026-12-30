@@ -27,7 +27,7 @@ I handled policy design, UX design, and UI design, with an 80% contribution. I w
 
 ## 21 address reports
 
-The words "address" and "shipping" came up often in our internal issue channel. It was not part of my assigned work. Most reports ended with the logistics planning team reissuing the label by hand.
+The words "address" and "shipping" came up often in our internal issue channel. It was not part of my assigned work. The shipping address screen had been revamped not long before, so it seemed odd that the same reports kept coming. Most reports ended with the logistics planning team reissuing the label by hand.
 
 To check whether the same problem kept repeating, I gathered about 30 address reports and follow-up threads posted since February. Merging those with the same cause left 21, and they fell into five types.
 
@@ -66,7 +66,7 @@ I could not set another country's address order by guessing. So I asked colleagu
   <figcaption>Starting points for the five regions with the most orders.</figcaption>
 </figure>
 
-Information found by the search is filled in automatically, and customers type only what is left. Nobody has to write a region they already picked.
+The more customers typed freely, the more errors there were. So we show official address data and let customers choose from it. Information found by the search is filled in automatically, and customers type only what is left. Nobody has to write a region they already picked.
 
 We also sourced address data separately for each country. Mainland China has no official data, so we chose from open-source data. For Taiwan, Hong Kong and Japan, we loaded government address data into the MAKESTAR database and served it through an API. Customers in China now search for their address without a VPN.
 
@@ -201,6 +201,8 @@ Filled fields are locked. Under each field is the romaji that will print on the 
 ## Results
 
 After the first revamp, the share of new users in Japan who re-entered their address dropped from 11.1% to 0.5%. Mainland China went from 6.8% to 3.8%. This is the share of users who corrected their address and validated it again on the day they first entered a shipping address. I compared July to September with October 15 to December 11, and both regions came in at p&lt;0.001.
+
+The metric I first meant to track was the address validation failure rate. After the first release, the log showed 0%. I checked with our data analyst and learned that the log had stopped recording once the entry flow changed. So I treated going back to fix an address after entering it as a sign the address was wrong, and used the re-entry rate as the metric.
 
 <figure class="wide-figure" style="max-width:var(--col);margin-inline:auto"><div class="diagram-scroll">{% include diagrams/address-reentry.en.svg %}</div><figcaption>Share of new users who saved an address at checkout and then entered it again. Based on address validation logs, new users only.</figcaption></figure>
 
